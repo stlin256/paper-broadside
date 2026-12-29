@@ -1,0 +1,179 @@
+{
+  "checked_papers": {
+    "FeatureArc": {
+      "arxiv_id": "2610.37434v1",
+      "url": "https://arxiv.org/pdf/2610.37434v1",
+      "abs": "https://arxiv.org/abs/2610.37434v1"
+    },
+    "FeatureLoop": {
+      "arxiv_id": "2610.35488v2",
+      "url": "https://arxiv.org/pdf/2610.35488v2",
+      "abs": "https://arxiv.org/abs/2610.35488v2"
+    }
+  },
+  "findings": {
+    "cross_reference": {
+      "FeatureArc": {
+        "terms": [
+          "featureloop",
+          "feature loop",
+          "2610.35488",
+          "benchmarking coding agents under evolving requirements"
+        ],
+        "hits": [],
+        "cites_other": false
+      },
+      "FeatureLoop": {
+        "terms": [
+          "featurearc",
+          "feature arc",
+          "2610.37434"
+        ],
+        "hits": [],
+        "cites_other": false
+      }
+    },
+    "code_data_release": {
+      "FeatureArc": {
+        "patterns": [
+          "github\\.com/(?!openai/codex)",
+          "huggingface\\.co",
+          "anonymous\\.4open\\.science",
+          "zenodo\\.org",
+          "code and data (?:are|is) (?:available|released)",
+          "data (?:are|is) (?:available|released) at",
+          "replication package",
+          "artifact (?:is|will be) (?:available|released)"
+        ],
+        "body_hits": [],
+        "reference_hits_excluded": [
+          {
+            "line": 46,
+            "text": "on real-world tasks within small-scale codebases,” https://github.com/"
+          },
+          {
+            "line": 86,
+            "text": "[Online]. Available: https://github.com/zai-org/GLM-5"
+          },
+          {
+            "line": 186,
+            "text": "Learning for Code Workshop at ICLR 2025, https://github.com/"
+          }
+        ],
+        "has_release_link_in_body": false
+      },
+      "FeatureLoop": {
+        "patterns": [
+          "github\\.com/(?!openai/codex)",
+          "huggingface\\.co",
+          "anonymous\\.4open\\.science",
+          "zenodo\\.org",
+          "code and data (?:are|is) (?:available|released)",
+          "data (?:are|is) (?:available|released) at",
+          "replication package",
+          "artifact (?:is|will be) (?:available|released)"
+        ],
+        "body_hits": [],
+        "reference_hits_excluded": [],
+        "has_release_link_in_body": false
+      }
+    },
+    "featureloop_repository_inventory": {
+      "count": 34,
+      "repositories": [
+        "micro-editor/micro",
+        "sharkdp/bat",
+        "casey/just",
+        "gitleaks/gitleaks",
+        "moment/moment",
+        "prometheus/prometheus",
+        "socketio/socket.io",
+        "typst/typst",
+        "1Panel-dev/1Panel",
+        "apache/echarts",
+        "gofiber/fiber",
+        "iamkun/dayjs",
+        "pallets/click",
+        "Textualize/textual",
+        "chartjs/Chart.js",
+        "ChatGPTNextWeb/NextChat",
+        "dandavison/delta",
+        "excalidraw/excalidraw",
+        "fatedier/frp",
+        "Fission-AI/OpenSpec",
+        "gin-gonic/gin",
+        "Leaflet/Leaflet",
+        "mui/material-ui",
+        "nuxt/nuxt",
+        "PrefectHQ/prefect",
+        "rtk-ai/rtk",
+        "sipeed/picoclaw",
+        "slidevjs/slidev",
+        "solidjs/solid",
+        "spf13/cobra",
+        "sxyazi/yazi",
+        "Textualize/rich",
+        "Wilfred/difftastic",
+        "yt-dlp/yt-dlp"
+      ]
+    },
+    "featurearc_repository_inventory": {
+      "lines_total": 1410,
+      "references_start_line": 1152,
+      "owner_slash_repo_tokens_in_body": [
+        "161/180",
+        "163/179",
+        "165/180",
+        "175/180",
+        "41/44",
+        "56/60",
+        "88/96",
+        "90/90",
+        "96/96",
+        "Agree/n",
+        "Green/Red",
+        "code.claude.com/docs",
+        "en/overview",
+        "red/green"
+      ],
+      "lists_53_repositories": false,
+      "note": "No table or appendix listing the 53 repositories was found in the arXiv v1 PDF body."
+    },
+    "featurearc_headline_claims": {
+      "task_count": [
+        {
+          "line": 402,
+          "text": "set contains 73 tasks with 263 stages from 53 repositories."
+        }
+      ],
+      "pooled_success": [
+        {
+          "line": 33,
+          "text": "62.7% at the first stage to 28.5% when the whole feature is"
+        },
+        {
+          "line": 209,
+          "text": "from 62.7% at the first stage to 28.5% on the whole feature,"
+        },
+        {
+          "line": 760,
+          "text": "over agents, success drops from 62.7% at the first stage to"
+        }
+      ],
+      "inherited_defects": [
+        {
+          "line": 35,
+          "text": "defects as a common failure mechanism, present in 72.9% of"
+        },
+        {
+          "line": 929,
+          "text": "72.9% of failed later stages involve errors left in earlier stages,"
+        },
+        {
+          "line": 965,
+          "text": "analysis identifies inherited defects in 72.9% of failed later"
+        }
+      ]
+    }
+  }
+}
