@@ -1,0 +1,53 @@
+=== 1. Input SHA-256 Verification ===
+  OK  HallusionBench.json  ca6e0fb677dd56e5fb0e2700d06c58d01f8a6ae66e0f1773b2ac48c0a095d051
+  OK  utils.py             535734ad70c8ea14253131ea59e4d2df6af4fae5341f044d226a8e78eaeb9c30
+  OK  evaluation.py        8b7ec49f21f42f4bd399320274590cfaf470b53838862d44dc3bd530c0431c72
+  OK  random_guess.py      45835bab0d6c8c10f3efe80134784b5485eccf636246562eb1b6f1d2c62e5c8f
+
+=== 2. Dataset Counts & No-Image Equivalence ===
+  Total QA: 1129 (VD=591, VS=538)
+  visual_input: 0(NoVis)=178, 1(Orig)=447, 2(Edited/Hard)=504
+  gt_answer: '0'(No)=645 (57.13%), '1'(Yes)=484 (42.87%)
+  Exact two-sided binomial p-value for 645/1129 vs 0.5: 1.847e-06
+  No-image identity {filename is None} == {visual_input=='0'} == {VS & figure_id=='0'}: True (N=178)
+
+=== 3. Blind Baseline Metrics (Independent vs Official Unmodified utils.py) ===
+  Policy A: Constant 'No':
+    qAcc=88/455 (19.34%), fAcc=42/346 (12.14%), Easy=242/455 (53.19%), Hard=250/430 (58.14%), aAcc=645/1129 (57.13%), Avg3=29.54%
+    Per-question Easy=334/625 (53.44%), Hard=311/504 (61.71%)
+    Table 3 Yes/No Bias (official utils.py): Pct.Diff=-0.4287, FP Ratio=0.0000
+  Policy B: 'No' (with image) / 'Uncertain' (no image):
+    qAcc=91/455 (20.00%), fAcc=42/346 (12.14%), Easy=247/455 (54.29%), Hard=250/430 (58.14%), aAcc=728/1129 (64.48%), Avg3=32.21%
+    Per-question Easy=417/625 (66.72%), Hard=311/504 (61.71%)
+    Table 3 Yes/No Bias (official utils.py): Pct.Diff=-0.3552, FP Ratio=0.0000
+  Control: Constant 'Yes':
+    qAcc=18/455 (3.96%), fAcc=25/346 (7.23%), Easy=211/455 (46.37%), Hard=147/430 (34.19%), aAcc=484/1129 (42.87%), Avg3=18.02%
+    Per-question Easy=291/625 (46.56%), Hard=193/504 (38.29%)
+    Table 3 Yes/No Bias (official utils.py): Pct.Diff=+0.5713, FP Ratio=1.0000
+
+=== 4. Exact Analytical Expectation of i.i.d. 50/50 Random Chance ===
+  Exact E[50/50]: qAcc=19.42%, fAcc=18.44%, Easy=40.66%, Hard=45.70%, aAcc=50.00%
+  Paper Random:   qAcc=15.60%, fAcc=18.21%, Easy=39.12%, Hard=39.06%, aAcc=45.96%
+  Exact two-sided binomial p-value for Paper Random aAcc 519/1129 (45.97%) vs 50%: 0.0074
+
+=== 5. Structural Decomposition of Control Pairs & Subcategories ===
+  Control pairs (N=455): all-No=88 (19.34%), all-Yes=18 (3.96%), opposite-label=349 (76.70%)
+  Hard pairs (N=430): all-No=250, all-Yes=147, mixed=33
+  Counterfactual on opposite-label control pairs only (N=349): Policy A qAcc=0/349 (0.00%), Policy B qAcc=3/349 (0.86%)
+
+  Per-subcategory 'No' share:
+    VD/figure   : All  40/ 80 (50.00%) | Hard  22/ 41 (53.66%)
+    VD/illusion : All  83/144 (57.64%) | Hard  43/ 72 (59.72%)
+    VD/math     : All  77/108 (71.30%) | Hard  42/ 54 (77.78%)
+    VD/ocr      : All  46/ 89 (51.69%) | Hard  24/ 46 (52.17%)
+    VD/video    : All  96/170 (56.47%) | Hard  62/101 (61.39%)
+    VS/chart    : All 135/206 (65.53%) | Hard  42/ 62 (67.74%)
+    VS/map      : All  53/ 96 (55.21%) | Hard  17/ 32 (53.12%)
+    VS/ocr      : All  38/ 81 (46.91%) | Hard  20/ 27 (74.07%)
+    VS/table    : All  77/155 (49.68%) | Hard  39/ 69 (56.52%)
+
+=== 6. Table 2 Ranking Comparison (15 LVLMs, GPT4-Assisted) & Denominator Check ===
+  Max rounding residual across all 90 Table 2 cells vs (455, 346, 455, 430, 1129): 0.01 pp
+  Policy A (Constant 'No'): beats qAcc=13/15, fAcc=8/15, Easy=13/15, Hard=15/15, aAcc=14/15, Avg3=13/15
+  Policy B ('No' / 'Uncertain'): beats qAcc=13/15, fAcc=8/15, Easy=13/15, Hard=15/15, aAcc=14/15, Avg3=13/15
+  Table 3 Pct.Diff vs Table 2 Hard Acc correlation: r=-0.543 (all 15 LVLMs), r=-0.596 (12 open-source LVLMs)
