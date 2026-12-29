@@ -109,6 +109,11 @@ test("reader preserves quoted cells, newlines and leading zeroes and limits loca
     RangeError,
   );
 });
+test("table preview accepts a final newline at the 5000-row limit", async () => {
+  const csv = "a,b\n" + "1,2\n".repeat(5000);
+  assert.equal((await parseTable(csv, "csv"))?.length, 5001);
+  assert.equal(await parseTable(csv + "3,4", "csv"), undefined);
+});
 import { unzipSync, strFromU8 } from "fflate";
 test("attachment bundle preserves contents, links and duplicate filenames", async () => {
   const items = manifest([
