@@ -1,0 +1,462 @@
+{
+  "upstream_repo": "YanjieZe/3D-Diffusion-Policy",
+  "upstream_commit": "47385d9d6f5bde3f2ebdf2400ecb8261cc9e6b97",
+  "numpy_version": "1.26.4",
+  "metaworld": {
+    "step_coverage": {
+      "n_action_steps=3": {
+        "episode_length": 200,
+        "chunks": 67,
+        "inspected_steps": 134,
+        "dropped_steps": 66,
+        "inspected_pct": 67.0,
+        "dropped_pct": 33.0
+      },
+      "n_action_steps=4": {
+        "episode_length": 200,
+        "chunks": 50,
+        "inspected_steps": 100,
+        "dropped_steps": 100,
+        "inspected_pct": 50.0,
+        "dropped_pct": 50.0
+      },
+      "n_action_steps=8": {
+        "episode_length": 200,
+        "chunks": 25,
+        "inspected_steps": 50,
+        "dropped_steps": 150,
+        "inspected_pct": 25.0,
+        "dropped_pct": 75.0
+      },
+      "n_action_steps=16": {
+        "episode_length": 200,
+        "chunks": 13,
+        "inspected_steps": 26,
+        "dropped_steps": 174,
+        "inspected_pct": 13.0,
+        "dropped_pct": 87.0
+      },
+      "n_action_steps=32": {
+        "episode_length": 200,
+        "chunks": 7,
+        "inspected_steps": 14,
+        "dropped_steps": 186,
+        "inspected_pct": 7.0,
+        "dropped_pct": 93.0
+      }
+    },
+    "case_M0_paper_Nact3_66_of_200_steps_blind": {
+      "n_obs_steps": 2,
+      "n_action_steps": 3,
+      "episode_length": 200,
+      "chunks": 67,
+      "inspected_step_count": 134,
+      "dropped_step_count": 66,
+      "inspected_ratio": 0.67,
+      "dropped_ratio": 0.33,
+      "dp3_is_success": false,
+      "ground_truth_any_success": true,
+      "ground_truth_success_steps": 66,
+      "first_chunk_inspected_steps": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    "case_M1_Nact8_150_of_200_steps_blind": {
+      "n_obs_steps": 2,
+      "n_action_steps": 8,
+      "episode_length": 200,
+      "chunks": 25,
+      "inspected_step_count": 50,
+      "dropped_step_count": 150,
+      "inspected_ratio": 0.25,
+      "dropped_ratio": 0.75,
+      "dp3_is_success": false,
+      "ground_truth_any_success": true,
+      "ground_truth_success_steps": 150,
+      "first_chunk_inspected_steps": [
+        6,
+        7,
+        14,
+        15,
+        22,
+        23
+      ]
+    },
+    "case_M2_Nact8_5_consecutive_steps_in_blind_window": {
+      "n_obs_steps": 2,
+      "n_action_steps": 8,
+      "episode_length": 200,
+      "chunks": 25,
+      "inspected_step_count": 50,
+      "dropped_step_count": 150,
+      "inspected_ratio": 0.25,
+      "dropped_ratio": 0.75,
+      "dp3_is_success": false,
+      "ground_truth_any_success": true,
+      "ground_truth_success_steps": 5,
+      "first_chunk_inspected_steps": [
+        6,
+        7,
+        14,
+        15,
+        22,
+        23
+      ]
+    }
+  },
+  "adroit": {
+    "step_coverage": {
+      "n_action_steps=3": {
+        "door_hammer_200_mujoco_steps": {
+          "terminal_score_inspected_mujoco_steps": [
+            197,
+            199
+          ],
+          "terminal_score_inspected_pct": 1.0,
+          "loop_num_goal_inspected_mujoco_steps": 67,
+          "loop_num_goal_inspected_pct": 33.5
+        },
+        "pen_100_mujoco_steps": {
+          "terminal_score_inspected_mujoco_steps": [
+            97,
+            99
+          ],
+          "terminal_score_inspected_pct": 2.0,
+          "loop_num_goal_inspected_mujoco_steps": 34,
+          "loop_num_goal_inspected_pct": 34.0
+        }
+      },
+      "n_action_steps=8": {
+        "door_hammer_200_mujoco_steps": {
+          "terminal_score_inspected_mujoco_steps": [
+            197,
+            199
+          ],
+          "terminal_score_inspected_pct": 1.0,
+          "loop_num_goal_inspected_mujoco_steps": 26,
+          "loop_num_goal_inspected_pct": 13.0
+        },
+        "pen_100_mujoco_steps": {
+          "terminal_score_inspected_mujoco_steps": [
+            97,
+            99
+          ],
+          "terminal_score_inspected_pct": 2.0,
+          "loop_num_goal_inspected_mujoco_steps": 14,
+          "loop_num_goal_inspected_pct": 14.0
+        }
+      }
+    },
+    "case_A1_fractional_single_episode_0_5": {
+      "Nact3": {
+        "n_episodes": 1,
+        "n_obs_steps": 2,
+        "n_action_steps": 3,
+        "mj_envs_threshold": 25,
+        "mj_envs_success_rate": 0.0,
+        "dp3_mean_success_rates": 0.5,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 1.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 200,
+          "gt_goal_achieved_steps": 1,
+          "mj_envs_success": false,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            false,
+            true
+          ],
+          "dp3_terminal_mujoco_steps": [
+            197,
+            199
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 67,
+          "dp3_num_goal_achieved": 1
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      },
+      "Nact8": {
+        "n_episodes": 1,
+        "n_obs_steps": 2,
+        "n_action_steps": 8,
+        "mj_envs_threshold": 25,
+        "mj_envs_success_rate": 0.0,
+        "dp3_mean_success_rates": 0.5,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 1.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 200,
+          "gt_goal_achieved_steps": 1,
+          "mj_envs_success": false,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            false,
+            true
+          ],
+          "dp3_terminal_mujoco_steps": [
+            197,
+            199
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 26,
+          "dp3_num_goal_achieved": 1
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "case_A2_false_positive_last_4_steps": {
+      "Nact3": {
+        "n_episodes": 20,
+        "n_obs_steps": 2,
+        "n_action_steps": 3,
+        "mj_envs_threshold": 25,
+        "mj_envs_success_rate": 0.0,
+        "dp3_mean_success_rates": 1.0,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 3.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 200,
+          "gt_goal_achieved_steps": 4,
+          "mj_envs_success": false,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            true,
+            true
+          ],
+          "dp3_terminal_mujoco_steps": [
+            197,
+            199
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 67,
+          "dp3_num_goal_achieved": 3
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      },
+      "Nact8": {
+        "n_episodes": 20,
+        "n_obs_steps": 2,
+        "n_action_steps": 8,
+        "mj_envs_threshold": 25,
+        "mj_envs_success_rate": 0.0,
+        "dp3_mean_success_rates": 1.0,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 2.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 200,
+          "gt_goal_achieved_steps": 4,
+          "mj_envs_success": false,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            true,
+            true
+          ],
+          "dp3_terminal_mujoco_steps": [
+            197,
+            199
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 26,
+          "dp3_num_goal_achieved": 2
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "case_A3_false_negative_first_196_of_200_steps": {
+      "Nact3": {
+        "n_episodes": 20,
+        "n_obs_steps": 2,
+        "n_action_steps": 3,
+        "mj_envs_threshold": 25,
+        "mj_envs_success_rate": 1.0,
+        "dp3_mean_success_rates": 0.0,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 65.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 200,
+          "gt_goal_achieved_steps": 196,
+          "mj_envs_success": true,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            false,
+            false
+          ],
+          "dp3_terminal_mujoco_steps": [
+            197,
+            199
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 67,
+          "dp3_num_goal_achieved": 65
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      },
+      "Nact8": {
+        "n_episodes": 20,
+        "n_obs_steps": 2,
+        "n_action_steps": 8,
+        "mj_envs_threshold": 25,
+        "mj_envs_success_rate": 1.0,
+        "dp3_mean_success_rates": 0.0,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 24.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 200,
+          "gt_goal_achieved_steps": 196,
+          "mj_envs_success": true,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            false,
+            false
+          ],
+          "dp3_terminal_mujoco_steps": [
+            197,
+            199
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 26,
+          "dp3_num_goal_achieved": 24
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "case_A3b_pen_false_negative_first_96_of_100_steps": {
+      "Nact3": {
+        "n_episodes": 20,
+        "n_obs_steps": 2,
+        "n_action_steps": 3,
+        "mj_envs_threshold": 20,
+        "mj_envs_success_rate": 1.0,
+        "dp3_mean_success_rates": 0.0,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 32.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 100,
+          "gt_goal_achieved_steps": 96,
+          "mj_envs_success": true,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            false,
+            false
+          ],
+          "dp3_terminal_mujoco_steps": [
+            97,
+            99
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 34,
+          "dp3_num_goal_achieved": 32
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      },
+      "Nact8": {
+        "n_episodes": 20,
+        "n_obs_steps": 2,
+        "n_action_steps": 8,
+        "mj_envs_threshold": 20,
+        "mj_envs_success_rate": 1.0,
+        "dp3_mean_success_rates": 0.0,
+        "dp3_error": null,
+        "dp3_mean_n_goal_achieved": 12.0,
+        "sample_episode": {
+          "executed_mujoco_steps": 100,
+          "gt_goal_achieved_steps": 96,
+          "mj_envs_success": true,
+          "dp3_terminal_info_shape": [
+            2
+          ],
+          "dp3_terminal_info_values": [
+            false,
+            false
+          ],
+          "dp3_terminal_mujoco_steps": [
+            97,
+            99
+          ],
+          "dp3_loop_inspected_mujoco_step_count": 14,
+          "dp3_num_goal_achieved": 12
+        },
+        "distinct_terminal_shapes": [
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "case_A4_step1_early_done_ragged_crash": {
+      "n_episodes": 20,
+      "n_obs_steps": 2,
+      "n_action_steps": 8,
+      "mj_envs_threshold": 20,
+      "mj_envs_success_rate": 0.0,
+      "dp3_mean_success_rates": null,
+      "dp3_error": "ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (20,) + inhomogeneous part.",
+      "dp3_mean_n_goal_achieved": 0.0,
+      "sample_episode": {
+        "executed_mujoco_steps": 2,
+        "gt_goal_achieved_steps": 0,
+        "mj_envs_success": false,
+        "dp3_terminal_info_shape": [
+          1
+        ],
+        "dp3_terminal_info_values": [
+          false
+        ],
+        "dp3_terminal_mujoco_steps": [
+          1
+        ],
+        "dp3_loop_inspected_mujoco_step_count": 1,
+        "dp3_num_goal_achieved": 0
+      },
+      "distinct_terminal_shapes": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    }
+  }
+}
