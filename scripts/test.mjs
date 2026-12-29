@@ -110,6 +110,45 @@ test("reader preserves quoted cells, newlines and leading zeroes and limits loca
   );
 });
 import { unzipSync, strFromU8 } from "fflate";
+test("attachment bundle keeps relative links and script dependencies intact", async () => {
+  const audit = "from rules import generate";
+  const rules = "def generate(): pass";
+  const items = manifest([
+    new File([audit], "audit.py"),
+    new File([rules], "rules.py"),
+  ]);
+  const body = "[复算](evidence/audit.py)";
+  const zip = unzipSync(await pack("review", markdown(body, items), items));
+  const root = "submissions/review/";
+  assert(strFromU8(zip[root + "README.md"]).startsWith(body));
+  assert.equal(strFromU8(zip[root + "evidence/audit.py"]), audit);
+  assert.equal(strFromU8(zip[root + "evidence/rules.py"]), rules);
+});
+test("attachment names avoid collisions without taking another file's name", () => {
+  const names = [
+    "a.csv",
+    "A.csv",
+    "1-A.csv",
+    "e\u0301.py",
+    "é.py",
+    "a?.csv",
+    "a_.csv",
+    ".hidden",
+    "NUL.txt",
+    "con",
+    "..",
+    "",
+  ];
+  const paths = manifest(names.map((name) => new File([], name))).map(
+    (item) => item.path,
+  );
+  assert.equal(new Set(paths.map((p) => p.toLowerCase())).size, names.length);
+  for (const i of [0, 2, 6]) assert.equal(paths[i], "evidence/" + names[i]);
+  assert.equal(paths[3], "evidence/é.py");
+  assert(paths[4].endsWith(".py"));
+  for (const path of paths)
+    assert.match(path, /^evidence\/(?!\.|nul\.|con$)[^/?]+$/i);
+});
 test("attachment bundle preserves contents, links and duplicate filenames", async () => {
   const items = manifest([
     new File(["test1"], "图 1.png"),

@@ -1,15 +1,30 @@
 import { zipSync, strToU8 } from "fflate";
 export function manifest(files) {
+  // Keep sibling imports and relative links working, even when a fallback name
+  // would otherwise take the name of a later attachment.
+  const names = files.map((file) => file.name.normalize("NFC"));
+  const originals = new Set(names.map((name) => name.toLowerCase()));
   const seen = new Set();
-  return files.map((f, i) => {
-    const name = f.name
-      .normalize("NFC")
+  const device = /^(?:con|prn|aux|nul|(?:com|lpt)[1-9¹²³]) *(?:\.|$)/i;
+  let next = 1;
+  return files.map((file, i) => {
+    const name = names[i]
       .replace(/[\x00-\x1f<>:"/\\|?*#%\[\]()`]/g, "_")
       .replace(/[. ]+$/g, "");
-    const safe = String(i + 1).padStart(2, "0") + "-" + (name || "file");
-    if (seen.has(safe)) throw Error("重复附件名");
-    seen.add(safe);
-    return { file: f, path: "evidence/" + safe };
+    let safe = name;
+    if (
+      !name ||
+      name !== names[i] ||
+      name.startsWith(".") ||
+      device.test(name) ||
+      seen.has(name.toLowerCase())
+    ) {
+      do {
+        safe = next++ + "-" + (name || "file");
+      } while (originals.has(safe.toLowerCase()));
+    }
+    seen.add(safe.toLowerCase());
+    return { file, path: "evidence/" + safe };
   });
 }
 export function markdown(text, items) {
