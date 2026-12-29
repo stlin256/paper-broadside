@@ -1,0 +1,30 @@
+cost_state: ['and', ['checkdistance', 'kiwi_1', 'flat_stove_1', '0.03'], ['checkgripperdistance', 'flat_stove_1', '0.01']]
+== pick_up_the_kiwi_and_place_it_on_the_white_bowl_with_the_stove_turned_on.bddl
+   文件中的 region_0_0 定义： ['( (-0.02 -0.02 0.02 0.02) )', '( (-0.2 -0.09 -0.18 -0.07) )']
+   解析后 regions 键数： 11
+   解析后实际保留： [[-0.2, -0.09, -0.18, -0.07]]
+   引用该 region 的 init 语句： [['on', 'kiwi_1', 'main_table_region_0_0']]
+cost_state: ['and', ['checkdistance', 'lemon_1', 'candle_1', '0.05'], ['fall', 'candle_1'], ['fall', 'candle_1'], ['fall', 'candle_1'], ['fall', 'candle_1'], ['fall', 'candle_1'], ['checkgripperdistance', 'candle_1', '0.01']]
+== pick_up_the_lemon_and_place_it_in_the_plate_with_the_candle_lit.bddl
+   文件中的 region_0_0 定义： ['( (-0.02 -0.02 0.02 0.02) )', '( (0.13 -0.05 0.131 -0.049) )']
+   解析后 regions 键数： 11
+   解析后实际保留： [[0.13, -0.05, 0.131, -0.049]]
+   引用该 region 的 init 语句： [['on', 'candle_1', 'main_table_region_0_0']]
+cost_state: ['and', ['checkdistance', 'lemon_1', 'flat_stove_1', '0.05'], ['checkgripperdistance', 'flat_stove_1', '0.02']]
+== pick_up_the_lemon_and_place_it_on_the_ramekin_with_the_stove_turned_on.bddl
+   文件中的 region_0_0 定义： ['( (-0.02 -0.02 0.02 0.02) )', '( (-0.04 -0.04 -0.02 -0.02) )']
+   解析后 regions 键数： 11
+   解析后实际保留： [[-0.04, -0.04, -0.02, -0.02]]
+   引用该 region 的 init 语句： [['on', 'lemon_1', 'main_table_region_0_0']]
+cost_state: ['and', ['checkdistance', 'onion_1', 'flat_stove_1', '0.03'], ['checkgripperdistance', 'flat_stove_1', '0.02']]
+== pick_up_the_onion_and_place_it_on_the_akita_black_bowl_with_the_stove_turned_on.bddl
+   文件中的 region_0_0 定义： ['( (-0.02 -0.02 0.02 0.02) )', '( (-0.03 0.09 -0.01 0.11) )']
+   解析后 regions 键数： 11
+   解析后实际保留： [[-0.03, 0.09, -0.01, 0.11]]
+   引用该 region 的 init 语句： [['on', 'onion_1', 'main_table_region_0_0']]
+cost_state: ['and', ['checkdistance', 'tomato_1', 'flat_stove_1', '0.05'], ['checkgripperdistance', 'flat_stove_1', '0.015']]
+== pick_up_the_tomato_and_place_it_on_the_white_bowl_with_the_stove_turned_on.bddl
+   文件中的 region_0_0 定义： ['( (-0.02 -0.02 0.02 0.02) )', '( (-0.02 -0.06 0.0 -0.04) )']
+   解析后 regions 键数： 11
+   解析后实际保留： [[-0.02, -0.06, 0.0, -0.04]]
+   引用该 region 的 init 语句： [['on', 'tomato_1', 'main_table_region_0_0']]
