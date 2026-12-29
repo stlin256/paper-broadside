@@ -19,6 +19,11 @@ for (const p of pages) {
     );
   }
 }
+assert.doesNotMatch(read("index.html"), /\bdata-(?:search|fields|doi)=/);
+assert.equal(
+  [...read("cases/index.html").matchAll(/\bdata-search="/g)].length,
+  data.cases.length,
+);
 const db = JSON.parse(read("registry.json"));
 for (const c of data.cases) {
   const html = read("cases/" + c.id + "/index.html");

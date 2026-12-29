@@ -91,7 +91,7 @@ import { cases, base } from "../../lib";
     <a href={base + "contribute/"}>提交主张 →</a>
   </section>
   {cases.map((c) => (
-    <Row c={c} />
+    <Row c={c} searchable />
   ))}
 </Layout>
 <script>

@@ -1,7 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { data, validate } from "./check.mjs";
+import { searchText } from "../src/search-text.mjs";
 test("registry", () => validate(data));
+test("case search indexes values without JSON keys, escapes or duplicate text", () => {
+  const text = searchText({
+    title: 'A "Quoted" Paper',
+    evidence: [
+      {
+        review: "已复核",
+        replicated: false,
+        attachments: [{ label: "Test.py" }],
+      },
+    ],
+    events: [{ description: "已更新", source: "test.py" }],
+    score: 0,
+  });
+  assert.deepEqual(text.split("\n"), [
+    'a "quoted" paper',
+    "已复核",
+    "test.py",
+    "已更新",
+    "0",
+  ]);
+});
 for (const [name, mutate] of Object.entries({
   duplicate: (d) => d.cases.push(d.cases[0]),
   claim: (d) => d.cases.push({ ...d.cases[0], id: "PIR-2000-000001" }),
