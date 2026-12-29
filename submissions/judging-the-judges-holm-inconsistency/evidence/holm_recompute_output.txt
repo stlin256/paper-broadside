@@ -1,0 +1,52 @@
+=== Table 5 mixed-effects p-values, m=20 (paper's stated family) (m=20) ===
+  rank 1: Claude S8       p=0.0001  Holm threshold=0.0025 -> SURVIVES
+  rank 2: Flash S8        p=0.0001  Holm threshold=0.0026 -> SURVIVES
+  rank 3: Claude S5       p=0.0009  Holm threshold=0.0028 -> SURVIVES
+  rank 4: Flash S1        p=0.0040  Holm threshold=0.0029 -> fails
+  rank 5: Llama S8        p=0.0110  Holm threshold=0.0031 -> fails
+  rank 6: Llama S1        p=0.0900  Holm threshold=0.0033 -> fails
+  rank 7: GPT-4o S1       p=0.3440  Holm threshold=0.0036 -> fails
+  rank 8: Gemini Pro S1   p=0.6370  Holm threshold=0.0038 -> fails
+  survivors (3): Claude S8, Flash S8, Claude S5
+
+=== Table 4 McNemar p-values, m=20 (Table 4 caption) (m=20) ===
+  rank 1: Claude S8       p=0.0001  Holm threshold=0.0025 -> SURVIVES
+  rank 2: Flash S8        p=0.0003  Holm threshold=0.0026 -> SURVIVES
+  rank 3: Claude S5       p=0.0040  Holm threshold=0.0028 -> fails
+  rank 4: Flash S1        p=0.0060  Holm threshold=0.0029 -> fails
+  rank 5: Llama S8        p=0.0450  Holm threshold=0.0031 -> fails
+  rank 6: Llama S1        p=0.0820  Holm threshold=0.0033 -> fails
+  rank 7: GPT-4o S1       p=0.3360  Holm threshold=0.0036 -> fails
+  rank 8: Gemini Pro S1   p=0.7350  Holm threshold=0.0038 -> fails
+  rank 9: GPT-4o S8       p=0.8240  Holm threshold=0.0042 -> fails
+  survivors (2): Claude S8, Flash S8
+
+=== Table 4 smallest-7 p-values, m=7 (Appendix D 'Multiple testing') (m=7) ===
+  rank 1: Claude S8       p=0.0001  Holm threshold=0.0071 -> SURVIVES
+  rank 2: Flash S8        p=0.0003  Holm threshold=0.0083 -> SURVIVES
+  rank 3: Claude S5       p=0.0040  Holm threshold=0.0100 -> SURVIVES
+  rank 4: Flash S1        p=0.0060  Holm threshold=0.0125 -> SURVIVES
+  rank 5: Llama S8        p=0.0450  Holm threshold=0.0167 -> fails
+  rank 6: Llama S1        p=0.0820  Holm threshold=0.0250 -> fails
+  rank 7: GPT-4o S1       p=0.3360  Holm threshold=0.0500 -> fails
+  survivors (4): Claude S8, Flash S8, Claude S5, Flash S1
+
+=== Table 4 all-9 p-values, m=9 (all rows printed in Table 4) (m=9) ===
+  rank 1: Claude S8       p=0.0001  Holm threshold=0.0056 -> SURVIVES
+  rank 2: Flash S8        p=0.0003  Holm threshold=0.0063 -> SURVIVES
+  rank 3: Claude S5       p=0.0040  Holm threshold=0.0071 -> SURVIVES
+  rank 4: Flash S1        p=0.0060  Holm threshold=0.0083 -> SURVIVES
+  rank 5: Llama S8        p=0.0450  Holm threshold=0.0100 -> fails
+  rank 6: Llama S1        p=0.0820  Holm threshold=0.0125 -> fails
+  rank 7: GPT-4o S1       p=0.3360  Holm threshold=0.0167 -> fails
+  rank 8: Gemini Pro S1   p=0.7350  Holm threshold=0.0250 -> fails
+  rank 9: GPT-4o S8       p=0.8240  Holm threshold=0.0500 -> fails
+  survivors (4): Claude S8, Flash S8, Claude S5, Flash S1
+
+=== Cross-check against paper statements ===
+Abstract / Sec.1 / Sec.4.2  claim 3 survivors -> Table 5 m=20 gives 3
+Sec.4 'main claims #3' / Sec.5.3 claim 2 survivors -> Table 4 m=20 gives 2, Table 5 m=20 gives 3
+Appendix D 'Multiple testing' claims 2 survivors under m=7 -> recomputation gives 4
+Appendix D cites 'Pro S1 (p=0.012)' and 'adjusted threshold 0.05/5=0.010';
+  Table 4 lists Gemini Pro S1 p=0.735 (no p=0.012 row);
+  under m=7 Holm, rank-5 threshold is 0.05/3=0.0167, rank-6 is 0.025; 0.05/5=0.010 is rank 3.
