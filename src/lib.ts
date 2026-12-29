@@ -3,6 +3,7 @@ export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const repo = "https://github.com/stlin256/paper-broadside";
 export const link = (id: string) => base + "cases/" + id + "/";
 export const positions = ["支持", "反证", "背景"];
+export const evidenceByGroup = Map.groupBy(data.evidence, (e: any) => e.group);
 export const cases = data.cases
   .map((c: any) => {
     const evidence = data.evidence.filter((e: any) => e.caseId === c.id);

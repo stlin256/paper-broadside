@@ -22,9 +22,23 @@ for (const p of pages) {
 const db = JSON.parse(read("registry.json"));
 for (const c of data.cases) {
   const html = read("cases/" + c.id + "/index.html");
-  const files = data.evidence
-    .filter((e) => e.caseId === c.id)
-    .flatMap(filesFor);
+  const entries = data.evidence.filter((e) => e.caseId === c.id);
+  for (const e of entries) {
+    const card = html.match(
+      new RegExp(`<article [^>]*id="${e.id}"[^>]*>(.*?)</article>`, "s"),
+    );
+    assert(card, e.id);
+    const links = [
+      ...card[1].matchAll(
+        /href="(\/paper-broadside\/cases\/[^"]+\/#EVID-\d+)"/g,
+      ),
+    ];
+    const expected = data.evidence
+      .filter((other) => other.group === e.group && other.id !== e.id)
+      .map((other) => `/paper-broadside/cases/${other.caseId}/#${other.id}`);
+    assert.deepEqual(links.map((m) => m[1]).sort(), expected.sort(), e.id);
+  }
+  const files = entries.flatMap(filesFor);
   assert.equal(html.includes('id="attachments"'), files.length > 0, c.id);
   const paths = [
     ...html.matchAll(/\/paper-broadside\/attachments\/([\w-]+\.json)/g),
