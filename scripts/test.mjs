@@ -30,6 +30,37 @@ test("preprints may use stable URLs without a DOI", () => {
   c.paperUrl = "https://arxiv.org/abs/2405.00332v4";
   validate(copy);
 });
+import { caseMatcher } from "../src/case-search.mjs";
+test("arXiv links find the same cases as the abstract, respecting versions", () => {
+  const row = { search: "https://arxiv.org/abs/2311.07911v1" };
+  for (const q of [
+    "https://arxiv.org/pdf/2311.07911",
+    "https://arxiv.org/pdf/2311.07911v1.pdf#page=3",
+    "https://arxiv.org/html/2311.07911v1?ref=test",
+    "https://arxiv.org/abs/2311.07911",
+    " arXiv: 2311.07911v1 ",
+    "2311.07911",
+  ])
+    assert.equal(caseMatcher(q)(row), true, q);
+
+  assert(!caseMatcher("https://example.org/pdf/2311.07911")(row));
+  assert(!caseMatcher("arXiv:2311.0791")(row));
+  assert(!caseMatcher("arXiv:2311.07911v2")(row));
+  const later = { search: "arxiv:2311.07911v10" };
+  assert(caseMatcher("https://arxiv.org/pdf/2311.07911")(later));
+  assert(!caseMatcher("arXiv:2311.07911v1")(later));
+});
+test("case search keeps exact DOI matching and plain text search", () => {
+  const row = {
+    doi: "10.1234/example",
+    search: "pir-2026-000001 example 10.1234/other",
+  };
+  assert(caseMatcher("https://dx.doi.org/10.1234/EXAMPLE")(row));
+  assert(!caseMatcher("10.1234/other")(row));
+  assert(caseMatcher(" PIR-2026-000001 ")(row));
+  assert(caseMatcher("Example")(row));
+  assert(caseMatcher("")(row));
+});
 import { manifest, markdown, pack } from "../src/bundle.mjs";
 import { describe, filesFor, maxTextBytes } from "../src/attachments.mjs";
 import { parseTable, readText, renderMarkdown } from "../src/preview.mjs";
