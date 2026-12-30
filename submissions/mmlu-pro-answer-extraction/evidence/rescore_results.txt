@@ -1,0 +1,36 @@
+== model_outputs_claude-3.5-sonnet_5shots.json
+  rows: 12030 text_key: model_outputs
+  l1: acc=76.1180% (9157/12030) fallback=51 (<10 options=14) invalid_letter=4 expected_invalid=6.7
+  l1 fallback option-count distribution: {4: 8, 6: 3, 7: 2, 9: 1, 10: 37}
+  l2: acc=76.1180% (9157/12030) fallback=9 invalid_letter=0 expected_invalid=0.0
+  l2 recovers 42 of 51 l1 fallbacks; accuracy delta=0.0000 pp (0 questions)
+
+== model_outputs_gemini-1.5-pro-002_5shots.json
+  rows: 12020 text_key: model_outputs
+  l1: acc=70.2413% (8443/12020) fallback=23 (<10 options=3) invalid_letter=2 expected_invalid=1.0
+  l1 fallback option-count distribution: {4: 1, 7: 1, 9: 1, 10: 20}
+  l2: acc=70.2579% (8445/12020) fallback=8 invalid_letter=0 expected_invalid=0.0
+  l2 recovers 15 of 23 l1 fallbacks; accuracy delta=0.0166 pp (2 questions)
+
+== model_outputs_gpt-4o-2024-08-06_5shots.json
+  rows: 12032 text_key: model_outputs
+  l1: acc=74.6509% (8982/12032) fallback=149 (<10 options=7) invalid_letter=1 expected_invalid=2.3
+  l1 fallback option-count distribution: {4: 2, 5: 1, 7: 1, 9: 3, 10: 142}
+  l2: acc=74.7091% (8989/12032) fallback=66 invalid_letter=0 expected_invalid=0.1
+  l2 recovers 83 of 149 l1 fallbacks; accuracy delta=0.0582 pp (7 questions)
+
+== model_outputs_gpt4o(2024-05-13)_5shots.json
+  rows: 12032 text_key: response
+  l1: acc=72.4485% (8717/12032) fallback=571 (<10 options=129) invalid_letter=34 expected_invalid=35.6
+  l1 fallback option-count distribution: {1: 2, 3: 2, 4: 27, 5: 4, 6: 1, 7: 13, 8: 19, 9: 61, 10: 442}
+  l2: acc=74.0941% (8915/12032) fallback=79 invalid_letter=0 expected_invalid=0.2
+  l2 recovers 492 of 571 l1 fallbacks; accuracy delta=1.6456 pp (198 questions)
+  l1 seed sensitivity: seed=1 acc=72.6064% invalid=36; seed=42 acc=72.5814% invalid=36; seed=2024 acc=72.5233% invalid=34; seed=12345 acc=72.4485% invalid=34
+
+== model_outputs_opus_2shots_00_37_14.json
+  rows: 12032 text_key: rationale
+  l1: acc=67.8773% (8167/12032) fallback=153 (<10 options=40) invalid_letter=10 expected_invalid=13.0
+  l1 fallback option-count distribution: {3: 2, 4: 12, 6: 2, 7: 5, 8: 2, 9: 17, 10: 113}
+  l2: acc=68.4924% (8241/12032) fallback=3 invalid_letter=0 expected_invalid=0.0
+  l2 recovers 150 of 153 l1 fallbacks; accuracy delta=0.6150 pp (74 questions)
+
