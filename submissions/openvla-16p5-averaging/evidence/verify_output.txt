@@ -1,0 +1,35 @@
+### Table 4 BridgeData V2 WidowX (17 x 10)
+== Table 4  任务数=17  rollouts=170
+  论文印出均值 :  18.5  20.0  50.6  70.6
+  任务等权均值 : 18.53 20.00 50.59 70.59
+  rollout 加权 : 18.53 20.00 50.59 70.59
+
+### Table 5 Google Robot (12 x 5)
+== Table 5  任务数=12  rollouts=60
+  论文印出均值 :  33.3  26.7  78.3  85.0
+  任务等权均值 : 33.33 26.67 78.33 85.00
+  rollout 加权 : 33.33 26.67 78.33 85.00
+
+### Table 4 + Table 5 合并（摘要称 29 tasks）
+  任务数=29  rollouts=230
+  任务等权均值 : 24.66 22.76 62.07 76.55
+  rollout 加权 : 22.39 21.74 57.83 74.35
+
+  OpenVLA - RT-2-X 差值（百分点）:
+    任务等权口径: 14.48
+    rollout 加权口径: 16.52
+  摘要声称: 16.5 个百分点（绝对成功率）
+
+### Table 7 Franka 微调（129 rollouts）
+== Table 7  任务数=14  rollouts=129
+  论文印出均值 :  48.5  43.4  43.4  43.4  67.2
+  任务等权均值 : 44.23 38.71 37.11 38.09 64.98
+  rollout 加权 : 45.35 39.53 42.26 38.37 65.12
+  OpenVLA(ours) - 基线差值（百分点）:
+    对 Diffusion Policy: 任务等权 20.75 / rollout 19.77
+    对 DP (matched): 任务等权 26.27 / rollout 25.59
+  摘要声称: 比 Diffusion Policy 高 20.4%
+
+### 各环境内部 OpenVLA - RT-2-X（百分点）
+  Table 4: 任务等权 20.00 / rollout 20.00
+  Table 5: 任务等权 6.67 / rollout 6.67
