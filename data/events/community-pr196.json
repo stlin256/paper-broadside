@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000165",
+    "caseId": "PIR-2026-000142",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #196（bd34cd5，EVID-000169）。固定代码和投稿对照支持重复项可通过的判断，列为 E2、未评估。上游 PR #382 登记时尚未合并，原实验影响未知。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/196"
+  }
+]

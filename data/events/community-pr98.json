@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000079",
+    "caseId": "PIR-2026-000079",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #98（e1ff985，EVID-000083）。附录条件与两版公开实现在合成框上给出不同判定，列为 E2、未评估。未据此调整论文成绩。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/98"
+  }
+]

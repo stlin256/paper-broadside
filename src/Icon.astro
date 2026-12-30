@@ -1,0 +1,32 @@
+---
+import { base } from "./lib";
+interface Props {
+  name:
+    | "document"
+    | "chart"
+    | "database"
+    | "microscope"
+    | "settings"
+    | "book"
+    | "news"
+    | "download"
+    | "home"
+    | "search"
+    | "layers"
+    | "list"
+    | "github"
+    | "heart"
+    | "link"
+    | "time"
+    | "user";
+}
+const { name } = Astro.props;
+---
+
+<img
+  class="ui-icon"
+  src={base + "icons/" + name + ".webp"}
+  width="32"
+  height="32"
+  alt=""
+/>

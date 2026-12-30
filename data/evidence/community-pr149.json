@@ -1,0 +1,31 @@
+[
+  {
+    "id": "EVID-000116",
+    "caseId": "PIR-2026-000090",
+    "position": "支持",
+    "description": "公开任务的 50 个编号都从栗色开始，需按第二键的 33 个编号里有 32 个接着按绿色。按栗、绿、蓝优先再补其他在场颜色，逐个独立触发时，全部 4,912 种编号与干扰色分配都满足顺序条件。若完成前禁止多按，编号 49 在绿色为干扰键时失败。将三键目标倒序后，16 种均未通过。",
+    "source": "https://proceedings.mlr.press/v205/shridhar23a/shridhar23a-supp.pdf#page=4",
+    "credit": "Shridhar、Manuelli 和 Fox 的 PerAct 论文与配套实现，@yueguangfengye 核查并提交（PR #149）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。论文、PerAct 和 RLBench 等第三方材料保留原许可。",
+    "method": "对照正文第 4.1 节与表 1、补充材料表 3 与 A.15，核对指定分支 ad991951 的色表、排列截断和顺序条件。按槽位区分干扰色，重跑附件并另用按键次序复算。对编号等权、按键次序随机时，理想顺序通过率为 169/300。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助检索、核对、编写与运行脚本、起草和互动自查。维护侧使用 OpenAI Codex 复核来源、重算并自查证据卡。",
+    "limitations": "组合数不代表独立评测回合。规则假设能辨色、逐键按准并记住进度。表 1 已有无语言对照，作者也讨论了记忆和随机抽号。未运行仿真或模型，原实验的版本与抽样仍待核对，无法推断模型使用了该规则或分数会如何变化。",
+    "contributor": "@yueguangfengye",
+    "review": "来源已核对",
+    "independence": "论文、配套实现和枚举共用任务定义，维护侧复算未独立复现机器人实验。",
+    "parents": [],
+    "group": "peract-push-buttons-2209-05451",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/609ab41a70ea9799c2294b7252bb6eae22133ee1/submissions/peract-push-buttons/README.md",
+    "code": "https://github.com/MohitShridhar/RLBench/blob/ad991951bc53e4f3b73b803a75cf4b7d55295cf7/rlbench/tasks/push_buttons.py#L12-L144",
+    "attachments": [
+      {
+        "label": "离线枚举脚本 · check_button_order.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/609ab41a70ea9799c2294b7252bb6eae22133ee1/submissions/peract-push-buttons/evidence/check_button_order.py"
+      }
+    ]
+  }
+]

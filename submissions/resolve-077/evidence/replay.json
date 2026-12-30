@@ -1,0 +1,35 @@
+{
+  "original": {
+    "rows": 151,
+    "pairs": 7,
+    "first_option": 175,
+    "changed_rows_vs_original": 0,
+    "digest": "a65c015af481e196cb432e70abc361e86eee7edf1012c175a6c5358fa524d4c5"
+  },
+  "shuffled": {
+    "rows": 151,
+    "pairs": 7,
+    "first_option": 175,
+    "changed_rows_vs_original": 0,
+    "digest": "a65c015af481e196cb432e70abc361e86eee7edf1012c175a6c5358fa524d4c5"
+  },
+  "explicit_id": {
+    "rows": 153,
+    "pairs": 7,
+    "first_option": 253,
+    "changed_rows_vs_original": 80,
+    "digest": "118acb52e076f038f7aa50043e9e345433d91dddc98097e02d0913481f9c3916"
+  },
+  "prefix_control": {
+    "original": {
+      "rows": 300,
+      "pairs": 150,
+      "first_option": 150
+    },
+    "shuffled": {
+      "rows": 160,
+      "pairs": 44,
+      "first_option": 150
+    }
+  }
+}

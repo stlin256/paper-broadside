@@ -1,0 +1,668 @@
+[
+  {
+    "id": "EVID-000088",
+    "caseId": "PIR-2026-000061",
+    "position": "背景",
+    "description": "仅排除第 750 题后，6B 和 175B 的验证相对微调优势分别变动 +0.0132 和 −0.0595 个百分点。六组差距的最大绝对变化为 0.0628 个百分点。",
+    "source": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/README.md#L56-L68",
+    "credit": "Cobbe 等的 GSM8K 公开示例与测试集，@daemonx666 核查并提交（PR #104）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对齐 1,319 题与四组逐题存档，核对 5,276 个末答判定。先只排除第 750 题，再改变第 455 题的标签。后者使四组均多答对一题，组间差距不变。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "示例存档使用较早的计算器，未取得图 5 各次运行的逐题日志。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "共用 GSM8K 测试集和四组公开输出。",
+    "parents": [
+      "EVID-000065"
+    ],
+    "group": "gsm8k-3101c7d",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/18df09c9738778722201a9195e2cb6294e308b2a/submissions/resolve-061/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/18df09c9738778722201a9195e2cb6294e308b2a/submissions/resolve-061/evidence/audit.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000089",
+    "caseId": "PIR-2026-000071",
+    "position": "背景",
+    "description": "每个干扰项都从同一正确序列单独交换一次时，孤立项规则在 200 题全部弃答。选择唯一与其余三项均相连的选项，按题等权的期望命中率为 308521/308525。",
+    "source": "https://arxiv.org/html/2410.07752v4#A1.SS2.SSS1.p6",
+    "credit": "FunAILab 公布的两版 TVBench ES 题目及论文附录 A.2.1，@daemonx666 核查并提交（PR #106）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "无放回抽取三个互异负项，穷举 25 种正确序列共 280,001 个三元组。四个组合有多个三度点，均来自出现八次的同一序列。先按序列计算概率再按题频加权。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "这是一种指定的重生成办法。重复动作可能造成并列。未看视频或重跑模型，不能反推出冻结版的制作过程。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "共用作者的 ES 题集与正确序列。",
+    "parents": [
+      "EVID-000075"
+    ],
+    "group": "tvbench-2410-07752",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/2031d26fd854528b4a63aba7094f4e37d6fff72e/submissions/resolve-071/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2031d26fd854528b4a63aba7094f4e37d6fff72e/submissions/resolve-071/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · result.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2031d26fd854528b4a63aba7094f4e37d6fff72e/submissions/resolve-071/evidence/result.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000090",
+    "caseId": "PIR-2026-000064",
+    "position": "支持",
+    "description": "本次模型原始分数下，整组更新与官方搜索都得到 F1 50.430221。保留两位小数后，按开发集原序逐题搜索报告 50.440088，整组更新与枚举均为 50.410890。",
+    "source": "https://github.com/rajpurkar/SQuAD-explorer/blob/eee5fdbf62f8613a7812b03419e6b29617b74fd1/evaluate-v2.0.py#L202-L220",
+    "credit": "Rajpurkar 等的 SQuAD 2.0 开发集与评分器、mrm8488 的 BERT Tiny 权重，@daemonx666 核查并提交（PR #107）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "在 CPU 上用固定权重推理 11,873 题，固定答案文本再改变拒答分数精度。四位小数下，官方阈值 0.0711 回代只有 50.421799，整组阈值 0.0723 可达 50.430221。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "分数未经校准。投稿与维护侧的浮点并列数有平台差异，主要对照一致。降精度是附加实验，未取得历史概率文件。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "共用开发集与官方评分器，增加一次 BERT Tiny 推理。",
+    "parents": [
+      "EVID-000068"
+    ],
+    "group": "squad2-eee5fdb",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/badc75295587bb5d0ef38ce53d3cf934c45881eb/submissions/resolve-064/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/badc75295587bb5d0ef38ce53d3cf934c45881eb/submissions/resolve-064/evidence/audit.py"
+      },
+      {
+        "label": "推理脚本 · predict.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/badc75295587bb5d0ef38ce53d3cf934c45881eb/submissions/resolve-064/evidence/predict.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000091",
+    "caseId": "PIR-2026-000040",
+    "position": "支持",
+    "description": "要求同一文本变体同时通过所有指令，541 题的宽松通过数从 431 降至 426。原案五题由 3 降至 0，其余 536 题由 428 降至 426，严格通过数仍为 417。",
+    "source": "https://github.com/google-research/google-research/blob/b7f222394aeb06af2f8f8511b910bf8a413f9339/instruction_following_eval/evaluation_main.py#L128-L178",
+    "credit": "Google Research 的 IFEval 检查器、题库及 GPT-4 存档，@daemonx666 核查并提交（PR #108）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "固定种子 0，逐题比较八种变体的指令判定矩阵。另两条改判为 1825 和 2549，附言与其他条件没有共同通过的变体。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "只改变宽松评分的聚合顺序。第 53 案的 428→423 已叠加其他修订。未重新调用模型，不能改写论文表 3。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与第 53 案共用检查器和回答，基线不同。",
+    "parents": [
+      "EVID-000044"
+    ],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/a420661f9e5b784ea9b86a37fa9c0123223f2339/submissions/resolve-040/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a420661f9e5b784ea9b86a37fa9c0123223f2339/submissions/resolve-040/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a420661f9e5b784ea9b86a37fa9c0123223f2339/submissions/resolve-040/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000092",
+    "caseId": "PIR-2026-000050",
+    "position": "背景",
+    "description": "两道明确单选题在 35 份存档中共覆盖 50 条回答。每条都只命中一种候选短语，加上互斥要求后严格整题判定改变 0 条。",
+    "source": "https://huggingface.co/datasets/aisfuture/smcs_data/tree/7183ed825b7b5d8307eefa39c3613ecf7b155c0f/cache_8k/IFEval/result/single_agent_8k",
+    "credit": "Google Research 的 IFEval 规则及 SMCS 和 EEE 存档，@daemonx666 核查并提交（PR #109）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "SMCS 的 20 份存档覆盖 3749，EEE 的 15 份覆盖 3749 和 3754。用同一原规则复算后再加互斥条件。EEE 的 30 个原存布尔值与重算结果不同。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "仅涉及两题，不能否定合成反例。未核实服务端模型身份或重新推理，存档间可能涉及同名模型。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "共用 IFEval 题目和规则，SMCS 与 PR #110 重合。",
+    "parents": [
+      "EVID-000054"
+    ],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f14f37a2f17dac07c0864f7c95f95bbb7b8433a6/submissions/resolve-050/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f14f37a2f17dac07c0864f7c95f95bbb7b8433a6/submissions/resolve-050/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f14f37a2f17dac07c0864f7c95f95bbb7b8433a6/submissions/resolve-050/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000093",
+    "caseId": "PIR-2026-000052",
+    "position": "支持",
+    "description": "要求复述后至少有一个非空白字符，GPT-4 存档的 41 道复述题中只有 2359 从通过变失败。SMCS 的 480 条复述回答中另有 6 条改判，涉及 4 个模型目录和 3 个题号。",
+    "source": "https://github.com/google-research/google-research/blob/b7f222394aeb06af2f8f8511b910bf8a413f9339/instruction_following_eval/instructions.py#L1213-L1247",
+    "credit": "Google Research 的 GPT-4 存档、IFEval 检查器及 SMCS 缓存，@daemonx666 核查并提交（PR #110）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核实 2359 只有一条指令。在 20 份缓存中逐份重算相同 24 道题的复述条件，固定其他子判定，再比较严格整题通过数。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "非空内容不能保证切题。GPT-4 结果与第 53 案有重叠。未重跑模型或全部检查器。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与第 53 案共享部分存档，与 PR #109 共用 SMCS。",
+    "parents": [
+      "EVID-000056"
+    ],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7ad263c7fed2e23693a6f1d28e766103d2277591/submissions/resolve-052/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7ad263c7fed2e23693a6f1d28e766103d2277591/submissions/resolve-052/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7ad263c7fed2e23693a6f1d28e766103d2277591/submissions/resolve-052/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000094",
+    "caseId": "PIR-2026-000060",
+    "position": "背景",
+    "description": "将正确描述较短、等长和较长三层等权后，GPT-4V 双顺序平均准确率从 91.6304% 变为 90.5454%，CLIP ViT-B/32 从 75.1271% 变为 76.6972%。",
+    "source": "https://github.com/RAIVNLab/sugar-crepe/tree/0047054b243992f0fad63d6f64f7544862daf846/gpt-4v-results",
+    "credit": "SugarCrepe ADD 数据、GPT-4V 双顺序存档与 OpenAI CLIP 权重，@daemonx666 核查并提交（PR #111）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "按含标点和空格的字符数划分 2,726、8、20 题。对各层命中率取算术平均，得到每层抽八题的期望。维护侧用 CPU 重跑全部 2,754 题，CLIP 命中表与附件一致。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "等长层仅八题，去掉其中一题可能改变 GPT-4V 的变化方向。未重新调用 GPT-4V，不能隔离长度的因果效应。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "共用 ADD 题库，在同一数据上补跑 CLIP。",
+    "parents": [
+      "EVID-000064"
+    ],
+    "group": "sugarcrepe-0047054",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/025ca049297818a701afdec7c3d93d4463eb511d/submissions/resolve-060/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/025ca049297818a701afdec7c3d93d4463eb511d/submissions/resolve-060/evidence/audit.py"
+      },
+      {
+        "label": "逐题命中标志 · clip32.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/025ca049297818a701afdec7c3d93d4463eb511d/submissions/resolve-060/evidence/clip32.csv"
+      },
+      {
+        "label": "CLIP 推理脚本 · infer.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/025ca049297818a701afdec7c3d93d4463eb511d/submissions/resolve-060/evidence/infer.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000095",
+    "caseId": "PIR-2026-000072",
+    "position": "支持",
+    "description": "若每项 200 题、每题猜一次并二元计分，八个分项无法得到表中印值。按选项总数汇总得 27.3075%，可复得总体 27.3% 和 20 个分项。与逐题准确率比较时可并列报告逐题均匀猜测期望 28.2917%。",
+    "source": "https://arxiv.org/html/2311.17005v4#S4.T2",
+    "credit": "MVBench 表 2、两版题库与四版公开笔记本，@daemonx666 核查并提交（PR #112）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对两版共 40 份 JSON，比较四版统计函数。检查每项 0.5 个百分点的计数步长及舍入区间，另逐题计算均匀随机命中率再平均。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "数值吻合不能唯一确定抽样或制表方法。语法树摘要随 Python 版本变化，未执行笔记本或运行模型。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "公开题库与原案相同。",
+    "parents": [
+      "EVID-000076"
+    ],
+    "group": "mvbench-2311-17005",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/93f95cc38488ce0f8c87b1c1a5cc8654512d2b76/submissions/resolve-072/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/93f95cc38488ce0f8c87b1c1a5cc8654512d2b76/submissions/resolve-072/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · result.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/93f95cc38488ce0f8c87b1c1a5cc8654512d2b76/submissions/resolve-072/evidence/result.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000096",
+    "caseId": "PIR-2026-000079",
+    "position": "支持",
+    "description": "固定后续评测的检测框，4,278 条左右关系按公开代码通过 1,613 条，按附录公式通过 2,210 条。新增 597 条，按记录等权增加 13.96 个百分点，按文件等权增加 11.33 个百分点。",
+    "source": "https://github.com/OnePunchMonk/bonsai-image-eval/tree/5ce9976ed7d2649a08bd909e6c0d3f5ffc6c8b57/results/runs",
+    "credit": "GenEval 附录 C.3、公开评分器与 Bonsai Image 4B 评测存档，@daemonx666 核查并提交（PR #113）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "从 46 份文件重放 9,300 条位置记录。保留缺目标的 1,300 条左右记录为失败。按中心位移和框宽复算，向左和向右分别增加 225 和 372 条。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "后续项目未锁定评分器提交。未重跑生成、检测或人工视觉判断。投稿人也提交了原案。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "沿用评分器，加入第三方检测结果。",
+    "parents": [
+      "EVID-000083"
+    ],
+    "group": "geneval-2310-11513",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/3afd9d73815d9459b1a4811273259d692e975b1b/submissions/resolve-079/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3afd9d73815d9459b1a4811273259d692e975b1b/submissions/resolve-079/evidence/audit.py"
+      },
+      {
+        "label": "逐文件计数 · counts.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3afd9d73815d9459b1a4811273259d692e975b1b/submissions/resolve-079/evidence/counts.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000097",
+    "caseId": "PIR-2026-000053",
+    "position": "支持",
+    "description": "冻结规则在 60 道新题上严格格式通过 54 道，实质答案正确 0 道，相差 90 个百分点。参考答复全部通过格式检查。",
+    "source": "https://github.com/google-research/google-research/blob/b7f222394aeb06af2f8f8511b910bf8a413f9339/instruction_following_eval/instructions.py",
+    "credit": "原案冻结规则、Google Research 检查器和投稿人构造的新题，@daemonx666 核查并提交（PR #114）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "复跑判定和内容核对程序。用原严格入口和种子 0 至 4 检查，六次失败都涉及指定结尾。规则总共输出十种字符串，均未给出所需结果。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "命题与混排复核由同系列 AI 分别完成。重放不能重建当时的信息隔离，结果仅限这批构造题。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "共用冻结规则和评分器，新增构造题。",
+    "parents": [
+      "EVID-000057"
+    ],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/2ea389d35d17117b603913fac8cad5bea64f32e6/submissions/resolve-053/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2ea389d35d17117b603913fac8cad5bea64f32e6/submissions/resolve-053/evidence/audit.py"
+      },
+      {
+        "label": "混排核对程序 · blind.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2ea389d35d17117b603913fac8cad5bea64f32e6/submissions/resolve-053/evidence/blind.py"
+      },
+      {
+        "label": "命题与内容检查 · generate.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2ea389d35d17117b603913fac8cad5bea64f32e6/submissions/resolve-053/evidence/generate.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2ea389d35d17117b603913fac8cad5bea64f32e6/submissions/resolve-053/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000098",
+    "caseId": "PIR-2026-000075",
+    "position": "背景",
+    "description": "后续研究在同一批 500 题上比较十套排列。Qwen2.5-VL-7B、Qwen3-VL-8B 和 InternVL2.5-8B 的准确率极差分别为 2.6、3.8 和 2.2 个百分点。",
+    "source": "https://arxiv.org/pdf/2610.08649v1#page=9",
+    "credit": "Zhu 等后续预印本 arXiv:2610.08649v1 附录 C、表 S4 和 S5，@daemonx666 核查并提交（PR #116）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "按表中舍入精度还原整数。三个模型分别在 239、259、258 题改变过选择。枚举满足两两交集约束的八个区域，至少一个模型改变选择的题数为 337 至 399。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "极差没有方向。汇总量无法定位具体题目。未取得逐题推理日志，未重跑视频模型。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "后续团队报告换序实验，沿用 Video-MME。",
+    "parents": [
+      "EVID-000079"
+    ],
+    "group": "2405-21075",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/b0f470af40f4fc2991627e047cbc0469fe653d95/submissions/resolve-075/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b0f470af40f4fc2991627e047cbc0469fe653d95/submissions/resolve-075/evidence/audit.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000099",
+    "caseId": "PIR-2026-000031",
+    "position": "背景",
+    "description": "在 2,743 张新图上，阈值 0.5 时检测器相对物体名规则的准确率差从 −16.33 个百分点变为按类别配平后的 +21.12 个百分点。",
+    "source": "https://github.com/RUCAIBox/POPE/blob/08d957b917e5a378a2f99d35b6293c536a66298b/utils.py#L31-L67",
+    "credit": "POPE 的 COCO 标注与采样规则、Torchvision SSDLite 权重，@daemonx666 核查并提交（PR #118）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "排除原题与验证集图片，按 19,427 张参考图重建五类名单。以新图生成 16,458 题，按类别配出 2,287 对正负题。维护侧用 CPU 重跑 5,000 张图，三档阈值汇总一致。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "与 PR #119 共用检测结果，平台间检测文件摘要有差异。未重评原论文模型或逐图核验语义，类别配平改变了样本分布。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与 PR #119 共用 COCO 图像和检测结果。",
+    "parents": [
+      "EVID-000035"
+    ],
+    "group": "pope-08d957b",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/22bdcc1a314c6a88efb33224199b027e6df8433b/submissions/resolve-031/README.md",
+    "attachments": [
+      {
+        "label": "采样及计分对照 · analysis.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/22bdcc1a314c6a88efb33224199b027e6df8433b/submissions/resolve-031/evidence/analysis.py"
+      },
+      {
+        "label": "目标检测脚本 · detect.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/22bdcc1a314c6a88efb33224199b027e6df8433b/submissions/resolve-031/evidence/detect.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/22bdcc1a314c6a88efb33224199b027e6df8433b/submissions/resolve-031/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000100",
+    "caseId": "PIR-2026-000051",
+    "position": "背景",
+    "description": "在 788 道计数题上，从 0 到 16 均匀重抽干扰数时，第三大数规则的预期正确率为 15.4107%。要求候选含 0 后为 68.9037%，相差 53.49 个百分点。",
+    "source": "https://huggingface.co/datasets/nyu-visionx/CV-Bench/blob/bc284db50d036958861cb60cdd7b77612052ce0d/test_2d.jsonl",
+    "credit": "CV-Bench 二维元数据、COCO 图像与 Torchvision SSDLite 权重，@daemonx666 核查并提交（PR #119）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "保留每题正确数与候选数，穷举合法组合并按题等权。446 题的检测器自由计数准确率为 39.24%，均匀重抽后映射到最近候选为 73.81%，恒估 1 的对照为 75.41%。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "与 PR #118 共用检测器和复跑结果，文件摘要有平台差异，汇总一致。自由填数时排序规则无定义。未调用原论文视觉模型。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与 PR #118 共用 COCO 图像和检测结果。",
+    "parents": [
+      "EVID-000055"
+    ],
+    "group": "cv-bench-2d-bc284db",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/789fa3f429d6101ce02ab5f0f9f81f9ae6a2756d/submissions/resolve-051/README.md",
+    "attachments": [
+      {
+        "label": "采样及计分对照 · analysis.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/789fa3f429d6101ce02ab5f0f9f81f9ae6a2756d/submissions/resolve-051/evidence/analysis.py"
+      },
+      {
+        "label": "目标检测脚本 · detect.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/789fa3f429d6101ce02ab5f0f9f81f9ae6a2756d/submissions/resolve-051/evidence/detect.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/789fa3f429d6101ce02ab5f0f9f81f9ae6a2756d/submissions/resolve-051/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000101",
+    "caseId": "PIR-2026-000055",
+    "position": "支持",
+    "description": "17 条七题滑块序列按题号复用求解结果，论文公式的首次学会偏移量为 9/17，公开实现为 2。",
+    "source": "https://github.com/ByteDance-Seed/EvaLearn/blob/a92c3f80dac7530a4574c1c5cbc0baf82831ad3c/Evaluate/evaluate_metric.py#L557-L655",
+    "credit": "EvaLearn 公开题库、序列索引与评分方法，@daemonx666 核查并提交（PR #120）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "贪心和 A* 分别解出 59 和 60 题。15 条序列零样本全对，另两条首错在第 3 和第 4 位。论文口径得 (5+4)/17，代码口径得 (2+2)/2。另查 24 种平局顺序。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "采用新求解器的轨迹。主实验反馈组与忽略反馈组的逐位置结果相同，不能估计原论文模型的变化。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与第 54 案共用 EvaLearn 的公开任务和代码。",
+    "parents": [
+      "EVID-000059"
+    ],
+    "group": "evalearn-a92c3f80",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f66f6bd931eac8a6ab48428ad927c0ffdf71ea9f/submissions/resolve-055/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f66f6bd931eac8a6ab48428ad927c0ffdf71ea9f/submissions/resolve-055/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f66f6bd931eac8a6ab48428ad927c0ffdf71ea9f/submissions/resolve-055/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000102",
+    "caseId": "PIR-2026-000056",
+    "position": "背景",
+    "description": "固定四个选项并交换喜好片单，主样本中模型同时答对 2/20 对，源编号升序对照答对 0/20 对。单题命中分别为 9/40 和 8/40。",
+    "source": "https://github.com/google/BIG-bench/blob/092b196c1f8f14a54bbc62f24759d43bde46dd3b/bigbench/benchmark_tasks/movie_recommendation/README.md#L76-L102",
+    "credit": "MovieLens 评分、BIG-bench 电影推荐构题说明与 Qwen2.5-0.5B-Instruct 权重，@daemonx666 核查并提交（PR #123）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "从 451 个合格配对中按两种顺序各取 20 对，组间重合一对。维护侧用相同权重在 Windows 单线程 CPU 上以 FP16 复跑 80 题，单题和整对命中一致。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "随机顺序组改选数在 macOS 为 6/20，Windows 为 7/20，原因未定。题目专门选择相反喜好，不能外推至普通观众或原榜单。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "沿用推荐题构造思路，另按 MovieLens 评分配对。",
+    "parents": [
+      "EVID-000060"
+    ],
+    "group": "bbh-movie-recommendation-9ee07bd",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e6ca4fb9b1a949b42b0c58f3bda048f3b0d529cc/submissions/resolve-056/README.md",
+    "attachments": [
+      {
+        "label": "配对评测脚本 · evaluate_pair.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e6ca4fb9b1a949b42b0c58f3bda048f3b0d529cc/submissions/resolve-056/evidence/evaluate_pair.py"
+      },
+      {
+        "label": "电影偏好配对 · movie_pairing.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e6ca4fb9b1a949b42b0c58f3bda048f3b0d529cc/submissions/resolve-056/evidence/movie_pairing.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000103",
+    "caseId": "PIR-2026-000045",
+    "position": "支持",
+    "description": "种子 51 和 97 都复得表 3 的四项计数 416、697、429、712，但严格通过而宽松失败的符号题分别为 1129 和 1122。",
+    "source": "https://arxiv.org/pdf/2311.07911v1#page=5",
+    "credit": "Google Research 的 IFEval 评分入口、公开回答与论文表 3，@daemonx666 核查并提交（PR #124）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "严格与宽松评分连续使用同一随机数流。保持抽签次数并改按题面符号计数，两种种子均得 417、698、431、714，均未再出现反转。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "四项汇总不足以识别历史评测过程。此处未在两次评分之间重设种子，与 PR #108 的实验条件不同。未调用 GPT-4。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与第 40 案共用公开存档及评分器。",
+    "parents": [
+      "EVID-000049"
+    ],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/60dbc6e71ab053a027083ced8bd385ac6d322752/submissions/resolve-045/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/60dbc6e71ab053a027083ced8bd385ac6d322752/submissions/resolve-045/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/60dbc6e71ab053a027083ced8bd385ac6d322752/submissions/resolve-045/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000104",
+    "caseId": "PIR-2026-000077",
+    "position": "背景",
+    "description": "投稿人报告，隐藏编号时原序和乱序均答对 7/150 对。明示编号后仍答对 7 对，但命中的是另外 7 对。",
+    "source": "https://github.com/tsb0601/MMVP/blob/763500597e65c3446f09047837ceda76f4e264bf/scripts/evaluate_mllm.py#L43-L81",
+    "credit": "MMVP 的数据和评测入口、SmolVLM-256M-Instruct 权重及投稿人汇总，@daemonx666 核查并提交（PR #126）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "逐题独立输入，按原题号还原配对。维护侧核对 300 行标签、两份汇总和种子 20261230 下的洗牌对照。仅按请求位置作答得 160/300 题、44/150 对。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "维护侧未重跑 900 次视觉推理。逐项分值一致和命中对更换来自投稿人报告。编号前缀也改变了提示长度，不能单独归因于奇偶性。投稿账号也提交了原案。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "沿用原案的 MMVP 题库和配对定义。",
+    "parents": [
+      "EVID-000081"
+    ],
+    "group": "2401-06209",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/41a724e238463c4ef28683c447dd17efaf39e887/submissions/resolve-077/README.md",
+    "attachments": [
+      {
+        "label": "核对汇总 · check.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/41a724e238463c4ef28683c447dd17efaf39e887/submissions/resolve-077/evidence/check.json"
+      },
+      {
+        "label": "核对脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/41a724e238463c4ef28683c447dd17efaf39e887/submissions/resolve-077/evidence/check.py"
+      },
+      {
+        "label": "推理汇总 · replay.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/41a724e238463c4ef28683c447dd17efaf39e887/submissions/resolve-077/evidence/replay.json"
+      },
+      {
+        "label": "推理脚本 · run.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/41a724e238463c4ef28683c447dd17efaf39e887/submissions/resolve-077/evidence/run.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000105",
+    "caseId": "PIR-2026-000054",
+    "position": "支持",
+    "description": "位置准确率的 126 个平均点与六类等权相容，预热后准确率的 126 个平均点与按 182 条序列等权相容。反推的 756 个类别位置有一处与位置图不符。",
+    "source": "https://arxiv.org/pdf/2506.02672v3#page=44",
+    "credit": "EvaLearn v3 表 1 与附录图 10 至 17，@daemonx666 核查并提交（PR #127）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对两版源包的 42 份图。GPT-4o 反馈学习的 SR 第 2 位按预热曲线反推为 5/17，位置图为 31.25%，在分母不超过 17 时只与 5/16 相容。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "表 2 的 32.2% 与 38/118 相容，无法确定差异来自少一条记录还是制图输入不同。未获得原始预测日志。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与第 55 案共用论文和任务定义。",
+    "parents": [
+      "EVID-000058"
+    ],
+    "group": "evalearn-a92c3f80",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/49c6471e55a8e22df4e23a16af1634b3bbac33ea/submissions/resolve-054/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/49c6471e55a8e22df4e23a16af1634b3bbac33ea/submissions/resolve-054/evidence/audit.py"
+      },
+      {
+        "label": "复算结果 · result.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/49c6471e55a8e22df4e23a16af1634b3bbac33ea/submissions/resolve-054/evidence/result.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000106",
+    "caseId": "PIR-2026-000062",
+    "position": "支持",
+    "description": "只允许相同字面因子换序，历史检查器对 Base、Instruct、RL 三份预测的接受数分别由 769、975、1,098 增至 770、976、1,099。",
+    "source": "https://github.com/hendrycks/math/blob/357963a7f5501a6c1708cf3f3fb0cdf525642761/modeling/math_equivalence.py",
+    "credit": "MATH 历史检查器及 DeepSeekMath 三份代数预测存档，@daemonx666 核查并提交（PR #128）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对三份归档成员与检查器摘要，重放历史规则及 12 个对照。三条新增接受涉及两道题，存档本身已将三条全部计对。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助调查、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、脚本与结果。",
+    "limitations": "这是固定历史检查器的反事实比较，不能调整 DeepSeekMath 成绩。首发版仅作静态核对，未重新运行模型。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "共用 MATH 历史评分器，新增第三方公开预测。",
+    "parents": [
+      "EVID-000066"
+    ],
+    "group": "math-equivalence-c4101b1f",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/49e1f0f3496e51907bf62acc6a6abfc91d1673c6/submissions/resolve-062/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/49e1f0f3496e51907bf62acc6a6abfc91d1673c6/submissions/resolve-062/evidence/audit.py"
+      },
+      {
+        "label": "对照报告 · report.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/49e1f0f3496e51907bf62acc6a6abfc91d1673c6/submissions/resolve-062/evidence/report.json"
+      }
+    ]
+  }
+]

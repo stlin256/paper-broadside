@@ -1,0 +1,38 @@
+[
+  {
+    "id": "EVID-000085",
+    "caseId": "PIR-2026-000081",
+    "position": "支持",
+    "description": "表 3 坐下任务的三行各列出 20/10 次试验，成功次数依次为 18/7、18/9、19/9。斜线前一组汇总为 91.7%，后一组为 83.3%，合计为 88.9%。只取 Terrain B 斜线前的 19/20 恰为 95%。",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12650239/#sec5-biomimetics-10-00783",
+    "credit": "Jiang 等的论文第 5 节、图 4 和表 3，@hzeyu3958-cloud 核对并提交（PR #102）",
+    "rights": "投稿原创文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。原论文按 CC BY 4.0 发布，以上为摘要与复算。",
+    "method": "对照 PMC 全文和 Europe PMC XML，核实第 5 节 Standing to Sitting 的叙述与表 3 表注。仅取 Sit-down 三行，分组相加成功数和试验数后相除，再核对单行和两组合计。用 Crossref 核对出版信息。",
+    "model": "投稿人使用 WorkBuddy（DeepSeek-V4.1-Flash）辅助检索、比对与复算。维护侧使用 OpenAI Codex 核对来源并从 XML 复算。",
+    "limitations": "接触冲量列和图 4 提示分组可能与外部扰动有关，正文和表注未明确说明。95% 可能只针对特定环境或另有试验。未取得逐次记录，未复做真机实验，无法据此判断实际表现。维护侧未能直接读取出版商 HTML。",
+    "contributor": "@hzeyu3958-cloud",
+    "review": "来源已核对",
+    "independence": "PMC 与 Europe PMC 载有同一篇论文，分组复算和单行对照共用表 3。",
+    "parents": [],
+    "group": "biomimetics-10110783-table3",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/133842dafb77dd780b725c8bd7ad8ff2e42fe3ea/submissions/two-stage-sit-stand-95pct/README.md",
+    "attachments": [
+      {
+        "label": "表 3 真机试验结果",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12650239/#biomimetics-10-00783-t003"
+      },
+      {
+        "label": "Europe PMC 全文 XML",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12650239/fullTextXML"
+      },
+      {
+        "label": "Crossref 出版记录",
+        "url": "https://api.crossref.org/works/10.3390/biomimetics10110783"
+      }
+    ]
+  }
+]

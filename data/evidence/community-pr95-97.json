@@ -1,0 +1,83 @@
+[
+  {
+    "id": "EVID-000079",
+    "caseId": "PIR-2026-000075",
+    "position": "支持",
+    "description": "90 组有 79 种序列，其中 5 种分别出现 5、4、3、2、2 次，共涉及 16 组。按时长轮换留出，用其余两档的答案按编号末位和题序建表，命中 1,027/2,700 题。剔除重复组后为 670/2,220。",
+    "source": "https://arxiv.org/html/2405.21075v3#S3.SS2",
+    "credit": "@HexNocturne 核查公开论文、评测材料并提交复算程序（PR #95）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对照论文 §3.2，读取 lmms-eval/Video-MME 的 ead1408f 标注。维护侧另用 JavaScript 分组比对并复算按时长和子类留出的命中数。每组 10 段视频，每段 3 题。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助调查、复算和撰稿，维护侧使用 OpenAI Codex 核对材料并复算。",
+    "limitations": "规则在查看全表后选定，使用其他测试题的答案。未重跑模型，无法据此判断训练泄漏或论文分数变化。",
+    "contributor": "@HexNocturne",
+    "review": "来源已核对",
+    "independence": "投稿与维护侧复算使用同源公开标注，未独立采集样本。",
+    "parents": [],
+    "group": "2405-21075",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6f81a5a19e7e0da193d2c2441b2c835ffa45f429/submissions/video-mme-answer-order/README.md",
+    "code": "https://github.com/MME-Benchmarks/Video-MME/blob/9be3eb1e1d1789259524ee27f2054da538c535c5/README.md#L92-L105",
+    "attachments": [
+      {
+        "label": "公开标注复算脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6f81a5a19e7e0da193d2c2441b2c835ffa45f429/submissions/video-mme-answer-order/evidence/audit.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000080",
+    "caseId": "PIR-2026-000076",
+    "position": "支持",
+    "description": "按公开单题评分，十票中四票即可得满分。仅同答 yes 可双满分的有 1,048 对，仅同答 no 的有 1,002 对，两者都可的有 75 对。按无序题号对去重后为 2,125/22,092。",
+    "source": "https://arxiv.org/pdf/1612.00837v3#page=4",
+    "credit": "@Cadenana 核查公开论文、评测材料并提交复算程序（PR #96）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对论文 §3、官方评分器及验证集三个压缩包哈希，重跑投稿内嵌程序。从 95,144 条配对筛出符合条件的记录，逐次排除一名标注者并检查余下九票。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助调查、复算和撰稿，维护侧使用 OpenAI Codex 核对材料并复算。",
+    "limitations": "逐对选择可行答案依赖已知标注。未取得论文成对统计的具体实现，不能据此改写模型成绩。",
+    "contributor": "@Cadenana",
+    "review": "来源已核对",
+    "independence": "投稿与维护侧复算使用同源公开标注，未独立采集样本。",
+    "parents": [],
+    "group": "1612-00837",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/dc1cad044800f4fd4730261e89fcfa9e688dd306/submissions/vqav2-complementary-pairs.md",
+    "code": "https://github.com/GT-Vision-Lab/VQA/blob/a013f0043c1e2cdc995922dfe257f7149aa9af06/PythonEvaluationTools/vqaEvaluation/vqaEval.py#L86-L113"
+  },
+  {
+    "id": "EVID-000081",
+    "caseId": "PIR-2026-000077",
+    "position": "支持",
+    "description": "两个版本均命中 300/300 题。排除两对有争议的标注后为 148/148 对。每对内部交换呈现顺序，按原题归位后为 0/150 对。",
+    "source": "https://arxiv.org/pdf/2401.06209v2#page=3",
+    "credit": "@daemonx666 核查公开论文、评测材料并提交复算程序（PR #97）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对照论文 §2.3，重跑脚本核对 MMVP/MMVP 的 0451296 和 37eafec 两版 CSV 哈希及行序。以参考选项精确匹配计分，每两行均命中才计一对。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助调查、复算和撰稿，维护侧使用 OpenAI Codex 核对材料并复算。",
+    "limitations": "规律在查看答案后发现，依赖原始行序。论文说明逐题独立查询，未复测模型或评分器，不能推断模型利用了该规律。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "投稿与维护侧复算使用同源公开标注，未独立采集样本。",
+    "parents": [],
+    "group": "2401-06209",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f6766ea70163d2147d1e61f2fd4e451892006160/submissions/mmvp-pair-order/README.md",
+    "code": "https://github.com/tsb0601/MMVP/blob/763500597e65c3446f09047837ceda76f4e264bf/scripts/evaluate_mllm.py#L43-L81",
+    "attachments": [
+      {
+        "label": "公开标注复算脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f6766ea70163d2147d1e61f2fd4e451892006160/submissions/mmvp-pair-order/evidence/audit.py"
+      }
+    ]
+  }
+]

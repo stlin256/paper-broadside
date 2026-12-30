@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000090",
+    "title": "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation",
+    "journal": "CoRL 2022 · PMLR 205",
+    "published": "2023-03-06",
+    "paperUrl": "https://proceedings.mlr.press/v205/shridhar23a.html",
+    "scope": "泛 AI",
+    "claim": "PerAct 补充材料表 3 和 A.15 描述了从 20 种颜色中选取按钮、按指令顺序操作的任务。指定的 RLBench 分支用 18 种底座色，50 个编号只对应 19 种目标序列。在逐键触发、成功即停等假设下，固定颜色优先级可以满足全部编号的顺序条件。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原实验各回合用了哪些目标序列？固定按钮颜色与位置，只交换指令中的先后次序，模型完成两种指令的比例是多少？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "PIR-2026-000092",
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "journal": "ICML 2026 · PMLR 306",
+    "published": "2026-09-29",
+    "paperUrl": "https://proceedings.mlr.press/v306/chen26j.html",
+    "claim": "表 17 要求用正确的机械臂摇瓶，水平任务另有方向要求。指定公开版本按瓶体高度判成功。投稿人对两项任务各 50 条公开示范的仿真回放记录显示，全部在专家开始交替摇动前达到高度条件。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 15 的两项摇瓶评测用的是哪个版本？是否另外核对操作臂、摇动过程及方向？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000093",
+    "title": "Program Synthesis with Large Language Models",
+    "journal": "arXiv:2108.07732v1",
+    "published": "2021-08-16",
+    "paperUrl": "https://arxiv.org/abs/2108.07732v1",
+    "doi": "10.48550/arxiv.2108.07732",
+    "claim": "按 MBPP 官方说明划分完整公开数据，训练题 704 与测试题 248 的题面相同。704 的参考程序无需修改即可通过 248 的全部三条断言。清洗子集未收录 704。",
+    "category": "基准与数据泄漏",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "论文各次微调实际使用的训练清单是否包含 704？去掉重复项后，模型在 248 的生成结果有何变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

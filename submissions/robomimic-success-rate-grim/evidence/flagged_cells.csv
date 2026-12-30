@@ -1,0 +1,9 @@
+table,page,row,col,mean,std,nearest_attainable,dev,trunc_compatible,err_ok_under_trunc,err_below_min,row_max,is_row_max,rank_before,rank_after_replace
+1,3,Square (PH),HBC,82.6,0.9,82.6667,0.0667,True,总体标准差,False,84.0,False,2,2
+1,3,Transport (PH),HBC,48.6,3.8,48.6667,0.0667,True,总体标准差,False,71.3,False,2,2
+1,3,Transport (MH),BCQ,2.6,0.9,2.6667,0.0667,True,总体标准差,False,65.3,False,5,5
+23,34,Transport-Worse-Worse,BC,0.6,0.9,0.6667,0.0667,True,总体标准差,False,6.0,False,4,4
+23,34,Transport-Okay-Okay,IRIS,7.7,1.9,8.0,0.3,False,无,False,7.7,True,1,1
+26,35,"Transport (MH, im)",no GMM,41.0,0.3,41.3333,0.3333,False,无,True,42.0,False,2,2
+27,35,Transport (im),50%,60.1,4.1,60.0,0.1,False,无,False,72.0,False,2,2
+29,36,"Square (PH, im)",Valid(BC),20.6,14.0,20.6667,0.0667,True,"样本标准差,标准误",False,82.0,False,6,6

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PIR-2026-000097",
+    "title": "State Regularized Policy Optimization on Data with Dynamics Shift / Policy Regularization on Globally Accessible States in Cross-Dynamics Reinforcement Learning",
+    "journal": "NeurIPS 2023 · ICML 2025",
+    "published": "2023-12-10",
+    "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2023/file/67dd6a41bf9539cffc0fc0165e4d0616-Paper-Conference.pdf#page=7",
+    "claim": "在允许奖励取决于后继状态的三站模型中，专家和待评策略的状态分布相同。SRPO 定理 4.2 和 ASOR 定理 3.5 按所列条件都给出下界 10，待评策略回报为 0。",
+    "category": "数学推导",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "若限制代入动力学后的奖励变化或同时约束相邻状态对的分布，能得到什么下界？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000098",
+    "title": "Policy Optimization under Imperfect Human Interactions with Agent-Gated Shared Autonomy",
+    "journal": "ICLR 2025",
+    "published": "2025-04-24",
+    "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d4ecde5d18d36150c529d1b9c5f0d727-Paper-Conference.pdf",
+    "claim": "按 AGSA 推论 B.3 式 (22) 所写的成本误差，在预测分数等于成本的单状态例中，门控选中的策略折扣成本为 100，上界为 0。",
+    "category": "数学推导",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "误差是否应对负成本定义？修正符号后，系数 1 需要哪些折扣和门控最优性条件？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000099",
+    "title": "Policy Optimization under Imperfect Human Interactions with Agent-Gated Shared Autonomy",
+    "journal": "ICLR 2025",
+    "published": "2025-04-24",
+    "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d4ecde5d18d36150c529d1b9c5f0d727-Paper-Conference.pdf",
+    "claim": "AGSA 定理 3.2 的两状态构造中，固定接管规则时，代理奖励最优的机器独自运行回报为 12000/299，低于人的 50。对每个候选策略重新优化门控时，该例失效。",
+    "category": "数学推导",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "代理最优性针对固定门控还是随策略变化的门控？初始接管和接管状态上的机器动作如何计入目标？",
+        "resolved": false
+      }
+    ]
+  }
+]

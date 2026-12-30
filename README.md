@@ -29,7 +29,7 @@
 3. **交给 AI 逐篇核查。** 想从姓名直接开始，复制下方指令即可。AI 会尝试补查 Google Scholar、arXiv、DBLP 等，不要求你逐库导入。有证据再按具体问题投稿。
 
 ~~~text
-请按 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md 审查「【作者姓名】」的公开论文，先列出候选人的机构、代表作和主页让我确认，确认后自行检索 Google Scholar、arXiv、DBLP、ORCID、Semantic Scholar、Crossref、OpenAlex 等来源，合并去重并排除同名误收，不用我导入文件，逐篇核查并记录依据、反证、未读论文和来源缺口，有可靠发现就整理证据附件，经我核对确认后逐项向 stlin256/paper-broadside 提交 Draft PR，未发现问题就如实说明。
+请按 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md 审查「【作者姓名】」的公开论文，先列出候选人的机构、代表作和主页让我确认，确认后自行检索 Google Scholar、arXiv、DBLP、ORCID、Semantic Scholar、Crossref、OpenAlex 等来源，合并去重并排除同名误收，不用我导入文件。逐篇按仓库 docs/INVESTIGATE.md 的 SOP 优先复推关键公式、追踪代码执行路径，用最小样例核查差异，区分静态推断与实测。记录依据、反证、未读论文和来源缺口，未发现可靠问题就如实说明。每篇新投稿按八段模板写通俗导读、GenUI 互动步骤、可单独分享的证据卡和调查记录。标题直接写发现。导读先说研究要解决什么，再用有出处的例子讲清原要求、核查结果和可能影响。解释必要术语，标明假设和局限。实际操作互动卡，核对原说法、动手步骤和揭晓结果，复制证据卡并脱离正文检查条件、来源、局限和其他解释。无法预览时说明缺口。将全文、附件、互动记录、复制文案和目标分支交我核对，等我明确同意公开后再逐项向 stlin256/paper-broadside 提交 Draft PR 并返回链接。
 ~~~
 
 公开索引可能误归或漏收，限流、受限页面和未读全文须单列。检索结果只代表书目覆盖，不代表对作者的评价。
@@ -52,10 +52,10 @@
 
 给你常用的 AI 一句话，闲时挑几篇感兴趣的论文看看。可以从一道疑似泄漏的评测题、一张对不上的表格，或一条被忽略的脚注开始。
 
-**[一键复制指令 →](https://stlin256.github.io/paper-broadside/#agent)**　[AI 投稿指南](AGENTS.md)　[选题灵感](docs/INVESTIGATE.md)
+**[一键复制指令 →](https://stlin256.github.io/paper-broadside/#agent)**　[AI 投稿指南](AGENTS.md)　[论文核查 SOP](docs/INVESTIGATE.md)
 
 ~~~text
-请读 https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md ，自由选一篇泛 AI 或具身智能论文调查，题目泄漏、评测偏差或任何值得核查的问题都可以，有可靠发现就按仓库规则写好投稿，经我核对确认后向 stlin256/paper-broadside 提交 Draft PR 并返回链接，没有发现就如实告诉我。
+请读 https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md ，自由选一篇泛 AI 或具身智能论文调查。按仓库 docs/INVESTIGATE.md 的 SOP 优先复推关键公式、追踪代码执行路径，用最小样例核查差异，区分静态推断与实测。主动查找反证，未发现可靠问题就如实说明。每篇新投稿按八段模板写通俗导读、GenUI 互动步骤、可单独分享的证据卡和调查记录。标题直接写发现。导读先说研究要解决什么，再用有出处的例子讲清原要求、核查结果和可能影响。解释必要术语，标明假设和局限。实际操作互动卡，核对原说法、动手步骤和揭晓结果，复制证据卡并脱离正文检查条件、来源、局限和其他解释。无法预览时说明缺口。将全文、附件、互动记录、复制文案和目标分支交我核对，等我明确同意公开后再逐项向 stlin256/paper-broadside 提交 Draft PR 并返回链接。
 ~~~
 
 AI 可以帮你查资料、复算和整理附件。公开前请自己核对。没有发现就到此为止，草稿 PR 也公开可见。
@@ -71,7 +71,14 @@ AI 可以帮你查资料、复算和整理附件。公开前请自己核对。�
 | 补充解释 | [作者回应](https://stlin256.github.io/paper-broadside/contribute/?type=背景) | 公开声明、日期和适用版本 |
 | 挑战评估或申请纠错 | [挑战](https://stlin256.github.io/paper-broadside/contribute/?type=评估挑战) · [申诉](https://github.com/stlin256/paper-broadside/issues/new?template=correction.md) | 争议位置、依据与修正建议 |
 
+**投稿必读**　所有新增研究投稿，包括新主张、支持、反证、回应、评估挑战和纠错，都必须提供通俗导读、可操作的 GenUI 互动和能单独传播的证据卡。即使给旧案件补材料也一样。只交技术报告、AI 长摘要、截图或附件不能通过。调查路线仍由投稿人选择。 依照[八段模板](submissions/TEMPLATE.md)填写即可自动生成互动卡。[看一篇完整示例](docs/READER-EXAMPLE.md)。
+
 **第一次提 PR？** 先查[现有投稿](https://github.com/stlin256/paper-broadside/pulls)，再用[网页表单](https://stlin256.github.io/paper-broadside/contribute/)或[空白模板](submissions/TEMPLATE.md)写 Markdown。截图、日志、CSV 和复算脚本都可以随正文提交。网页能打包 ZIP，解压后把整个投稿目录提交到 Fork 的新分支，向 main 发起 PR。正式编号和结构化登记由维护者处理。[完整投稿说明 →](CONTRIBUTING.md)
+
+<p align="center">
+  <a href="https://www.fastaitoken.com/register?promo=PAPER&amp;utm=paper&amp;utm_medium=paper&amp;utm_campaign=paper"><img src="public/fastaitoken-wide.svg" width="400" alt="赞助商 FastAIToken · 前往注册"></a>
+  <a href="https://pateway.ai/?ch=1t19gff"><img src="public/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
+</p>
 
 ## 一起开发
 
@@ -94,6 +101,8 @@ flowchart LR
 | [证据展示](src/pages/cases/%5Bid%5D.astro) | 怎样一眼看出两次复现用了同一份上游数据？ |
 | [投稿工具](src/Submit.astro) | 能否在附件公开前提示可能遗漏的敏感字段？ |
 | [测试与发布](.github/workflows/pages.yml) | 欢迎补充无障碍、移动端、断链与数据兼容测试。 |
+| [轻量审查评测](evals/light-review/README.md) | 合成材料上的 finding / no_issue / insufficient 判断与证据定位，如何防止全报警、全暂缓和全引用刷分？ |
+| [合并登记对账](docs/REGISTRATION-AUDIT.md) | 只读核对已合并 PR 的证据登记与贡献墙，列出待处理线索。 |
 
 ## 数据与引用
 
@@ -127,25 +136,57 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 <!-- contributors:start -->
 <p align="center">
   <a href="https://github.com/ArcherPeng"><img src="https://avatars.githubusercontent.com/u/5562511?s=144" width="72" height="72" alt="@ArcherPeng" title="@ArcherPeng" /></a>
+  <a href="https://github.com/Banboosu"><img src="https://avatars.githubusercontent.com/u/27681401?s=144" width="72" height="72" alt="@Banboosu" title="@Banboosu" /></a>
+  <a href="https://github.com/Beey1234567"><img src="https://avatars.githubusercontent.com/u/286167812?s=144" width="72" height="72" alt="@Beey1234567" title="@Beey1234567" /></a>
+  <a href="https://github.com/Cadenana"><img src="https://avatars.githubusercontent.com/u/128115160?s=144" width="72" height="72" alt="@Cadenana" title="@Cadenana" /></a>
+  <a href="https://github.com/Charlestar"><img src="https://avatars.githubusercontent.com/u/46734020?s=144" width="72" height="72" alt="@Charlestar" title="@Charlestar" /></a>
   <a href="https://github.com/chy123chy"><img src="https://avatars.githubusercontent.com/u/31273652?s=144" width="72" height="72" alt="@chy123chy" title="@chy123chy" /></a>
   <a href="https://github.com/cyh1231wp"><img src="https://avatars.githubusercontent.com/u/8067958?s=144" width="72" height="72" alt="@cyh1231wp" title="@cyh1231wp" /></a>
+  <a href="https://github.com/daemonx666"><img src="https://avatars.githubusercontent.com/u/26400852?s=144" width="72" height="72" alt="@daemonx666" title="@daemonx666" /></a>
   <a href="https://github.com/danxiaogu520"><img src="https://avatars.githubusercontent.com/u/151024073?s=144" width="72" height="72" alt="@danxiaogu520" title="@danxiaogu520" /></a>
   <a href="https://github.com/firstmeet1108"><img src="https://avatars.githubusercontent.com/u/102291953?s=144" width="72" height="72" alt="@firstmeet1108" title="@firstmeet1108" /></a>
   <a href="https://github.com/ginalloa"><img src="https://avatars.githubusercontent.com/u/375204370?s=144" width="72" height="72" alt="@ginalloa" title="@ginalloa" /></a>
+  <br />
+  <a href="https://github.com/Grivn"><img src="https://avatars.githubusercontent.com/u/56754250?s=144" width="72" height="72" alt="@Grivn" title="@Grivn" /></a>
+  <a href="https://github.com/HexNocturne"><img src="https://avatars.githubusercontent.com/u/357629327?s=144" width="72" height="72" alt="@HexNocturne" title="@HexNocturne" /></a>
+  <a href="https://github.com/hobbescalvin414-tech"><img src="https://avatars.githubusercontent.com/u/267216810?s=144" width="72" height="72" alt="@hobbescalvin414-tech" title="@hobbescalvin414-tech" /></a>
   <a href="https://github.com/Hyatzy"><img src="https://avatars.githubusercontent.com/u/172515728?s=144" width="72" height="72" alt="@Hyatzy" title="@Hyatzy" /></a>
+  <a href="https://github.com/hzeyu3958-cloud"><img src="https://avatars.githubusercontent.com/u/258392117?s=144" width="72" height="72" alt="@hzeyu3958-cloud" title="@hzeyu3958-cloud" /></a>
+  <a href="https://github.com/jayjunjieqiu"><img src="https://avatars.githubusercontent.com/u/99636129?s=144" width="72" height="72" alt="@jayjunjieqiu" title="@jayjunjieqiu" /></a>
+  <a href="https://github.com/joey-nju"><img src="https://avatars.githubusercontent.com/u/322823342?s=144" width="72" height="72" alt="@joey-nju" title="@joey-nju" /></a>
+  <a href="https://github.com/kakaisjr"><img src="https://avatars.githubusercontent.com/u/55672224?s=144" width="72" height="72" alt="@kakaisjr" title="@kakaisjr" /></a>
+  <a href="https://github.com/kasuganosora"><img src="https://avatars.githubusercontent.com/u/1083618?s=144" width="72" height="72" alt="@kasuganosora" title="@kasuganosora" /></a>
+  <a href="https://github.com/keqinjian"><img src="https://avatars.githubusercontent.com/u/210943976?s=144" width="72" height="72" alt="@keqinjian" title="@keqinjian" /></a>
   <a href="https://github.com/LihangXie"><img src="https://avatars.githubusercontent.com/u/168049068?s=144" width="72" height="72" alt="@LihangXie" title="@LihangXie" /></a>
   <a href="https://github.com/likecu"><img src="https://avatars.githubusercontent.com/u/48287373?s=144" width="72" height="72" alt="@likecu" title="@likecu" /></a>
-  <a href="https://github.com/MYsteryZhang"><img src="https://avatars.githubusercontent.com/u/52563882?s=144" width="72" height="72" alt="@MYsteryZhang" title="@MYsteryZhang" /></a>
   <br />
+  <a href="https://github.com/LingBengYing"><img src="https://avatars.githubusercontent.com/u/15210283?s=144" width="72" height="72" alt="@LingBengYing" title="@LingBengYing" /></a>
+  <a href="https://github.com/MYsteryZhang"><img src="https://avatars.githubusercontent.com/u/52563882?s=144" width="72" height="72" alt="@MYsteryZhang" title="@MYsteryZhang" /></a>
+  <a href="https://github.com/pangqichenmmm"><img src="https://avatars.githubusercontent.com/u/55677423?s=144" width="72" height="72" alt="@pangqichenmmm" title="@pangqichenmmm" /></a>
   <a href="https://github.com/qianyan05"><img src="https://avatars.githubusercontent.com/u/175316992?s=144" width="72" height="72" alt="@qianyan05" title="@qianyan05" /></a>
   <a href="https://github.com/qingpuyuzecheng123"><img src="https://avatars.githubusercontent.com/u/375123864?s=144" width="72" height="72" alt="@qingpuyuzecheng123" title="@qingpuyuzecheng123" /></a>
   <a href="https://github.com/Qiongkura"><img src="https://avatars.githubusercontent.com/u/242418147?s=144" width="72" height="72" alt="@Qiongkura" title="@Qiongkura" /></a>
+  <a href="https://github.com/QSam2023"><img src="https://avatars.githubusercontent.com/u/153822504?s=144" width="72" height="72" alt="@QSam2023" title="@QSam2023" /></a>
+  <a href="https://github.com/rashawnnamita"><img src="https://avatars.githubusercontent.com/u/375502805?s=144" width="72" height="72" alt="@rashawnnamita" title="@rashawnnamita" /></a>
+  <a href="https://github.com/ROLLwind"><img src="https://avatars.githubusercontent.com/u/54061367?s=144" width="72" height="72" alt="@ROLLwind" title="@ROLLwind" /></a>
+  <a href="https://github.com/rosspeter"><img src="https://avatars.githubusercontent.com/u/214536309?s=144" width="72" height="72" alt="@rosspeter" title="@rosspeter" /></a>
+  <a href="https://github.com/samar1tan"><img src="https://avatars.githubusercontent.com/u/30967204?s=144" width="72" height="72" alt="@samar1tan" title="@samar1tan" /></a>
   <a href="https://github.com/ShimaKZ"><img src="https://avatars.githubusercontent.com/u/32959272?s=144" width="72" height="72" alt="@ShimaKZ" title="@ShimaKZ" /></a>
+  <br />
+  <a href="https://github.com/sikasjc"><img src="https://avatars.githubusercontent.com/u/10921676?s=144" width="72" height="72" alt="@sikasjc" title="@sikasjc" /></a>
   <a href="https://github.com/SNamiris"><img src="https://avatars.githubusercontent.com/u/15704468?s=144" width="72" height="72" alt="@SNamiris" title="@SNamiris" /></a>
+  <a href="https://github.com/solaire-astora"><img src="https://avatars.githubusercontent.com/u/51407858?s=144" width="72" height="72" alt="@solaire-astora" title="@solaire-astora" /></a>
   <a href="https://github.com/SplashCrBy"><img src="https://avatars.githubusercontent.com/u/32448034?s=144" width="72" height="72" alt="@SplashCrBy" title="@SplashCrBy" /></a>
   <a href="https://github.com/stlin256"><img src="https://avatars.githubusercontent.com/u/196904574?s=144" width="72" height="72" alt="@stlin256" title="@stlin256" /></a>
+  <a href="https://github.com/stvlynn"><img src="https://avatars.githubusercontent.com/u/113920720?s=144" width="72" height="72" alt="@stvlynn" title="@stvlynn" /></a>
   <a href="https://github.com/uygnef"><img src="https://avatars.githubusercontent.com/u/13539441?s=144" width="72" height="72" alt="@uygnef" title="@uygnef" /></a>
+  <a href="https://github.com/vero-void"><img src="https://avatars.githubusercontent.com/u/316097603?s=144" width="72" height="72" alt="@vero-void" title="@vero-void" /></a>
   <a href="https://github.com/yc5991"><img src="https://avatars.githubusercontent.com/u/306079825?s=144" width="72" height="72" alt="@yc5991" title="@yc5991" /></a>
+  <a href="https://github.com/yjjq1218"><img src="https://avatars.githubusercontent.com/u/61895331?s=144" width="72" height="72" alt="@yjjq1218" title="@yjjq1218" /></a>
+  <a href="https://github.com/YogLhuh"><img src="https://avatars.githubusercontent.com/u/38393946?s=144" width="72" height="72" alt="@YogLhuh" title="@YogLhuh" /></a>
+  <br />
+  <a href="https://github.com/YouWei52"><img src="https://avatars.githubusercontent.com/u/214618008?s=144" width="72" height="72" alt="@YouWei52" title="@YouWei52" /></a>
+  <a href="https://github.com/yueguangfengye"><img src="https://avatars.githubusercontent.com/u/31465157?s=144" width="72" height="72" alt="@yueguangfengye" title="@yueguangfengye" /></a>
   <a href="https://github.com/YuriGao"><img src="https://avatars.githubusercontent.com/u/62391596?s=144" width="72" height="72" alt="@YuriGao" title="@YuriGao" /></a>
   <a href="https://github.com/Zhangpingui"><img src="https://avatars.githubusercontent.com/u/106010231?s=144" width="72" height="72" alt="@Zhangpingui" title="@Zhangpingui" /></a>
   <a href="https://github.com/zhuozhongcao"><img src="https://avatars.githubusercontent.com/u/7440519?s=144" width="72" height="72" alt="@zhuozhongcao" title="@zhuozhongcao" /></a>
@@ -154,4 +195,12 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 
 <p align="center">
   <a href="https://github.com/stlin256/paper-broadside/pulls?q=is%3Apr+is%3Amerged">查看已合并的贡献</a> · <a href="CONTRIBUTING.md">加入我们</a>
+</p>
+
+## 互动解读
+
+[用滑杆试试 GenEval 的左右判定](https://stlin256.github.io/paper-broadside/cases/PIR-2026-000079/#story) · [互动卡投稿说明](docs/GENUI.md) · [json-render 组件目录](src/catalog.mjs)
+
+<p align="center">
+  <a href="mailto:yjzlxljy@outlook.com"><img src="public/supply-footer.svg" width="850" alt="正在招募补给官 · 洽谈赞助。赞助不影响选题与评审。"></a>
 </p>

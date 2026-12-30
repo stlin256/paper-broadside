@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PIR-2026-000100",
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "paperUrl": "https://proceedings.mlr.press/v306/chen26j.html",
+    "journal": "ICML 2026 · PMLR 306",
+    "published": "2026-09-29",
+    "claim": "RoboTwin 2.0 分列颜色排序和堆叠任务。指定公开代码只以平面坐标次序、间距和夹爪开度判断颜色排序。投稿人调整放置动作后，三块竖直堆叠仍满足排序条件。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 15 的实际评测是否另外限制高度和间距？原始策略轨迹中有多少次满足这两套条件？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000101",
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "paperUrl": "https://proceedings.mlr.press/v306/chen26j.html",
+    "journal": "ICML 2026 · PMLR 306",
+    "published": "2026-09-29",
+    "claim": "RoboTwin 2.0 的颜色和大小排序用开爪请求判定松手。投稿人改动最后动作并将关节目标保留四位小数后，两项都在第 3 个子步记为成功，夹爪仍接触末块并施加冲量。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原评测中有多少次判定成功时实际仍在夹持？若要求松手并稳定落桌，计分结果会怎样？",
+        "resolved": false
+      }
+    ]
+  }
+]

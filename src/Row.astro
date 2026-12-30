@@ -32,9 +32,11 @@ const count = c.evidence.flatMap(filesFor).length;
   </div>
   <div>
     <a href={link(c.id)}>
-      <strong>{c.claim}</strong>
+      <strong>{c.explanation?.headline ?? c.claim}</strong>
     </a>
-    <p>{c.title}</p>
+    {c.explanation && <p>{c.explanation.summary}</p>}
+    <small class="paperTitle">{c.title}</small>
+    <br />
     <small>
       {c.doi ?? c.paperUrl}
       {count > 0 && (
@@ -45,7 +47,11 @@ const count = c.evidence.flatMap(filesFor).length;
     </small>
   </div>
   <div>
-    <span class="badge">{c.assessment}</span> {c.status}
+    <span class="badge">
+      {c.assessment === "未评估" ? "尚无最终判断" : c.assessment}
+    </span>{" "}
+    {c.explanation?.demo && <a href={link(c.id) + "#story"}>动手试试 →</a>}{" "}
+    {c.status}
     <br />
     <small class="tally">
       {positions.map((p) => (

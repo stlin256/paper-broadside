@@ -1,4 +1,6 @@
 ---
+import Star from "./Star.astro";
+import Icon from "./Icon.astro";
 import { repo, base } from "./lib";
 import "./style.css";
 import Meta from "./Meta.astro";
@@ -50,13 +52,6 @@ import Meta from "./Meta.astro";
             } catch {}
             apply();
           };
-          document.querySelector("#auto").onclick = () => {
-            mode = "auto";
-            try {
-              localStorage.removeItem("pb:theme");
-            } catch {}
-            apply();
-          };
         });
       })();
     </script>
@@ -70,15 +65,17 @@ import Meta from "./Meta.astro";
           Paper Broadside
         </a>
         <nav class="flex gap-5 flex-wrap">
-          {[
-            ["", "首页"],
-            ["cases", "案件库"],
-            ["authors", "查作者"],
-            ["queue", "调查任务"],
-            ["contribute", "参与"],
-            ["methodology", "方法"],
-            ["about", "关于"],
-          ].map(([p, n]) => (
+          {(
+            [
+              ["", "首页", "home"],
+              ["cases", "案件库", "layers"],
+              ["authors", "查作者", "user"],
+              ["queue", "调查任务", "list"],
+              ["contribute", "参与", "heart"],
+              ["methodology", "方法", "search"],
+              ["about", "关于", "link"],
+            ] as const
+          ).map(([p, n, icon]) => (
             <a
               aria-current={
                 Astro.url.pathname.replace(base, "").split("/")[0] === p
@@ -87,13 +84,12 @@ import Meta from "./Meta.astro";
               }
               href={base + (p ? p + "/" : "")}
             >
+              <Icon name={icon} />
               {n}
             </a>
           ))}
-          <a class="navGit" href={repo}>
-            GitHub ↗
-          </a>
         </nav>
+        <Star placement="header" />
         <button id="theme" type="button" aria-label="切换主题">
           <svg
             width="19"
@@ -123,19 +119,28 @@ import Meta from "./Meta.astro";
       <slot />
     </main>
     <footer class="wrap">
-      <button id="auto">主题跟随系统</button>
-      <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
-      <br />
-      登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
-      <br />
-      <a href={repo}>GitHub ↗</a>{" "}
-      <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
-      <a href={base + "about/"}>许可与免责声明</a>{" "}
-      <a href={base + "registry.json"} download>
-        全量 JSON ↓
-      </a>{" "}
-      <a href={base + "tasks.json"} download>
-        任务 JSON ↓
+      <div>
+        <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
+        <br />
+        登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
+        <br />
+        <a href={repo}>GitHub ↗</a>{" "}
+        <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
+        <a href={base + "about/"}>许可与免责声明</a>{" "}
+        <a href={base + "registry.json"} download>
+          <Icon name="download" />
+          全量 JSON
+        </a>{" "}
+        <a href={base + "tasks.json"} download>
+          <Icon name="download" />
+          任务 JSON
+        </a>
+      </div>
+      <a class="supply-slot" href="mailto:yjzlxljy@outlook.com?subject=Paper%20Broadside%20赞助合作">
+        <span>广告位招租</span>
+        <strong>招募补给官</strong>
+        <small>赞助不影响选题与评审</small>
+        <em>洽谈赞助 ↗</em>
       </a>
     </footer>
     <script is:inline>
@@ -155,5 +160,13 @@ import Meta from "./Meta.astro";
         });
       }
     </script>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "0284aaad90fd46bbb1abcdd868e4815d"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

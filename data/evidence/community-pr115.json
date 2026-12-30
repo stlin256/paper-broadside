@@ -1,0 +1,47 @@
+[
+  {
+    "id": "EVID-000086",
+    "caseId": "PIR-2026-000082",
+    "position": "支持",
+    "description": "原句在 2,104 题中独自最短，另有 27,906 题并列最短。保持分数、随原句移动正确下标，遍历全部 120 种排列后，COCO 和 Flickr30k 的平均正确率分别为 25.00% 和 29.86%。种子 1 下仅保留五句互异的 20,150 题和 4,095 题，原顺序仍全对，重排后分别为 26.18% 和 31.89%。",
+    "source": "https://arxiv.org/pdf/2210.01936v3#page=4",
+    "credit": "Yuksekgonul 等的论文和 ARO 实现，COCO 与 Flickr30k 公开标注，@sikasjc 核查并提交（PR #115）",
+    "rights": "投稿原创代码和文档按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对第 4 页第 2.2–2.3 节、第 19 页表 5 和上游讨论。以 Python 3.12.13、spaCy 3.8.11、en_core_web_sm 3.8.0、NLTK 3.9.2、NumPy 2.2.6 复跑种子 0 至 4，均得到相同的全量计数。另按 81fdd20 的原构造器和评分函数复算种子 1，缓存词性标注，两个候选矩阵摘要均吻合。用并列项数的倒数核对排列枚举。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助检索、编程、复算及撰稿。维护侧使用 OpenAI Codex 复核公开来源和计数。",
+    "limitations": "词数规则在查看公开题集后选定。分词和空格拼接也会改变词数。未读取图像、重跑视觉语言模型或取得原始逐题分数，不能据此推算表 5 的模型分差、排名或历史并列率。",
+    "contributor": "@sikasjc",
+    "review": "来源已核对",
+    "independence": "附件重建与上游实现共用两份标注、分词工具和计分规则。互异子集和排列对照来自同一批题。",
+    "parents": [],
+    "group": "aro-order-81fdd20",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/4efc0b2495e85886f2691d802a800ae5263c4109/submissions/aro-order-ties/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/4efc0b2495e85886f2691d802a800ae5263c4109/submissions/aro-order-ties/evidence/audit.py",
+    "attachments": [
+      {
+        "label": "离线复算脚本 audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4efc0b2495e85886f2691d802a800ae5263c4109/submissions/aro-order-ties/evidence/audit.py"
+      },
+      {
+        "label": "COCO 与 Flickr30k 的构题和计分",
+        "url": "https://github.com/mertyg/vision-language-models-are-bows/blob/81fdd20dc5b6f434aa5a4a971717bc80d1cedb0d/dataset_zoo/aro_datasets.py#L208-L347"
+      },
+      {
+        "label": "文本清洗与截断",
+        "url": "https://github.com/mertyg/vision-language-models-are-bows/blob/81fdd20dc5b6f434aa5a4a971717bc80d1cedb0d/dataset_zoo/retrieval.py#L15-L34"
+      },
+      {
+        "label": "四种词序变换",
+        "url": "https://github.com/mertyg/vision-language-models-are-bows/blob/81fdd20dc5b6f434aa5a4a971717bc80d1cedb0d/dataset_zoo/perturbations.py#L44-L118"
+      },
+      {
+        "label": "上游关于并列的讨论",
+        "url": "https://github.com/mertyg/vision-language-models-are-bows/issues/20#issuecomment-1537131169"
+      }
+    ]
+  }
+]

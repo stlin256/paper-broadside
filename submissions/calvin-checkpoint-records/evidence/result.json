@@ -1,0 +1,1369 @@
+{
+  "status": "all_assertions_passed",
+  "calvin_commit": "fa03f01f19c65920e18cf37398a9ce859274af76",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "source_sha256": {
+    "calvin_models/calvin_agent/evaluation/evaluate_policy.py": "b85dfdbfe5dffc79c75ee744a946eeeb04142bbd8a832ba45842a9fb3ad7aacf",
+    "calvin_models/calvin_agent/evaluation/utils.py": "35e444a68a4a2cc9a8b3195a4f9ad957c2384d7096306e113557d3c0dd8788e8",
+    "calvin_models/calvin_agent/utils/utils.py": "0b0b3c838d70c06b8184a547ae150cd439d6e767f43501885e9f3ea122eb2507",
+    "LICENSE": "526460b2b673b436f6486f4540a1dc51189d18814d456e107d6d03d656c5ef38",
+    "calvin_models/conf/callbacks/default.yaml": "baa723733b9ce6d3d3c204b19f44f6891d18264855626704f7ae078b93f88a1c",
+    "calvin_models/conf/callbacks/checkpoint/save_all.yaml": "de6cfdd6619c82ee8aa0b5b329d1a519f4d960105b72c1e0adc4182ac3e76071",
+    "calvin_models/requirements.txt": "0086f1a54f234b59fb59fe8c2aa755c38e28efb2f67f0faad9600526f643b44f",
+    "lightning/src/pytorch_lightning/callbacks/model_checkpoint.py": "efb26faa38fdb0039b95673c01facf87ae87de06d63b015ee5f1cb02eadb6861"
+  },
+  "executed_function_lines": {
+    "calvin_models/calvin_agent/evaluation/evaluate_policy.py": {
+      "get_epoch": [
+        42,
+        45
+      ],
+      "main": [
+        182,
+        252
+      ]
+    },
+    "calvin_models/calvin_agent/evaluation/utils.py": {
+      "count_success": [
+        77,
+        84
+      ],
+      "print_and_save": [
+        87,
+        130
+      ],
+      "get_log_dir": [
+        146,
+        156
+      ]
+    },
+    "calvin_models/calvin_agent/utils/utils.py": {
+      "get_checkpoints_for_epochs": [
+        43,
+        48
+      ],
+      "get_all_checkpoints": [
+        51,
+        61
+      ],
+      "get_last_checkpoint": [
+        64,
+        69
+      ]
+    }
+  },
+  "callback_naming": {
+    "default_callback_names": [
+      "epoch=11.ckpt",
+      "epoch=22.ckpt",
+      "epoch=33.ckpt"
+    ],
+    "extra_field_example": "epoch=44-step=100.ckpt",
+    "version_suffix_example": "epoch=11-v1.ckpt",
+    "extension": ".ckpt",
+    "lightning_commit": "caa3329b79965f7712e49bd9f8933f7a4686c49b",
+    "constructor_executed": false
+  },
+  "filename_applicability": [
+    {
+      "filename": "epoch=11.ckpt",
+      "get_epoch": null,
+      "automatically_selected_extension": true
+    },
+    {
+      "filename": "epoch=22.ckpt",
+      "get_epoch": null,
+      "automatically_selected_extension": true
+    },
+    {
+      "filename": "epoch=33.ckpt",
+      "get_epoch": null,
+      "automatically_selected_extension": true
+    },
+    {
+      "filename": "epoch=44-step=100.ckpt",
+      "get_epoch": null,
+      "automatically_selected_extension": true
+    },
+    {
+      "filename": "epoch=11-v1.ckpt",
+      "get_epoch": null,
+      "automatically_selected_extension": true
+    },
+    {
+      "filename": "epoch=55.pth",
+      "get_epoch": null,
+      "automatically_selected_extension": false
+    },
+    {
+      "filename": "last.ckpt",
+      "get_epoch": "0",
+      "automatically_selected_extension": true
+    },
+    {
+      "filename": "weights.pth",
+      "get_epoch": "0",
+      "automatically_selected_extension": false
+    }
+  ],
+  "dispatch": {
+    "default": {
+      "arguments": [
+        "--train_folder",
+        "<WORK>"
+      ],
+      "selected_checkpoints": [
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "epoch": null
+        }
+      ],
+      "error": null,
+      "file": {
+        "raw_top_level_keys": [
+          "null"
+        ],
+        "parsed_entries": {
+          "null": 3.0
+        },
+        "duplicate_names": false,
+        "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+        "current_mean_lines": [
+          "Average successful sequence length: 3.0"
+        ],
+        "best_line": "Best model: epoch None with average sequences length of 3.0",
+        "best_mean": 3.0
+      }
+    },
+    "last_k_3": {
+      "arguments": [
+        "--train_folder",
+        "<WORK>",
+        "--last_k_checkpoints",
+        "3"
+      ],
+      "selected_checkpoints": [
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "epoch": null
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "epoch": null
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "epoch": null
+        }
+      ],
+      "error": null,
+      "file": {
+        "raw_top_level_keys": [
+          "null",
+          "null"
+        ],
+        "parsed_entries": {
+          "null": 3.0
+        },
+        "duplicate_names": true,
+        "raw_results_json": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+        "current_mean_lines": [
+          "Average successful sequence length: 5.0",
+          "Average successful sequence length: 1.0",
+          "Average successful sequence length: 3.0"
+        ],
+        "best_line": "Best model: epoch None with average sequences length of 3.0",
+        "best_mean": 3.0
+      }
+    },
+    "checkpoints_33_11": {
+      "arguments": [
+        "--train_folder",
+        "<WORK>",
+        "--checkpoints",
+        "33,11"
+      ],
+      "selected_checkpoints": [
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "epoch": null
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "epoch": null
+        }
+      ],
+      "error": null,
+      "file": {
+        "raw_top_level_keys": [
+          "null",
+          "null"
+        ],
+        "parsed_entries": {
+          "null": 3.0
+        },
+        "duplicate_names": true,
+        "raw_results_json": "{\"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+        "current_mean_lines": [
+          "Average successful sequence length: 5.0",
+          "Average successful sequence length: 3.0"
+        ],
+        "best_line": "Best model: epoch null with average sequences length of 5.0",
+        "best_mean": 5.0
+      }
+    },
+    "explicit_pth": {
+      "arguments": [
+        "--train_folder",
+        "<WORK>",
+        "--checkpoint",
+        "<WORK>"
+      ],
+      "selected_checkpoints": [
+        {
+          "checkpoint": "epoch=55.pth",
+          "epoch": null
+        }
+      ],
+      "error": null,
+      "file": {
+        "raw_top_level_keys": [
+          "null"
+        ],
+        "parsed_entries": {
+          "null": 2.0
+        },
+        "duplicate_names": false,
+        "raw_results_json": "{\"null\": {\"avg_seq_len\": 2.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 0, \"total\": 4}}}}",
+        "current_mean_lines": [
+          "Average successful sequence length: 2.0"
+        ],
+        "best_line": "Best model: epoch None with average sequences length of 2.0",
+        "best_mean": 2.0
+      }
+    },
+    "extra_fields_via_checkpoints": {
+      "arguments": [
+        "--train_folder",
+        "<WORK>",
+        "--checkpoints",
+        "44"
+      ],
+      "selected_checkpoints": [],
+      "error": {
+        "type": "ValueError",
+        "message": "invalid literal for int() with base 10: '44-step'"
+      },
+      "file": {
+        "raw_top_level_keys": [],
+        "parsed_entries": {},
+        "duplicate_names": false,
+        "raw_results_json": "{}",
+        "current_mean_lines": [],
+        "best_line": null,
+        "best_mean": null
+      }
+    }
+  },
+  "file_collision": {
+    "upstream_pr_127_commit": "9498dea3eecf7a0bd23a52149ca6d294517f6bfa",
+    "patched_file_sha256": "60aec4815cf734fd8751e00551a24fff412500ed936569e62ee080a85116c616",
+    "unpatched_byte_identical": true,
+    "patched_from_start_byte_identical": false,
+    "append_one_after_patch_byte_identical": true,
+    "histories": [
+      {
+        "scores_11_22_33": [
+          5,
+          1,
+          3
+        ],
+        "true_best": 5,
+        "unpatched_bytes_sha256": "f3b525d4ca11d1435a10e9fb6795544279f8ad20254743a0797a1ee28829f598",
+        "unpatched_raw": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+        "fresh_fixed_entries": {
+          "11": 5.0,
+          "22": 1.0,
+          "33": 3.0
+        },
+        "fresh_fixed_best": 5.0,
+        "fresh_fixed_bytes_sha256": "881bcf4d763ccfd8b78fdd629e54396a099c36dc46abd0c0d5d2b92784ff70f9",
+        "then_fixed_append_44_score_2": {
+          "null": 3.0,
+          "44": 2.0
+        },
+        "then_fixed_append_best": "Best model: epoch null with average sequences length of 3.0"
+      },
+      {
+        "scores_11_22_33": [
+          2,
+          1,
+          3
+        ],
+        "true_best": 3,
+        "unpatched_bytes_sha256": "f3b525d4ca11d1435a10e9fb6795544279f8ad20254743a0797a1ee28829f598",
+        "unpatched_raw": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+        "fresh_fixed_entries": {
+          "11": 2.0,
+          "22": 1.0,
+          "33": 3.0
+        },
+        "fresh_fixed_best": 3.0,
+        "fresh_fixed_bytes_sha256": "fe9ea2a7b03c520e38f420037f1b7c454444ceebe81e08927b64dfa22ad29437",
+        "then_fixed_append_44_score_2": {
+          "null": 3.0,
+          "44": 2.0
+        },
+        "then_fixed_append_best": "Best model: epoch null with average sequences length of 3.0"
+      }
+    ]
+  },
+  "six_orders": [
+    {
+      "order": [
+        "epoch=11.ckpt",
+        "epoch=22.ckpt",
+        "epoch=33.ckpt"
+      ],
+      "native": [
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 1.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch null with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 3.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 3.0",
+          "best_mean": 3.0
+        }
+      ],
+      "distinct_label_control": [
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": "11",
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "11"
+          ],
+          "parsed_entries": {
+            "11": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": "22",
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "11",
+            "22"
+          ],
+          "parsed_entries": {
+            "11": 5.0,
+            "22": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": "33",
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "11",
+            "22",
+            "33"
+          ],
+          "parsed_entries": {
+            "11": 5.0,
+            "22": 1.0,
+            "33": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "native_final_best": 3.0,
+      "retained_best_control": 5.0,
+      "best_summary_loses_global_best": true
+    },
+    {
+      "order": [
+        "epoch=11.ckpt",
+        "epoch=33.ckpt",
+        "epoch=22.ckpt"
+      ],
+      "native": [
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 3.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch null with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 1.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch null with average sequences length of 3.0",
+          "best_mean": 3.0
+        }
+      ],
+      "distinct_label_control": [
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": "11",
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "11"
+          ],
+          "parsed_entries": {
+            "11": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": "33",
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "11",
+            "33"
+          ],
+          "parsed_entries": {
+            "11": 5.0,
+            "33": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": "22",
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "11",
+            "33",
+            "22"
+          ],
+          "parsed_entries": {
+            "11": 5.0,
+            "33": 3.0,
+            "22": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "native_final_best": 3.0,
+      "retained_best_control": 5.0,
+      "best_summary_loses_global_best": true
+    },
+    {
+      "order": [
+        "epoch=22.ckpt",
+        "epoch=11.ckpt",
+        "epoch=33.ckpt"
+      ],
+      "native": [
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 1.0",
+          "best_mean": 1.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 5.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 3.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch null with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "distinct_label_control": [
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": "22",
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "22"
+          ],
+          "parsed_entries": {
+            "22": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch 22 with average sequences length of 1.0",
+          "best_mean": 1.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": "11",
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "22",
+            "11"
+          ],
+          "parsed_entries": {
+            "22": 1.0,
+            "11": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": "33",
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "22",
+            "11",
+            "33"
+          ],
+          "parsed_entries": {
+            "22": 1.0,
+            "11": 5.0,
+            "33": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "native_final_best": 5.0,
+      "retained_best_control": 5.0,
+      "best_summary_loses_global_best": false
+    },
+    {
+      "order": [
+        "epoch=22.ckpt",
+        "epoch=33.ckpt",
+        "epoch=11.ckpt"
+      ],
+      "native": [
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 1.0",
+          "best_mean": 1.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 3.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 5.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "distinct_label_control": [
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": "22",
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "22"
+          ],
+          "parsed_entries": {
+            "22": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch 22 with average sequences length of 1.0",
+          "best_mean": 1.0
+        },
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": "33",
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "22",
+            "33"
+          ],
+          "parsed_entries": {
+            "22": 1.0,
+            "33": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch 33 with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": "11",
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "22",
+            "33",
+            "11"
+          ],
+          "parsed_entries": {
+            "22": 1.0,
+            "33": 3.0,
+            "11": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "native_final_best": 5.0,
+      "retained_best_control": 5.0,
+      "best_summary_loses_global_best": false
+    },
+    {
+      "order": [
+        "epoch=33.ckpt",
+        "epoch=11.ckpt",
+        "epoch=22.ckpt"
+      ],
+      "native": [
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 5.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 1.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch null with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "distinct_label_control": [
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": "33",
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "33"
+          ],
+          "parsed_entries": {
+            "33": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch 33 with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": "11",
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "33",
+            "11"
+          ],
+          "parsed_entries": {
+            "33": 3.0,
+            "11": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": "22",
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "33",
+            "11",
+            "22"
+          ],
+          "parsed_entries": {
+            "33": 3.0,
+            "11": 5.0,
+            "22": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}, \"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "native_final_best": 5.0,
+      "retained_best_control": 5.0,
+      "best_summary_loses_global_best": false
+    },
+    {
+      "order": [
+        "epoch=33.ckpt",
+        "epoch=22.ckpt",
+        "epoch=11.ckpt"
+      ],
+      "native": [
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 1.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch null with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": null,
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 5.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "distinct_label_control": [
+        {
+          "checkpoint": "epoch=33.ckpt",
+          "writer_epoch": "33",
+          "synthetic_prefix_lengths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "raw_top_level_keys": [
+            "33"
+          ],
+          "parsed_entries": {
+            "33": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch 33 with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=22.ckpt",
+          "writer_epoch": "22",
+          "synthetic_prefix_lengths": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_top_level_keys": [
+            "33",
+            "22"
+          ],
+          "parsed_entries": {
+            "33": 3.0,
+            "22": 1.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 1.0"
+          ],
+          "best_line": "Best model: epoch 33 with average sequences length of 3.0",
+          "best_mean": 3.0
+        },
+        {
+          "checkpoint": "epoch=11.ckpt",
+          "writer_epoch": "11",
+          "synthetic_prefix_lengths": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "raw_top_level_keys": [
+            "33",
+            "22",
+            "11"
+          ],
+          "parsed_entries": {
+            "33": 3.0,
+            "22": 1.0,
+            "11": 5.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"33\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"22\": {\"avg_seq_len\": 1.0, \"chain_sr\": {\"1\": 1.0, \"2\": 0.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 0, \"total\": 4}}}, \"11\": {\"avg_seq_len\": 5.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 1.0, \"5\": 1.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 4, \"total\": 4}, \"place_in_drawer\": {\"success\": 4, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 5.0"
+          ],
+          "best_line": "Best model: epoch 11 with average sequences length of 5.0",
+          "best_mean": 5.0
+        }
+      ],
+      "native_final_best": 5.0,
+      "retained_best_control": 5.0,
+      "best_summary_loses_global_best": false
+    }
+  ],
+  "order_summary": {
+    "orders": 6,
+    "native_final_entries_each": 1,
+    "control_entries_each": 3,
+    "best_understates_global_max": 2,
+    "individual_score_change": false
+  },
+  "default_log_directory": {
+    "same_path_on_two_calls": true,
+    "relocated_private_relative_path": "expanded/repository/evaluation",
+    "native_fallback_when_repo_folder_absent": "/tmp/evaluation",
+    "shared_invocations": [
+      {
+        "arguments": [
+          "--train_folder",
+          "<WORK>"
+        ],
+        "selected_checkpoints": [
+          {
+            "checkpoint": "epoch=33.ckpt",
+            "epoch": null
+          }
+        ],
+        "error": null,
+        "file": {
+          "raw_top_level_keys": [
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 3.0
+          },
+          "duplicate_names": false,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 3.0"
+          ],
+          "best_line": "Best model: epoch None with average sequences length of 3.0",
+          "best_mean": 3.0
+        }
+      },
+      {
+        "arguments": [
+          "--train_folder",
+          "<WORK>",
+          "--checkpoint",
+          "<WORK>"
+        ],
+        "selected_checkpoints": [
+          {
+            "checkpoint": "epoch=55.pth",
+            "epoch": null
+          }
+        ],
+        "error": null,
+        "file": {
+          "raw_top_level_keys": [
+            "null",
+            "null"
+          ],
+          "parsed_entries": {
+            "null": 2.0
+          },
+          "duplicate_names": true,
+          "raw_results_json": "{\"null\": {\"avg_seq_len\": 3.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 1.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 4, \"total\": 4}, \"lift_red_block_table\": {\"success\": 0, \"total\": 4}}}, \"null\": {\"avg_seq_len\": 2.0, \"chain_sr\": {\"1\": 1.0, \"2\": 1.0, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"task_info\": {\"open_drawer\": {\"success\": 4, \"total\": 4}, \"turn_on_led\": {\"success\": 4, \"total\": 4}, \"move_slider_left\": {\"success\": 0, \"total\": 4}}}}",
+          "current_mean_lines": [
+            "Average successful sequence length: 2.0"
+          ],
+          "best_line": "Best model: epoch null with average sequences length of 3.0",
+          "best_mean": 3.0
+        }
+      }
+    ]
+  },
+  "scope": [
+    "Five checkpoint files contain only inert fixture text, not model weights.",
+    "Native main and selection helpers execute; model loading and evaluation are explicit stand-ins.",
+    "Only native filename, checkpoint-loop, logging and JSON-writing code execute from locked sources.",
+    "Six order cases use the same two owned scratch files, reinitialized between cases; every raw snapshot for those six permutations is retained.",
+    "No files are deleted, and no existing research files are overwritten at audit start.",
+    "No model, environment, simulator, GPU, training or network evaluation is run.",
+    "The main three artificial means are 5/1/3; a second history replaces 5 with 2. No empirical model scores.",
+    "The flaw was reported earlier upstream in issue 126 and PR 127; this is an independent order/applicability audit."
+  ],
+  "attribution": "CALVIN: copyright (c) 2021 Oier Mees, MIT; Lightning 1.8.6: Apache-2.0.",
+  "ai": "OpenAI Codex, gpt-6.1-sol and GPT-6; no independent human confirmation claimed."
+}

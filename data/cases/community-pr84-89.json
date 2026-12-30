@@ -1,0 +1,100 @@
+[
+  {
+    "id": "PIR-2026-000071",
+    "title": "Lost in Time: A New Temporal Benchmark for VideoLLMs",
+    "journal": "arXiv:2410.07752v4",
+    "published": "2026-11-26",
+    "paperUrl": "https://arxiv.org/abs/2410.07752v4",
+    "doi": "10.48550/arXiv.2410.07752",
+    "scope": "泛 AI",
+    "claim": "TVBench 冻结版第一人称动作排序题中，仅看当题四个选项的排列关系就能答对 152/200 题，弃答按错计。",
+    "category": "基准与数据质量",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "按单次交换重生成 ES 干扰项后，交换规则能识别多少答案？",
+        "resolved": true,
+        "answer": "每个干扰项都从同一正确序列单独交换一次时，孤立项规则在 200 题全部弃答。选择唯一与其余三项均相连的选项，按题等权的期望命中率为 308521/308525。（EVID-000089）"
+      },
+      {
+        "text": "冻结版 ES 的干扰项实际如何生成和修订？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000072",
+    "title": "MVBench: A Comprehensive Multi-modal Video Understanding Benchmark",
+    "journal": "arXiv:2311.17005v4",
+    "published": "2024-05-23",
+    "paperUrl": "https://arxiv.org/abs/2311.17005v4",
+    "doi": "10.1109/CVPR52733.2024.02095",
+    "scope": "泛 AI",
+    "claim": "MVBench 两版公开题集逐题等概率猜测的期望准确率均为 28.29%。表 2 的 Random 行列出 27.3%，与公开示例按选项总数计算的结果吻合。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "如何用公开数据复算 Random 行以及逐题均匀猜测期望？",
+        "resolved": true,
+        "answer": "若每项 200 题、每题猜一次并二元计分，八个分项无法得到表中印值。按选项总数汇总得 27.3075%，可复得总体 27.3% 和 20 个分项。与逐题准确率比较时可并列报告逐题均匀猜测期望 28.2917%。（EVID-000095）"
+      },
+      {
+        "text": "表 2 的 Random 行实际采用什么抽样单位和制表程序？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000073",
+    "title": "Efficient Diffusion Transformer Policies with Mixture of Expert Denoisers for Multitask Learning",
+    "journal": "arXiv:2412.12953v1",
+    "published": "2024-12-17",
+    "paperUrl": "https://arxiv.org/abs/2412.12953v1",
+    "doi": "10.48550/arXiv.2412.12953",
+    "scope": "泛 AI",
+    "claim": "MoDE 的 SIMPLER 表 6 按 20 行等权复算，平均成功率为 27.1525%，表列 26.30%。三组平均名次也与等权结果不同，排序保持不变。",
+    "category": "数值与统计",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "成功率和名次分别纳入哪些行？各行分母、权重和并列名次规则是什么？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000074",
+    "title": "CLIPort: What and Where Pathways for Robotic Manipulation",
+    "journal": "arXiv:2109.12098v1",
+    "published": "2021-09-24",
+    "paperUrl": "https://arxiv.org/abs/2109.12098v1",
+    "doi": "10.48550/arXiv.2109.12098",
+    "scope": "泛 AI",
+    "claim": "CLIPort 放块入碗任务中，两块目标方块叠在同一只碗上、另一只碗空置时，公开评分器在 8 个仿真布局中均给出满分并结束回合。",
+    "category": "评分实现",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "附录 A.4 的入碗条件是否允许同一只碗重复计分？上层方块完全高于碗时应如何处理？",
+        "resolved": false
+      }
+    ]
+  }
+]

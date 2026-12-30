@@ -1,0 +1,162 @@
+[
+  {
+    "seed": 51,
+    "literal": false,
+    "counts": [
+      416,
+      697,
+      429,
+      712
+    ],
+    "percentages": [
+      76.89,
+      83.57,
+      79.3,
+      85.37
+    ],
+    "two_rows": {
+      "strict": {
+        "1122": [
+          true,
+          false
+        ],
+        "1129": [
+          true,
+          true
+        ]
+      },
+      "loose": {
+        "1122": [
+          true,
+          false
+        ],
+        "1129": [
+          false,
+          true
+        ]
+      }
+    },
+    "strict_pass_loose_fail": [
+      1129
+    ]
+  },
+  {
+    "seed": 97,
+    "literal": false,
+    "counts": [
+      416,
+      697,
+      429,
+      712
+    ],
+    "percentages": [
+      76.89,
+      83.57,
+      79.3,
+      85.37
+    ],
+    "two_rows": {
+      "strict": {
+        "1122": [
+          true,
+          true
+        ],
+        "1129": [
+          false,
+          true
+        ]
+      },
+      "loose": {
+        "1122": [
+          true,
+          false
+        ],
+        "1129": [
+          false,
+          true
+        ]
+      }
+    },
+    "strict_pass_loose_fail": [
+      1122
+    ]
+  },
+  {
+    "seed": 51,
+    "literal": true,
+    "counts": [
+      417,
+      698,
+      431,
+      714
+    ],
+    "percentages": [
+      77.08,
+      83.69,
+      79.67,
+      85.61
+    ],
+    "two_rows": {
+      "strict": {
+        "1122": [
+          true,
+          true
+        ],
+        "1129": [
+          true,
+          true
+        ]
+      },
+      "loose": {
+        "1122": [
+          true,
+          true
+        ],
+        "1129": [
+          true,
+          true
+        ]
+      }
+    },
+    "strict_pass_loose_fail": []
+  },
+  {
+    "seed": 97,
+    "literal": true,
+    "counts": [
+      417,
+      698,
+      431,
+      714
+    ],
+    "percentages": [
+      77.08,
+      83.69,
+      79.67,
+      85.61
+    ],
+    "two_rows": {
+      "strict": {
+        "1122": [
+          true,
+          true
+        ],
+        "1129": [
+          true,
+          true
+        ]
+      },
+      "loose": {
+        "1122": [
+          true,
+          true
+        ],
+        "1129": [
+          true,
+          true
+        ]
+      }
+    },
+    "strict_pass_loose_fail": []
+  }
+]

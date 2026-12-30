@@ -1,0 +1,19 @@
+google-research/simclr 383d4143fd8cf7879ae10f1046a9baeb753ff438 3 file digests verified
+Python 3.10.17 TensorFlow 2.16.2 NumPy 1.26.4 CPU arm64
+float64 reference / float32 upstream, atol=2e-6 (large_tie: 5e-6), rtol=0
+case N tau paper graph_A graph_B graph_return graph_total eager_return
+one 1 1.0 0.000000000 0.000000000 0.000000000 0.000000000 0.000000000 0.000000000
+tie 2 1.0 1.098612289 1.098612309 1.098612309 2.197224617 2.197224617 2.197224617
+  graph weights=0.5 return 1.098612309 total 1.098612309
+matched 2 1.0 0.551444714 0.551444650 0.551444650 1.102889299 1.102889299 1.102889299
+asymmetric 2 0.5 0.533917041 0.456129760 0.611704290 1.067834020 1.067834020 1.067834139
+  h=0.001 max|grad - 2*FD| graph=4.15e-07 eager=4.15e-07
+  h=0.0001 max|grad - 2*FD| graph=5.4e-08 eager=2.71e-08
+  h=1e-05 max|grad - 2*FD| graph=5.71e-08 eager=2.32e-08
+large_tie 512 0.5 6.930494766 6.930495739 6.930495739 13.860991478 13.860991478 13.860991478
+LARS first step: w=[3,4], grad=[0,m], lr=1, decay=0, delta=before-after
+kernel m=1 delta=[0.000000000, 0.005000114]
+kernel m=2 delta=[0.000000000, 0.005000114]
+bias m=1 delta=[0.000000000, 1.000000000]
+bias m=2 delta=[0.000000000, 2.000000000]
+PASS

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "EVID-000082",
+    "caseId": "PIR-2026-000078",
+    "position": "支持",
+    "description": "公开实现要求 held_cp 在末秒窗口内全部为真。随附参考汇总中，8 个椅位的成功数逐项等于非提前终止数，共 391 次，另有 9 次跌倒。若按该实现生成，此批没有仅因捕获点条件失败的回合。",
+    "source": "https://arxiv.org/html/2608.20823v1#S3",
+    "credit": "Singh 等的论文及公开实现，@hzeyu3958-cloud 核查并提交修订稿（PR #24）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对照 §3 的必要条件与固定提交 3dddc2d 的 run_episode，逐椅位将试验次数乘以成功率，并与 eval_full.json 的 nonterminated_n 核对。",
+    "model": "投稿人使用 WorkBuddy（DeepSeek-V4.1-Flash）辅助检索、源码比对和复算。维护侧使用 OpenAI Codex 整理复核记录。",
+    "limitations": "论文列出必要条件，未声称穷尽判据。未确认制表时的运行版本，未重跑 MuJoCo，无法推断其他策略的成绩变化。",
+    "contributor": "@hzeyu3958-cloud",
+    "review": "来源已核对",
+    "independence": "论文、评估脚本和参考汇总同源，未独立生成轨迹。",
+    "parents": [],
+    "group": "natural-sts-2608-20823",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/29162f3e3752412c4669e6c6ed09f7fab56963a7/submissions/natural-sts-success-criterion/README.md",
+    "code": "https://github.com/meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids/blob/3dddc2d24f80db10464195f47725c49b751e102a/g1_sit_eval.py#L335-L399"
+  }
+]

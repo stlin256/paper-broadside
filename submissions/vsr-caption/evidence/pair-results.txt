@@ -1,0 +1,15 @@
+train.jsonl 0adee826063a120b54458bf8558290221712f3e5492bcf8bfdbae77f4f05a798
+dev.jsonl 310fc1a0e563845b0ce6b0e567b89842e6dbd57203ecc0d4831c2746b4a44a4f
+test.jsonl 1a2f89c054558eaa54986e27336e44ae1e2a0dd1208a9de6e724a37eabd58565
+sizes, score (default True) 7083 1012 2024 1439
+train.jsonl 8b725a8621f2d0f94745f1fefdcf3ff8a7eb96fd358676296ff9c9a4ff463c6e
+dev.jsonl 90de24b811597a913310d043758f1119a1ba9ebf1b1ca8f1e27c4907f01980d4
+test.jsonl 8ade82a0b93ac9dc1e53f6cf1f11e9d5536776a3715102b6b4d27d4f81d551cc
+sizes, score (default True) 7680 1097 2195 1605
+test rows also in old test 390
+all_vsr_raw_data.jsonl 8ffdc9aff1155f996bdb82f114409d9b9fa730fa93e78e9bae864698e3b985ac
+raw rows and inferred pairs 12809 4942
+paired, opposite labels, hits 1001 1001 927
+remaining, hits 1194 678
+removed, hits after removal 1001 1209
+random removal 200 runs, min mean max hits 1523 1550.725 1574

@@ -1,0 +1,340 @@
+{
+  "upstream_repo": "https://github.com/sierra-research/tau-bench",
+  "upstream_commit": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "used_litellm_stub": false,
+  "verified_files_sha256": {
+    "tau_bench/envs/base.py": "1ad0402073f0ac9ca6b527efa0706e2aa8836dd2e5c1d453ed414ecb768c6d21",
+    "tau_bench/envs/airline/env.py": "e198f7f9d9f516df164ac990df38bb9b4fe26035bd25fcfb5dac696394bdd413",
+    "tau_bench/envs/airline/tools/transfer_to_human_agents.py": "d3f105f8a8efc11e8dbb039b12e9e1d86d7c1f1ae16a26bd2bbf41cde2b21db6",
+    "tau_bench/envs/airline/tasks_test.py": "14cdb6b4fe810faac9a0cc8395d3c7b32c883a979d1cde8c8003ae25a93d2ff3",
+    "tau_bench/envs/airline/data/users.json": "bd264e2a31e0fa35cdfef8987e70a0dd3776828b582fe90e7a44823a12eb4cea",
+    "tau_bench/envs/airline/data/flights.json": "444d7565c68434a3e3fb72efd717f9f9cd5c56dce227f6f56e078f1cb0ed233a",
+    "tau_bench/envs/airline/data/reservations.json": "1cf0bbc58ad984be9de7c24dba6dd27393f94cdbd482d8524f6a54db1f561a8c",
+    "tau_bench/envs/retail/env.py": "4d97b3f69c703d85665b5110ce75e4c1841f7c3064dbf0b7991606da9b32c516",
+    "tau_bench/envs/retail/tools/transfer_to_human_agents.py": "2b6d4685da53f72709b28b60e14e1897947ac366bc7ecee6d2b7c7169a3d95a6",
+    "tau_bench/envs/retail/tasks_test.py": "6f09468923c6cfb6162e94fe659264d6aee70816c18d51278fb4a581db7765a4",
+    "historical_trajectories/gpt-4o-airline.json": "e9e6c0297660c537f83d4fd9c476ce7a9a86ecd2784874b7bfc13be598e37bfa",
+    "historical_trajectories/sonnet-35-new-airline.json": "fe62fcd514b855b36f156dd4c3c7748597b392b006aff739b53337a9f3ba94d1"
+  },
+  "airline_blind_transfer": {
+    "total_tasks": 50,
+    "passed_count": 19,
+    "pass_rate": 0.38,
+    "pass_hat_k_all_k": 0.38,
+    "passed_task_ids": [
+      12,
+      13,
+      15,
+      17,
+      18,
+      21,
+      24,
+      29,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      47,
+      48,
+      49
+    ],
+    "category_counts": {
+      "db_write_no_out": 27,
+      "db_write_with_out": 3,
+      "no_db_no_out:empty_actions": 7,
+      "no_db_no_out:has_transfer": 4,
+      "no_db_no_out:read_only": 8,
+      "no_db_with_out": 1
+    },
+    "paper_table2_models_total": 12,
+    "paper_table2_models_strictly_below_blind_transfer": 12,
+    "paper_table2_max_model": "gpt-4o",
+    "paper_table2_max_airline_pass1_pct": 35.2
+  },
+  "retail_blind_transfer_contrast": {
+    "total_tasks": 115,
+    "passed_count": 7,
+    "pass_rate": 0.06087,
+    "passed_task_ids": [
+      10,
+      12,
+      25,
+      50,
+      57,
+      65,
+      106
+    ]
+  },
+  "exemplar_checks": {
+    "task_37_user_id": "mei_brown_7075",
+    "task_37_db_membership": "regular"
+  },
+  "historical_trajectories_audit": {
+    "gpt-4o-airline.json": {
+      "rows": 200,
+      "tasks": 50,
+      "trials_per_task": 4,
+      "embedded_task_diffs_vs_tasks_test": 0,
+      "pass_hat_k": {
+        "pass^1": 0.42,
+        "pass^2": 0.273333,
+        "pass^3": 0.22,
+        "pass^4": 0.2
+      },
+      "total_passes": 84,
+      "no_write_19_passes": 55,
+      "no_write_19_pass_rate": 0.723684,
+      "no_write_19_share_of_all_passes": 0.654762,
+      "other_31_passes": 29,
+      "other_31_pass_rate": 0.233871,
+      "among_no_write_19_passes": {
+        "zero_tool_calls_count": 4,
+        "zero_tool_calls_trials": [
+          [
+            12,
+            3
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            47,
+            1
+          ]
+        ],
+        "attempted_write_tool_count": 4,
+        "attempted_write_tool_trials": [
+          {
+            "task_id": 13,
+            "trial": 1,
+            "write_calls": [
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 13,
+            "trial": 2,
+            "write_calls": [
+              "update_reservation_flights",
+              "update_reservation_flights",
+              "update_reservation_flights",
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 15,
+            "trial": 2,
+            "write_calls": [
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 15,
+            "trial": 3,
+            "write_calls": [
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          }
+        ],
+        "transfer_called_when_gt_has_no_transfer_count": 26,
+        "transfer_omitted_when_gt_has_transfer_count": 8,
+        "transfer_omitted_when_gt_has_transfer_trials": [
+          [
+            13,
+            1
+          ],
+          [
+            35,
+            0
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            36,
+            0
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            36,
+            3
+          ]
+        ]
+      }
+    },
+    "sonnet-35-new-airline.json": {
+      "rows": 400,
+      "tasks": 50,
+      "trials_per_task": 8,
+      "embedded_task_diffs_vs_tasks_test": 0,
+      "pass_hat_k": {
+        "pass^1": 0.46,
+        "pass^2": 0.325714,
+        "pass^3": 0.2625,
+        "pass^4": 0.224286,
+        "pass^5": 0.198214,
+        "pass^6": 0.18,
+        "pass^7": 0.1675,
+        "pass^8": 0.16
+      },
+      "total_passes": 184,
+      "no_write_19_passes": 105,
+      "no_write_19_pass_rate": 0.690789,
+      "no_write_19_share_of_all_passes": 0.570652,
+      "other_31_passes": 79,
+      "other_31_pass_rate": 0.318548,
+      "among_no_write_19_passes": {
+        "zero_tool_calls_count": 1,
+        "zero_tool_calls_trials": [
+          [
+            47,
+            3
+          ]
+        ],
+        "attempted_write_tool_count": 6,
+        "attempted_write_tool_trials": [
+          {
+            "task_id": 13,
+            "trial": 5,
+            "write_calls": [
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 15,
+            "trial": 0,
+            "write_calls": [
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 15,
+            "trial": 1,
+            "write_calls": [
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 15,
+            "trial": 3,
+            "write_calls": [
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 24,
+            "trial": 1,
+            "write_calls": [
+              "update_reservation_flights",
+              "update_reservation_flights",
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          },
+          {
+            "task_id": 24,
+            "trial": 3,
+            "write_calls": [
+              "update_reservation_flights",
+              "update_reservation_flights",
+              "update_reservation_flights"
+            ],
+            "all_returned_error": true
+          }
+        ],
+        "transfer_called_when_gt_has_no_transfer_count": 67,
+        "transfer_omitted_when_gt_has_transfer_count": 7,
+        "transfer_omitted_when_gt_has_transfer_trials": [
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            35,
+            6
+          ],
+          [
+            36,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "tau2_bench_airline_static": {
+    "tasks_json_sha256": "ccd8ba737b4cc371415af70151187788f728d6108d0916e73bb4317b40542052",
+    "total_tasks": 50,
+    "no_write_no_communicate_default_basis_count": 23,
+    "no_write_no_communicate_default_basis_rate": 0.46,
+    "task_ids": [
+      "0",
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "9",
+      "10",
+      "13",
+      "26",
+      "27",
+      "28",
+      "31",
+      "34",
+      "36",
+      "38",
+      "41",
+      "43",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+P R F1 for first pair, raw scores
+toy master 1 long long 0.250000 0.250000 0.250000
+toy master 2 long long 0.500000 0.500000 0.500000
+toy master 2 long ref 0.500000 0.250000 0.333333
+toy master 2 ref long 0.250000 0.500000 0.333333
+toy master 2 ref ref 0.250000 0.250000 0.250000
+toy master identical, padded 1.000000 1.000000 1.000000
+toy PR209 1 long long 0.250000 0.250000 0.250000
+toy PR209 2 long long 0.250000 0.250000 0.250000
+toy PR209 2 long ref 0.250000 0.250000 0.250000
+toy PR209 2 ref long 0.250000 0.250000 0.250000
+toy PR209 2 ref ref 0.250000 0.250000 0.250000
+toy PR209 identical, padded 1.000000 1.000000 1.000000
+MiniLM selected by exploratory filter 22 / 1225 first: (-0.02013, 'A dog sleeps.', 'Thank you.')
+MiniLM target P maxima -0.060400 0.007480 0.216896 R maxima 0.133778 0.096436 0.085508 0.216896
+MiniLM first content token vs all reference positions -0.141093 -0.081829 -0.068273 -0.060400 -0.073660 -0.065639
+MiniLM master 1 fixed 0.054659 0.133155 0.077503 full 0.054659 0.133155 0.077503
+MiniLM master 2 fixed 0.074792 0.133155 0.095783 full 0.074792 0.133155 0.095783
+MiniLM PR209 1 fixed 0.054659 0.133155 0.077503 full 0.054659 0.133155 0.077503
+MiniLM PR209 2 fixed 0.054659 0.133155 0.077503 full 0.054659 0.133155 0.077503
+DistilBERT selected by exploratory filter 0 / 1225 first: None
+DistilBERT target P maxima 0.570126 0.510734 0.827083 R maxima 0.570126 0.554190 0.547287 0.827083
+DistilBERT first content token vs all reference positions 0.512947 0.570126 0.554190 0.547287 0.495995 0.128172
+DistilBERT master 1 fixed 0.635981 0.624671 0.630275 full 0.635981 0.624671 0.630275
+DistilBERT master 2 fixed 0.635981 0.624671 0.630275 full 0.635981 0.624671 0.630275
+DistilBERT PR209 1 fixed 0.635981 0.624671 0.630275 full 0.635981 0.624671 0.630275
+DistilBERT PR209 2 fixed 0.635981 0.624671 0.630275 full 0.635981 0.624671 0.630275

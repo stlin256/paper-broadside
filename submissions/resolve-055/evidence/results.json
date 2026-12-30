@@ -1,0 +1,1959 @@
+{
+  "tasks": 60,
+  "ids_used": 60,
+  "reused_ids": 59,
+  "standalone": {
+    "greedy": {
+      "canonical": 59,
+      "goal": 59
+    },
+    "astar": {
+      "canonical": 60,
+      "goal": 60
+    }
+  },
+  "experiment": {
+    "canonical_same": {
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0,
+      "traces": [
+        {
+          "sid": 7,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 13,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 37,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 44,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 51,
+          "zero": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 5,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 62,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 65,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 89,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 99,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 120,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 132,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 135,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 141,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 159,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 162,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 166,
+          "zero": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "paper": 4,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 174,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        }
+      ]
+    },
+    "canonical_switch_after_error": {
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0,
+      "traces": [
+        {
+          "sid": 7,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 13,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 37,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 44,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 51,
+          "zero": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 5,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 62,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 65,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 89,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 99,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 120,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 132,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 135,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 141,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 159,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 162,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 166,
+          "zero": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "paper": 4,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 174,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        }
+      ]
+    },
+    "goal_same": {
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0,
+      "traces": [
+        {
+          "sid": 7,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 13,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 37,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 44,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 51,
+          "zero": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 5,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 62,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 65,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 89,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 99,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 120,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 132,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 135,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 141,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 159,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 162,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 166,
+          "zero": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "paper": 4,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 174,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        }
+      ]
+    },
+    "goal_switch_after_error": {
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0,
+      "traces": [
+        {
+          "sid": 7,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 13,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 37,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 44,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 51,
+          "zero": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 5,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 62,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 65,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 89,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 99,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 120,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 132,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 135,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 141,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 159,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 162,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        },
+        {
+          "sid": 166,
+          "zero": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "paper": 4,
+          "public": 2,
+          "never": true
+        },
+        {
+          "sid": 174,
+          "zero": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": 0,
+          "public": null,
+          "never": false
+        }
+      ]
+    }
+  },
+  "priority_sweep": [
+    {
+      "tie_order": "DLRU",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "DLUR",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "DRLU",
+      "solved": 56,
+      "n": 17,
+      "all_correct_at_zero": 11,
+      "never": 6,
+      "paper_sum": 26,
+      "paper_mean": 1.5294117647058822,
+      "code_sum": 13,
+      "code_mean": 2.1666666666666665
+    },
+    {
+      "tie_order": "DRUL",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    },
+    {
+      "tie_order": "DULR",
+      "solved": 60,
+      "n": 17,
+      "all_correct_at_zero": 17,
+      "never": 0,
+      "paper_sum": 0,
+      "paper_mean": 0.0,
+      "code_sum": 0,
+      "code_mean": 0
+    },
+    {
+      "tie_order": "DURL",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    },
+    {
+      "tie_order": "LDRU",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "LDUR",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "LRDU",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "LRUD",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "LUDR",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "LURD",
+      "solved": 59,
+      "n": 17,
+      "all_correct_at_zero": 15,
+      "never": 2,
+      "paper_sum": 9,
+      "paper_mean": 0.5294117647058824,
+      "code_sum": 4,
+      "code_mean": 2.0
+    },
+    {
+      "tie_order": "RDLU",
+      "solved": 56,
+      "n": 17,
+      "all_correct_at_zero": 11,
+      "never": 6,
+      "paper_sum": 26,
+      "paper_mean": 1.5294117647058822,
+      "code_sum": 13,
+      "code_mean": 2.1666666666666665
+    },
+    {
+      "tie_order": "RDUL",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    },
+    {
+      "tie_order": "RLDU",
+      "solved": 56,
+      "n": 17,
+      "all_correct_at_zero": 11,
+      "never": 6,
+      "paper_sum": 26,
+      "paper_mean": 1.5294117647058822,
+      "code_sum": 13,
+      "code_mean": 2.1666666666666665
+    },
+    {
+      "tie_order": "RLUD",
+      "solved": 56,
+      "n": 17,
+      "all_correct_at_zero": 11,
+      "never": 6,
+      "paper_sum": 26,
+      "paper_mean": 1.5294117647058822,
+      "code_sum": 13,
+      "code_mean": 2.1666666666666665
+    },
+    {
+      "tie_order": "RUDL",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    },
+    {
+      "tie_order": "RULD",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    },
+    {
+      "tie_order": "UDLR",
+      "solved": 60,
+      "n": 17,
+      "all_correct_at_zero": 17,
+      "never": 0,
+      "paper_sum": 0,
+      "paper_mean": 0.0,
+      "code_sum": 0,
+      "code_mean": 0
+    },
+    {
+      "tie_order": "UDRL",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    },
+    {
+      "tie_order": "ULDR",
+      "solved": 60,
+      "n": 17,
+      "all_correct_at_zero": 17,
+      "never": 0,
+      "paper_sum": 0,
+      "paper_mean": 0.0,
+      "code_sum": 0,
+      "code_mean": 0
+    },
+    {
+      "tie_order": "ULRD",
+      "solved": 60,
+      "n": 17,
+      "all_correct_at_zero": 17,
+      "never": 0,
+      "paper_sum": 0,
+      "paper_mean": 0.0,
+      "code_sum": 0,
+      "code_mean": 0
+    },
+    {
+      "tie_order": "URDL",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    },
+    {
+      "tie_order": "URLD",
+      "solved": 57,
+      "n": 17,
+      "all_correct_at_zero": 13,
+      "never": 4,
+      "paper_sum": 17,
+      "paper_mean": 1.0,
+      "code_sum": 9,
+      "code_mean": 2.25
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "EVID-000114",
+    "caseId": "PIR-2026-000088",
+    "position": "支持",
+    "description": "航空任务中，19 题的参考动作不改变数据库，也不要求回复特定内容。其中 7 题的参考动作为空，8 题只有只读操作，4 题含转人工。首轮直接转人工的确定性策略在该题集上得分 38%。两份公开轨迹存档中，这 19 题分别贡献 GPT-4o 的 55/84 次和 Sonnet 的 105/184 次通过。",
+    "source": "https://arxiv.org/pdf/2406.12045v1#page=4",
+    "credit": "Yao 等的 τ-bench 论文、Sierra 的公开实现与历史轨迹，@jayjunjieqiu 核查并提交（PR #140）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创测量和汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对 v1 第 3 节、表 1、2、4 和公开评分代码。比对 6f4b7180 与 59a200c6 的 50 题参考动作及输出。在 59a200c6 用空桩替换 load_user，每题重置后直接执行 transfer_to_human_agents，摘要为空。原环境结束回合，按数据库终态和必需的回复子串计分。重跑两域脚本及离线核验，按题核算两份存档的 600 次试验。上述 19 题中有 10 次通过试验曾尝试写库，17 次写库调用均收到错误返回。",
+    "model": "投稿人使用 Google Antigravity（Gemini 4 Neon）辅助检索、复算与撰稿。维护侧使用 OpenAI Codex 核对公开来源、重跑脚本及交叉核算。",
+    "limitations": "原论文已说明满分可能只是任务成功的必要条件。参考动作与实际调用不同，不足以认定违规。未调用语言模型或真实用户模拟器，未核对 ICLR 终稿、原始运行环境或重评模型排名。后续 τ² 版本的 23/50 仅为静态条件计数。",
+    "contributor": "@jayjunjieqiu",
+    "review": "来源已核对",
+    "independence": "环境、参考动作和两份轨迹来自同一项目。离线统计复用这些任务与数据，未独立复现模型运行。",
+    "parents": [],
+    "group": "tau-bench-airline-2406-12045",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7d43d424717cbde479175b7478a0e5885cf2b05b/submissions/tau-bench-airline-blind-transfer/README.md",
+    "code": "https://github.com/sierra-research/tau-bench/blob/59a200c6d575d595120f1cb70fea53cef0632f6b/tau_bench/envs/base.py#L90-L164",
+    "attachments": [
+      {
+        "label": "逐题计数 · airline_tasks.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d43d424717cbde479175b7478a0e5885cf2b05b/submissions/tau-bench-airline-blind-transfer/evidence/airline_tasks.csv"
+      },
+      {
+        "label": "离线核验脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d43d424717cbde479175b7478a0e5885cf2b05b/submissions/tau-bench-airline-blind-transfer/evidence/check.py"
+      },
+      {
+        "label": "环境复跑与轨迹核查脚本 · reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d43d424717cbde479175b7478a0e5885cf2b05b/submissions/tau-bench-airline-blind-transfer/evidence/reproduce.py"
+      },
+      {
+        "label": "汇总结果 · summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d43d424717cbde479175b7478a0e5885cf2b05b/submissions/tau-bench-airline-blind-transfer/evidence/summary.json"
+      }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000074",
+    "caseId": "PIR-2026-000070",
+    "position": "支持",
+    "description": "去掉粗体标记后，40 条回答的末段均单独匹配到 (A)。19 条验证集回答中，17 条真值为 (A)，2 条为 (B)。仅按这项改动重计，Jigsaw 从 83/150（55.33%）变为 98/150（65.33%），14 项验证集宏平均从 60.04% 变为 60.76%。",
+    "source": "https://arxiv.org/pdf/2404.12390v4#page=24",
+    "credit": "Fu 等的 BLINK 论文、代码与公开输出，@kasuganosora 核查并提交脚本与报告（PR #77）",
+    "rights": "原创文档和代码按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对 ECCV 2024 表 1、2024-07-03 发布的 arXiv v4 表 4 及提交 529b0ba0 的抽取规则。按 saved_outputs 重算 19 个模型的 285 个验证集数值，全部吻合。维护侧重跑修订稿脚本并另行核算 14 项任务。仅对可由规则匹配的输出比较去除粗体标记前后的选项，未重跑回退模型。",
+    "model": "投稿人使用 Antigravity / Gemini 检索、复算及起草，维护侧使用 OpenAI Codex 核对来源与重算。",
+    "limitations": "公开存档与规则吻合，不能确定原始运行路径。将有歧义的文字按图像序号优先解释属于另一项假设，未计入上述结果。未重跑模型或 EvalAI，未取得隐藏答案，不能推算测试集准确率变化或确认测试端对 29 条长字符串的判分。",
+    "contributor": "@kasuganosora",
+    "review": "来源已核对",
+    "independence": "代码、输出和论文表格来自同一项目。复算沿用公开存档，未独立生成模型回答。",
+    "parents": [],
+    "group": "blink-2404-12390",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/5ae4b3d6b7ab551ae671046e6ed5ab3c5f2380de/submissions/blink-analyze-answer-inversion/README.md",
+    "code": "https://github.com/zeyofu/BLINK_Benchmark/blob/529b0ba055416dea5df79d594e7f62a910d8a308/eval/test_benchmark.py#L25-L41",
+    "attachments": [
+      {
+        "label": "答案抽取复核脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5ae4b3d6b7ab551ae671046e6ed5ab3c5f2380de/submissions/blink-analyze-answer-inversion/evidence/verify_blink_extraction.py"
+      },
+      {
+        "label": "分层复算报告",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5ae4b3d6b7ab551ae671046e6ed5ab3c5f2380de/submissions/blink-analyze-answer-inversion/evidence/verification_report.json"
+      },
+      {
+        "label": "GPT-4o 的 Jigsaw 公开存档",
+        "url": "https://github.com/zeyofu/BLINK_Benchmark/blob/529b0ba055416dea5df79d594e7f62a910d8a308/eval/saved_outputs/GPT4o/Jigsaw.json"
+      }
+    ]
+  }
+]

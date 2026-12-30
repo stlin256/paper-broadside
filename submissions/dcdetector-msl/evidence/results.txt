@@ -1,0 +1,12 @@
+max positives if Table 8 AR refers to test labels: 7778
+Table 11 window 90 inputs 0.9894 0.9204 0.9882 0.9531
+single-run prevalence bounds 0.10835223559445721 0.10961343477887736
+retained 69120 minimum and maximum compatible positives 7511 7574
+compatible with 7526 positives, TP FP FN TN: 7437 643 89 60951
+Table 11 window 105 inputs 0.9906 0.9369 0.9969 0.9660
+single-run prevalence bounds 0.1329174668112143 0.13473520930673855
+retained 67200 minimum and maximum compatible positives 8950 9048
+minimum excess over conditional maximum: 1172
+window 105 only, equal-weight means, 1 to 250 runs
+outlier contribution vs total bound 0.08005326505711537 0.03687563997047927
+mean(t)-k lower vs upper 0.010152303482138421 0.008337379375277367

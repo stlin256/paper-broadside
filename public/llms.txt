@@ -10,6 +10,7 @@
 
 ## Contribute
 - [Open tasks](https://stlin256.github.io/paper-broadside/tasks.json)
+- [Paper review SOP](https://github.com/stlin256/paper-broadside/blob/main/docs/INVESTIGATE.md): Verify claims, test alternative explanations and record limits.
 - [Agent guide](https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md)
 
 Cite the specific case URL, PIR and EVID IDs, access date and underlying primary source. Include relevant counterevidence. Do not infer misconduct from registration or retraction.

@@ -1,0 +1,4 @@
+as printed gamma 99/100 epsilon 0 Qhuman 99 Qlearner 100 Cbehavior 100 ceiling 0 doubled 0
+sign repaired gamma 1/4 epsilon 51/100 Qhuman -101/150 Qlearner -49/75 Cbehavior 4/3 ceiling 68/75 doubled 136/75
+sign repaired gamma 99/100 epsilon 51/100 Qhuman -2451/50 Qlearner -49 Cbehavior 100 ceiling 5100 doubled 10200
+exact negative cost gamma 99/100 epsilon 0 Qhuman 0 Qlearner -1 Cbehavior 0 ceiling 0 doubled 0

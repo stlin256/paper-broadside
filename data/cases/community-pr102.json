@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000081",
+    "title": "A Two-Stage Reinforcement Learning Framework for Humanoid Robot Sitting and Standing-Up",
+    "journal": "Biomimetics",
+    "published": "2025-11-17",
+    "paperUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12650239/",
+    "doi": "10.3390/biomimetics10110783",
+    "scope": "泛 AI",
+    "claim": "第 5 节报告坐下任务成功率为 95%。表 3 的三种环境按斜线前、后分别汇总得到 55/60 和 25/30，合并两组为 80/90，均未得到 95%。",
+    "category": "统计口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 3 斜线两侧各代表什么条件？正文的 95% 对应哪些环境和试验，共成功多少次？",
+        "resolved": false
+      }
+    ]
+  }
+]

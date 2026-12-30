@@ -1,0 +1,45 @@
+[
+  {
+    "id": "PIR-2026-000109",
+    "title": "Scene Text Visual Question Answering",
+    "paperUrl": "https://arxiv.org/abs/1905.13648v2",
+    "journal": "arXiv:1905.13648v2",
+    "published": "2019-10-16",
+    "claim": "仅用图 6 列出的参考，忽略大小写并保留空格，STR (bbox) 的 purple 和 genoa 最小归一化编辑距离都为 0.5。第 3.4 节分段式均给零分，图中前者标橙、后者标红。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "图 6 制图时如何处理空格、大小写和未列出的参考答案？当年评测如何处理恰好等于阈值的回答？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1109/ICCV.2019.00439"
+  },
+  {
+    "id": "PIR-2026-000110",
+    "title": "BERTScore: Evaluating Text Generation with BERT",
+    "paperUrl": "https://arxiv.org/abs/1904.09675v3",
+    "journal": "arXiv:1904.09675v3",
+    "published": "2020-02-24",
+    "claim": "在 BERTScore 的 19e7f55 版本，参考句补齐位置的零相似度能取代候选词元的负最佳匹配。投稿人选取的 MiniLM 第 6 层例中，同一句对随批大小从 1 改为 2，未缩放的 F1 从 0.077503 升至 0.095783。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "在原推荐模型和评测语料中，补齐空位替代负相似度的频率和分数变化有多大？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -1,14 +1,22 @@
 ---
+import { evidenceLabel } from "../../explain.mjs";
+import EvidenceCard from "../../Evidence.jsx";
+import { readers } from "../../../scripts/readers.mjs";
+import Story from "../../Story.astro";
+import Star from "../../Star.astro";
+import Icon from "../../Icon.astro";
 import Layout from "../../Layout.astro";
 import RelatedEvidence from "../../RelatedEvidence.astro";
 import AttachmentReader from "../../AttachmentReader.astro";
 import { filesFor } from "../../attachments.mjs";
 import { snapshots } from "../../snapshots.mjs";
-import { cases, positions, base, repo, tasks } from "../../lib";
+import { cases, positions, base, repo, tasks, link } from "../../lib";
+import { otherCasesForPaper } from "../../cases.mjs";
 export function getStaticPaths() {
   return cases.map((c) => ({ params: { id: c.id }, props: { c } }));
 }
 const { c } = Astro.props;
+const related = otherCasesForPaper(cases, c);
 const files = c.evidence.flatMap(filesFor).map((file) => {
   const snapshot = snapshots.get(file.url);
   return {
@@ -25,7 +33,28 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       {c.id} / {c.scope} / {c.category}
     </code>
   </div>
-  <h1>{c.claim}</h1>
+  {c.explanation ? <Story c={c} /> : <h1>{c.claim}</h1>}
+  {c.evidence
+    .filter((e) => readers[e.id])
+    .map((e) => (
+      <div data-evidence-card id={"reader-" + e.id}>
+        <EvidenceCard
+          attribution={evidenceLabel(e) + " · " + e.id}
+          entry={{
+            ...readers[e.id],
+            images: readers[e.id].images.map(({ stage, caption, name }) => ({
+              stage,
+              caption,
+              src: base + "figures/" + name,
+            })),
+          }}
+          client:load
+        />
+        <a href={"#" + e.id}>查看这条证据的原始记录 ↓</a>
+      </div>
+    ))}
+  <h2 id="record">对照原文核查</h2>
+  {c.explanation && <p>{c.claim}</p>}
   <article>
     <h3>{c.title}</h3>
     {c.journal} · {c.published}{" "}
@@ -40,9 +69,12 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-6">
       {[
         ["证据成熟度", c.level],
-        ["主张评估", c.assessment],
+        [
+          "目前的判断",
+          c.assessment === "未评估" ? "尚无最终判断" : c.assessment,
+        ],
         ["出版状态", c.status],
-        ["独立复现组", c.independent],
+        ["独立复现", c.independent ? c.independent + " 组" : "暂无记录"],
       ].map(([k, v]) => (
         <div>
           <small>{k}</small>
@@ -55,12 +87,30 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       <a href={base + "methodology/"}>如何解读？</a>
       　出版处理不代表对研究者的定性。
     </small>
+    {related.length > 0 && (
+      <details class="mt-4">
+        <summary>同一篇论文的其他调查（{related.length}）</summary>
+        <ul class="mt-2 space-y-2">
+          {related.map((item) => (
+            <li>
+              <a href={link(item.id)}>
+                {item.explanation?.headline ?? item.claim}
+              </a>{" "}
+              <small>{item.id}</small>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
   </article>
   <div class="sectionHead">
-    <h2>证据账本</h2>
+    <h2>
+      <Icon name="book" />
+      证据与来源
+    </h2>
     <p>
       <a href={base + "contribute/?case=" + c.id + "&type=评估挑战"}>
-        挑战当前评估 →
+        我认为这里有误 →
       </a>
     </p>
   </div>
@@ -68,7 +118,12 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     {positions.map((p) => (
       <section>
         <h3>
-          {p} · {c.evidence.filter((e) => e.position === p).length}
+          {p === "支持"
+            ? "支持这条发现的材料"
+            : p === "反证"
+              ? "可能推翻它的材料"
+              : "背景与回应"}{" "}
+          · {c.evidence.filter((e) => e.position === p).length}
         </h3>
         {!c.evidence.some((e) => e.position === p) && (
           <p class="muted ledgerEmpty">暂未登记</p>
@@ -148,7 +203,10 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
   </div>
   {files.length > 0 && <AttachmentReader files={files} />}
   <section id="questions">
-    <h2>调查问题</h2>
+    <h2>
+      <Icon name="microscope" />
+      还有什么没弄清楚？
+    </h2>
     {!c.questions.length && "暂无登记任务"}
     <div class="questionList">
       {c.questions.map((q) => (
@@ -169,7 +227,10 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       ))}
     </div>
   </section>
-  <h2>事件时间线</h2>
+  <h2>
+    <Icon name="time" />
+    事件时间线
+  </h2>
   {c.events.map((e) => (
     <p>
       {e.date}　<a href={e.source}>{e.description} ↗</a>　<code>{e.id}</code>
@@ -179,4 +240,5 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     <a href={repo + "/commits/main/data/"}>数据版本历史 ↗</a>{" "}
     <a href={base + "contribute/?case=" + c.id + "#fix"}>纠错与申诉</a>
   </p>
+  <Star placement="case" />
 </Layout>

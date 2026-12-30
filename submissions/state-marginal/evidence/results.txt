@@ -1,0 +1,9 @@
+max shift 1/5 < 21/100
+T 0 policies 27 optima 1
+shared marginal 1/3 1/3 1/3 KL=JS=0; edge TV=1
+expert 10 learner 0
+T 1 policies 27 optima 1
+shared marginal 1/3 1/3 1/3 KL=JS=0; edge TV=1
+expert 10 learner 0
+L=Rs= 0 eps= 0 SRPO conservative floor 10 ASOR floor 10
+L=Rs= 1/100 eps= 1/10000 SRPO conservative floor 4779/500 ASOR floor 4599/500

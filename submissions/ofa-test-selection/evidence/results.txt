@@ -1,0 +1,22 @@
+TimesNet GPT2(6) difference in points 73.57 73.97 0.4
+cEthanolConcentration.sh edda367693c3f6a89ffe7ea8f4b8f741ce428d425403559ce47a376bf468b3e2
+cFaceDetection.sh 1af0eab2a4dc9d02b84562c1a79d27bdfe927b07160767f529139d713b80c186
+cHandwriting.sh e0d07c1cd50083c0f4b603228ad65365afb4cf71ed7f7129889a9e63a149c8f3
+cHeartbeat.sh 3cfd5cba2fb63218791c28c63049ed199d34033aea6395746a223136107b80e1
+cJapaneseVowels.sh 4624f89761e5afa66091a3054d0be673f8621adf4ed75910243679ab877c091a
+cPEMS-SF.sh 895b6739322fc8669d5f5eecdec10595b1dd33733f01a2a97a4e0ed99418c688
+cSelfRegulationSCP1.sh 1f88b3a5f5c4d0f56fc9fd1839856814b6b4559d56b9b06e0ccf99ce33621aed
+cSelfRegulationSCP2.sh fed7517623ec1982e81fd47bc65f2a7802b443271a9b2e21c8afb8e713d3304c
+cSpokenArabicDigits.sh 4eddf2241aa456d840f6cbc0cb8b9ab4f946992f460840b744273be417dc3ab4
+cUWaveGestureLibrary.sh ad624727a6e82b5f7ea715a70dc15b842a9e08ff10c6e7e1b20e3fd2f2a7da1c
+scripts checked 10
+options.py 18f3d3f3372249f94163891208a2358f8e9c1dd2c45cace2777d7bd113170bc6
+data.py 77fa8b6fd7003367d94907b753f731a6eff26ce03a96569590972b023111eb15
+main.py cd075fb52a65727612d9456c1f1ed2772697ca01dfaacb6148d1ecc882e3f83b
+crunning.py 77427f4e80d4e72e0ebf4c702f90f4aeb795de6d78f796a1be7e45ed77b0f3b9
+validation epochs 27 [0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50]
+example grid {'lr': 4, 'patch': 5, 'stride': 5} combinations 100
+scp.zip 5581185eeb098153e3f7524048eec7371c11b52c0ad0f52f7612eeea4267ef83
+screenshot compatible correct/total 273 293 93.2
+baseline.py 5f43e76b5181957ef9cef6d12ac8c832fb1fe9a531ae5655e2402de081577a12
+TimesNet reference implementation also uses TEST for early stopping

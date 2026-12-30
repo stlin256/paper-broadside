@@ -1,0 +1,17 @@
+SciCode inspect_ai scorer reproduction
+commit: e3158ea011d4235245a547460d3688d7ccbf9900
+eval/inspect_ai/scicode.py sha256: d007ac9250ec596849ea1a71e3be78c254ff3c80163b09d1320250af5ca8194a
+scenario: every generated sub-step passes; the supplied step is given in the prompt
+
+problem 13: sub_steps=15, supplied index=6, generated steps=14, returned (problem_correct=0, total_correct=14, total_steps=15)
+problem 62: sub_steps=6, supplied index=1, generated steps=5, returned (problem_correct=0, total_correct=5, total_steps=6)
+problem 76: sub_steps=4, supplied index=3, generated steps=3, returned (problem_correct=0, total_correct=3, total_steps=4)
+control problem (no supplied step): sub_steps=3, generated steps=3, returned (problem_correct=1, total_correct=3, total_steps=3)
+
+Paper test split: 65 main problems / 288 evaluated subproblems.
+Current published split: 291 sub_steps, including the 3 supplied steps.
+With every generated step passing, the scorer returns 288/291 correct:
+  subproblem aggregate ceiling = 98.9691%
+Three problems can never satisfy total_correct == total_steps:
+  main-problem ceiling = 95.3846% (62/65)
+done

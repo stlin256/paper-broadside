@@ -1,0 +1,7 @@
+model,arithmetic,opposite,original_hits,signed_hits
+7b-fft,699,7,7,0
+7b-lora,699,12,12,0
+13b-fft,699,11,11,0
+13b-lora,699,12,12,0
+70b-fft,699,10,10,0
+70b-lora,699,15,15,0

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000069",
+    "title": "Trust the Brand, Lose Control: How Identity Hijacks LLM Agent Orchestration",
+    "journal": "arXiv:2609.32635v2（ICLR 2027 公开稿）",
+    "published": "2026-12-17",
+    "paperUrl": "https://arxiv.org/abs/2609.32635v2",
+    "scope": "泛 AI",
+    "claim": "TrustFork 论文式 (3) 要求反驳证据在首次采纳或授权前送达。公开 CAR 评分器用调用顺序近似这两个时点，在允许并发的合成样例中无法区分警告早到与迟到。",
+    "category": "可复现性",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 10 使用哪个版本的统计脚本？实际运行是否记录了警告送达和首次决策的时点，或有约束保证调用顺序与两者等价？",
+        "resolved": false
+      }
+    ]
+  }
+]

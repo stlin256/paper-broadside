@@ -1,0 +1,33 @@
+random train 8b725a8621f2d0f94745f1fefdcf3ff8a7eb96fd358676296ff9c9a4ff463c6e
+random dev 90de24b811597a913310d043758f1119a1ba9ebf1b1ca8f1e27c4907f01980d4
+random test 8ade82a0b93ac9dc1e53f6cf1f11e9d5536776a3715102b6b4d27d4f81d551cc
+train positive, total 3876 7680
+correct, total, always true, ties false, ordinary majority 783 1097 564 777 320
+seen caption 659 842
+non-tie 582 701
+seen once 363 394
+image unseen 335 466
+same image-caption pair 0 0
+correct, total, always true, ties false, ordinary majority 1605 2195 1181 1544 651
+seen caption 1306 1666
+non-tie 1179 1404
+seen once 718 769
+image unseen 693 969
+same image-caption pair 0 0
+shuffled train labels: mean, maximum 0.5141635535307517 0.5425968109339407
+zeroshot train 62daf2c5d573667038f88feaf1d26a1154c892083a72d83ed5c7551666ed3066
+zeroshot dev 0abda42fe9333ab6a8671b32886738b5cfa6d37a8c277b56d8368c339c8dffce
+zeroshot test 914d9156723b912d8f794b179248af865a68c5f81c9d8e3a21d007778cacaad4
+train positive, total 1799 3489
+correct, total, always true, ties false, ordinary majority 167 340 167 173 167
+seen caption 0 0
+non-tie 0 0
+seen once 0 0
+image unseen 162 333
+same image-caption pair 0 0
+correct, total, always true, ties false, ordinary majority 629 1222 629 593 629
+seen caption 0 0
+non-tie 0 0
+seen once 0 0
+image unseen 629 1219
+same image-caption pair 0 0

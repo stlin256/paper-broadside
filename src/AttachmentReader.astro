@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 const { files } = Astro.props;
 ---
 
@@ -11,7 +12,7 @@ const { files } = Astro.props;
   <div class="file-reader" hidden>
     <div class="file-head">
       <h2 id="files-title">
-        {files ? "证据附件" : "附件预览"} <span class="badge" data-count></span>
+        <Icon name="document" />{files ? "证据附件" : "附件预览"} <span class="badge" data-count></span>
       </h2>
       <a data-evidence-link></a>
       <button type="button" data-expand aria-haspopup="dialog">
@@ -50,7 +51,7 @@ const { files } = Astro.props;
   <dialog aria-labelledby="files-title"></dialog>
   {files && (
     <noscript>
-      <h2>证据附件 · {files.length}</h2>
+      <h2><Icon name="document" />证据附件 · {files.length}</h2>
       {files.map((file) => (
         <p>
           <a href={file.url}>{file.label} ↗</a> · {file.evidence}

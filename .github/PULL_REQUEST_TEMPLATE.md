@@ -13,6 +13,10 @@
 
 ## 公开前确认
 - [ ] 已查重并核对来源、适用条件、反证和局限
+- [ ] 已按八段模板完成通俗导读和调查记录，未读过论文的人也能复述问题
+- [ ] 已实际操作 GenUI 卡片，核对原说法、可执行步骤和揭晓结果，区分模拟与实测
+- [ ] 已复制证据卡并脱离正文检查，条件、来源定位、局限和其他解释完整
+- 互动核对记录（填入操作、预期和实际结果）
 - [ ] 已披露 AI 工具、独立性和利益关系，操作者亲自核对同意公开
 - [ ] 不含隐私、未授权材料、个人指控或虚构结果
 - [ ] 同意按 [MITNC-1.0（No Claude）](https://github.com/stlin256/paper-broadside/blob/main/LICENSE) 授权原创代码和文档，按 [CC BY 4.0](https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md) 授权原创数据

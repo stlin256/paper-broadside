@@ -1,0 +1,3 @@
+run,task,seed,ora_official,ora_after_limit,termination,decisions,model_calls,program,earlier_items_failed,grasp_execute_call_sites,left_grasp_motions,phases,terminal_phase,scene_frames,planned_lift_points,plan_span_0,plan_span_1,plan_span_2,plan_axis_1_decreases
+ora-glue-code-robotwin-13f6a2871f67--20261105T070300Z,shake_bottle,100001,1,0,trusted_runtime_boundary,1,8,do_grasp.py,0,1,5,open|pregrasp|approach|close|lift,lift,2,40,0.0001,0.0315,0.0005,0
+ora-glue-code-robotwin-0f8e7019c513--20261105T071238Z,shake_bottle_horizontally,100001,1,0,trusted_runtime_boundary,1,7,grasp2.py,1,1,5,open|pregrasp|approach|close|lift,lift,2,40,0.0002,0.0317,0.0004,0

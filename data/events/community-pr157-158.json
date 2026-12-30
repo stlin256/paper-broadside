@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000113",
+    "caseId": "PIR-2026-000086",
+    "date": "2026-12-30",
+    "description": "补录 PR #157（17f2f03，EVID-000117），关联 EVID-000112。采纳日志复算与两批检查点同分的对照。事后匹配不能识别原始输入，问题仍待查，维持 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/157"
+  },
+  {
+    "id": "EVT-000114",
+    "caseId": "PIR-2026-000091",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #158（936de9f，EVID-000118）。采纳公开日志上共同截止轮次的两种取点对照。未确定正式制表过程，训练末段的最佳方法未变。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/158"
+  }
+]

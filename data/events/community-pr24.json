@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000078",
+    "caseId": "PIR-2026-000078",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #24 修订稿 29162f3（EVID-000082）。仅采纳判据描述与公开实现的差异，列为 E2、未评估。未认定表 3 有误。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/24"
+  }
+]

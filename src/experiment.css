@@ -1,0 +1,83 @@
+.diagram {
+  height: 164px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 12px 12px;
+  background-color: var(--wash);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.diagram svg {
+  height: 164px;
+}
+.rounds {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+}
+.rounds b {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--sea);
+  border: 1px solid var(--line);
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 20px;
+  background: var(--card);
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 20px 0;
+}
+#story input {
+  display: block;
+  width: 100%;
+  accent-color: var(--sea);
+  padding: 0;
+  margin: 10px 0;
+  cursor: pointer;
+}
+#story input[hidden] {
+  display: none;
+}
+[data-preset] {
+  padding: 3px 12px;
+  background: var(--wash);
+  color: var(--ink);
+}
+#story small {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+.lab output {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.lab output small {
+  width: 100%;
+}
+@media (max-width: 650px) {
+  .lab {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.lab [aria-pressed="true"] {
+  background: var(--sea);
+  color: var(--card);
+}

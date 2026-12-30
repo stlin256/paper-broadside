@@ -1,0 +1,43 @@
+---
+import { base } from "./lib";
+const registration = "https://www.fastaitoken.com/register?promo=PAPER&utm=paper&utm_medium=paper&utm_campaign=paper";
+---
+
+<aside id="sponsors" aria-label="赞助合作">
+  <a href={registration} rel="sponsored">
+    <img src={base + "fastaitoken-wide.svg"} width="660" height="180" alt="赞助商 FastAIToken · 前往注册" />
+  </a>
+  <a href="https://pateway.ai/?ch=1t19gff" rel="sponsored">
+    <img src={base + "pateway-wide.svg"} width="660" height="180" alt="赞助商 Pateway.AI · API 中继服务" />
+  </a>
+</aside>
+
+<style>
+  aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    scroll-margin-top: 22vh;
+  }
+  a {
+    overflow: hidden;
+    border-radius: 16px;
+    outline-offset: 3px;
+  }
+  a:is(:hover, :focus-visible) {
+    outline: 2px solid #646939;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 3;
+    object-fit: cover;
+  }
+  @media (max-width: 740px) {
+    aside {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

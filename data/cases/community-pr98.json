@@ -1,0 +1,29 @@
+[
+  {
+    "id": "PIR-2026-000079",
+    "title": "GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment",
+    "journal": "arXiv:2310.11513v1",
+    "published": "2023-10-17",
+    "paperUrl": "https://arxiv.org/abs/2310.11513v1",
+    "doi": "10.48550/arXiv.2310.11513",
+    "scope": "泛 AI",
+    "claim": "GenEval 附录 C.3 的左右判定只比较水平位移与宽度容差。公开评分器扣除容差后还要求水平分量的绝对值超过原始中心距离的一半。因此只改变垂直间距就可能改变左右判定。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "固定后续公开评测的检测框，两种规则的左右关系通过数相差多少？",
+        "resolved": true,
+        "answer": "固定后续评测的检测框，4,278 条左右关系按公开代码通过 1,613 条，按附录公式通过 2,210 条。新增 597 条，按记录等权增加 13.96 个百分点，按文件等权增加 11.33 个百分点。（EVID-000096）"
+      },
+      {
+        "text": "原论文制表使用哪一版判据？在原实验的检测框上，两种判定相差多少？",
+        "resolved": false
+      }
+    ]
+  }
+]

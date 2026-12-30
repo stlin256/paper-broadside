@@ -1,0 +1,204 @@
+[
+  {
+    "id": "EVID-000107",
+    "caseId": "PIR-2026-000065",
+    "position": "支持",
+    "description": "仅当单个参考片段含至少两个不同数值时要求数字集合相同，9,536 条开发集预测中 24 题的 F1 改变，平均降 0.11336 个百分点，EM 不变。",
+    "source": "https://github.com/eladsegal/tag-based-multi-span-extraction/blob/428dc35788a1c4cd9f6471c52b50927ed665964c/predictions/drop_predictions.jsonl",
+    "credit": "Dua 等的 DROP、AllenNLP 评分器和 Segal 等的 TASE 预测，@daemonx666 核查并提交（PR #129）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "按段落与题号的出现次数配对，保留重复记录。两版评分器原始结果一致。逐参考、逐片段改动匹配条件，若对所有含数字参考收紧，改判 29 题。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助核查、复算和撰稿。维护侧使用 OpenAI Codex 核对来源并重跑脚本。",
+    "limitations": "一份公开预测无法确定其他模型的影响。原评分器与缓存有一题差异，与数字条件无关。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与原案共用 DROP 开发集和评分器，另引 TASE 预测。",
+    "parents": [
+      "EVID-000069"
+    ],
+    "group": "drop-39d2278a",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e7b937f5f5ba5c3f8d91dc5d88724548347abdc7/submissions/resolve-065/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e7b937f5f5ba5c3f8d91dc5d88724548347abdc7/submissions/resolve-065/evidence/audit.py"
+      },
+      {
+        "label": "逐项对照与汇总 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e7b937f5f5ba5c3f8d91dc5d88724548347abdc7/submissions/resolve-065/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000108",
+    "caseId": "PIR-2026-000084",
+    "position": "支持",
+    "description": "在 BBH 日期理解题中，只按候选日期各字段的重复次数计分，并列最高计错，命中 190/250。用同一背景的其他答案日期替换干扰项后，逐题等权命中率为 8.50%。",
+    "source": "https://github.com/suzgunmirac/BIG-Bench-Hard/blob/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/date_understanding.json",
+    "credit": "Suzgun 等的 BBH、Codex 作答存档及上游 BIG-bench 日期题，@yueguangfengye 核查并提交（PR #130）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "将各选项与其他选项同月、同日号、同年的次数相加。枚举 157,200 种排列，最高分集合不变。对 5,782 组替换选项先在题内平均。排除 20 道标注争议题后，原选项仍命中 178/230。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助核查、复算和撰稿。维护侧使用 OpenAI Codex 核对来源并重跑脚本。",
+    "limitations": "规则从公开题探索得出，替换项使用上游答案。规则唯一选错的 19 题中，存档 Codex 思维链仍答对 16 题。未重跑模型。",
+    "contributor": "@yueguangfengye",
+    "review": "来源已核对",
+    "independence": "BBH 与 BIG-bench 共享题目和背景，剩余 116 题也来自相同背景。",
+    "parents": [],
+    "group": "bbh-date-understanding-9ee07bd",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/24acab5c4dbdbb0866f19c95f4f76497add15ffd/submissions/bbh-date-options/README.md",
+    "attachments": [
+      {
+        "label": "日期规则与干扰项对照 · check_dates.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/24acab5c4dbdbb0866f19c95f4f76497add15ffd/submissions/bbh-date-options/evidence/check_dates.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000109",
+    "caseId": "PIR-2026-000085",
+    "position": "支持",
+    "description": "VisualWebArena 论文要求解释任务为何不可行。公开评分器对 46 个不可行任务均接受单独的 N/A，精确匹配后给满分，跳过理由评审。",
+    "source": "https://github.com/web-arena-x/visualwebarena/blob/ad57aae4dad71531504726900b80db02e0526158/evaluation_harness/evaluators.py#L259-L270",
+    "credit": "Koh 等的 VisualWebArena 论文、评分程序、任务配置及提示词，@Banboosu 核查并提交（PR #131）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "比对三个版本的分支和两版 910 项配置。提取停止动作解析、路由和评分代码，四种写法共 184 例均得 1 分且未调用理由评审。改给参考理由时，46 题均调用一次评审，得分随模拟返回值改变。",
+    "model": "投稿人使用 Kimi（Moonshot AI，tokenswitch/kimi-k3.2-flash） 辅助核查、复算和撰稿。维护侧使用 OpenAI Codex 核对来源并重跑脚本。",
+    "limitations": "46/910 只表示这些任务在评分中的权重。一份提示词的指令要求直接答 N/A。未运行网页环境或真实裁判，缺少基线轨迹，无法据此修正表 1 得分。",
+    "contributor": "@Banboosu",
+    "review": "来源已核对",
+    "independence": "版本对照和离线测试依赖同一项目的配置与评分实现。上游 PR #62 另有未合入的修改。",
+    "parents": [],
+    "group": "visualwebarena-ad57aae",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c16bcc25e476a98370fd1009603f9a2c2ca12e82/submissions/visualwebarena-na-shortcut/README.md",
+    "attachments": [
+      {
+        "label": "离线核验输出 · verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c16bcc25e476a98370fd1009603f9a2c2ca12e82/submissions/visualwebarena-na-shortcut/evidence/verify_output.txt"
+      },
+      {
+        "label": "评分分支复核脚本 · verify_vwa_na.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c16bcc25e476a98370fd1009603f9a2c2ca12e82/submissions/visualwebarena-na-shortcut/evidence/verify_vwa_na.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000110",
+    "caseId": "PIR-2026-000048",
+    "position": "支持",
+    "description": "两条增强 CoT 行总分同为 33.2%。按文件路径，Claude 存档与表 2 的 ChatGPT 行吻合 13/13 格，ChatGPT 存档与 Claude 行吻合 12/13 格。",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/663bce02a0050c4a11f1eb8a7f1429d3-Paper-Conference.pdf#page=6",
+    "credit": "MathVista 表 2、公开评分历史和预测存档，@daemonx666 核查并提交（PR #132）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "按保存的判分重算五行共 65 格，同名行吻合 45 格。交叉对照剩余一格为 GEO，79/239 舍入为 33.1%，表印 33.0%。比对首次发布与原案快照，并检查提取和评分流程。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助核查、复算和撰稿。维护侧使用 OpenAI Codex 核对来源并重跑脚本。",
+    "limitations": "不能由文件名认定真实模型身份或差异成因。全量评分会覆盖旧判分，仍无法排除未完成评分、不同输入或未公开版本。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "沿用原案的 MathVista 存档和评分器，补查历史版本与其他模型文件。",
+    "parents": [
+      "EVID-000052"
+    ],
+    "group": "arxiv-2310.02255v3",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/77a231c3574c519abd66b67f48b5ed9db4bd3ac4/submissions/resolve-048/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/77a231c3574c519abd66b67f48b5ed9db4bd3ac4/submissions/resolve-048/evidence/audit.py"
+      },
+      {
+        "label": "存档与版本对照 · result.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/77a231c3574c519abd66b67f48b5ed9db4bd3ac4/submissions/resolve-048/evidence/result.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000111",
+    "caseId": "PIR-2026-000034",
+    "position": "支持",
+    "description": "ALFRED 本地加载异常发生在入表前时，该回合不计入分母。表 3 两折验证列的印数不足以区分回合等权与条件等权。",
+    "source": "https://github.com/askforalfred/alfred/blob/cd2364252b146361e4cc860faeecdec5888a1eb0/models/eval/eval_task.py#L15-L40",
+    "credit": "ALFRED 表 3、公开验证入口与验证集划分，@daemonx666 核查并提交（PR #133）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "三回合对照中，加载抛错与记作失败时成功率分别为 1/2、1/3，条件达成率分别为 3/5、3/6。对八行两折构造整数计数，保留或去掉一个零分回合均能使两种权重与印值相符。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6、gpt-6.1-sol） 辅助核查、复算和撰稿。维护侧使用 OpenAI Codex 核对来源并重跑脚本。",
+    "limitations": "只检验本地加载异常及未加路径权重的验证列。构造计数不代表实际轨迹，无法确定历史运行是否漏评或测试服务器的处理。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "与原案共用验证划分和评价规则，另核对同期加载入口。",
+    "parents": [
+      "EVID-000038"
+    ],
+    "group": "arxiv-1912.01734v2",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/dfa0436e808fe4386df0db86ca2bf43c57c4a962/submissions/resolve-034/README.md",
+    "attachments": [
+      {
+        "label": "复核脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dfa0436e808fe4386df0db86ca2bf43c57c4a962/submissions/resolve-034/evidence/audit.py"
+      },
+      {
+        "label": "异常对照与可行计数 · metrics.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dfa0436e808fe4386df0db86ca2bf43c57c4a962/submissions/resolve-034/evidence/metrics.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000112",
+    "caseId": "PIR-2026-000086",
+    "position": "支持",
+    "description": "Diffusion Policy 报告平均提升 46.9%。取表 1、2 的 12 个 ph 列右侧得分和表 4 全部六列，逐列比较最佳变体与最佳基线，平均提升 39.6683%。",
+    "source": "https://arxiv.org/pdf/2303.04137v5#page=17",
+    "credit": "Chi 等的 Diffusion Policy、作者公开日志与 ImChong 的先前算术核查，@QSam2023 核查并提交（PR #134）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "逐列计算相对提升后等权平均。假设各分数四舍五入到两位小数，18 列上界为 41.4470%。表 4 两个环境各保留至少一列的 45 种方案中，仅取 Block Push p2 和 Kitchen p3、p4 时，均值 46.8918% 可舍入到摘要值。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6） 辅助核查、复算和撰稿。维护侧使用 OpenAI Codex 核对来源并重跑脚本。",
+    "limitations": "45 种方案的印刷值均未直接还原附录的 46.858%，其中五种的舍入区间覆盖它。公开重跑日志不能替代原表的未舍入输入，未复现实验。",
+    "contributor": "@QSam2023",
+    "review": "来源已核对",
+    "independence": "与 PIR-2026-000033 共用表 4。该案涉及 Kitchen p4 单列，本案核查跨列均值。",
+    "parents": [],
+    "group": "arxiv-2303.04137v5",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/35ee76daa8851c9f7ed0d84aab204b567df2e37e/submissions/diffusion-policy-average-improvement/README.md",
+    "attachments": [
+      {
+        "label": "五组日志核对 · cnn-crosscheck.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/35ee76daa8851c9f7ed0d84aab204b567df2e37e/submissions/diffusion-policy-average-improvement/evidence/cnn-crosscheck.csv"
+      },
+      {
+        "label": "18 列得分及方法 · columns.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/35ee76daa8851c9f7ed0d84aab204b567df2e37e/submissions/diffusion-policy-average-improvement/evidence/columns.csv"
+      },
+      {
+        "label": "均值和舍入界限复算 · recompute.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/35ee76daa8851c9f7ed0d84aab204b567df2e37e/submissions/diffusion-policy-average-improvement/evidence/recompute.py"
+      },
+      {
+        "label": "45 种选列结果 · scenarios.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/35ee76daa8851c9f7ed0d84aab204b567df2e37e/submissions/diffusion-policy-average-improvement/evidence/scenarios.csv"
+      }
+    ]
+  }
+]

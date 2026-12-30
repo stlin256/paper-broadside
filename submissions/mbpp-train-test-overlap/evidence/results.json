@@ -1,0 +1,298 @@
+{
+  "python": "3.14.7",
+  "scope": "Public data audit and reference-program transfer; no model inference or retraining.",
+  "sources": {
+    "initial": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/2251e8c67a7fe7d6348714967ee101080b28e956/mbpp/mbpp.jsonl",
+      "sha256": "0b7004a79cd62d9ec7ecdd5a6e5f0ef1210ff00b286df3c5d5b57bf38c58e19a",
+      "records": 974
+    },
+    "updated": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/f82046ba5aabbbb427dbfd38a254d26bff08b533/mbpp/mbpp.jsonl",
+      "sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+      "records": 974
+    },
+    "sanitized": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/f82046ba5aabbbb427dbfd38a254d26bff08b533/mbpp/sanitized-mbpp.json",
+      "sha256": "ca95deaa9a01ef0a6f439f88bcf0dd3db3563d22f22aad6cae04ebb9a8d8c8e9",
+      "records": 427
+    }
+  },
+  "initial": {
+    "split_counts": {
+      "prompt": 10,
+      "test": 500,
+      "validation": 90,
+      "train": 374
+    },
+    "exact_text_pairs_test_train": [
+      [
+        216,
+        872
+      ],
+      [
+        217,
+        602
+      ],
+      [
+        248,
+        704
+      ]
+    ],
+    "rstrip_code_pairs_test_train": [
+      [
+        248,
+        704
+      ]
+    ],
+    "ast_identical_pairs_test_train": [
+      [
+        248,
+        704
+      ]
+    ],
+    "primary": {
+      "raw_code_equal": false,
+      "rstrip_code_equal": true,
+      "ast_equal": true,
+      "code_length_test": 99,
+      "code_length_train": 98,
+      "shared_assertions_after_AST_normalization": 2,
+      "execution": {
+        "train_id": 704,
+        "test_id": 248,
+        "function_alias_only": null,
+        "passed": 3,
+        "total": 3,
+        "tests": [
+          {
+            "input_expression": "harmonic_sum(7)",
+            "actual": 2.5928571428571425,
+            "expected": 2.5928571428571425,
+            "passed": true
+          },
+          {
+            "input_expression": "harmonic_sum(4)",
+            "actual": 2.083333333333333,
+            "expected": 2.083333333333333,
+            "passed": true
+          },
+          {
+            "input_expression": "harmonic_sum(19)",
+            "actual": 3.547739657143682,
+            "expected": 3.547739657143682,
+            "passed": true
+          }
+        ]
+      }
+    },
+    "additional_positive_with_renaming": {
+      "train_id": 872,
+      "test_id": 216,
+      "function_alias_only": [
+        "check_subset_list",
+        "check_subset"
+      ],
+      "passed": 3,
+      "total": 3,
+      "tests": [
+        {
+          "input_expression": "check_subset_list([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        },
+        {
+          "input_expression": "check_subset_list([[2, 3, 1], [4, 5], [6, 8]], [[4, 5], [6, 8]])",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "input_expression": "check_subset_list([['a', 'b'], ['e'], ['c', 'd']], [['g']])",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        }
+      ]
+    },
+    "negative_same_text_but_different_sentinel": {
+      "train_id": 602,
+      "test_id": 217,
+      "function_alias_only": [
+        "first_Repeated_Char",
+        "first_repeated_char"
+      ],
+      "passed": 2,
+      "total": 3,
+      "tests": [
+        {
+          "input_expression": "first_Repeated_Char('Google')",
+          "actual": "o",
+          "expected": "o",
+          "passed": true
+        },
+        {
+          "input_expression": "first_Repeated_Char('data')",
+          "actual": "a",
+          "expected": "a",
+          "passed": true
+        },
+        {
+          "input_expression": "first_Repeated_Char('python')",
+          "actual": "None",
+          "expected": "\u0000",
+          "passed": false
+        }
+      ]
+    },
+    "negative_wrong_harmonic_sum_passed": [
+      false,
+      false,
+      false
+    ]
+  },
+  "updated": {
+    "split_counts": {
+      "prompt": 10,
+      "test": 500,
+      "validation": 90,
+      "train": 374
+    },
+    "exact_text_pairs_test_train": [
+      [
+        216,
+        872
+      ],
+      [
+        217,
+        602
+      ],
+      [
+        248,
+        704
+      ]
+    ],
+    "rstrip_code_pairs_test_train": [
+      [
+        248,
+        704
+      ]
+    ],
+    "ast_identical_pairs_test_train": [
+      [
+        248,
+        704
+      ]
+    ],
+    "primary": {
+      "raw_code_equal": false,
+      "rstrip_code_equal": true,
+      "ast_equal": true,
+      "code_length_test": 99,
+      "code_length_train": 98,
+      "shared_assertions_after_AST_normalization": 2,
+      "execution": {
+        "train_id": 704,
+        "test_id": 248,
+        "function_alias_only": null,
+        "passed": 3,
+        "total": 3,
+        "tests": [
+          {
+            "input_expression": "harmonic_sum(7)",
+            "actual": 2.5928571428571425,
+            "expected": 2.5928571428571425,
+            "passed": true
+          },
+          {
+            "input_expression": "harmonic_sum(4)",
+            "actual": 2.083333333333333,
+            "expected": 2.083333333333333,
+            "passed": true
+          },
+          {
+            "input_expression": "harmonic_sum(19)",
+            "actual": 3.547739657143682,
+            "expected": 3.547739657143682,
+            "passed": true
+          }
+        ]
+      }
+    },
+    "additional_positive_with_renaming": {
+      "train_id": 872,
+      "test_id": 216,
+      "function_alias_only": [
+        "check_subset_list",
+        "check_subset"
+      ],
+      "passed": 3,
+      "total": 3,
+      "tests": [
+        {
+          "input_expression": "check_subset_list([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        },
+        {
+          "input_expression": "check_subset_list([[2, 3, 1], [4, 5], [6, 8]], [[4, 5], [6, 8]])",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "input_expression": "check_subset_list([['a', 'b'], ['e'], ['c', 'd']], [['g']])",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        }
+      ]
+    },
+    "negative_same_text_but_different_sentinel": {
+      "train_id": 602,
+      "test_id": 217,
+      "function_alias_only": [
+        "first_Repeated_Char",
+        "first_repeated_char"
+      ],
+      "passed": 2,
+      "total": 3,
+      "tests": [
+        {
+          "input_expression": "first_Repeated_Char('Google')",
+          "actual": "o",
+          "expected": "o",
+          "passed": true
+        },
+        {
+          "input_expression": "first_Repeated_Char('data')",
+          "actual": "a",
+          "expected": "a",
+          "passed": true
+        },
+        {
+          "input_expression": "first_Repeated_Char('python')",
+          "actual": "None",
+          "expected": "\u0000",
+          "passed": false
+        }
+      ]
+    },
+    "negative_wrong_harmonic_sum_passed": [
+      false,
+      false,
+      false
+    ]
+  },
+  "sanitized_presence": {
+    "216": false,
+    "217": false,
+    "248": true,
+    "602": true,
+    "704": false,
+    "872": false
+  },
+  "sanitized_exact_text_pairs_test_train": []
+}

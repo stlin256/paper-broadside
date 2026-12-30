@@ -2,6 +2,7 @@ import Ajv from "ajv";
 import formats from "ajv-formats";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
+import { independentCount } from "../src/cases.mjs";
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const ajv = formats(new Ajv());
 const sets = { cases: "case", evidence: "evidence", events: "event" };
@@ -41,15 +42,7 @@ export function validate(d) {
       .filter((e) => e.caseId === c.id && e.status)
       .sort((a, b) => b.date.localeCompare(a.date))[0];
     assert.equal(latest?.status ?? "未发现公开处理", c.status, c.id);
-    if (c.level === "E3")
-      assert(
-        new Set(
-          es
-            .filter((e) => e.replicated && e.position === "支持")
-            .map((e) => e.group),
-        ).size >= 2,
-        c.id,
-      );
+    if (c.level === "E3") assert(independentCount(es) >= 2, c.id);
   }
   const visited = new Set();
   function visit(e, path = new Set()) {

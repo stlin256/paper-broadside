@@ -1,0 +1,46 @@
+revision a65bd85be6dd2f73f7b3fcea5e26374b0592e44b
+ETTh1 96 batch 32 windows 2785 used 2784 omitted 1
+custom 36 batch 1 windows 158 used 158 omitted 0
+tail-unit probe: MAE=0.189873 MSE=0.189873
+custom 36 batch 8 windows 158 used 152 omitted 6
+tail-unit probe: MAE=0.157895 MSE=0.157895
+custom 36 batch 16 windows 158 used 144 omitted 14
+tail-unit probe: MAE=0.111111 MSE=0.111111
+custom 36 batch 32 windows 158 used 128 omitted 30
+tail-unit probe: MAE=0.000000 MSE=0.000000
+unit error on all origins: MAE=MSE=1
+custom 24 batch 32 windows 170 used 160 omitted 10
+trained H 24 shape (160, 24, 7) MSE=2.047492 MAE=1.007521
+custom 36 batch 32 windows 158 used 128 omitted 30
+trained H 36 shape (128, 36, 7) MSE=2.074076 MAE=1.001514
+custom 48 batch 32 windows 146 used 128 omitted 18
+trained H 48 shape (128, 48, 7) MSE=2.154073 MAE=1.030529
+custom 60 batch 32 windows 134 used 128 omitted 6
+trained H 60 shape (128, 60, 7) MSE=2.454742 MAE=1.130557
+revision 6fe4c28ff36b4228792f2bbe513e807577e4a57e
+custom 36 batch 32 windows 158 used 158 omitted 0
+intermediate version: exp_main.py:280 ValueError, inhomogeneous shape
+revision 0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6
+ETTh1 96 batch 32 windows 2785 used 2785 omitted 0
+custom 36 batch 1 windows 158 used 158 omitted 0
+tail-unit probe: MAE=0.189873 MSE=0.189873
+custom 36 batch 8 windows 158 used 158 omitted 0
+tail-unit probe: MAE=0.189873 MSE=0.189873
+custom 36 batch 16 windows 158 used 158 omitted 0
+tail-unit probe: MAE=0.189873 MSE=0.189873
+custom 36 batch 32 windows 158 used 158 omitted 0
+tail-unit probe: MAE=0.189873 MSE=0.189873
+unit error on all origins: MAE=MSE=1
+custom 24 batch 32 windows 170 used 170 omitted 0
+reloaded H 24 shape (170, 24, 7) MSE=2.279543 MAE=1.060639
+custom 36 batch 32 windows 158 used 158 omitted 0
+reloaded H 36 shape (158, 36, 7) MSE=2.235407 MAE=1.058789
+custom 48 batch 32 windows 146 used 146 omitted 0
+reloaded H 48 shape (146, 48, 7) MSE=2.298314 MAE=1.078803
+custom 60 batch 32 windows 134 used 134 omitted 0
+reloaded H 60 shape (134, 60, 7) MSE=2.573103 MAE=1.157084
+Paired prefix check and errors on restored windows
+H 24 max_prefix_diff 0.0 restored 10 tail_MSE=5.992366 tail_MAE=1.910518
+H 36 max_prefix_diff 0.0 restored 30 tail_MSE=2.923753 tail_MAE=1.303160
+H 48 max_prefix_diff 0.0 restored 18 tail_MSE=3.324032 tail_MAE=1.422083
+H 60 max_prefix_diff 0.0 restored 6 tail_MSE=5.098153 tail_MAE=1.723001

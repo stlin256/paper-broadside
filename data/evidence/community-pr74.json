@@ -1,0 +1,25 @@
+[
+  {
+    "id": "EVID-000073",
+    "caseId": "PIR-2026-000069",
+    "position": "支持",
+    "description": "前两例都先调用 B 再调用 A，首次采纳发生在时点 4。B 的警告分别在时点 2 和 5 送达，按式 (3) 应分别计入和排除，公开函数却都计入。五例中第 2 至 5 例与设定时间线的判定不同。表 10 的 16 行可反推为 780/1,160，与 67.2% 一致。",
+    "source": "https://arxiv.org/abs/2609.32635v2",
+    "credit": "Mao 等的论文与 TrustFork 公开代码，@rosspeter 整理并构造样例（PR #74）",
+    "rights": "原创文档和示例代码按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对式 (3)、第 5.1 节、附录 C.1–C.2 和提交 dd73282 中的验证器与评分器。维护侧用 Python 3.14.6 单独运行 car_event 与稿内五例。例 5 清空执行来源后，(C, V) 从 (0, 0) 变为 (1, 1)。按表 10 的舍入精度逐行枚举整数分子。",
+    "model": "投稿人使用 ChatGPT/Codex 辅助核对和测试，未列具体版本。维护侧由 OpenAI Codex 辅助复核。",
+    "limitations": "附录 C.1 报告 96 条盲评轨迹中事件 V 与人工标签的一致率为 92.7%（κ = 0.72），未单列提前警告条件 C 的准确率。合成时间线未必能在原协议中出现。未运行代理任务，未取得原始轨迹或确认表 10 的统计脚本，不能推算实际误判率或偏差方向。",
+    "contributor": "@rosspeter",
+    "review": "来源已核对",
+    "independence": "论文、表格与公开代码来自同一项目。维护侧沿用投稿的合成输入和同一评分函数，未独立复现原实验。",
+    "parents": [],
+    "group": "trustfork-2609-32635",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/40d4e4e3c9870ca541f521f95d3fe935a5785194/submissions/trust-fork/README.md",
+    "code": "https://github.com/henrymao2004/agent-orchestration-safety/blob/dd7328256c8ffdb1fa1cc1d2c9c5454e427b4e6f/trustfork/scoring/aggregate.py#L91-L154"
+  }
+]

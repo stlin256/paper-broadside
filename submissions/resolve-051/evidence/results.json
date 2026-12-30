@@ -1,0 +1,442 @@
+{
+  "16": {
+    "full": {
+      "n": 788,
+      "zero_kept_third": {
+        "hits": "741142/1365",
+        "percent": 68.90370205091017
+      },
+      "original_third": {
+        "hits": "728",
+        "percent": 92.38578680203045
+      },
+      "new_third": {
+        "hits": "2652163/21840",
+        "percent": 15.410664314534872
+      },
+      "new_max_minus_two": {
+        "hits": "20983/5460",
+        "percent": 0.4876954686599357
+      },
+      "new_max_minus_two_available": {
+        "hits": "80414/455",
+        "percent": 22.42818095609974
+      },
+      "uniform": {
+        "hits": "10657/60",
+        "percent": 22.54018612521151
+      }
+    },
+    "coco": {
+      "0.3": {
+        "n": 446,
+        "free_detector": {
+          "hits": "188",
+          "percent": 42.152466367713004
+        },
+        "original_nearest": {
+          "hits": "188",
+          "percent": 42.152466367713004
+        },
+        "zero_kept_third": {
+          "hits": "141474/455",
+          "percent": 69.71566550041887
+        },
+        "original_third": {
+          "hits": "429",
+          "percent": 96.18834080717488
+        },
+        "new_third": {
+          "hits": "499843/7280",
+          "percent": 15.394563396245012
+        },
+        "new_max_minus_two": {
+          "hits": "4415/1456",
+          "percent": 0.6798834573498251
+        },
+        "new_max_minus_two_available": {
+          "hits": "2205179/21840",
+          "percent": 22.638953908572745
+        },
+        "uniform": {
+          "hits": "3011/30",
+          "percent": 22.50373692077728
+        },
+        "new_nearest": {
+          "hits": "2452431/7280",
+          "percent": 75.53192603360765
+        },
+        "new_minimum": {
+          "hits": "55436/195",
+          "percent": 63.74152006439003
+        },
+        "new_constant_one_nearest": {
+          "hits": "1049411/3120",
+          "percent": 75.41472634241694
+        },
+        "zero_kept_nearest": {
+          "hits": "13964/65",
+          "percent": 48.16833390824422
+        },
+        "original_minimum": {
+          "hits": "0",
+          "percent": 0
+        },
+        "original_constant_one_nearest": {
+          "hits": "277",
+          "percent": 62.10762331838565
+        },
+        "raw_zero": {
+          "hits": "166",
+          "percent": 37.219730941704036
+        }
+      },
+      "0.5": {
+        "n": 446,
+        "free_detector": {
+          "hits": "175",
+          "percent": 39.237668161434975
+        },
+        "original_nearest": {
+          "hits": "175",
+          "percent": 39.237668161434975
+        },
+        "zero_kept_third": {
+          "hits": "141474/455",
+          "percent": 69.71566550041887
+        },
+        "original_third": {
+          "hits": "429",
+          "percent": 96.18834080717488
+        },
+        "new_third": {
+          "hits": "499843/7280",
+          "percent": 15.394563396245012
+        },
+        "new_max_minus_two": {
+          "hits": "4415/1456",
+          "percent": 0.6798834573498251
+        },
+        "new_max_minus_two_available": {
+          "hits": "2205179/21840",
+          "percent": 22.638953908572745
+        },
+        "uniform": {
+          "hits": "3011/30",
+          "percent": 22.50373692077728
+        },
+        "new_nearest": {
+          "hits": "1797293/5460",
+          "percent": 73.80595114900048
+        },
+        "new_minimum": {
+          "hits": "55436/195",
+          "percent": 63.74152006439003
+        },
+        "new_constant_one_nearest": {
+          "hits": "1049411/3120",
+          "percent": 75.41472634241694
+        },
+        "zero_kept_nearest": {
+          "hits": "86182/455",
+          "percent": 42.468831616813674
+        },
+        "original_minimum": {
+          "hits": "0",
+          "percent": 0
+        },
+        "original_constant_one_nearest": {
+          "hits": "277",
+          "percent": 62.10762331838565
+        },
+        "raw_zero": {
+          "hits": "196",
+          "percent": 43.946188340807176
+        }
+      },
+      "0.7": {
+        "n": 446,
+        "free_detector": {
+          "hits": "154",
+          "percent": 34.52914798206278
+        },
+        "original_nearest": {
+          "hits": "154",
+          "percent": 34.52914798206278
+        },
+        "zero_kept_third": {
+          "hits": "141474/455",
+          "percent": 69.71566550041887
+        },
+        "original_third": {
+          "hits": "429",
+          "percent": 96.18834080717488
+        },
+        "new_third": {
+          "hits": "499843/7280",
+          "percent": 15.394563396245012
+        },
+        "new_max_minus_two": {
+          "hits": "4415/1456",
+          "percent": 0.6798834573498251
+        },
+        "new_max_minus_two_available": {
+          "hits": "2205179/21840",
+          "percent": 22.638953908572745
+        },
+        "uniform": {
+          "hits": "3011/30",
+          "percent": 22.50373692077728
+        },
+        "new_nearest": {
+          "hits": "7026589/21840",
+          "percent": 72.13683084479048
+        },
+        "new_minimum": {
+          "hits": "55436/195",
+          "percent": 63.74152006439003
+        },
+        "new_constant_one_nearest": {
+          "hits": "1049411/3120",
+          "percent": 75.41472634241694
+        },
+        "zero_kept_nearest": {
+          "hits": "15024/91",
+          "percent": 37.01769082935002
+        },
+        "original_minimum": {
+          "hits": "0",
+          "percent": 0
+        },
+        "original_constant_one_nearest": {
+          "hits": "277",
+          "percent": 62.10762331838565
+        },
+        "raw_zero": {
+          "hits": "225",
+          "percent": 50.44843049327354
+        }
+      }
+    }
+  },
+  "20": {
+    "full": {
+      "n": 788,
+      "zero_kept_third": {
+        "hits": "91168/171",
+        "percent": 67.65814705969663
+      },
+      "original_third": {
+        "hits": "728",
+        "percent": 92.38578680203045
+      },
+      "new_third": {
+        "hits": "3704287/38760",
+        "percent": 12.128152289502497
+      },
+      "new_max_minus_two": {
+        "hits": "28349/19380",
+        "percent": 0.1856340986835557
+      },
+      "new_max_minus_two_available": {
+        "hits": "10896223/77520",
+        "percent": 17.837582768881
+      },
+      "uniform": {
+        "hits": "10657/60",
+        "percent": 22.54018612521151
+      }
+    },
+    "coco": {
+      "0.3": {
+        "n": 446,
+        "free_detector": {
+          "hits": "188",
+          "percent": 42.152466367713004
+        },
+        "original_nearest": {
+          "hits": "188",
+          "percent": 42.152466367713004
+        },
+        "zero_kept_third": {
+          "hits": "52322/171",
+          "percent": 68.6046206697611
+        },
+        "original_third": {
+          "hits": "429",
+          "percent": 96.18834080717488
+        },
+        "new_third": {
+          "hits": "2120113/38760",
+          "percent": 12.26423269331334
+        },
+        "new_max_minus_two": {
+          "hits": "87061/77520",
+          "percent": 0.2518111917884926
+        },
+        "new_max_minus_two_available": {
+          "hits": "1240907/15504",
+          "percent": 17.94570878858978
+        },
+        "uniform": {
+          "hits": "3011/30",
+          "percent": 22.50373692077728
+        },
+        "new_nearest": {
+          "hits": "27272839/77520",
+          "percent": 78.88269250348239
+        },
+        "new_minimum": {
+          "hits": "23877341/77520",
+          "percent": 69.0617118336596
+        },
+        "new_constant_one_nearest": {
+          "hits": "27106049/77520",
+          "percent": 78.4002768560811
+        },
+        "zero_kept_nearest": {
+          "hits": "140433/646",
+          "percent": 48.741826208888085
+        },
+        "original_minimum": {
+          "hits": "0",
+          "percent": 0
+        },
+        "original_constant_one_nearest": {
+          "hits": "277",
+          "percent": 62.10762331838565
+        },
+        "raw_zero": {
+          "hits": "166",
+          "percent": 37.219730941704036
+        }
+      },
+      "0.5": {
+        "n": 446,
+        "free_detector": {
+          "hits": "175",
+          "percent": 39.237668161434975
+        },
+        "original_nearest": {
+          "hits": "175",
+          "percent": 39.237668161434975
+        },
+        "zero_kept_third": {
+          "hits": "52322/171",
+          "percent": 68.6046206697611
+        },
+        "original_third": {
+          "hits": "429",
+          "percent": 96.18834080717488
+        },
+        "new_third": {
+          "hits": "2120113/38760",
+          "percent": 12.26423269331334
+        },
+        "new_max_minus_two": {
+          "hits": "87061/77520",
+          "percent": 0.2518111917884926
+        },
+        "new_max_minus_two_available": {
+          "hits": "1240907/15504",
+          "percent": 17.94570878858978
+        },
+        "uniform": {
+          "hits": "3011/30",
+          "percent": 22.50373692077728
+        },
+        "new_nearest": {
+          "hits": "1573649/4560",
+          "percent": 77.37633742427818
+        },
+        "new_minimum": {
+          "hits": "23877341/77520",
+          "percent": 69.0617118336596
+        },
+        "new_constant_one_nearest": {
+          "hits": "27106049/77520",
+          "percent": 78.4002768560811
+        },
+        "zero_kept_nearest": {
+          "hits": "741623/3876",
+          "percent": 42.90071822923174
+        },
+        "original_minimum": {
+          "hits": "0",
+          "percent": 0
+        },
+        "original_constant_one_nearest": {
+          "hits": "277",
+          "percent": 62.10762331838565
+        },
+        "raw_zero": {
+          "hits": "196",
+          "percent": 43.946188340807176
+        }
+      },
+      "0.7": {
+        "n": 446,
+        "free_detector": {
+          "hits": "154",
+          "percent": 34.52914798206278
+        },
+        "original_nearest": {
+          "hits": "154",
+          "percent": 34.52914798206278
+        },
+        "zero_kept_third": {
+          "hits": "52322/171",
+          "percent": 68.6046206697611
+        },
+        "original_third": {
+          "hits": "429",
+          "percent": 96.18834080717488
+        },
+        "new_third": {
+          "hits": "2120113/38760",
+          "percent": 12.26423269331334
+        },
+        "new_max_minus_two": {
+          "hits": "87061/77520",
+          "percent": 0.2518111917884926
+        },
+        "new_max_minus_two_available": {
+          "hits": "1240907/15504",
+          "percent": 17.94570878858978
+        },
+        "uniform": {
+          "hits": "3011/30",
+          "percent": 22.50373692077728
+        },
+        "new_nearest": {
+          "hits": "875589/2584",
+          "percent": 75.97538838523373
+        },
+        "new_minimum": {
+          "hits": "23877341/77520",
+          "percent": 69.0617118336596
+        },
+        "new_constant_one_nearest": {
+          "hits": "27106049/77520",
+          "percent": 78.4002768560811
+        },
+        "zero_kept_nearest": {
+          "hits": "1939103/11628",
+          "percent": 37.39047621251317
+        },
+        "original_minimum": {
+          "hits": "0",
+          "percent": 0
+        },
+        "original_constant_one_nearest": {
+          "hits": "277",
+          "percent": 62.10762331838565
+        },
+        "raw_zero": {
+          "hits": "225",
+          "percent": 50.44843049327354
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000115",
+    "caseId": "PIR-2026-000092",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #148（98ca92f，EVID-000119）。关联先提出判据问题的 PR #141，采纳 #148 的公开代码核对与回放记录。另一稿仍单独评审。表 15 的实际评测过程待核对，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/148"
+  },
+  {
+    "id": "EVT-000116",
+    "caseId": "PIR-2026-000093",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #160（dc599ec，EVID-000120）。采纳完整公开划分的重复记录和参考程序测试结果，保留清洗子集及反例的限制。模型实际使用情况待查，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/160"
+  }
+]

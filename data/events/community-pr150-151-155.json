@@ -1,0 +1,23 @@
+[
+  {
+    "id": "EVT-000120",
+    "caseId": "PIR-2026-000097",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #150（8bfd667，EVID-000124）。采纳一个三站构造对两条会议版下界的共同检验。实验表现未判定。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/150"
+  },
+  {
+    "id": "EVT-000121",
+    "caseId": "PIR-2026-000098",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #151（36e36c7，EVID-000125）。采纳原式符号核查与小折扣对照，保留正文的负奖励解释。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/151"
+  },
+  {
+    "id": "EVT-000122",
+    "caseId": "PIR-2026-000099",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #155（d89b814，EVID-000126）。采纳固定门控的条件反例及重新优化的反向对照，不推广到所有优化目标。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/155"
+  }
+]

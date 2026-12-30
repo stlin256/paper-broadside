@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000080",
+    "title": "A-OKVQA: A Benchmark for Visual Question Answering using World Knowledge",
+    "journal": "Computer Vision – ECCV 2022",
+    "published": "2022-11-12",
+    "paperUrl": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136680141.pdf",
+    "doi": "10.1007/978-3-031-20074-8_9",
+    "scope": "泛 AI",
+    "claim": "在 A-OKVQA v1p0 验证集上用修正后的官方脚本单次计分，百分数四舍五入至两位小数，ECCV 表 3 的 32 个验证值中有 25 个无法由对应分母产生。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 3 验证分数使用了哪些题号和评分版本？后续工作应如何对齐两种筛选口径？",
+        "resolved": false
+      }
+    ]
+  }
+]

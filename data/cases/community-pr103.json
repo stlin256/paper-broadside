@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000083",
+    "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+    "journal": "NeurIPS 2024 · arXiv:2406.01574v6",
+    "published": "2024-11-06",
+    "paperUrl": "https://arxiv.org/abs/2406.01574v6",
+    "doi": "10.48550/arXiv.2406.01574",
+    "scope": "泛 AI",
+    "claim": "MMLU-Pro 官方榜单受核查的五行中，四份归档少于 12,032 题。各行总分及 14 个学科分均与按归档记录数计算的正确率在四位小数上一致。榜单未列各行的有效题数。",
+    "category": "统计口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "这四行的正式计分各覆盖哪些题目？能否提供完整逐题记录，或在榜单中列出各学科及总分的有效题数？",
+        "resolved": false
+      }
+    ]
+  }
+]

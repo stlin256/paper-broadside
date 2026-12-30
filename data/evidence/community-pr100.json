@@ -1,0 +1,55 @@
+[
+  {
+    "id": "EVID-000084",
+    "caseId": "PIR-2026-000080",
+    "position": "支持",
+    "description": "2022 年 8 月 11 日上游将 70 道难以直接作答的题从选择题排除项改为直接作答排除项。修正后，选择题 15 格、直接作答 10 格与计分步长不相容。固定 Most Common 预测，选择题从 330/1075（30.70%）变为 345/1145（30.13%），直接作答按三分之一分计，从 60/3435（1.75%）变为 59/3225（1.83%）。旧版结果与表 3 第 (c) 行相符。",
+    "source": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136680141.pdf#page=10",
+    "credit": "Schwenk 等的 A-OKVQA 论文、数据与官方代码，@daemonx666 核查并提交复算脚本（PR #100）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创汇总按 CC BY 4.0 授权。A-OKVQA 数据许可见上游 #10，不含 COCO 图像。第三方材料保留原许可。",
+    "method": "核对 ECCV 2022 正式版 §5.1 和表 3 两个 Val 列，重跑投稿脚本。另从正式版提取 32 个数，用有理数检查最近可取值，并按难题标记分组复算。选择题每题计 0 或 1，直接作答每题至多 3 个三分之一分。按官方命令行使用 strict=False，保留 71 个不在选项内的预测。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助检索、复算和撰稿。维护侧使用 OpenAI Codex 核对来源、运行脚本并复算。",
+    "limitations": "上游 #2 已确认脚本修正，#7 指出预印本与发表之间数据有调整。旧分母与全部显示值相容，不能据此确定原始版本。多次平均、其他数据快照或汇总程序可能改变结论。未复跑另外 15 种方法，未核查测试分数。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "两版评分函数、基线和数据来自同一项目。两种核算共用表格和验证集。",
+    "parents": [],
+    "group": "aokvqa-2206-01718",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/d295a728f6299a839e5d02c0e90e8e3605025426/submissions/aokvqa-table3-validation/README.md",
+    "code": "https://github.com/allenai/aokvqa/blob/42e8c44ff40d13cf272776a3197365f582137772/evaluation/eval_predictions.py#L9-L50",
+    "attachments": [
+      {
+        "label": "验证分数与基线复核脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d295a728f6299a839e5d02c0e90e8e3605025426/submissions/aokvqa-table3-validation/evidence/audit.py"
+      },
+      {
+        "label": "修正前评分函数",
+        "url": "https://github.com/allenai/aokvqa/blob/f186a15563c7b98800e449fa5b6d0dae6252438d/evaluation/eval_predictions.py#L9-L48"
+      },
+      {
+        "label": "Most Common 基线",
+        "url": "https://github.com/allenai/aokvqa/blob/83786de0b24c4fef0bfe39420684f6f73d9f3581/heuristics/most_common_answer.py#L18-L39"
+      },
+      {
+        "label": "上游筛选修正",
+        "url": "https://github.com/allenai/aokvqa/commit/42e8c44ff40d13cf272776a3197365f582137772"
+      },
+      {
+        "label": "筛选意图与修正说明",
+        "url": "https://github.com/allenai/aokvqa/issues/2"
+      },
+      {
+        "label": "数据版本说明",
+        "url": "https://github.com/allenai/aokvqa/issues/7"
+      },
+      {
+        "label": "数据许可说明",
+        "url": "https://github.com/allenai/aokvqa/issues/10"
+      }
+    ]
+  }
+]

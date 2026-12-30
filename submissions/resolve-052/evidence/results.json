@@ -1,0 +1,306 @@
+{
+  "google_revision": "b7f222394aeb06af2f8f8511b910bf8a413f9339",
+  "smcs_revision": "7183ed825b7b5d8307eefa39c3613ecf7b155c0f",
+  "gpt4_repeat_questions": 41,
+  "gpt4_changed_prompts": [
+    {
+      "key": 2359,
+      "old_strict_prompt": true,
+      "new_strict_prompt": false,
+      "response_sha256": "a9ed101efd246820922b39d3684e645d309426e4ca02cafc74e1ab4ed9576b9a"
+    }
+  ],
+  "smcs_models": 20,
+  "smcs_repeat_pairs": 480,
+  "smcs_changed_pairs": 6,
+  "models": [
+    {
+      "model_archive_label": "EXAONE-Deep-32B",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 14,
+      "old_all300_pass": 229,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 14,
+      "new_all300_pass": 229
+    },
+    {
+      "model_archive_label": "GLM-Z1-32B-0414",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 20,
+      "old_all300_pass": 249,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 20,
+      "new_all300_pass": 249
+    },
+    {
+      "model_archive_label": "HuatuoGPT-o1-72B",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 10,
+      "old_all300_pass": 222,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 10,
+      "new_all300_pass": 222
+    },
+    {
+      "model_archive_label": "Llama-3_3-Nemotron-Super-49B-v1",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 16,
+      "old_all300_pass": 248,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 16,
+      "new_all300_pass": 248
+    },
+    {
+      "model_archive_label": "Meta-Llama-3.3-70B-Instruct",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 16,
+      "old_all300_pass": 270,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 16,
+      "new_all300_pass": 270
+    },
+    {
+      "model_archive_label": "QwQ-32B",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 20,
+      "old_all300_pass": 245,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 20,
+      "new_all300_pass": 245
+    },
+    {
+      "model_archive_label": "Qwen2.5-32b-Instruct",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 14,
+      "old_all300_pass": 236,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 14,
+      "new_all300_pass": 236
+    },
+    {
+      "model_archive_label": "Qwen2.5-72b-Instruct",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 16,
+      "old_all300_pass": 259,
+      "changed": [
+        {
+          "key": 2355,
+          "response_sha256": "bc512453e262c057e422e66a9ed62de7c4de38c080d040ac340fc013f118295d",
+          "old_prompt_pass": true
+        }
+      ],
+      "repeat_instruction_changes": [
+        {
+          "key": 2355,
+          "response_sha256": "bc512453e262c057e422e66a9ed62de7c4de38c080d040ac340fc013f118295d",
+          "old_prompt_pass": true
+        }
+      ],
+      "new_repeat_prompt_pass": 15,
+      "new_all300_pass": 258
+    },
+    {
+      "model_archive_label": "Qwen2.5-Coder-32b-Instruct",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 14,
+      "old_all300_pass": 241,
+      "changed": [
+        {
+          "key": 1561,
+          "response_sha256": "695a5746052b14e31603b29124c3cc98f006ec4abfb188e1e0209fa5954d5df6",
+          "old_prompt_pass": true
+        },
+        {
+          "key": 1906,
+          "response_sha256": "59c32b2323bdbdf5fe6664cf3b6170469d166de9a512f46d15c19b888b8e3b62",
+          "old_prompt_pass": true
+        },
+        {
+          "key": 2355,
+          "response_sha256": "bc512453e262c057e422e66a9ed62de7c4de38c080d040ac340fc013f118295d",
+          "old_prompt_pass": true
+        }
+      ],
+      "repeat_instruction_changes": [
+        {
+          "key": 1561,
+          "response_sha256": "695a5746052b14e31603b29124c3cc98f006ec4abfb188e1e0209fa5954d5df6",
+          "old_prompt_pass": true
+        },
+        {
+          "key": 1906,
+          "response_sha256": "59c32b2323bdbdf5fe6664cf3b6170469d166de9a512f46d15c19b888b8e3b62",
+          "old_prompt_pass": true
+        },
+        {
+          "key": 2355,
+          "response_sha256": "bc512453e262c057e422e66a9ed62de7c4de38c080d040ac340fc013f118295d",
+          "old_prompt_pass": true
+        }
+      ],
+      "new_repeat_prompt_pass": 11,
+      "new_all300_pass": 238
+    },
+    {
+      "model_archive_label": "Qwen3-32B",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 15,
+      "old_all300_pass": 251,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 15,
+      "new_all300_pass": 251
+    },
+    {
+      "model_archive_label": "R1-distill-llama32b",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 15,
+      "old_all300_pass": 221,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 15,
+      "new_all300_pass": 221
+    },
+    {
+      "model_archive_label": "R1-distill-llama70b",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 18,
+      "old_all300_pass": 241,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 18,
+      "new_all300_pass": 241
+    },
+    {
+      "model_archive_label": "TeleChat2-35B-32K",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 18,
+      "old_all300_pass": 246,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 18,
+      "new_all300_pass": 246
+    },
+    {
+      "model_archive_label": "claude-3.5",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 17,
+      "old_all300_pass": 241,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 17,
+      "new_all300_pass": 241
+    },
+    {
+      "model_archive_label": "claude-3.7",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 18,
+      "old_all300_pass": 264,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 18,
+      "new_all300_pass": 264
+    },
+    {
+      "model_archive_label": "gemma_3_27b_it",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 13,
+      "old_all300_pass": 243,
+      "changed": [
+        {
+          "key": 1561,
+          "response_sha256": "695a5746052b14e31603b29124c3cc98f006ec4abfb188e1e0209fa5954d5df6",
+          "old_prompt_pass": true
+        }
+      ],
+      "repeat_instruction_changes": [
+        {
+          "key": 1561,
+          "response_sha256": "695a5746052b14e31603b29124c3cc98f006ec4abfb188e1e0209fa5954d5df6",
+          "old_prompt_pass": true
+        }
+      ],
+      "new_repeat_prompt_pass": 12,
+      "new_all300_pass": 242
+    },
+    {
+      "model_archive_label": "gpt-4.1",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 18,
+      "old_all300_pass": 258,
+      "changed": [
+        {
+          "key": 1561,
+          "response_sha256": "695a5746052b14e31603b29124c3cc98f006ec4abfb188e1e0209fa5954d5df6",
+          "old_prompt_pass": true
+        }
+      ],
+      "repeat_instruction_changes": [
+        {
+          "key": 1561,
+          "response_sha256": "695a5746052b14e31603b29124c3cc98f006ec4abfb188e1e0209fa5954d5df6",
+          "old_prompt_pass": true
+        }
+      ],
+      "new_repeat_prompt_pass": 17,
+      "new_all300_pass": 257
+    },
+    {
+      "model_archive_label": "gpt-4o",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 20,
+      "old_all300_pass": 247,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 20,
+      "new_all300_pass": 247
+    },
+    {
+      "model_archive_label": "internlm2_5-20b-chat",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 13,
+      "old_all300_pass": 194,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 13,
+      "new_all300_pass": 194
+    },
+    {
+      "model_archive_label": "o3-mini",
+      "archive_rows": 300,
+      "repeat_rows": 24,
+      "old_repeat_prompt_pass": 15,
+      "old_all300_pass": 246,
+      "changed": [],
+      "repeat_instruction_changes": [],
+      "new_repeat_prompt_pass": 15,
+      "new_all300_pass": 246
+    }
+  ]
+}

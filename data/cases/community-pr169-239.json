@@ -1,0 +1,667 @@
+[
+  {
+    "id": "PIR-2026-000111",
+    "title": "Embodied Agent Interface: Benchmarking LLMs for Embodied Decision Making",
+    "paperUrl": "https://arxiv.org/abs/2410.07166v3",
+    "journal": "arXiv:2410.07166v3",
+    "published": "2025-01-19",
+    "claim": "VirtualHome 目标解释评测器在 524f6806 版可重复计入同一动作目标，令漏检数变为负数。JSON 解析失败又跳过该题的真值。投稿人对公开存档重计后，Claude 3.5 Sonnet 动作召回率从 98.8% 降至 84.6%。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "解析失败如何计入分母？分开修正两处逻辑后，各模型的指标分别怎样变化？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.52202/079017-3188"
+  },
+  {
+    "id": "PIR-2026-000112",
+    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+    "paperUrl": "https://proceedings.colm.cc/paper_files/paper/2024/hash/563cd8e6a76b01405ad96dde77f0f073-Abstract-Conference.html",
+    "journal": "COLM 2024（会议首日）",
+    "published": "2024-10-07",
+    "claim": "RULER 报告每项每个长度评测 500 例。三版公开 NIAH 评分器按实存预测行数求平均。2024 年 4 月版 Gemini 空候选可导致缺行，8 月及 2026 年版的批处理入口会将收到的空候选保留为空串。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史预测文件是否齐备，重试后各长度还缺多少个样本？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.52202/087200-0102"
+  },
+  {
+    "id": "PIR-2026-000113",
+    "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+    "paperUrl": "https://arxiv.org/abs/2304.13705v1",
+    "journal": "arXiv:2304.13705v1",
+    "published": "2023-04-23",
+    "claim": "在 ACT@742c753 的 temporal_agg 实现中，actions_for_curr_step 以所有关节均非零为条件保留整行；合成预测只将新行第一分量改为 0 时，论文加权平均的第二分量应为 1.995000041666，原代码却丢弃新行并得到 1。该局部差异不等于已证明影响真实模型成功率。",
+    "category": "具身与机器人",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "真实标准化动作中，恰好为零的分量有多常见？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.15607/RSS.2023.XIX.016"
+  },
+  {
+    "id": "PIR-2026-000114",
+    "title": "Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task",
+    "paperUrl": "https://aclanthology.org/D18-1425/",
+    "journal": "EMNLP 2018（会议首日）",
+    "published": "2018-10-31",
+    "claim": "在 Spider@b7b5b8c 的示例评分约定中，gold 的 COUNT(DISTINCT PetType) 与 pred 的 COUNT(PetType) 在 pets_1 上分别返回 2 和 3，但结构完全匹配仍通过；该结果说明该 exact-match 口径忽略 DISTINCT，不能保证数据库执行语义等价。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "若保留 DISTINCT 并核对执行结果，历史预测中有多少条改变判分？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/D18-1425"
+  },
+  {
+    "id": "PIR-2026-000115",
+    "title": "HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models",
+    "paperUrl": "https://arxiv.org/abs/2310.14566v5",
+    "journal": "arXiv:2310.14566v5",
+    "published": "2024-03-25",
+    "claim": "HallusionBench v5 的表 2 将 Easy 和 Hard 列标为 aAcc。对应公开评分代码先分难度，再按同题号分组，要求组内全部答对，分别以 455 和 430 组计分。总 aAcc 则按 1129 个图题样本计算。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "逐题预测能否同时还原两个分组列和总列？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000116",
+    "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+    "paperUrl": "https://arxiv.org/abs/2403.07691v2",
+    "journal": "arXiv:2403.07691v2",
+    "published": "2024-03-14",
+    "claim": "ORPO 预印本式（1）按回答长度求平均。xfactlab/orpo 的固定实现中，若提示前缀对齐、回答有 R 个有效词元且右侧有填充，compute_logps 还会选中首个填充目标，分母变为 R+1。无填充时两种掩码一致。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "训练时的填充配置和词元掩码是什么？改用移位后的标签会怎样影响优化？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/2024.emnlp-main.626"
+  },
+  {
+    "id": "PIR-2026-000117",
+    "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+    "paperUrl": "https://arxiv.org/abs/2112.03227v4",
+    "journal": "arXiv:2112.03227v4",
+    "published": "2022-07-13",
+    "claim": "CALVIN 预印本 v4 图 8 标注 LH-MTLC 共 1000 条链。若每条链等权、单次评测并按连续成功条数计分，成功率以 0.1 个百分点递增，无法产生表中 6 个 0.08% 和 2 个 0.17%。",
+    "category": "数值与统计",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "各行实际链数、种子数及汇总顺序是什么？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1109/LRA.2022.3180108"
+  },
+  {
+    "id": "PIR-2026-000118",
+    "title": "Octo: An Open-Source Generalist Robot Policy",
+    "paperUrl": "https://arxiv.org/abs/2405.12213v2",
+    "journal": "arXiv:2405.12213v2",
+    "published": "2024-05-26",
+    "claim": "Octo 固定实现按观测历史和动作块取值时，计算目标剩余步数的索引比动作索引小 2。沿用代码的非正即屏蔽判据，在有效观测、有效动作维度且窗口覆盖相应位置时，目标时刻和下一步都可进入训练损失。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "训练数据中新增的有效槽位占多少？目标当步应计入损失吗？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000119",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "paperUrl": "https://aclanthology.org/N19-1423/",
+    "journal": "NAACL 2019（会议首日）",
+    "published": "2019-06-02",
+    "claim": "BERT 附录 A.2 写明预训练使用 Adam。公开实现直接用未校正的矩。在不衰减、梯度恒为 1 的标量例中，固定第二步学习率为 10⁻⁸ 时，该步位移约为校正式的 4.25 倍。按指定序列预热一万步，累计位移比校正式大约 1.36%。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原训练入口各步实际读到的学习率和更新次序是什么？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/N19-1423"
+  },
+  {
+    "id": "PIR-2026-000120",
+    "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+    "paperUrl": "https://proceedings.mlr.press/v119/chen20j.html",
+    "journal": "ICML 2020，PMLR 119（页面出版日期）",
+    "published": "2020-11-21",
+    "claim": "在单副本、默认等权、相同归一化投影与温度下，SimCLR 公开实现对两个方向各取 N 题均值再相加，返回的对比损失为算法 1 按 2N 题平均所得的两倍。作者在 2021 年已确认该系数。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "按原训练配置，哪些参数组的实际步长会因系数不同而改变？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000121",
+    "title": "Are Transformers Effective for Time Series Forecasting?",
+    "paperUrl": "https://ojs.aaai.org/index.php/AAAI/article/view/26317",
+    "journal": "AAAI 2023",
+    "published": "2023-06-27",
+    "claim": "DLinear 旧版 a65bd85 在 ILI 多变量预测 36 周、批大小 32 时，只计入 158 个重叠测试窗口中的前 128 个。投稿人用同一份本地训练权重测试，修复版补回末尾 30 个窗口后，均方误差从 2.074076 升至 2.235407。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原报告各模型使用的批大小和末批设置是什么？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1609/aaai.v37i9.26317"
+  },
+  {
+    "id": "PIR-2026-000122",
+    "title": "DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models",
+    "paperUrl": "https://arxiv.org/abs/2309.03883v2",
+    "journal": "arXiv:2309.03883v2",
+    "published": "2024-03-11",
+    "claim": "DoLa v2 用标准 Jensen–Shannon 散度最大值动态选层。固定版本的多候选实现将均值分布 M 放在 KL 的第一项，按词表取均值后仍可与标准公式选出不同层。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "在真实模型分布下，两种散度有多少次选择了不同的层？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000123",
+    "title": "MileBench: Benchmarking MLLMs in Long Context",
+    "paperUrl": "https://arxiv.org/abs/2404.18532v2",
+    "journal": "arXiv:2404.18532v2",
+    "published": "2024-05-15",
+    "claim": "MileBench v2 表 2 中 GPT-4V、GPT-4o 的诊断总分均为 99.4%，恰与 N-1、N-2 均值相同。若和另外 20 个模型一样按三项等权复算，纳入 I-1 后按表值约为 95.17%、95.87%。",
+    "category": "数值与统计",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "两行是否有预先规定的汇总例外？原始逐题分数能否还原总计？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000124",
+    "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+    "paperUrl": "https://arxiv.org/abs/2309.00071v3",
+    "journal": "arXiv:2309.00071v3",
+    "published": "2026-02-06",
+    "claim": "YaRN v3 式（11）在旋转圈数 r 上做线性插值。公开 Llama 实现按频率对下标线性插值并对边界取整。由于 r 随下标指数下降，两者在过渡区给出不同权重。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "论文训练和推理分别采用哪一种插值？固定权重后困惑度如何变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000125",
+    "title": "Mastering Diverse Domains through World Models",
+    "paperUrl": "https://arxiv.org/abs/2301.04104v2",
+    "journal": "arXiv:2301.04104v2",
+    "published": "2024-04-17",
+    "claim": "DreamerV3 预印本 v2 的方法和表 4 给出 1% 的动作均匀混合。公开复现 e01491fa 的默认离散策略配置了 0.01，但分类头只传入 logits，分布按 0 初始化，因而没有 0.01/K 的概率下限。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原实验是否也使用这条路径？混合比例如何传到类别分布？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1038/s41586-025-08744-2"
+  },
+  {
+    "id": "PIR-2026-000126",
+    "title": "HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation",
+    "paperUrl": "https://arxiv.org/abs/2403.10506v2",
+    "journal": "arXiv:2403.10506v2",
+    "published": "2024-06-18",
+    "claim": "HumanoidBench 的 cabinets 任务规定全部完成当步另奖 1000 分。公开实现 cb118903 在第 4 项完成后立即终止，来不及调用发放终奖的第 5 个回调。按论文关节范围和默认 1000 步限制，回报至多 2000，达不到表列目标 2500。",
+    "category": "具身与机器人",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "实际轨迹中关节是否超出名义限位？终止时的最后一次计奖如何记录？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.15607/RSS.2024.XX.061"
+  },
+  {
+    "id": "PIR-2026-000127",
+    "title": "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning",
+    "paperUrl": "https://arxiv.org/abs/1910.10897v2",
+    "journal": "arXiv:1910.10897v2",
+    "published": "2021-06-14",
+    "claim": "Meta-World 的 drawer-close 在预印本 v2 表 12 按距离小于 0.055 米判成功，2021 年公开代码和 3.1.2 默认实现按不超过 0.065 米判定。投稿人扫描的 1601 个关节位置中，代码判成功的 316 点有 186 点未达到表 12 条件。",
+    "category": "具身与机器人",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原实验使用哪个成功阈值和汇总方式？按回合重计会改变多少次判定？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000128",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "paperUrl": "https://arxiv.org/abs/2106.09685v2",
+    "journal": "arXiv:2106.09685v2",
+    "published": "2021-10-16",
+    "claim": "在 microsoft/LoRA a0a92e0 的 Linear 中，开启合并且低秩更新非零时，eval() 后序列化完整 state_dict 并载入同配置的全新未合并层，无 dropout 的前向会在已合并的权重之外再加一次低秩更新。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "哪些实际部署流程会在合并后保存完整状态并用未合并层加载？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000129",
+    "title": "VQA: Visual Question Answering",
+    "paperUrl": "https://arxiv.org/abs/1505.00468v7",
+    "journal": "arXiv:1505.00468v7",
+    "published": "2016-10-27",
+    "claim": "VQA 论文说明开放式回答在比较前转小写。2021 年公开评分器在十票一致时跳过此处理。v1 验证集同图同文的 4088731 和 4088732 均答 Yes，9 票 yes、1 票 no 时满分，10 票 yes 时零分。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史评测是否在送入评分器前已经把回答统一转为小写？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000130",
+    "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+    "paperUrl": "https://arxiv.org/abs/2112.03227v4",
+    "journal": "arXiv:2112.03227v4",
+    "published": "2022-07-13",
+    "claim": "CALVIN 公开评测代码 fa03f01 在同一目录连续保存 epoch=N.ckpt 的结果时，提取编号的分支漏了返回值。构造平均链长 5、1、3 和 2、1、3 两段历史，第三次保存后 results.json 逐字节相同，按原读取方式都只剩 3，无法从最终文件找回首项。",
+    "category": "具身与机器人",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "除最终文件外，还能从哪些日志恢复每个检查点的历史分数？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1109/LRA.2022.3180108"
+  },
+  {
+    "id": "PIR-2026-000131",
+    "title": "MMAU-Pro: A Challenging and Comprehensive Benchmark for Holistic Evaluation of Audio General Intelligence",
+    "paperUrl": "https://ojs.aaai.org/index.php/AAAI/article/view/39430",
+    "journal": "AAAI 2026",
+    "published": "2026-03-17",
+    "claim": "在 MMAU-Pro 的 325 道空间题中，Listen-to-Reason 公开加载器匹配到 321 题。固定重排后 210 题恰有一项以大写字母开头，该项全部命中。其余选第一项时共中 244 题，仅将展示文字转小写后中 109 题。",
+    "category": "基准与数据质量",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "在独立题集上统一排版后，这种文字线索还有多少预测力？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1609/aaai.v40i27.39430"
+  },
+  {
+    "id": "PIR-2026-000132",
+    "title": "ReVSI: Rebuilding Visual Spatial Intelligence Evaluation for Accurate Assessment of VLM 3D Reasoning",
+    "paperUrl": "https://proceedings.mlr.press/v306/zhang26o.html",
+    "journal": "ICML 2026，PMLR 306（页面出版日期）",
+    "published": "2026-09-29",
+    "claim": "ReVSI 全帧版 311 道路线题中，允许起步掉头、只排除走动后再掉头的路线，会排除 423 个错项和 1 个正解。逐题均匀猜测的期望正确率由 26.42% 升至 45.87%。",
+    "category": "基准与数据质量",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "在保留正确路线的前提下，平衡掉头次数能否消除这一差距？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000133",
+    "title": "AGIEval: A Human-Centric Benchmark for Evaluating Foundation Models",
+    "paperUrl": "https://arxiv.org/abs/2304.06364v2",
+    "journal": "arXiv:2304.06364v2",
+    "published": "2023-09-18",
+    "claim": "AGIEval v1.1 声明选择题均为单答案，但 gaokao-mathqa 的 351 条记录里有 7 条多字母标签。公开四种设置的单选提取和全等比较均无法命中这些标签，即便给出原标签，最高也只有 344/351，约 98.01%。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史评测是否为多字母标签使用了单独的作答和解析约定？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000134",
+    "title": "DINOv2: Learning Robust Visual Features without Supervision",
+    "paperUrl": "https://arxiv.org/abs/2304.07193v2",
+    "journal": "arXiv:2304.07193v2",
+    "published": "2024-02-02",
+    "claim": "DINOv2 附录 B.1 写明单卡上只用第一张全局裁剪的类别令牌计算权重为 0.1 的 KoLeo 正则。公开默认配置分别计算两组损失，反向传播用 0.1×(L₁+L₂)，日志中的 KoLeo 项为其一半。",
+    "category": "可复现性",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史训练具体使用哪版实现？两张裁剪的梯度贡献各有多大？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000135",
+    "title": "ProcTHOR: Large-Scale Embodied AI Using Procedural Generation",
+    "paperUrl": "https://arxiv.org/abs/2206.06994v1",
+    "journal": "arXiv:2206.06994v1",
+    "published": "2022-06-14",
+    "claim": "AllenAct 的 PointNav、ObjectNav 和 ProcTHOR-RL 的 ObjectNav 在计算内部 SPL 时漏掉起点至首步的位移。至少两次非结束动作后再结束，还会重复计入最后一段。两段位移相等时误差抵消。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原评测保存了哪些起点及结束坐标？用完整轨迹重算会改变哪些 SPL 值？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000136",
+    "title": "MMMU-Pro: A More Robust Multi-discipline Multimodal Understanding Benchmark",
+    "paperUrl": "https://aclanthology.org/2025.acl-long.736/",
+    "journal": "ACL 2025（会议首日）",
+    "published": "2025-07-27",
+    "claim": "MMMU-Pro 附录 B 式 (2) 用未写解答过程的题数占比估算这组题的猜对率。该比例通常不等于从扩充选项中均匀猜测的概率。577 题高档总行列 493 题，直接代入式 (2) 得 495 题。",
+    "category": "统计方法",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原始答题数、逐题选项数和舍入过程能否解释各级汇总？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/2025.acl-long.736"
+  },
+  {
+    "id": "PIR-2026-000137",
+    "title": "StarVLA: A Lego-like Codebase for Vision-Language-Action Model Developing",
+    "paperUrl": "https://arxiv.org/abs/2604.05014v2",
+    "journal": "arXiv:2604.05014v2",
+    "published": "2026-12-27",
+    "claim": "StarVLA v1 表 3 的 WidowX 基线 π₀-FAST 四项等权均值为 32.1%，表列 48.3%，相差 16.2 个百分点。v2 已改为 32.1%，2026-12-30 读取的项目文档仍列 48.3%。",
+    "category": "数值与统计",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "更正",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "项目文档何时同步更新？是否有记录将 OFT 的评测日志和权重逐一对应？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000138",
+    "title": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+    "paperUrl": "https://proceedings.mlr.press/v267/patil25a.html",
+    "journal": "ICML 2025，PMLR 267（页面出版日期）",
+    "published": "2025-10-06",
+    "claim": "在 BFCL V4 固定版本的默认提示解码和末条非调用消息评分路径中，逐题返回同一段由公开答案构成的 2747 字符文本，能匹配全部搜索和记忆答案。零调用通过不相关项，其余项为零，按 V4 权重复算总分 50%。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史运行使用哪个评分入口？严格匹配时有多少回答会改变判定？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000139",
+    "title": "CHASE: Cache-Hole-Adapted Skip Exit for Looped State-Space Language Models",
+    "paperUrl": "https://arxiv.org/abs/2607.10110v2",
+    "journal": "arXiv:2607.10110v2",
+    "published": "2026-09-02",
+    "claim": "CHASE v2 第 9 页和图 3 图注称全计算区间内自适应曲线更高。370M 右图在平均 3.9 次循环处线性插值约 37.014%，比固定深度的 38.128% 低约 1.114 个百分点。",
+    "category": "图表与结论",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "若在相同计算预算上直接测量，曲线交点和波动范围在哪里？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000140",
+    "title": "Geom-GCN: Geometric Graph Convolutional Networks",
+    "paperUrl": "https://arxiv.org/abs/2002.05287v2",
+    "journal": "arXiv:2002.05287v2",
+    "published": "2020-02-14",
+    "claim": "Squirrel 十组公开划分中，按去自环的无向邻居集合精确匹配训练页并投票，没匹配的全算错也有 4138/10410（39.75%），超过表 3 的 38.14%，低于表 4 的 46.01%。没匹配时猜训练众数得 5317/10410（51.08%）。",
+    "category": "基准与数据质量",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "在按邻居重合关系分组且隔离的划分中，这一基线还能取得多少分？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.48550/arXiv.2002.05287"
+  },
+  {
+    "id": "PIR-2026-000141",
+    "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+    "paperUrl": "https://arxiv.org/abs/2410.00425v2",
+    "journal": "arXiv:2410.00425v2",
+    "published": "2025-05-30",
+    "claim": "LiftPegUpright-v1 任务卡要求检查 Y 角，62ff3a5 的成功判定读取 XYZ 欧拉角的第三项。在中心高 0.12 米时，绕 Y 轴转 90° 的竖直销判失败，绕 Z 轴转 90° 的水平销判成功。",
+    "category": "具身与机器人",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "按长轴方向和中心高度重新计分，真实策略的哪些回合会改变结果？",
+        "resolved": false
+      }
+    ]
+  }
+]

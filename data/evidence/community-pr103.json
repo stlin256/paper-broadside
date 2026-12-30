@@ -1,0 +1,55 @@
+[
+  {
+    "id": "EVID-000087",
+    "caseId": "PIR-2026-000083",
+    "position": "支持",
+    "description": "DeepSeek-Coder-V2-Instruct 归档含 10,351 条记录，含 11 条空预测。按归档答案命中 6,586 条，得 63.63%。化学覆盖 344/1,132，工程覆盖 143/969。假设缺题计错，总分为 54.74%。假设各科缺题与已记录题正确率相同，按全量学科构成加权为 63.02%。",
+    "source": "https://huggingface.co/datasets/TIGER-Lab/mmlu_pro_leaderboard_submission/blob/4623b7c68d2276218d487464b0608dc978f4b301/results.csv#L59",
+    "credit": "Wang 等的论文、TIGER-Lab 公开榜单和 MMLU-Pro 归档，@Banboosu 核查并提交（PR #103）",
+    "rights": "投稿原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。上游测试集保留 MIT 许可，其他第三方材料保留原许可。",
+    "method": "核对 v6 第 4 节、表 2 和表 5，校验七份固定输入并离线复跑。从 b189ec7 的测试集核对全部 12,032 行索引，按归档题号和原答案复算五行共 75 个值。DeepSeek 有 205 题答案字母变化，151 题仅换序，45 题去空白后题干与有序选项相同，其余 9 题另列。按选项文本唯一映射 10,328 条，未映射 23 条计错，共答对 6,621 条。",
+    "model": "投稿人使用 Kimi（kimi-k3.2-flash）辅助检索、复算及撰稿。维护侧使用 OpenAI Codex 核对来源并另行复算。",
+    "limitations": "两种全量估计均为敏感性分析。合成请求异常能让公开程序跳过题目，归档缺题也可能源于运行中止或打包遗漏。历史原因与缺题表现未知。未重新调用模型，不能外推其余榜单行或论文表 2。",
+    "contributor": "@Banboosu",
+    "review": "来源已核对",
+    "independence": "五份归档与榜单来自同一项目。分母、重加权及选项映射共用原记录，各科计数也用于总分。",
+    "parents": [],
+    "group": "mmlu-pro-leaderboard-4623b7c",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/fbc73fae0e3e82e58ff825711a6c705805756d1f/submissions/mmlu-pro-leaderboard-denominator/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/fbc73fae0e3e82e58ff825711a6c705805756d1f/submissions/mmlu-pro-leaderboard-denominator/evidence/verify_denominator.py",
+    "attachments": [
+      {
+        "label": "离线复算脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fbc73fae0e3e82e58ff825711a6c705805756d1f/submissions/mmlu-pro-leaderboard-denominator/evidence/verify_denominator.py"
+      },
+      {
+        "label": "题号、类别、答案和文本摘要索引",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fbc73fae0e3e82e58ff825711a6c705805756d1f/submissions/mmlu-pro-leaderboard-denominator/evidence/hf_test_index.csv"
+      },
+      {
+        "label": "复算输出",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fbc73fae0e3e82e58ff825711a6c705805756d1f/submissions/mmlu-pro-leaderboard-denominator/evidence/verify_output.txt"
+      },
+      {
+        "label": "论文第 14 页表 5 学科题数",
+        "url": "https://arxiv.org/pdf/2406.01574v6#page=14"
+      },
+      {
+        "label": "榜单展示与排序",
+        "url": "https://huggingface.co/spaces/TIGER-Lab/MMLU-Pro/blob/1e6c0f07d4abba78d3c413c834bc7af1bd415772/utils.py#L101-L107"
+      },
+      {
+        "label": "上游评分程序",
+        "url": "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_api.py#L300-L349"
+      },
+      {
+        "label": "上游关于请求异常的讨论",
+        "url": "https://github.com/TIGER-AI-Lab/MMLU-Pro/issues/82"
+      }
+    ]
+  }
+]

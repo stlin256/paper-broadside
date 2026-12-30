@@ -1,0 +1,90 @@
+{
+  "demonstration": {
+    "RQ1_n_consec": {
+      "bars": 9,
+      "consistent_equal": 9,
+      "consistent_sequence": 0
+    },
+    "RQ2_p_first": {
+      "bars": 9,
+      "consistent_equal": 9,
+      "consistent_sequence": 0
+    },
+    "counts": {
+      "group_positions_checked": 378,
+      "position_equal": 63,
+      "position_points": 63,
+      "position_sequence": 0,
+      "slopes_checked": 63,
+      "unique_group_tails": 378,
+      "warm_equal_interval": 0,
+      "warm_sequence_interval": 63,
+      "warm_sequence_reconstructed": 63
+    },
+    "differences": [],
+    "example": {},
+    "slope_differences": []
+  },
+  "feedback": {
+    "RQ1_n_consec": {
+      "bars": 9,
+      "consistent_equal": 9,
+      "consistent_sequence": 0
+    },
+    "RQ2_p_first": {
+      "bars": 9,
+      "consistent_equal": 9,
+      "consistent_sequence": 0
+    },
+    "counts": {
+      "group_positions_checked": 378,
+      "position_equal": 63,
+      "position_points": 63,
+      "position_sequence": 0,
+      "slopes_checked": 63,
+      "unique_group_tails": 378,
+      "warm_equal_interval": 0,
+      "warm_sequence_interval": 63,
+      "warm_sequence_reconstructed": 63
+    },
+    "differences": [
+      {
+        "compatible_smaller_or_equal": [
+          [
+            5,
+            16
+          ]
+        ],
+        "from_warm": [
+          5,
+          17
+        ],
+        "group": "Sequential Reasoning",
+        "model": "GPT-4o",
+        "plotted": 0.3125,
+        "position": 2
+      }
+    ],
+    "example": {
+      "K0_all_hits": 416,
+      "K0_warm_average": 0.32653061,
+      "SR_K0_hits": 38,
+      "SR_K1_hits": 35,
+      "SR_position_slope": 0.49895,
+      "SR_reconstructed_hits": [
+        3,
+        5,
+        9,
+        7,
+        3,
+        5,
+        6
+      ],
+      "SR_tail_implied_slope": 0.630252,
+      "mean_of_position_averages": 0.51227061
+    },
+    "slope_differences": []
+  },
+  "figures_read": 42,
+  "identical_v1_files": 42
+}

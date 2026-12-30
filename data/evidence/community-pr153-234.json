@@ -1,0 +1,240 @@
+[
+  {
+    "id": "EVID-000129",
+    "caseId": "PIR-2026-000102",
+    "position": "支持",
+    "source": "https://github.com/EmbodiedBench/EmbodiedBench/issues/49#issuecomment-7032390831",
+    "description": "四种不可用回复都会触发随机动作，只有 JSON 解码异常会增加计数。空列表仍标为有效。论文第 4.3 节、附录 C。9be4e98 的 EBNavEnv.py 第 238–304 行和 eb_navigation_evaluator.py 第 122–134 行。",
+    "method": "对照空列表、缺字段、类型错误与 JSON 解析异常。只有最后一种增加错误数，空列表仍标为有效，日志有提示。核对上游问题 #49 的维护者回复。独立按 300 个起始距离、每题 2,000 次复算，简化模拟 600,000 次命中 707 次。",
+    "model": "投稿人披露使用 DeepSeek 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "停止条件可能主要面向高层任务。目标在正 x 轴、无墙、从起点全程随机的频率不能作为真实场景上界。未运行 AI2-THOR 或模型，缺少原始轨迹，实际替换次数和成绩影响未知。",
+    "independence": "与上游问题 #49 共用固定实现和五组任务。维护者确认代码行为，不把同源对照计作独立复现。",
+    "group": "embodiedbench-navigation-9be4e98",
+    "credit": "Yang 等的论文、EmbodiedBench 代码和上游问题 #49，@kakaisjr 核查并提交（PR #153）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c5ae64894d8a2075f724529d6f0f183d901af131/submissions/embodiedbench-nav-random-fallback/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_nav_fallback.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c5ae64894d8a2075f724529d6f0f183d901af131/submissions/embodiedbench-nav-random-fallback/evidence/verify_nav_fallback.py"
+      },
+      {
+        "label": "核查输出 · verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c5ae64894d8a2075f724529d6f0f183d901af131/submissions/embodiedbench-nav-random-fallback/evidence/verify_output.txt"
+      }
+    ],
+    "code": "https://github.com/EmbodiedBench/EmbodiedBench/blob/9be4e980e9cd6bcb38373cd4aab7c32724bdd401/embodiedbench/planner/nav_planner.py#L235-L255"
+  },
+  {
+    "id": "EVID-000130",
+    "caseId": "PIR-2026-000103",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2607.04884v3#page=12",
+    "description": "按整页搜词的页均值为 51.55%，逐标注计为 50.83%。未核对标注框位置，不能据此与表 11 排名。arXiv v3 第 12 页式 (10)–(11)、第 17 页表 11，Tencent-Hunyuan/HunyuanOCR 1ef4179 的 benchmarks/CHAOS-Bench/README.md 第 88–97 行及问题 #132 回复 5864272711。",
+    "method": "核对 v1、v3 表 11、公开评测步骤和项目方页均说明。独立比较两个压缩包的 500 页标注与 RGB，计得 1,025 项、页内去重后 1,024 项。按附件七档页数加权得 257.75÷500=51.55%，按实例 521÷1,025≈50.83%。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "两项报告值差 37.40 个百分点。传统 OCR 超出原比较范围，整页可命中别处同词。未核实框位置、内部预处理与逐页输出，未重跑 OCR 和六个系统，不能判断同条件名次或归因于语言先验。",
+    "independence": "两包的页面像素与标注一致。OCR 运行和不同计分法共用这些页面，不作独立复现。",
+    "group": "chaos-bench-1ef4179",
+    "credit": "HunyuanOCR-1.5 论文和 CHAOS-Bench 公开数据，@qingpuyuzecheng123 核查并提交（PR #145）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/07b41e58773962c81ffd348bd817aee06aaddf16/submissions/hunyuanocr-chaos/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07b41e58773962c81ffd348bd817aee06aaddf16/submissions/hunyuanocr-chaos/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07b41e58773962c81ffd348bd817aee06aaddf16/submissions/hunyuanocr-chaos/evidence/results.txt"
+      },
+      {
+        "label": "复算脚本 · versions.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07b41e58773962c81ffd348bd817aee06aaddf16/submissions/hunyuanocr-chaos/evidence/versions.py"
+      },
+      {
+        "label": "核查输出 · versions.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07b41e58773962c81ffd348bd817aee06aaddf16/submissions/hunyuanocr-chaos/evidence/versions.txt"
+      },
+      {
+        "label": "复核说明 · reproduce.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07b41e58773962c81ffd348bd817aee06aaddf16/submissions/hunyuanocr-chaos/reproduce.md"
+      }
+    ],
+    "code": "https://github.com/Tencent-Hunyuan/HunyuanOCR/blob/1ef4179e53cf860f7e6fd8276a292e5d05b3e927/benchmarks/CHAOS-Bench/README.md#L88-L97"
+  },
+  {
+    "id": "EVID-000131",
+    "caseId": "PIR-2026-000104",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2306.10347v2#page=16",
+    "description": "在指定切片和单组预测假设下，窗口 105 至少需要 8,950 个异常点，比假设的测试集上限多 1,172 个。arXiv v2 第 16 页表 8、11 的 MSL 列，第 7–8 页表 1、2 及 §4.3。KDD2023-DCdetector 9d107ca 的 data_factory/data_loader.py 63–101、525–536 行及 solver.py 268–338 行，问题 #14 回复 1730130459。",
+    "method": "按批量 64、128 核算保留长度，按每项 ±0.005 个百分点枚举整数矩阵，105 行需 8,950–9,048 个正例，90 行需 7,511–7,574 个。按 Telemanom 标注与 OmniAnomaly 闭区间规则复计前 69,120 点有 7,526 个正例。对 105 行另验固定标签、异常率不超过 11.6%、至多 250 次等权平均时上下界冲突。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "表 8 明写整个数据集。上游提及平均，未说明次数或权重。不同切片、不同权重、标签版本或单项抄录均待核实。未查 ACM 排版版及原始预测，不能判定 F1 排名变化。",
+    "independence": "各窗口枚举及均值界共用表 11 和公开加载规则，外部标注未证实与原实验完全相同。",
+    "group": "dcdetector-msl-9d107ca",
+    "credit": "DCdetector 论文及公开实现、Telemanom 标注与 OmniAnomaly 处理规则，@qingpuyuzecheng123 核查并提交（PR #82）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/2051c838c7b2300aeb7a6d7e3ca61d56f22b8658/submissions/dcdetector-msl/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2051c838c7b2300aeb7a6d7e3ca61d56f22b8658/submissions/dcdetector-msl/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2051c838c7b2300aeb7a6d7e3ca61d56f22b8658/submissions/dcdetector-msl/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000132",
+    "caseId": "PIR-2026-000105",
+    "position": "支持",
+    "source": "https://github.com/Arthur-Heng/NLGraph/blob/a369f32341c16aaad9d84e7ab835aa3376df1cc3/evaluation/hamilton.py#L110-L151",
+    "description": "固定句点结尾时，350 条折返错答正向均通过，反读均未通过。两种方向的正确路径都通过。NeurIPS 2023 第 4 页表 1、任务 7。a369f323 的 evaluation/hamilton.py 第 105、110–151、161–197 行及 NLGraph/hamilton/main.json 和两级 standard 原图。",
+    "method": "静读判分调用链，自写程序对齐 350 张图和参考答案。4,060 条换尾错答中，1,941 条相邻有边，正向全收、反向通过 158 条。纳入终点查重后 8,120 次错答全拒，700 次正确路径全收。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "各组共享同一版本、图和参考路径。无句点会漏读末点。仅核对构造输入，未运行上游模型或还原历史校验流程，无法推算论文分数或排名变化。",
+    "independence": "折返、换尾和反读共用同一组图、参考解及判分器。",
+    "group": "nlgraph-hamilton-a369f323",
+    "credit": "Wang 等的 NLGraph 论文、标准图和判分器，@stvlynn 核查并提交（PR #216）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/5eed8b14d47a9a5b1f380a0c31ffa93cfe5799c6/submissions/nlgraph-hamilton-reversal/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5eed8b14d47a9a5b1f380a0c31ffa93cfe5799c6/submissions/nlgraph-hamilton-reversal/evidence/audit.py"
+      },
+      {
+        "label": "对照记录 · results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5eed8b14d47a9a5b1f380a0c31ffa93cfe5799c6/submissions/nlgraph-hamilton-reversal/evidence/results.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000133",
+    "caseId": "PIR-2026-000106",
+    "position": "支持",
+    "source": "https://github.com/fengbinzhu/TAT-LLM/blob/4d3fd213049ab87ecc6e725bc4a2cfd2421ba6fc/tat_llm_eval.py#L16-L156",
+    "description": "六份存档中 67 条同单位反号回答在取绝对值后得到双满分，涉及 24 个题号。arXiv:2401.13223v3 第 4 页算法 1、第 6 页 §4.1。4d3fd21 第 25、104、132–135 行及 tatqa_metric.py 第 276–302 行。TAT-QA 测试表 98 第 4 题，13B LoRA 第 587 条。",
+    "method": "静查实际执行和评分路径，用自写四则运算解析及数值评分对照复算 7B、13B、70B 的 fft 和 lora 存档。67 条涉及 24 个题号，要求同号后均由双满分变成双零。例题净增 3,059 千，原答为 −3,059 千。同号正确与数额不等对照均符合预期。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "问降幅时绝对值可能合理。只对筛中回答作判分对照，未将存档映射到论文实验或重算排名。六份预测共享 TAT-QA 测试题，与括号金额核查也有共同依赖。",
+    "independence": "与 PR #219 共用 TAT-QA 测试文件。此处检验绝对值比较，另一项检验括号解析，互不作为独立复现。",
+    "group": "tatqa-test-gold-c4d08418",
+    "credit": "Zhu 等的 TAT-LLM 论文、判分器和六份预测存档，@stvlynn 核查并提交（PR #218）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7a5f077a8ffb8db54099989831455fc6f4073e55/submissions/tatllm-sign/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7a5f077a8ffb8db54099989831455fc6f4073e55/submissions/tatllm-sign/evidence/audit.py"
+      },
+      {
+        "label": "对照记录 · results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7a5f077a8ffb8db54099989831455fc6f4073e55/submissions/tatllm-sign/evidence/results.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000134",
+    "caseId": "PIR-2026-000107",
+    "position": "支持",
+    "source": "https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/tatqa_utils.py#L57-L95",
+    "description": "样例的境内税前收入是负 20,597 千美元，判分器却把含逗号的括号金额解析为正数。ACL 2021 第 3282 页 §4.2。870accc 的 tatqa_metric.py 第 145–172、261–275 行，dataset_raw/tatqa_dataset_test_gold.json 第 17 表首题，开发集第 275 表第 3 题。",
+    "method": "静查评分路径并自行复算。合计减境外得 −20,597 千美元。开发集 149 题、测试集 135 题四种写法均复现同一判分规律。1,668 份样例中 8 题只去括号数内逗号使 EM 命中从 766 降至 761，只去括号仍为 766。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "双边判负前去逗号时仅没收股份题变分，题意可能允许绝对量。284 是格式筛选数，未逐题裁定经济含义，无法据此重估原模型得分。与 TAT-LLM 共用测试题。",
+    "independence": "与 PR #218 共用 TAT-QA 测试文件。本项追踪括号与逗号的解析，开发集对照复用同一判分器。",
+    "group": "tatqa-test-gold-c4d08418",
+    "credit": "Zhu 等的 TAT-QA 论文、数据集和公开判分器，@stvlynn 核查并提交（PR #219）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/388580d18a718eaf810fd94fda669089ac184c70/submissions/tatqa-parentheses/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/388580d18a718eaf810fd94fda669089ac184c70/submissions/tatqa-parentheses/evidence/audit.py"
+      },
+      {
+        "label": "对照记录 · paired.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/388580d18a718eaf810fd94fda669089ac184c70/submissions/tatqa-parentheses/evidence/paired.csv"
+      },
+      {
+        "label": "对照记录 · sample.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/388580d18a718eaf810fd94fda669089ac184c70/submissions/tatqa-parentheses/evidence/sample.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000135",
+    "caseId": "PIR-2026-000108",
+    "position": "支持",
+    "source": "https://github.com/lupantech/PromptPG/blob/5a1a52214521590b075f545b76a4f5ce666345e3/run_gpt3_rl/utilities.py#L33-L59",
+    "description": "优先识别完整选项后，种子 2 的 PromptPG 存档净增 75 题，基线净增 49 题。ICLR 2023，arXiv:2209.14610v3 §§2.2、4.1、表 3。5a1a522 的 run_gpt3_rl/run_gpt3.py 第 220–248 行，results/gpt3_rl/exp1_test_TQ-SA_2_seed_2.json 和 results/gpt3/exp4_test_TQ-SA_2_seed_2.json。",
+    "method": "静查先取首字母、再做相似度匹配的分支。以两份种子 2 存档和测试集筛出唯一完整选项结尾并重计。仅编号有效的 56 条仍有 34 条由错变对，基线净增 49 题。",
+    "model": "投稿人披露使用 CodeBuddy（GPT-6.2-Astra） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "字母本身可合法作答，越界会随机回退，偶有原判碰巧正确。只重计一对存档，未重跑模型或其他种子，不能修正三次平均或推断排名改变。",
+    "independence": "两份存档共用测试集和提取规则，各筛选条件有重叠，不能按多个独立复现计算。",
+    "group": "promptpg-tabmwp-5a1a522-seed2",
+    "credit": "PromptPG 论文、TabMWP 测试集和两份种子 2 预测存档，@ROLLwind 核查并提交（PR #234）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@ROLLwind",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/435ef4a48c5533b20a8c8610aa213048763adfd3/submissions/promptpg-option-initial/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/435ef4a48c5533b20a8c8610aa213048763adfd3/submissions/promptpg-option-initial/evidence/reproduce.py"
+      }
+    ]
+  }
+]

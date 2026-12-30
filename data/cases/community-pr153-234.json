@@ -1,0 +1,151 @@
+[
+  {
+    "id": "PIR-2026-000102",
+    "title": "EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents",
+    "paperUrl": "https://arxiv.org/abs/2502.09560v3",
+    "journal": "arXiv:2502.09560v3",
+    "published": "2025-06-05",
+    "claim": "附录 C 将误以为完成任务而给出空计划列为停止条件。EB-Navigation 的公开规划器遇到空列表会随机选动作，不增加输出错误数。若第 19 步未命中目标，评测继续，第 20 步则因步数上限终止。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原始导航轨迹中各类替换各出现了几次？若按附录条件停止，哪些轨迹会改变？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000103",
+    "title": "HunyuanOCR-1.5: Making Lightweight OCR VLMs Faster and Better",
+    "paperUrl": "https://arxiv.org/abs/2607.04884v3",
+    "journal": "arXiv:2607.04884v3",
+    "published": "2026-09-17",
+    "claim": "在 CHAOS-Bench 公开 500 页上，投稿人报告 Tesseract 5.5.0 整页任意位置、不区分大小写整词匹配并页内去重后，页均为 51.55%。公开说明还要求定位到各标注框对应输出，未核对位置时不能与表 11 最高 14.15% 直接排位。",
+    "category": "评测口径",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "统一定位规则并保留各框输出后，按框匹配的页均命中率是多少？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000104",
+    "title": "DCdetector: Dual Attention Contrastive Representation Learning for Time Series Anomaly Detection",
+    "paperUrl": "https://arxiv.org/abs/2306.10347v2",
+    "journal": "arXiv:2306.10347v2",
+    "published": "2023-10-11",
+    "claim": "按公开流程保留 67,200 点并假设四项指标来自同一组二分类预测，表 11 的 MSL 窗口 105 行至少需 8,950 个异常点。仅当表 8 的 10.5% 指全部测试点异常率时，舍入上限为 7,778。窗口 90 按自身指标不超该上限。",
+    "category": "数值与统计",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 8 的 AR 分母是什么？表 11 的各行使用哪些标签、切片和汇总权重？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1145/3580305.3599295"
+  },
+  {
+    "id": "PIR-2026-000105",
+    "title": "Can Language Models Solve Graph Problems in Natural Language?",
+    "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2023/file/622afc4edf2824a1b6aaf5afe153fa93-Paper-Conference.pdf",
+    "journal": "NeurIPS 2023（会议首日）",
+    "published": "2023-12-10",
+    "claim": "NLGraph 要求每个节点恰好经过一次。固定答句并加英文句点，把 350 张标准图参考路径的最后一步改为折返，公开判分器正向全收、反向全拒，正确路径两向均全收。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史模型答句中有多少只在终点重复节点？原评测是否另有校验？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000106",
+    "title": "TAT-LLM: A Specialized Language Model for Discrete Reasoning over Tabular and Textual Data",
+    "paperUrl": "https://arxiv.org/abs/2401.13223v3",
+    "journal": "arXiv:2401.13223v3",
+    "published": "2024-09-28",
+    "claim": "论文对 TAT-QA 要求数值不等时 F1 为零。六份公开存档的 4,194 条算术回答中，有 67 条的算式、第四步和末句均与参考值精确反号且单位一致，绝对值匹配后被替换为参考数，EM 和 F1 都为 1。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原实验具体对应哪些存档？逐题区分带符号的变化与幅度后还有哪些分数会改变？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000107",
+    "title": "TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance",
+    "paperUrl": "https://aclanthology.org/2021.acl-long.254/",
+    "journal": "ACL-IJCNLP 2021（会议首日）",
+    "published": "2021-08-01",
+    "claim": "论文称 EM 和 F1 保留正负号。公开评分器把测试表 17 的境内税前收入 $(20,597) 读成正数，同单位下 $20,597 得双满分，$(20597) 与 $-20,597 都得双零。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原模型的预测中哪些括号金额需要保留负号，统一解析后各题如何变化？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/2021.acl-long.254"
+  },
+  {
+    "id": "PIR-2026-000108",
+    "title": "Dynamic Prompt Learning via Policy Gradient for Semi-structured Mathematical Reasoning",
+    "paperUrl": "https://arxiv.org/abs/2209.14610v3",
+    "journal": "arXiv:2209.14610v3",
+    "published": "2023-03-02",
+    "claim": "PromptPG 种子 2 公开存档中，结尾逐字给出唯一完整选项且以 A–F 开头的 116 条回答里，77 条被抽为别项。对这批优先采用完整选项，75 题由错变对、0 题反向，总正确数从 5397/7686 增至 5472/7686。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "统一完整选项匹配并控制随机回退后，三个种子各自的分数如何变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

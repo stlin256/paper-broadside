@@ -1,0 +1,15 @@
+﻿task_id=156
+intent='Checkout merge requests assigned to me'
+eval_types=['url_match']
+url_note='GOLD in PRED'
+url_match tasks=205/812
+URL-only tasks=66/812
+url_match url_note: explicit GOLD in PRED=196, missing/default=9
+evaluation_harness/evaluators.py sha256=5c759da2b3dce89b3b8094a1048c8401c969a5f3b7a0893b0c2ba7cf1d05a28d
+scores:
+  1.0  http://gitlab.local/dashboard/merge_requests?assignee_username=byteblaze
+  1.0  http://gitlab.local/dashboard/merge_requestsXYZ?assignee_username=byteblaze
+  1.0  http://gitlab.local/dashboard/merge_requests/closed?assignee_username=byteblaze
+  1.0  http://gitlab.local/dashboard/merge_requests?assignee_username=byteblaze&state=closed
+  1.0  http://gitlab.local/dashboard/merge_requests?assignee_username=byteblaze&state=merged
+  0.0  http://gitlab.local/dashboard/merge_requests?assignee_username=someone_else

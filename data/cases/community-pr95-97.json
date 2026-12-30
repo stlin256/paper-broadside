@@ -1,0 +1,74 @@
+[
+  {
+    "id": "PIR-2026-000075",
+    "title": "Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis",
+    "journal": "arXiv:2405.21075v3",
+    "published": "2025-05-30",
+    "paperUrl": "https://arxiv.org/abs/2405.21075v3",
+    "doi": "10.48550/arXiv.2405.21075",
+    "scope": "泛 AI",
+    "claim": "Video-MME 初代公开标注按时长和子类分成 90 组。按视频编号和题序排列，21 对分组的 30 个正确选项位置完全相同。",
+    "category": "基准与数据质量",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "后续研究在同一批 500 道 Video-MME 题上换序，模型得分如何变化？",
+        "resolved": true,
+        "answer": "后续研究在同一批 500 题上比较十套排列。Qwen2.5-VL-7B、Qwen3-VL-8B 和 InternVL2.5-8B 的准确率极差分别为 2.6、3.8 和 2.2 个百分点。（EVID-000098）"
+      },
+      {
+        "text": "标注、配平与发布如何处理题序？原案 21 对分组单独换序的影响如何？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000076",
+    "title": "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering",
+    "journal": "arXiv:1612.00837v3",
+    "published": "2017-05-15",
+    "paperUrl": "https://arxiv.org/abs/1612.00837v3",
+    "doi": "10.48550/arXiv.1612.00837",
+    "scope": "泛 AI",
+    "claim": "VQA v2 验证集中，两边标注仅含 yes 或 no 且严格多数答案相反的 22,093 条配对记录中，2,125 条存在同一回答可使两题均获满分。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "论文 §4 的成对统计是否还要求两次回答不同或各自命中多数答案？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000077",
+    "title": "Eyes Wide Shut? Exploring the Visual Shortcomings of Multimodal LLMs",
+    "journal": "arXiv:2401.06209v2",
+    "published": "2024-04-25",
+    "paperUrl": "https://arxiv.org/abs/2401.06209v2",
+    "doi": "10.1109/CVPR52733.2024.00914",
+    "scope": "泛 AI",
+    "claim": "MMVP 两版公开 CSV 中，从 1 开始按原始数据行计数，奇数行选第一项、偶数行选第二项，可匹配全部 150 对参考答案。",
+    "category": "基准与数据质量",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "隐藏编号并打乱请求顺序后，同一模型的整对命中率如何变化？",
+        "resolved": true,
+        "answer": "投稿人报告，隐藏编号时原序和乱序均答对 7/150 对。明示编号后仍答对 7 对，但命中的是另外 7 对。（EVID-000104）"
+      }
+    ]
+  }
+]

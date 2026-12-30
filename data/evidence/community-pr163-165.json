@@ -1,0 +1,140 @@
+[
+  {
+    "id": "EVID-000127",
+    "caseId": "PIR-2026-000100",
+    "position": "支持",
+    "source": "https://raw.githubusercontent.com/mlresearch/v306/c6b3bc5c0e527ca68c38d2d69d5e4ca89f67b8b4/assets/chen26j/chen26j.pdf#page=22",
+    "description": "种子 5 的偏转记录在第 441 次动作触发排序成功。相邻横向差 3.987、4.556 毫米，高度差 49.712、49.709 毫米，同时满足另行读取的堆叠判据。一秒后仍成立。未偏转时横向差均为负，只通过堆叠检查。",
+    "method": "核对正式版表 15、17 和 c971390 的两项检查及动作循环。复算两张表共 10 行的相邻坐标差和开爪条件，对照接触记录及 12 个筛选种子。",
+    "model": "投稿人使用 Codex（GPT-6）辅助查证、推导、编程和写作。维护侧使用 Codex 核对会议版和指定代码，按投稿 CSV 复算，在 Edge 实测切换和复制并自查可读性。",
+    "limitations": "排序也可能只要求投影次序。只在排序场景计分，种子和放置方向特意选择。未重跑 SAPIEN、专家筛选或学习策略，无法估计实际发生率。",
+    "independence": "两项排序核查共用 RoboTwin c971390、同批公开示范及仿真封装。与摇瓶案共用平台，任务和成功条件不同。同一轨迹的不同读数或后续动作不计独立复现。",
+    "group": "robotwin-2-blocks-c971390",
+    "credit": "Chen 等的 RoboTwin 2.0 论文及平台代码，Song 等的 SimAudit 已讨论开爪请求代理问题，@stvlynn 核查并提交（PR #163）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/README.md",
+    "attachments": [
+      {
+        "label": "复核步骤和来源 · README.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/README.md"
+      },
+      {
+        "label": "环境依赖 · requirements.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/requirements.txt"
+      },
+      {
+        "label": "仿真封装 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/audit.py"
+      },
+      {
+        "label": "表内复算 · verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/verify.py"
+      },
+      {
+        "label": "输入校验值 · SHA256SUMS",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/SHA256SUMS"
+      },
+      {
+        "label": "放置动作对照 · collision.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/collision.py"
+      },
+      {
+        "label": "种子筛选程序 · screen.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/screen.py"
+      },
+      {
+        "label": "筛选记录 · screening.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/screening.csv"
+      },
+      {
+        "label": "偏转试验 · plus.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/plus.csv"
+      },
+      {
+        "label": "未偏转对照 · zero.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/cd7cb3f1fb4a11e2251bddaddd7e2f0555054793/submissions/robotwin-rgb-tower/evidence/zero.csv"
+      }
+    ],
+    "code": "https://github.com/RoboTwin-Platform/RoboTwin/blob/c971390b50c863002dccf0f62c28890bacb5336c/envs/blocks_ranking_rgb.py#L155-L164"
+  },
+  {
+    "id": "EVID-000128",
+    "caseId": "PIR-2026-000101",
+    "position": "支持",
+    "source": "https://raw.githubusercontent.com/mlresearch/v306/c6b3bc5c0e527ca68c38d2d69d5e4ca89f67b8b4/assets/chen26j/chen26j.pdf#page=22",
+    "description": "开爪请求为 1，驱动目标只到 0.3。保持目标一秒后，两条全程记录的末块仍离桌 89.71、90.02 毫米。保持原精度时均在第 41 步计分，随后落桌。四位小数试验若持续补发完全开爪请求，两块也均落桌。",
+    "method": "对照正式版表 15、17、c971390 的开度记录、驱动限幅与动作循环。复算 100 条专家记录、20 条配对、20 条时间规划、4 条全程及 2 条补发记录。专家组共 46,311 个采样帧，末块最终均已触桌。",
+    "model": "投稿人使用 Codex（GPT-6）辅助查证、推导、编程和写作。维护侧使用 Codex 核对会议版和指定代码，按投稿 CSV 复算，在 Edge 实测切换和复制并自查可读性。",
+    "limitations": "若只要求发出开爪指令，判定符合该口径。四位小数是自构输入，全程与配对试验共用示范。未重跑 SAPIEN 或学习策略，未确认论文使用同版代码及精度。",
+    "independence": "两项排序核查共用 RoboTwin c971390、同批公开示范及仿真封装。与摇瓶案共用平台，任务和成功条件不同。同一轨迹的不同读数或后续动作不计独立复现。",
+    "group": "robotwin-2-blocks-c971390",
+    "credit": "Chen 等的 RoboTwin 2.0 论文及平台代码，Song 等的 SimAudit 已讨论开爪请求代理问题，@stvlynn 核查并提交（PR #165）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/README.md",
+    "attachments": [
+      {
+        "label": "复核步骤和来源 · README.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/README.md"
+      },
+      {
+        "label": "环境依赖 · requirements.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/requirements.txt"
+      },
+      {
+        "label": "仿真封装 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/audit.py"
+      },
+      {
+        "label": "表内复算 · verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/verify.py"
+      },
+      {
+        "label": "公开输入获取步骤 · fetch.sh",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/fetch.sh"
+      },
+      {
+        "label": "专家回放记录 · expert.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/expert.csv"
+      },
+      {
+        "label": "配对试验 · paired.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/paired.csv"
+      },
+      {
+        "label": "时间规划对照 · timing.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/timing.py"
+      },
+      {
+        "label": "子步记录 · timing.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/timing.csv"
+      },
+      {
+        "label": "策略接口回放 · trajectory.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/trajectory.py"
+      },
+      {
+        "label": "全程试验 · trajectory.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/trajectory.csv"
+      },
+      {
+        "label": "补发开爪对照 · renew.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8d3d14c66137e2c36169ab31801ea26557c50e28/submissions/robotwin-gripper/evidence/renew.csv"
+      }
+    ],
+    "code": "https://github.com/RoboTwin-Platform/RoboTwin/blob/c971390b50c863002dccf0f62c28890bacb5336c/envs/robot/robot.py#L632-L663"
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "EVID-000119",
+    "caseId": "PIR-2026-000092",
+    "position": "支持",
+    "source": "https://raw.githubusercontent.com/mlresearch/v306/c6b3bc5c0e527ca68c38d2d69d5e4ca89f67b8b4/assets/chen26j/chen26j.pdf#page=22",
+    "code": "https://github.com/RoboTwin-Platform/RoboTwin/blob/c971390b50c863002dccf0f62c28890bacb5336c/envs/_base_task.py#L1646-L1651",
+    "description": "按投稿表格复算，水平任务第 0 条在第 1432 步达标，第 1964 步开始交替摇动，相差 2.128 秒。排除抓取阶段已触发的 5 条后，另设向上目标的 95 条均触发成功。改用低频指令重放到抬升段末，两项各有 48/50 条成功。",
+    "method": "对照正式版表 15、17 及 c971390 中的两项评分函数、策略动作和串行评测。复算投稿人 SAPIEN 回放表格的时序、静置、抬升和低频对照。专家回放额外读取判据且继续执行，策略接口达标后提前返回。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助检索、编程、运行、交叉检查及撰稿。维护侧使用 OpenAI Codex 核对论文和代码、复算附件并自查互动复制。",
+    "limitations": "两组共用 50 个种子。高度可能是替代指标，策略也可能先摇再抬。维护侧未重跑物理仿真。未获表 15 的实际代码版本与逐回合记录，无法估计改分或排名变化。",
+    "independence": "与 PR #141 共用上游判据。这里只登记 #148 的回放与对照，未采纳另一稿的其他推论。多次核对共享示范和模拟环境。",
+    "group": "robotwin-2-shake-bottle",
+    "credit": "Chen 等的论文、公开实现和示范，@liuuwei1 的 #141 提出同一判据问题，@stvlynn 核查并提交（PR #148）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/README.md",
+    "attachments": [
+      {
+        "label": "复核步骤与适用版本 · README.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/README.md"
+      },
+      {
+        "label": "专家回放时序 · expert.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/expert.csv"
+      },
+      {
+        "label": "向上目标对照 · vertical.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/vertical.csv"
+      },
+      {
+        "label": "低频回放 · sparse.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/sparse.csv"
+      },
+      {
+        "label": "静置对照 · rest.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/rest.csv"
+      },
+      {
+        "label": "动作幅度 · motion.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/motion.csv"
+      },
+      {
+        "label": "合成控制流检查 · results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/results.csv"
+      },
+      {
+        "label": "公开轨迹摘要 · ora_results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/ora_results.csv"
+      },
+      {
+        "label": "上游材料校验值 · SHA256SUMS",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/SHA256SUMS"
+      },
+      {
+        "label": "依赖版本 · requirements.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/requirements.txt"
+      },
+      {
+        "label": "准备公开示范 · prepare.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/prepare.py"
+      },
+      {
+        "label": "仿真回放 · physics.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/physics.py"
+      },
+      {
+        "label": "静置检查 · rest.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/rest.py"
+      },
+      {
+        "label": "动作核对 · motion_check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/motion_check.py"
+      },
+      {
+        "label": "合成输入检查 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/check.py"
+      },
+      {
+        "label": "公开记录核对 · ora_check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/98ca92f1326c4f859d4a621ffad8a09ffb667aaf/submissions/robotwin-shake-bottle/evidence/ora_check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000120",
+    "caseId": "PIR-2026-000093",
+    "position": "支持",
+    "source": "https://github.com/google-research/google-research/blob/f46ca8374b4cddef97ca4208ad986049d74d296a/mbpp/README.md",
+    "code": "https://github.com/google-research/google-research/blob/f82046ba5aabbbb427dbfd38a254d26bff08b533/mbpp/mbpp.jsonl#L704",
+    "description": "首发版与更新版完整数据均有三对题面完全相同的跨组记录。只有 248 与 704 的程序去掉末尾空白后也相同。704 原程序通过 248 的三条断言，其中输入 19 未见于 704 的断言。另一个同题面对 217 与 602 仅改函数名后只通过两条。",
+    "method": "核对论文第 2.1、4.8 节和官方题号区间。校验首发、更新和清洗数据的哈希，分别比较题面、程序末尾空白与语法树。检查候选函数及断言后离线重跑脚本，除 Python 版本外，输出与附件一致。",
+    "model": "投稿人使用豆包辅助检索、编写和运行脚本、撰稿及预览。维护侧使用 OpenAI Codex 核查来源、重跑对照并在 Edge 中切换步骤、复制和比对分享文本。",
+    "limitations": "常见基础题可能自然重复。427 题清洗子集只保留 248。没有原始训练清单或逐题生成结果，未重训模型，不能断言模型记忆该题或估计成绩影响。",
+    "independence": "两版完整数据及清洗子集均来自 MBPP。重跑和对照共享数据，不计独立复现。",
+    "group": "mbpp-2108-07732",
+    "credit": "Austin 等的论文及 Google Research 公开 MBPP 数据，@solaire-astora 核查并提交（PR #160）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@solaire-astora",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/dc599ec3f72fc7ee95243187672dba8ecd57d180/submissions/mbpp-train-test-overlap/README.md",
+    "attachments": [
+      {
+        "label": "复核程序 · verify_overlap.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dc599ec3f72fc7ee95243187672dba8ecd57d180/submissions/mbpp-train-test-overlap/evidence/verify_overlap.py"
+      },
+      {
+        "label": "两版数据与对照结果 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dc599ec3f72fc7ee95243187672dba8ecd57d180/submissions/mbpp-train-test-overlap/evidence/results.json"
+      },
+      {
+        "label": "重建的独立分享文案 · evidence-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dc599ec3f72fc7ee95243187672dba8ecd57d180/submissions/mbpp-train-test-overlap/evidence/evidence-card.txt"
+      },
+      {
+        "label": "互动及复制核对记录 · preview-check.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dc599ec3f72fc7ee95243187672dba8ecd57d180/submissions/mbpp-train-test-overlap/evidence/preview-check.md"
+      }
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+---
+import Experiment from "./Experiment.jsx";
+import cards from "../data/genui.json";
+const { c } = Astro.props;
+const { headline, summary, limit, sources, demo: kind } = c.explanation;
+const demo = cards[kind];
+---
+
+<section id="story" data-demo={kind}>
+  <div class="tag">
+    {demo ? "动手试试" : c.status === "撤稿" ? "期刊公告解读" : "一分钟读懂"}
+    　/　{c.category}
+  </div>
+  <h1>{headline}</h1>
+  <p>{summary}</p>
+  {demo && <Experiment spec={demo.spec} client:load />}
+  <aside>
+    <strong>{c.status === "撤稿" ? "公告的范围" : "这说明了什么？"}</strong>{" "}
+    {limit}
+  </aside>
+  <div class="flex flex-wrap gap-4 items-center">
+    <button id="share">复制{demo ? "当前演示" : "解读"}链接</button>
+    <button id="poster">保存解读图</button>
+  </div>
+  <ul class="mt-4 text-sm" aria-label="导读依据">
+    {sources.map((source, i) => (
+      <li class="flex flex-wrap gap-x-3" data-citation={source.id}>
+        <span>
+          {i === 0 ? "主证据" : "补充材料"} · {source.label}
+        </span>
+        <a href={"#" + source.id}>{source.id} 核对证据 ↓</a>
+        <a href={source.url}>
+          {c.status === "撤稿" ? "查看公告" : "打开来源"} ↗
+        </a>
+      </li>
+    ))}
+  </ul>
+  <input id="manual" readonly hidden aria-label="手动复制链接" />
+  <small role="status" id="feedback"></small>
+</section>
+<style>
+  #story {
+    max-width: 860px;
+    margin: 18px auto 42px;
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.85;
+  }
+  h1 {
+    font-size: clamp(26px, 3.4vw, 42px);
+    line-height: 1.32;
+    text-wrap: balance;
+    margin: 12px 0 16px;
+  }
+  aside {
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+    margin: 20px 0;
+  }
+</style>
+<script>
+  import { savePoster } from "./poster";
+
+  const card = document.querySelector<HTMLElement>("#story");
+  if (card) {
+    const slider = card.querySelector<HTMLInputElement>("#control");
+    const manual = card.querySelector<HTMLInputElement>("#manual")!;
+    const feedback = card.querySelector("#feedback")!;
+    function clearFeedback() {
+      manual.hidden = true;
+      feedback.textContent = "";
+    }
+    card.addEventListener("input", clearFeedback);
+    card.querySelector(".lab")?.addEventListener("click", clearFeedback);
+    function shareURL() {
+      const url = new URL(location.pathname, location.origin);
+      if (slider) url.searchParams.set("v", slider.value);
+      url.hash = "story";
+      return url;
+    }
+    card.querySelector<HTMLButtonElement>("#poster")!.onclick = () =>
+      savePoster(card, shareURL());
+    card.querySelector<HTMLButtonElement>("#share")!.onclick = async () => {
+      const url = shareURL();
+      try {
+        await navigator.clipboard.writeText(url.href);
+        feedback.textContent = "已复制链接";
+      } catch {
+        manual.value = url.href;
+        manual.hidden = false;
+        manual.select();
+        feedback.textContent = "请手动复制选中的链接。";
+      }
+    };
+  }
+</script>

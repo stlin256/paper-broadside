@@ -1,4 +1,5 @@
 ---
+import Icon from "../Icon.astro";
 import Submit from "../Submit.astro";
 import Agent from "../Agent.astro";
 import Layout from "../Layout.astro";
@@ -11,7 +12,7 @@ import { repo } from "../lib";
   <Agent />
   <article class="doc">
     <Content />
-    <h2 id="fix">申请纠错或申诉</h2>
+    <h2 id="fix"><Icon name="settings" />申请纠错或申诉</h2>
     <p>只需提供记录编号、具体位置与公开材料。请勿附上私人信息。</p>
     <a class="btn" href={repo + "/issues/new?template=correction.md"}>
       提交纠错请求 ↗

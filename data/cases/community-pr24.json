@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000078",
+    "title": "Natural Sit-to-Stand Motion Synthesis For Humanoids via Guided Assistance Curricula and Staged Rewards",
+    "journal": "arXiv:2608.20823v1",
+    "published": "2026-08-21",
+    "paperUrl": "https://arxiv.org/abs/2608.20823v1",
+    "doi": "10.48550/arXiv.2608.20823",
+    "scope": "泛 AI",
+    "claim": "仅看起身实验论文 §3 无法还原公开实现的全部成功判据。代码还要求最后一秒每步的捕获点都位于足底支撑凸包内。",
+    "category": "具身与机器人",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 3 实际运行的评估版本是否包含捕获点条件？其他策略和消融实验是否采用同一判据？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,496 @@
+{
+  "16": {
+    "questions": 0
+  },
+  "32": {
+    "distractors": 732,
+    "expected_pct": {
+      "any_back": 46.996124,
+      "filtered": 45.284238,
+      "left": 19.153747,
+      "right": 18.895349,
+      "uniform": 26.356589
+    },
+    "first_kept_hits": 116,
+    "gold_back_before_moving": 46,
+    "last_kept_hits": 117,
+    "only_remaining_correct": 24,
+    "original_choices": {
+      "3": 42,
+      "4": 216
+    },
+    "questions": 258,
+    "remaining_choices": {
+      "1": 25,
+      "2": 104,
+      "3": 103,
+      "4": 26
+    },
+    "removed_distractors": 343,
+    "removed_gold_ids": [
+      6246
+    ],
+    "scene_macro_pct": {
+      "filtered": 45.262935,
+      "uniform": 26.573367
+    },
+    "scenes": 131
+  },
+  "64": {
+    "distractors": 790,
+    "expected_pct": {
+      "any_back": 47.102748,
+      "filtered": 45.57945,
+      "left": 19.056153,
+      "right": 18.608124,
+      "uniform": 26.403823
+    },
+    "first_kept_hits": 124,
+    "gold_back_before_moving": 51,
+    "last_kept_hits": 128,
+    "only_remaining_correct": 26,
+    "original_choices": {
+      "3": 47,
+      "4": 232
+    },
+    "questions": 279,
+    "remaining_choices": {
+      "1": 27,
+      "2": 116,
+      "3": 110,
+      "4": 26
+    },
+    "removed_distractors": 375,
+    "removed_gold_ids": [
+      6246
+    ],
+    "scene_macro_pct": {
+      "filtered": 45.397263,
+      "uniform": 26.617647
+    },
+    "scenes": 136
+  },
+  "all": {
+    "distractors": 880,
+    "expected_pct": {
+      "any_back": 46.623794,
+      "filtered": 45.873526,
+      "left": 18.622722,
+      "right": 18.301179,
+      "uniform": 26.42015
+    },
+    "first_kept_hits": 143,
+    "gold_back_before_moving": 59,
+    "last_kept_hits": 139,
+    "only_remaining_correct": 29,
+    "original_choices": {
+      "3": 53,
+      "4": 258
+    },
+    "questions": 311,
+    "remaining_choices": {
+      "1": 30,
+      "2": 134,
+      "3": 119,
+      "4": 28
+    },
+    "removed_distractors": 423,
+    "removed_gold_ids": [
+      6246
+    ],
+    "scene_macro_pct": {
+      "filtered": 45.777965,
+      "uniform": 26.639988
+    },
+    "scenes": 148
+  },
+  "by_dataset": {
+    "3RScan": {
+      "distractors": 58,
+      "expected_pct": {
+        "any_back": 45.0,
+        "filtered": 42.5,
+        "left": 12.916667,
+        "right": 25.833333,
+        "uniform": 25.833333
+      },
+      "first_kept_hits": 7,
+      "gold_back_before_moving": 5,
+      "last_kept_hits": 12,
+      "only_remaining_correct": 1,
+      "original_choices": {
+        "3": 2,
+        "4": 18
+      },
+      "questions": 20,
+      "remaining_choices": {
+        "1": 1,
+        "2": 8,
+        "3": 9,
+        "4": 2
+      },
+      "removed_distractors": 26,
+      "removed_gold_ids": [],
+      "scene_macro_pct": {
+        "filtered": 42.361111,
+        "uniform": 25.694444
+      },
+      "scenes": 10
+    },
+    "ARKitScenes": {
+      "distractors": 445,
+      "expected_pct": {
+        "any_back": 47.222222,
+        "filtered": 46.581197,
+        "left": 16.613248,
+        "right": 16.292735,
+        "uniform": 26.228632
+      },
+      "first_kept_hits": 74,
+      "gold_back_before_moving": 28,
+      "last_kept_hits": 70,
+      "only_remaining_correct": 18,
+      "original_choices": {
+        "3": 23,
+        "4": 133
+      },
+      "questions": 156,
+      "remaining_choices": {
+        "1": 19,
+        "2": 60,
+        "3": 65,
+        "4": 12
+      },
+      "removed_distractors": 218,
+      "removed_gold_ids": [
+        6246
+      ],
+      "scene_macro_pct": {
+        "filtered": 48.18219,
+        "uniform": 26.382761
+      },
+      "scenes": 68
+    },
+    "MultiScan": {
+      "distractors": 42,
+      "expected_pct": {
+        "any_back": 46.666667,
+        "filtered": 41.111111,
+        "left": 13.333333,
+        "right": 31.111111,
+        "uniform": 26.666667
+      },
+      "first_kept_hits": 5,
+      "gold_back_before_moving": 3,
+      "last_kept_hits": 4,
+      "only_remaining_correct": 0,
+      "original_choices": {
+        "3": 3,
+        "4": 12
+      },
+      "questions": 15,
+      "remaining_choices": {
+        "2": 8,
+        "3": 5,
+        "4": 2
+      },
+      "removed_distractors": 18,
+      "removed_gold_ids": [],
+      "scene_macro_pct": {
+        "filtered": 40.625,
+        "uniform": 27.232143
+      },
+      "scenes": 8
+    },
+    "ScanNetPPv2": {
+      "distractors": 173,
+      "expected_pct": {
+        "any_back": 48.809524,
+        "filtered": 46.296296,
+        "left": 19.312169,
+        "right": 19.973545,
+        "uniform": 27.116402
+      },
+      "first_kept_hits": 30,
+      "gold_back_before_moving": 10,
+      "last_kept_hits": 28,
+      "only_remaining_correct": 5,
+      "original_choices": {
+        "3": 16,
+        "4": 47
+      },
+      "questions": 63,
+      "remaining_choices": {
+        "1": 5,
+        "2": 32,
+        "3": 20,
+        "4": 6
+      },
+      "removed_distractors": 83,
+      "removed_gold_ids": [],
+      "scene_macro_pct": {
+        "filtered": 44.644097,
+        "uniform": 27.374132
+      },
+      "scenes": 32
+    },
+    "ScanNetv2": {
+      "distractors": 162,
+      "expected_pct": {
+        "any_back": 43.128655,
+        "filtered": 45.906433,
+        "left": 26.754386,
+        "right": 15.935673,
+        "uniform": 26.315789
+      },
+      "first_kept_hits": 27,
+      "gold_back_before_moving": 13,
+      "last_kept_hits": 25,
+      "only_remaining_correct": 5,
+      "original_choices": {
+        "3": 9,
+        "4": 48
+      },
+      "questions": 57,
+      "remaining_choices": {
+        "1": 5,
+        "2": 26,
+        "3": 20,
+        "4": 6
+      },
+      "removed_distractors": 78,
+      "removed_gold_ids": [],
+      "scene_macro_pct": {
+        "filtered": 44.050926,
+        "uniform": 26.597222
+      },
+      "scenes": 30
+    }
+  },
+  "by_first_blank": {
+    "False": {
+      "distractors": 244,
+      "expected_pct": {
+        "any_back": 53.061224,
+        "filtered": 53.061224,
+        "left": 20.323129,
+        "right": 20.833333,
+        "uniform": 29.251701
+      },
+      "first_kept_hits": 53,
+      "gold_back_before_moving": 0,
+      "last_kept_hits": 52,
+      "only_remaining_correct": 11,
+      "original_choices": {
+        "3": 50,
+        "4": 48
+      },
+      "questions": 98,
+      "remaining_choices": {
+        "1": 11,
+        "2": 72,
+        "3": 15
+      },
+      "removed_distractors": 142,
+      "removed_gold_ids": [],
+      "scene_macro_pct": {
+        "filtered": 53.052126,
+        "uniform": 29.269547
+      },
+      "scenes": 81
+    },
+    "True": {
+      "distractors": 636,
+      "expected_pct": {
+        "any_back": 43.661972,
+        "filtered": 42.56651,
+        "left": 17.840376,
+        "right": 17.13615,
+        "uniform": 25.117371
+      },
+      "first_kept_hits": 90,
+      "gold_back_before_moving": 59,
+      "last_kept_hits": 87,
+      "only_remaining_correct": 18,
+      "original_choices": {
+        "3": 3,
+        "4": 210
+      },
+      "questions": 213,
+      "remaining_choices": {
+        "1": 19,
+        "2": 62,
+        "3": 104,
+        "4": 28
+      },
+      "removed_distractors": 281,
+      "removed_gold_ids": [
+        6246
+      ],
+      "scene_macro_pct": {
+        "filtered": 42.682367,
+        "uniform": 25.13285
+      },
+      "scenes": 115
+    }
+  },
+  "debiased": {
+    "distractors": 312,
+    "expected_pct": {
+      "any_back": 24.049708,
+      "filtered": 29.605263,
+      "left": 21.125731,
+      "right": 28.874269,
+      "uniform": 27.192982
+    },
+    "first_kept_hits": 30,
+    "gold_back_before_moving": 43,
+    "last_kept_hits": 39,
+    "only_remaining_correct": 0,
+    "original_choices": {
+      "3": 30,
+      "4": 84
+    },
+    "questions": 114,
+    "remaining_choices": {
+      "2": 10,
+      "3": 37,
+      "4": 67
+    },
+    "removed_distractors": 26,
+    "removed_gold_ids": [
+      5040
+    ],
+    "scene_macro_pct": {
+      "filtered": 29.605263,
+      "uniform": 27.192982
+    },
+    "scenes": 114
+  },
+  "four_step_turn_walk_turn_walk": {
+    "all": {
+      "distractors": 402,
+      "expected_pct": {
+        "any_back": 40.858209,
+        "filtered": 37.189055,
+        "left": 18.656716,
+        "right": 19.340796,
+        "uniform": 25.0
+      },
+      "first_kept_hits": 49,
+      "gold_back_before_moving": 37,
+      "last_kept_hits": 46,
+      "only_remaining_correct": 3,
+      "original_choices": {
+        "4": 134
+      },
+      "questions": 134,
+      "remaining_choices": {
+        "1": 4,
+        "2": 34,
+        "3": 70,
+        "4": 26
+      },
+      "removed_distractors": 149,
+      "removed_gold_ids": [
+        6246
+      ],
+      "scene_macro_pct": {
+        "filtered": 36.942918,
+        "uniform": 25.0
+      },
+      "scenes": 91
+    },
+    "debiased": {
+      "distractors": 120,
+      "expected_pct": {
+        "any_back": 20.833333,
+        "filtered": 25.208333,
+        "left": 25.416667,
+        "right": 22.5,
+        "uniform": 25.0
+      },
+      "first_kept_hits": 2,
+      "gold_back_before_moving": 18,
+      "last_kept_hits": 20,
+      "only_remaining_correct": 0,
+      "original_choices": {
+        "4": 40
+      },
+      "questions": 40,
+      "remaining_choices": {
+        "3": 1,
+        "4": 39
+      },
+      "removed_distractors": 1,
+      "removed_gold_ids": [],
+      "scene_macro_pct": {
+        "filtered": 25.208333,
+        "uniform": 25.0
+      },
+      "scenes": 40
+    },
+    "original": {
+      "distractors": 192,
+      "expected_pct": {
+        "any_back": 20.963542,
+        "filtered": 25.130208,
+        "left": 26.5625,
+        "right": 22.916667,
+        "uniform": 25.0
+      },
+      "first_kept_hits": 14,
+      "gold_back_before_moving": 28,
+      "last_kept_hits": 20,
+      "only_remaining_correct": 0,
+      "original_choices": {
+        "4": 64
+      },
+      "questions": 64,
+      "remaining_choices": {
+        "3": 1,
+        "4": 63
+      },
+      "removed_distractors": 1,
+      "removed_gold_ids": [],
+      "scene_macro_pct": {
+        "filtered": 25.130208,
+        "uniform": 25.0
+      },
+      "scenes": 64
+    }
+  },
+  "original": {
+    "distractors": 506,
+    "expected_pct": {
+      "any_back": 29.896907,
+      "filtered": 33.075601,
+      "left": 25.429553,
+      "right": 24.35567,
+      "uniform": 28.264605
+    },
+    "first_kept_hits": 69,
+    "gold_back_before_moving": 56,
+    "last_kept_hits": 57,
+    "only_remaining_correct": 0,
+    "original_choices": {
+      "3": 76,
+      "4": 118
+    },
+    "questions": 194,
+    "remaining_choices": {
+      "2": 45,
+      "3": 57,
+      "4": 92
+    },
+    "removed_distractors": 70,
+    "removed_gold_ids": [
+      5040
+    ],
+    "scene_macro_pct": {
+      "filtered": 33.075601,
+      "uniform": 28.264605
+    },
+    "scenes": 194
+  }
+}

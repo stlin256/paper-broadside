@@ -1,0 +1,2656 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "sources": {
+    "drop2019.py": {
+      "url": "https://raw.githubusercontent.com/allenai/allennlp/052353ed62e3a54fd7b39a660e65fc5dd2f91c7d/allennlp/tools/drop_eval.py",
+      "sha256": "fc90fcb0555ecdf94ba81432f612b70b2a4de54c498fdef8daccc73f74004ede"
+    },
+    "drop2023.py": {
+      "url": "https://raw.githubusercontent.com/allenai/allennlp-models/b1f372248c17ad12684d344955fbcd98e957e77e/allennlp_models/rc/tools/drop.py",
+      "sha256": "589abfbb8a85760cdb3d30381068acb4545c82076311c2da5a112e283193e0a2"
+    },
+    "tests": {
+      "url": "https://raw.githubusercontent.com/allenai/allennlp-models/b1f372248c17ad12684d344955fbcd98e957e77e/tests/rc/evaluations/drop_test.py",
+      "sha256": "8442508c8a46386414e0f4ca32ccbcc892df0901e32a235feb3954c728ef3479"
+    },
+    "predictions": {
+      "url": "https://raw.githubusercontent.com/eladsegal/tag-based-multi-span-extraction/428dc35788a1c4cd9f6471c52b50927ed665964c/predictions/drop_predictions.jsonl",
+      "sha256": "2ff268f59f0cbcbc2beca688a43f34caa51c5b4fc49d56eb5fee4308a44b5439"
+    },
+    "dataset_zip": {
+      "url": "https://s3-us-west-2.amazonaws.com/allennlp/datasets/drop/drop_dataset.zip",
+      "sha256": "39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6"
+    }
+  },
+  "official_dev_sha256": "f25f09a9e939e946dbb37799b3b3e2c2a9f7416e524017cc4a79780f2ba6edca",
+  "summary": {
+    "rows": 9536,
+    "original_mean_em": 0.8069421140939598,
+    "original_mean_f1": 0.8357602768456378,
+    "equal_mean_em": 0.8069421140939598,
+    "equal_mean_f1": 0.8344641359060404,
+    "changed_count": 29,
+    "mean_f1_drop_percentage_points": 0.12961409395973153,
+    "narrow_mean_f1": 0.8346266778523491,
+    "narrow_changed_count": 24,
+    "narrow_drop_percentage_points": 0.11335989932885907,
+    "cached_disagreements": 1,
+    "cached_maximizing_gold_not_official": 1,
+    "pred_value_type_counts": {
+      "str": 9004,
+      "list": 532
+    },
+    "unique_query_ids": 9535,
+    "duplicate_query_ids": [
+      "28553293-d719-441b-8f00-ce3dc6df5398"
+    ],
+    "official_literal_metric_cases": 37,
+    "official_literal_cases_with_multinumber_span": 0,
+    "narrow_sum_f1_difference": 10.81,
+    "broad_sum_f1_difference": 12.36,
+    "narrow_affected_mean_f1_difference": 0.4504166666666667,
+    "narrow_changed_to_zero": 23
+  },
+  "changed": [
+    {
+      "qid": "febf9177-f7a9-4397-967d-b78168d236a0",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "23.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "23.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "23.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "23.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "23.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "23.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "24d4bf64-447f-49dd-8341-84ef433259ba",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "25.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "25.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "25.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1734.0",
+              "25.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1734.0"
+            ]
+          ],
+          "gold_numbers": [
+            []
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "df7d80d5-5c58-40f9-a462-3040c78f8fe3",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.95,
+      "equal_f1": 0.57,
+      "delta": 0.38,
+      "narrow_f1": 0.95,
+      "narrow_delta": 0.0,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.22,
+          "new_em": 0.0,
+          "new_f1": 0.19,
+          "narrow_f1": 0.22,
+          "gold_type": "spans",
+          "pred_spans": 1,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "1909.0",
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1921.0"
+            ],
+            [],
+            [
+              "1909.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.95,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.95,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1909.0",
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1909.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.43,
+          "new_em": 0.0,
+          "new_f1": 0.43,
+          "narrow_f1": 0.43,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1909.0",
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            []
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.43,
+          "new_em": 0.0,
+          "new_f1": 0.43,
+          "narrow_f1": 0.43,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1909.0",
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            []
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.57,
+          "new_em": 0.0,
+          "new_f1": 0.57,
+          "narrow_f1": 0.57,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1909.0",
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            []
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "acaa7adf-7d00-4c3f-9a73-1237899d2b69",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.24,
+      "equal_f1": 0.0,
+      "delta": 0.24,
+      "narrow_f1": 0.24,
+      "narrow_delta": 0.0,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.24,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.24,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16800.0",
+              "8000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16800.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.24,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.24,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16800.0",
+              "8000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16800.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.12,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.12,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16800.0",
+              "8000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16800.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.24,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.24,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16800.0",
+              "8000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16800.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "4a6430d9-3bcc-46e1-85c7-6cb9b1a9f678",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1921.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1921.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1921.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "5.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "817609c8-61c2-4bc0-a13a-886537dcf03a",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.85,
+      "equal_f1": 0.46,
+      "delta": 0.39,
+      "narrow_f1": 0.85,
+      "narrow_delta": 0.0,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.85,
+          "new_em": 0.0,
+          "new_f1": 0.46,
+          "narrow_f1": 0.85,
+          "gold_type": "spans",
+          "pred_spans": 4,
+          "gold_spans": 4,
+          "pred_numbers": [
+            [
+              "1566.0",
+              "4.0"
+            ],
+            [],
+            [
+              "1590.0",
+              "7.0"
+            ],
+            []
+          ],
+          "gold_numbers": [
+            [
+              "1566.0"
+            ],
+            [],
+            [
+              "1590.0"
+            ],
+            []
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.25,
+          "new_em": 0.0,
+          "new_f1": 0.25,
+          "narrow_f1": 0.25,
+          "gold_type": "span",
+          "pred_spans": 4,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1566.0",
+              "4.0"
+            ],
+            [],
+            [
+              "1590.0",
+              "7.0"
+            ],
+            []
+          ],
+          "gold_numbers": [
+            []
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.08,
+          "new_em": 0.0,
+          "new_f1": 0.08,
+          "narrow_f1": 0.08,
+          "gold_type": "span",
+          "pred_spans": 4,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1566.0",
+              "4.0"
+            ],
+            [],
+            [
+              "1590.0",
+              "7.0"
+            ],
+            []
+          ],
+          "gold_numbers": [
+            []
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "c0c7446c-1c06-496f-a765-fb3498504251",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1686.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1686.0",
+              "30.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1686.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1687.0",
+              "30.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1686.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1686.0",
+              "30.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "5d707eae-831c-4053-9cee-c75ddfa213e3",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.22,
+      "equal_f1": 0.0,
+      "delta": 0.22,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.22,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.22,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "24.0",
+              "44.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "25.0",
+              "44.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.22,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "24.0",
+              "44.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "25.0",
+              "44.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "7653c3d8-59e6-4265-b351-2e97e8b93973",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1577.0",
+              "16.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1577.0",
+              "16.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1577.0",
+              "16.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "16.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1577.0",
+              "16.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "c6a1a939-494f-4f56-9da0-204fb03b2475",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1575.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "12.0",
+              "1575.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1575.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "12.0",
+              "1575.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1575.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "12.0",
+              "1575.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "b64fd54b-5d21-4f17-aab1-389d089c4a70",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.8,
+      "equal_f1": 0.0,
+      "delta": 0.8,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.8,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.8,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "5.0",
+              "9.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1918.0",
+              "5.0",
+              "9.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "5.0",
+              "9.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "4.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "5.0",
+              "9.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "4.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "39b1772e-28ba-44d4-be18-52f24d87bf09",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.11,
+      "equal_f1": 0.0,
+      "delta": 0.11,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.11,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.11,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1100.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1100.0",
+              "40.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1100.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1060.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1100.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1060.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "4c5e5184-99f5-4832-bf30-6e47233464fb",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.29,
+      "equal_f1": 0.0,
+      "delta": 0.29,
+      "narrow_f1": 0.29,
+      "narrow_delta": 0.0,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.29,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.29,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1500.0",
+              "16000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16000.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.29,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.29,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1500.0",
+              "16000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16000.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.29,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.29,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1500.0",
+              "16000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16000.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.29,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.29,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1500.0",
+              "16000.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "16000.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "61de672b-6d8d-4b3e-8394-1b73c8fcbc4d",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1606.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1605.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1606.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1605.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1606.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1606.0",
+              "3.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "acfd906d-5098-4038-a55c-2be27af298e6",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "c352733d-975e-4dc7-9f28-695dcc6d4f31",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1284.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1284.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1284.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1284.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1284.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1284.0",
+              "5.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "1173ca51-f21e-4d5a-9092-93caf53eedd4",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "6806f0b2-3baa-4919-ac39-b47c407bdbb5",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1283.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1283.0",
+              "3.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "d5b30d5a-3158-49a9-8e84-46ffa9876256",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "4.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "4f47dd36-456b-4991-b2b3-3b3208d176b2",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1910.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1910.0",
+              "5.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "a733b2cc-1a86-46e4-bf6d-987e994f3ddb",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.29,
+      "equal_f1": 0.0,
+      "delta": 0.29,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.29,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.29,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "spans",
+          "pred_spans": 1,
+          "gold_spans": 2,
+          "pred_numbers": [
+            [
+              "40.0",
+              "49.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "20.0",
+              "29.0"
+            ],
+            [
+              "20.0",
+              "49.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "40.0",
+              "49.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "20.0",
+              "29.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.29,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "spans",
+          "pred_spans": 1,
+          "gold_spans": 2,
+          "pred_numbers": [
+            [
+              "40.0",
+              "49.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "20.0",
+              "29.0"
+            ],
+            [
+              "20.0",
+              "49.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "fa562801-16fd-4ac5-91cd-c2590286f835",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.89,
+      "equal_f1": 0.67,
+      "delta": 0.22,
+      "narrow_f1": 0.67,
+      "narrow_delta": 0.22,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.86,
+          "new_em": 0.0,
+          "new_f1": 0.67,
+          "narrow_f1": 0.67,
+          "gold_type": "spans",
+          "pred_spans": 3,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "70.0"
+            ],
+            [
+              "80.0",
+              "89.0"
+            ],
+            [
+              "90.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "70.0",
+              "79.0"
+            ],
+            [
+              "80.0",
+              "89.0"
+            ],
+            [
+              "90.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.89,
+          "new_em": 0.0,
+          "new_f1": 0.67,
+          "narrow_f1": 0.67,
+          "gold_type": "spans",
+          "pred_spans": 3,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "70.0"
+            ],
+            [
+              "80.0",
+              "89.0"
+            ],
+            [
+              "90.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "70.0",
+              "79.0"
+            ],
+            [
+              "80.0",
+              "89.0"
+            ],
+            [
+              "90.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.89,
+          "new_em": 0.0,
+          "new_f1": 0.67,
+          "narrow_f1": 0.67,
+          "gold_type": "spans",
+          "pred_spans": 3,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "70.0"
+            ],
+            [
+              "80.0",
+              "89.0"
+            ],
+            [
+              "90.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "70.0",
+              "79.0"
+            ],
+            [
+              "80.0",
+              "89.0"
+            ],
+            [
+              "90.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "1120cb29-095e-4e85-a6ef-84b4cc09523b",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "2016.0",
+              "2017.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "2015.0",
+              "2016.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "2016.0",
+              "2017.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "2015.0",
+              "2016.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "span",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "2016.0",
+              "2017.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "2015.0",
+              "2016.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "585f56ac-5a3e-498d-b21a-1ca8eda1f456",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1989.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1989.0",
+              "8.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1989.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1989.0",
+              "1994.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1989.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1989.0",
+              "8.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "26a8d265-b7a9-4aa0-9882-0ec3fc146ba5",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "2005.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "14.0",
+              "2005.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "2005.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "14.0",
+              "2005.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "2005.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "14.0",
+              "2005.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "e4337ab8-36a3-4195-94f3-62d25300ccbb",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1941.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "19.0",
+              "1941.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1941.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "19.0",
+              "1941.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1941.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "19.0",
+              "1941.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "35473529-30cf-4aaa-9aa2-4e59bc30a970",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.5,
+      "equal_f1": 0.0,
+      "delta": 0.5,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.5,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1996.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1996.0",
+              "27.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.5,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "date",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1996.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1996.0",
+              "27.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.0,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "number",
+          "pred_spans": 1,
+          "gold_spans": 1,
+          "pred_numbers": [
+            [
+              "1996.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "27.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "8e4a4da4-17b9-4b33-9cf8-3c17bb52603f",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.75,
+      "equal_f1": 0.5,
+      "delta": 0.25,
+      "narrow_f1": 0.75,
+      "narrow_delta": 0.0,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.75,
+          "new_em": 0.0,
+          "new_f1": 0.5,
+          "narrow_f1": 0.75,
+          "gold_type": "spans",
+          "pred_spans": 2,
+          "gold_spans": 2,
+          "pred_numbers": [
+            [
+              "1993.0",
+              "1994.0"
+            ],
+            [
+              "1994.0",
+              "1995.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1993.0",
+              "1994.0"
+            ],
+            [
+              "1995.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.33,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.33,
+          "gold_type": "spans",
+          "pred_spans": 2,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "1993.0",
+              "1994.0"
+            ],
+            [
+              "1994.0",
+              "1995.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1993.0"
+            ],
+            [
+              "1994.0"
+            ],
+            [
+              "1995.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.75,
+          "new_em": 0.0,
+          "new_f1": 0.5,
+          "narrow_f1": 0.75,
+          "gold_type": "spans",
+          "pred_spans": 2,
+          "gold_spans": 2,
+          "pred_numbers": [
+            [
+              "1993.0",
+              "1994.0"
+            ],
+            [
+              "1994.0",
+              "1995.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "1993.0",
+              "1994.0"
+            ],
+            [
+              "1995.0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "qid": "8e81ea5e-da45-4c49-b72d-bf3b345960b8",
+      "original_em": 0.0,
+      "equal_em": 0.0,
+      "original_f1": 0.17,
+      "equal_f1": 0.0,
+      "delta": 0.17,
+      "narrow_f1": 0.0,
+      "narrow_delta": 0.17,
+      "references": [
+        {
+          "old_em": 0.0,
+          "old_f1": 0.17,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "spans",
+          "pred_spans": 3,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "2003.0"
+            ],
+            [
+              "2012.0"
+            ],
+            [
+              "2014.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "18.0"
+            ],
+            [
+              "12.0",
+              "2014.0"
+            ],
+            [
+              "18.0",
+              "2015.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.17,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "spans",
+          "pred_spans": 3,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "2003.0"
+            ],
+            [
+              "2012.0"
+            ],
+            [
+              "2014.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "18.0"
+            ],
+            [
+              "12.0",
+              "2014.0"
+            ],
+            [
+              "18.0",
+              "2015.0"
+            ]
+          ]
+        },
+        {
+          "old_em": 0.0,
+          "old_f1": 0.17,
+          "new_em": 0.0,
+          "new_f1": 0.0,
+          "narrow_f1": 0.0,
+          "gold_type": "spans",
+          "pred_spans": 3,
+          "gold_spans": 3,
+          "pred_numbers": [
+            [
+              "2003.0"
+            ],
+            [
+              "2012.0"
+            ],
+            [
+              "2014.0"
+            ]
+          ],
+          "gold_numbers": [
+            [
+              "18.0"
+            ],
+            [
+              "12.0",
+              "2014.0"
+            ],
+            [
+              "18.0",
+              "2015.0"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "cached_disagreements": [
+    {
+      "qid": "96de8779-c216-415a-8d63-b9cc8593108f",
+      "recomputed": [
+        0.0,
+        0.0
+      ],
+      "cached": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "cached_maximizing_gold_not_official": [
+    "96de8779-c216-415a-8d63-b9cc8593108f"
+  ]
+}

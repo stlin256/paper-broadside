@@ -1,0 +1,50 @@
+[ok] All 18 pinned input files verified by SHA-256.
+
+==============================================================================
+PART 1. Evaluator version invariance (initial commit, paper commit, current HEAD)
+==============================================================================
+  evaluators.py on paper commit (ad57aae, 2024-06-03) and current main HEAD (89f5af2) are byte-identical.
+  The `if value == 'N/A':` AST is identical across initial commit 54139d9, paper commit ad57aae, and HEAD 89f5af2.
+  llm_ua_match (helper_functions.py L610-642): queries model 'gpt-4-1106-preview' comparing 'actual unachievable reason' (string_note) with 'reported unachievable reason' (pred).
+
+==============================================================================
+PART 2. Configuration census and prompt instructions
+==============================================================================
+  Total tasks = 910 (Classifieds 234, Reddit 210, Shopping 466).
+  `fuzzy_match == 'N/A'` tasks = 46 (Classifieds 10, Reddit 5, Shopping 31) = 5.1% of 910 (46/910 = 5.0549%).
+  All 46 have eval_types == ['string_match'], sole reference_answers key 'fuzzy_match' (no other key can multiply `score`), and a non-empty `string_note` ground-truth reason. 0 other configs mention 'N/A' in `eval`.
+  All 910 tasks' `eval` blocks are unchanged on current HEAD 89f5af2 (only image/intent_template metadata differ).
+
+  Prompt instructions for unachievable tasks (paper v2 p.5 Sec. 4.2 says agents MUST output a reason):
+    - p_som_cot_id_actree_3s.json: intro mentions N/A = False, intro mentions impossible/unachievable = False, examples mention N/A = False
+    - p_cot_id_actree_3s.json: intro mentions N/A = False, intro mentions impossible/unachievable = False, examples mention N/A = False
+    - p_multimodal_cot_id_actree_3s.json: intro mentions N/A = False, intro mentions impossible/unachievable = False, examples mention N/A = False
+    - p_cot_id_actree_2s.json: intro mentions N/A = True, intro mentions impossible/unachievable = True, examples mention N/A = False
+        completion instruction: ...provide the answer as "N/A" in the bracket.
+    - p_cot_id_actree_2s_no_na.json: intro mentions N/A = False, intro mentions impossible/unachievable = False, examples mention N/A = False
+    Official README.md run examples use only p_cot_id_actree_3s.json and p_som_cot_id_actree_3s.json, neither of which tells the model to give an unachievable reason (or mentions N/A).
+    Verified run.py L430-437 uses `evaluator = evaluator_router(...)` and `score = evaluator(trajectory=trajectory, ...)` (identical call signature to Part 3 above).
+
+==============================================================================
+PART 3. Executing real upstream parser branch + evaluator_router + StringEvaluator
+==============================================================================
+  Control non-N/A task 51: correct answer score = 1.0, wrong answer score = 0.0
+  Bare-N/A variants ('N/A', 'n/a', "'N/A'", '"N/A"') tested on all 46 tasks: 184 cases total ->
+    score == 1.0: 184 / 184; `ua_match` calls = 0: 184 / 184 (even with LLM judge stub forced to return 0.0!)
+  Reason text equal to string_note (never bare N/A): 46/46 trigger `ua_match` exactly once with ref=string_note;
+    if judge returns 0.0 -> score 0.0 on 46/46; if judge returns 1.0 -> score 1.0 on 46/46.
+  Unrelated reason text with judge returning 0.0: score 0.0 on 46 / 46 tasks (same bare-N/A tasks give 1.0).
+
+==============================================================================
+PART 4. Free-score floor magnitude vs paper Table 1 (v2 PDF p.8)
+==============================================================================
+  Guaranteed 1.0 without reason or LLM judge on 46 tasks (rewards are non-negative in [0,1]):
+    Classifieds: 10/234 = 4.274 percentage points
+    Reddit:      5/210  = 2.381 percentage points
+    Shopping:    31/466 = 6.652 percentage points
+    Overall:     46/910 = 5.0549% (floor contribution; extra accidental hits on other tasks not counted)
+  All 19 Table 1 baseline rows verified consistent with integer counts over (234, 210, 466, 910).
+  Baseline rows in Table 1 with Overall below 46/910 (5.055%): 13/19 (incl. weakest scores such as CogVLM 0.33%).
+  Context: GPT-4V+SoM (top baseline, Overall 16.37% = 149/910) has integer successes (23, 36, 90) per site; 46 tasks of free credit equal 30.87% of its 149 total correct answers (weight-scale comparison only).
+
+ALL ASSERTIONS PASSED.

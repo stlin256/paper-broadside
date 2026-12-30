@@ -1,0 +1,107 @@
+[
+  {
+    "id": "PIR-2026-000143",
+    "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+    "journal": "arXiv:2108.03298v2",
+    "published": "2021-09-25",
+    "paperUrl": "https://arxiv.org/abs/2108.03298v2",
+    "scope": "泛 AI",
+    "category": "统计口径",
+    "claim": "若每个种子各评测 50 次、三个种子等权平均，robomimic 八表 352 个均值有 8 个不能由四舍五入得到，其中 5 个与截断相容。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "各表实际用多少次评测、哪些种子和显示规则？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000144",
+    "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+    "journal": "arXiv:2410.24164v1",
+    "published": "2024-10-31",
+    "paperUrl": "https://arxiv.org/abs/2410.24164v1",
+    "scope": "泛 AI",
+    "category": "公式更正",
+    "claim": "π0 预印本 v1–v3 第 IV 节从噪声到动作的线性路径与训练目标符号相反。v4 已修正，公开实现采用相反时间方向且自洽。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "更正",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史训练与采样使用了哪种时间约定？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000145",
+    "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "journal": "ACL 2024",
+    "published": "2024-08-01",
+    "paperUrl": "https://aclanthology.org/2024.acl-long.747/",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "对 LoCoMo 的 1986 道题统一回答未提及，指定短语在 446 道对抗题上全得分，按题平均约为 23.30%。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "若单列拒答能力，各类问题的综合表现如何变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000146",
+    "title": "∞Bench: Extending Long Context Evaluation Beyond 100K Tokens",
+    "journal": "arXiv:2402.13718v3",
+    "published": "2024-02-24",
+    "paperUrl": "https://arxiv.org/abs/2402.13718v3",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "InfiniteBench 固定版 README 的 En.MC 与 Code.Debug 共 14 格，用 51d9b37 评分规则重计公开预测只匹配 1 格，改用修改前规则匹配 13 格。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原表使用哪批预测和哪版答案提取程序？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000147",
+    "title": "SciCode: A Research Coding Benchmark Curated by Scientists",
+    "journal": "arXiv:2407.13168v1",
+    "published": "2024-07-18",
+    "paperUrl": "https://arxiv.org/abs/2407.13168v1",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "SciCode 在 e3158ea 的 inspect_ai 评分器跳过已给步骤却保留总步数。即使生成步骤全通过，问题 13、62、76 的主问题也会判失败。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史评估使用哪一版评分入口，涉及多少成功轨迹？",
+        "resolved": false
+      }
+    ]
+  }
+]

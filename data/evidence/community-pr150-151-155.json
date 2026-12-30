@@ -1,0 +1,98 @@
+[
+  {
+    "id": "EVID-000124",
+    "caseId": "PIR-2026-000097",
+    "position": "支持",
+    "source": "https://proceedings.mlr.press/v267/xue25b.html",
+    "description": "均匀出发时顺行、原地和逆行都维持每站三分之一的概率。只有顺行每步得 1，折扣 0.9 下总回报为 10。固定起终点时奖励与动作无关，实际采取不同动作却改变了终点。",
+    "method": "对照 SRPO 定义 4.1、式 (7) 和 ASOR 定义 3.1、3.3、式 (2)。两环境都可一步到达任一状态。核对每个环境 27 个确定性平稳策略的复算记录，状态散度与额外奖励项均为零。",
+    "model": "投稿人使用 Codex（GPT-6）辅助查证、推导、编程和写作。维护侧使用 Codex 核对会议版、复算、比对输出，在 Edge 实测切换和复制并自查可读性。",
+    "limitations": "仅按当前状态计分时反例失效。未复跑论文实验或核实学位论文章节。日期取较早一篇的会议首日，第二篇发表于 ICML 2025。",
+    "independence": "两篇定理用同一组三站模型检验，非两次独立复现。",
+    "group": "srpo-asor-successor-reward",
+    "credit": "Xue 等的 SRPO 与 ASOR 论文，@qingpuyuzecheng123 核查并提交（PR #150）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8bfd667625c53ecf6856bad672230fc34625d982/submissions/state-marginal/README.md",
+    "attachments": [
+      {
+        "label": "精确分数复算 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8bfd667625c53ecf6856bad672230fc34625d982/submissions/state-marginal/evidence/check.py"
+      },
+      {
+        "label": "自构模型运行结果 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8bfd667625c53ecf6856bad672230fc34625d982/submissions/state-marginal/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000125",
+    "caseId": "PIR-2026-000098",
+    "position": "支持",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d4ecde5d18d36150c529d1b9c5f0d727-Paper-Conference.pdf#page=16",
+    "description": "人和机器每步成本为 0 和 1，折扣 0.99 时两者预测总分为 99 和 100。按负成本准确预测会改选人。另取折扣 0.25 和预测值 −0.51、−0.49，成本为 4/3，修正符号后的上界为 68/75。",
+    "method": "核对式 (1)、第 6 页负奖励解释、附录 B.1 和 B.2。复算单状态门控最优值、成本、误差以及系数加倍的对照。第二例改用折扣 0.99 时上界为 5100。",
+    "model": "投稿人使用 Codex（GPT-6）辅助查证、推导、编程和写作。维护侧使用 Codex 核对会议版、复算、比对输出，在 Edge 实测切换和复制并自查可读性。",
+    "limitations": "第二例不能外推到实验折扣，不据此判断真实设备安全。未重跑训练或核实学位论文对应章节。日期取会议首日。",
+    "independence": "两条 AGSA 记录共用式 (1) 的门控模型和附录 B.1 的价值方程，分别讨论混合策略成本和机器独立回报，不构成独立印证。",
+    "group": "agsa-iclr2025-gating",
+    "credit": "Xue、An 与 Yan 的 AGSA 论文，@qingpuyuzecheng123 核查并提交（PR #151）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/36e36c749a9fb575816b5cfe673ec0c7ed30cbf2/submissions/agsa-cost/README.md",
+    "attachments": [
+      {
+        "label": "精确分数复算 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/36e36c749a9fb575816b5cfe673ec0c7ed30cbf2/submissions/agsa-cost/evidence/check.py"
+      },
+      {
+        "label": "自构模型运行结果 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/36e36c749a9fb575816b5cfe673ec0c7ed30cbf2/submissions/agsa-cost/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000126",
+    "caseId": "PIR-2026-000099",
+    "position": "支持",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d4ecde5d18d36150c529d1b9c5f0d727-Paper-Conference.pdf#page=15",
+    "description": "固定在 S 由机器操作、B 由人接管。B 中由人持续操作值为 50，机器先走一步再交还控制值为 50193/1010，优势为 −307/1010。即使机器已尽量减少接管，仍可能到达 B。",
+    "method": "核对第 3 页独立测试定义、第 6 页式 (4)、附录 B.1 定理 B.2 式 (18)–(20)。检查两状态价值方程、四个确定性策略、截断与连续累计及重新求门控对照。",
+    "model": "投稿人使用 Codex（GPT-6）辅助查证、推导、编程和写作。维护侧使用 Codex 核对会议版、复算、比对输出，在 Edge 实测切换和复制并自查可读性。",
+    "limitations": "重新求门控时，模仿人可令代理惩罚为零。第二构造依赖初始接管不计罚和并列最优。未重跑训练或核实学位论文对应章节。日期取会议首日。",
+    "independence": "两条 AGSA 记录共用式 (1) 的门控模型和附录 B.1 的价值方程，分别讨论混合策略成本和机器独立回报，不构成独立印证。",
+    "group": "agsa-iclr2025-gating",
+    "credit": "Xue、An 与 Yan 的 AGSA 论文，@qingpuyuzecheng123 核查并提交（PR #155）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/d89b81492c5392a4eebca16242eb4921320f9ecf/submissions/agsa-theorem-32/README.md",
+    "attachments": [
+      {
+        "label": "精确分数复算 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d89b81492c5392a4eebca16242eb4921320f9ecf/submissions/agsa-theorem-32/evidence/check.py"
+      },
+      {
+        "label": "自构模型运行结果 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d89b81492c5392a4eebca16242eb4921320f9ecf/submissions/agsa-theorem-32/evidence/results.txt"
+      }
+    ]
+  }
+]

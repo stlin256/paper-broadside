@@ -1,3 +1,5 @@
+import { arxivVersion, doiUrl, normalizeDoi, safeUrl } from "./identity.mjs";
+
 const orcid = "https://pub.orcid.org/v3.0/",
   s2 = "https://api.semanticscholar.org/graph/v1/author/";
 async function get(url) {
@@ -63,34 +65,31 @@ export async function search(q, source = "orcid") {
   }));
 }
 export function paper(title, year, doi, arxiv, fallback) {
-  doi = doi
-    ?.trim()
-    .replace(/^https?:\/\/(dx\.)?doi.org\//i, "")
-    .toLowerCase();
-  arxiv = arxiv?.replace(/^arxiv:/i, "");
+  doi = normalizeDoi(doi) || normalizeDoi(fallback);
+  arxiv = arxivVersion(arxiv) || arxivVersion(fallback);
   return {
     title: title || "未提供标题",
     year,
     doi,
     arxiv,
-    url: doi
-      ? "https://doi.org/" + doi
-      : arxiv
-        ? "https://arxiv.org/abs/" + arxiv
-        : fallback,
+    url:
+      safeUrl(fallback) ||
+      doiUrl(doi) ||
+      (arxiv ? "https://arxiv.org/abs/" + arxiv : undefined),
   };
 }
 export async function collect(id, progress = () => {}) {
-  const rows = new Map();
-  const add = (p) => rows.set(p.url, p);
+  const rows = [];
+  const add = (p) => rows.push(p);
   let error = "";
   if (oid.test(id)) {
     const r = await get(orcid + id + "/works");
     for (const g of r.group || []) {
-      const w = g["work-summary"][0];
+      const w = g["work-summary"]?.[0];
+      if (!w) continue;
       const ids = [
-        ...g["external-ids"]["external-id"],
-        ...w["external-ids"]["external-id"],
+        ...(g["external-ids"]?.["external-id"] ?? []),
+        ...(w["external-ids"]?.["external-id"] ?? []),
       ];
       const val = (k) =>
         ids.find(
@@ -128,13 +127,13 @@ export async function collect(id, progress = () => {}) {
               "https://www.semanticscholar.org/paper/" + w.paperId,
             ),
           );
-        progress(rows.size);
+        progress(rows.length);
         if (r.next == null) break;
         if (r.next <= offset) throw Error("分页未推进");
         offset = r.next;
         await new Promise((resolve) => setTimeout(resolve, 1100));
       } catch (e) {
-        if (!rows.size) throw e;
+        if (!rows.length) throw e;
         error = e.message;
         break;
       }
@@ -145,7 +144,7 @@ export async function collect(id, progress = () => {}) {
     source: oid.test(id) ? "ORCID" : "Semantic Scholar",
     retrieved: new Date().toISOString(),
     error,
-    papers: [...rows.values()].sort((a, b) => (b.year || 0) - (a.year || 0)),
+    papers: rows.sort((a, b) => (b.year || 0) - (a.year || 0)),
   };
 }
 export async function crossref(id, progress = () => {}) {

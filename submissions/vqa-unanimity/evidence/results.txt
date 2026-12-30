@@ -1,0 +1,44 @@
+V1 val | N, image+text keys, duplicate pairs, 9y1n, 10y
+121512 121479 33 3833 15361
+2016 yes / Yes (sum of fractional credits, percent) [(33264.8, 27.37573), (33264.8, 27.37573)]
+changed, pp lost 0 0.0
+duplicate pairs with 100/100 for yes but unequal for Yes 0
+image 408873 (qid, yes votes, yes score, Yes score) [(4088731, 9, 100.0, 100.0), (4088732, 10, 100.0, 100.0)]
+2021 yes / Yes (sum of fractional credits, percent) [(33266.2, 27.37688), (17905.2, 14.73533)]
+changed, pp lost 15361 12.64155
+duplicate pairs with 100/100 for yes but unequal for Yes 2
+image 408873 (qid, yes votes, yes score, Yes score) [(4088731, 9, 100.0, 100.0), (4088732, 10, 100.0, 0.0)]
+image 410380 (qid, yes votes, yes score, Yes score) [(4103800, 8, 100.0, 100.0), (4103802, 10, 100.0, 0.0)]
+
+V2 minival | DuckDB 2.0.1
+N, unanimous yes 25994 2554
+archives vs official ten votes | raw mismatches, normalized mismatches 1676 0
+key | literal yes | lost full credits | raw sum | edited sum | raw % | edited %
+54 2383 1133 12147.4 11014.4 46.73155 42.37286
+55 2806 1280 12148.2 10868.2 46.73463 41.81042
+253 3238 1207 10637.1 9430.1 40.92137 36.27799
+254 3290 1282 9712.0 8430.0 37.36247 32.43056
+255 2905 1114 9900.7 8786.7 38.08841 33.80280
+256 4733 1895 12494.3 10599.3 48.06609 40.77595
+257 5063 1917 12899.8 10982.8 49.62607 42.25129
+   2016 control | both % 49.60222 changed 0
+258 2916 1201 12528.7 11327.7 48.19843 43.57813
+   2016 control | both % 48.16342 changed 0
+259 4789 1928 13826.9 11898.9 53.19266 45.77556
+260 4810 1911 13305.4 11394.4 51.18643 43.83473
+261 4691 1900 13229.6 11329.6 50.89482 43.58544
+299 2862 1272 14652.1 13380.1 56.36724 51.47380
+300 3469 1536 14735.4 13199.4 56.68770 50.77864
+301 3708 1592 14478.9 12886.9 55.70093 49.57644
+310 3746 1104 9670.6 8566.6 37.20320 32.95607
+315 4180 1917 15700.3 13783.3 60.39971 53.02493
+both lost, only 257 lost, only 258 lost 1067 850 134
+file blocks | N, 257 minus 258 in fractional credits before and after
+6499 [64.9, -93.1]
+6499 [88.9, -96.1]
+6498 [64.4, -117.6]
+6498 [152.9, -38.1]
+pairs, strict reversals, ties in either condition 120 7 0
+(original leader, edited leader) [(55, 54), (256, 54), (257, 54), (256, 55), (254, 310), (257, 258), (300, 299)]
+within 253..261 | reversals among 36 [(257, 258)]
+257 minus 258 | raw and edited pp [1.42764, -1.32684]

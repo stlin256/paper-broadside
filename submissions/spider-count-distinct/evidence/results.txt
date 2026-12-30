@@ -1,0 +1,60 @@
+total 1034 count_distinct 37 excluded [598, 599]
+pet types [('cat', 1), ('dog', 2)]
+line db gold_count plain_count in_simple_example_subset
+56 pets_1 2 3 1
+57 pets_1 2 3 1
+296 employee_hire_evaluation 9 9 1
+297 employee_hire_evaluation 9 9 1
+306 cre_Doc_Template_Mgt 12 15 1
+307 cre_Doc_Template_Mgt 12 15 1
+442 wta_1 153 20662 1
+443 wta_1 153 20662 1
+444 wta_1 49 278 1
+445 wta_1 49 278 1
+486 wta_1 2 3 0
+487 wta_1 2 3 0
+503 battle_death 3 8 1
+518 student_transcripts_tracking 10 15 1
+519 student_transcripts_tracking 10 15 1
+520 student_transcripts_tracking 3 15 1
+521 student_transcripts_tracking 3 15 1
+578 student_transcripts_tracking 9 15 1
+579 student_transcripts_tracking 9 15 1
+686 poker_player 2 7 1
+687 poker_player 2 7 1
+733 world_1 457 984 1
+734 world_1 457 984 1
+735 world_1 10 58 0
+736 world_1 10 58 0
+751 world_1 4 19 0
+752 world_1 4 19 0
+771 world_1 40 83 0
+772 world_1 40 83 0
+835 orchestra 3 12 1
+836 orchestra 3 12 1
+967 dog_kennels 9 15 1
+968 dog_kennels 9 15 1
+969 dog_kennels 8 15 1
+970 dog_kennels 8 15 1
+example changed 25 unique_changed 13
+mutation changed 33 unique_changed 17
+example n 27 unique_db_gold 14
+  spider/evaluation.py default match 27 exec 2
+  suite/evaluation.py default match 27 exec 27
+  suite/evaluation.py keep match 27 exec 2
+  suite/diagnostic.py keep match 0 exec 2
+example_changed n 25 unique_db_gold 13
+  spider/evaluation.py default match 25 exec 0
+  suite/evaluation.py default match 25 exec 25
+  suite/evaluation.py keep match 25 exec 0
+  suite/diagnostic.py keep match 0 exec 0
+mutation n 35 unique_db_gold 18
+  spider/evaluation.py default match 35 exec 2
+  suite/evaluation.py default match 35 exec 35
+  suite/evaluation.py keep match 35 exec 2
+  suite/diagnostic.py keep match 0 exec 2
+identity n 35 unique_db_gold 18
+  spider/evaluation.py default match 35 exec 35
+  suite/evaluation.py default match 35 exec 35
+  suite/evaluation.py keep match 35 exec 35
+  suite/diagnostic.py keep match 35 exec 35

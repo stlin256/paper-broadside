@@ -1,0 +1,31 @@
+[
+  {
+    "id": "EVID-000113",
+    "caseId": "PIR-2026-000087",
+    "position": "支持",
+    "description": "db43f92 的 4K 留出集上，固定词位法有 472/475 题全对，重排后为 0/475。早期版本 4f6507e 的 4K 组有 473/475 题全对，db43f92 的 32K 和 128K 组分别为 225/225 和 100/100。第三方 DHSA 4K 快照上有 466/475 题全对，重排后为 5/475。逐题完整计频在五组均全对。",
+    "source": "https://arxiv.org/pdf/2404.06654v3#page=5",
+    "credit": "Hsieh 等的 RULER 论文及 NVIDIA 公开代码、sxiong 的 DHSA_RULER 快照，@ROLLwind 核查并提交（PR #138）",
+    "rights": "原创文档和代码按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对 §3.3、§4、§5、表 5 和表 8。两版生成器均按频率名次展开词表，每题重新以固定种子洗牌。本地生成使用种子 42 和 GPT-2 分词器。每组按前 25 题的实际词数（含点号噪声）记录三个目标词的首次出现位置。留出题只按空格分词、查表取词，未覆盖的词数计零分。逐题重排保留词频、沿用位置表。按上游 string_match_all 计算召回，另计三词全对题数。维护侧还仅从校准输入计频建表，复算 DHSA 原顺序命中 1398/1425 个目标词，重排后为 344/1425。",
+    "model": "投稿人使用 CodeBuddy（复核使用 GPT-6.2-Astra）检索、复算与起草。维护侧使用 OpenAI Codex 核对来源、重跑附件和交叉核算。",
+    "limitations": "词位按空格切分，可能随种子、分片、配置和实际词数改变。该方法需要校准。未重跑论文模型或取得其原始预测，不能判断模型是否利用词位、论文分数有无偏差或其他任务是否受影响。",
+    "contributor": "@ROLLwind",
+    "review": "来源已核对",
+    "independence": "两版生成器共享洗牌机制，第三方快照沿用 FWE 任务。两次快照核算使用同一批样本，未独立复现原模型实验。",
+    "parents": [],
+    "group": "ruler-fwe-2404-06654",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/eee6f36aa7f07714a90796cfbc0697e9d5d3cdae/submissions/ruler-fwe-fixed-shuffle/README.md",
+    "code": "https://github.com/NVIDIA/RULER/blob/db43f92ff634bbce1c33d1fb15858aec4bba509a/scripts/data/synthetic/freq_words_extraction.py#L74-L107",
+    "attachments": [
+      {
+        "label": "固定词位及重排对照复算脚本 · reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee6f36aa7f07714a90796cfbc0697e9d5d3cdae/submissions/ruler-fwe-fixed-shuffle/evidence/reproduce.py"
+      }
+    ]
+  }
+]

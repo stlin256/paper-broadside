@@ -1,0 +1,989 @@
+[
+  {
+    "id": "EVID-000138",
+    "caseId": "PIR-2026-000111",
+    "position": "支持",
+    "source": "https://github.com/embodied-agent-interface/embodied-agent-interface/tree/524f68064dcdc9694c94468535910a02d3ef6063",
+    "description": "VirtualHome 目标解释评测器在 524f6806 版可重复计入同一动作目标，令漏检数变为负数。src/virtualhome_eval/evaluation/goal_interpretation/scripts/evaluate_results.py L102-L118、L243-L274；src/behavior_eval/evaluation/goal_interpretation/scripts/evaluate_results.py L484-L485；arXiv:2410.07166v3 §3.1、Table 3/4/9、Appendix E.1.1；公开 helm_output.zip",
+    "method": "静态逐行核对两处代码、同库对照和稿件报告，独立复算最小反例及 340+298+162=800 分母关系，并核对作者汇总 12 项四位小数对齐声明。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "未执行投稿附件或外来代码，未重跑 helm_output 或模型推理；复算依赖作者公开存档和同源脚本。不能据此外推其他模块、版本或主观意图。",
+    "independence": "各项对照共用同一评测器和公开存档。同源结果不计为独立复现。",
+    "group": "eai-vh-goal-interpretation-f1",
+    "credit": "Embodied Agent Interface 论文及所列公开材料，@kasuganosora 核查并提交（PR #169）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@kasuganosora",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e53c4078e0e715db9a455a9ba671dc4d83707d4b/submissions/eai-vh-goal-interpretation-f1/README.md",
+    "attachments": [
+      {
+        "label": "复算数据 · verification_report.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e53c4078e0e715db9a455a9ba671dc4d83707d4b/submissions/eai-vh-goal-interpretation-f1/evidence/verification_report.json"
+      },
+      {
+        "label": "复算脚本 · verify_eai_goal_interpretation.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e53c4078e0e715db9a455a9ba671dc4d83707d4b/submissions/eai-vh-goal-interpretation-f1/evidence/verify_eai_goal_interpretation.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000139",
+    "caseId": "PIR-2026-000112",
+    "position": "支持",
+    "source": "https://github.com/NVIDIA/RULER/blob/4f6507ee054935417007791211b1f33e2fa2ab68/scripts/pred/call_api.py#L214-L276",
+    "description": "RULER 报告每项每个长度评测 500 例。arXiv 2404.06654v3 第 6 页 §4、第 7 页表 3。4f6507e 的 client_wrappers.py 第 346–367 行，三版 evaluate.py 第 61–113 行及 synthetic/constants.py 第 28–36 行，后两版 call_api.py 第 243–272 行。",
+    "method": "静态追踪 4f6507e、dbc6a83、db43f92 的预测写入和评分，复算两题模拟记录。一题正确，另一题错答或空串均得 50%，缺行只剩 1/1 得 100%，Nulls 为 0/1。补跑错答恢复至 50%。后两版保留空串，模拟少返回末条记录才重现缺行。",
+    "model": "投稿人披露使用 ChatGPT 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "短批次由测试适配器模拟，不能据此认定真实客户端会少返。接口失败可重试，缺失按零只是一种对照。没有原始逐题预测和重试日志，无法推算表 3 或排名变化。",
+    "independence": "各项对照共用三版评分器及同一组模拟响应。同源结果不计为独立复现。",
+    "group": "ruler-niah-missing-predictions-4f6507e",
+    "credit": "RULER 论文及所列公开材料，@samar1tan 核查并提交（PR #170）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7cb6ae1026290315422f8201786f30e798298b4e/submissions/ruler-missing-prediction-denominator/README.md",
+    "attachments": [
+      {
+        "label": "核查输出 · protocol-before-run.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7cb6ae1026290315422f8201786f30e798298b4e/submissions/ruler-missing-prediction-denominator/evidence/protocol-before-run.txt"
+      },
+      {
+        "label": "复算脚本 · reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7cb6ae1026290315422f8201786f30e798298b4e/submissions/ruler-missing-prediction-denominator/evidence/reproduce.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7cb6ae1026290315422f8201786f30e798298b4e/submissions/ruler-missing-prediction-denominator/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000140",
+    "caseId": "PIR-2026-000113",
+    "position": "支持",
+    "source": "https://github.com/tonyzhaozh/act/tree/742c753c0d4a5d87076c8f69e5628c79a8cc5488",
+    "description": "在 ACT@742c753 的 temporal_agg 实现中，actions_for_curr_step 以所有关节均非零为条件保留整行；合成预测只将新行第一分量改为 0 时，论文加权平均的第二分量应为 1.995000041666，原代码却丢弃新行并得到 1。imitate_episodes.py L250-L269；RSS 2023 正式版第 5-6 页 IV-A、算法 2；修复 PR https://github.com/tonyzhaozh/act/pull/57 及提交 15ae978",
+    "method": "静态逐行核对原版与修复提案，独立计算指数加权平均和零值行筛选结果，并核对 14 维逐项、近零、t=100 边界和关闭 temporal_agg 的稿件输出。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "未执行投稿附件或外来代码，未使用真实权重、模型、模拟器或真机，未估计零值出现频率或成功率变化。PR #57 当前仍未合并。",
+    "independence": "各项对照共用同一时间集成入口与上游 PR 57。同源结果不计为独立复现。",
+    "group": "act-temporal-zero",
+    "credit": "ACT 论文及所列公开材料，@Grivn 核查并提交（PR #171）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@Grivn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e71e3ae0bfa0c03155847e80a96185fad1643b82/submissions/act-temporal-zero/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e71e3ae0bfa0c03155847e80a96185fad1643b82/submissions/act-temporal-zero/evidence/check.py"
+      },
+      {
+        "label": "复算脚本 · pair.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e71e3ae0bfa0c03155847e80a96185fad1643b82/submissions/act-temporal-zero/evidence/pair.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e71e3ae0bfa0c03155847e80a96185fad1643b82/submissions/act-temporal-zero/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000141",
+    "caseId": "PIR-2026-000114",
+    "position": "支持",
+    "source": "https://github.com/taoyds/spider/tree/b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c/evaluation_examples",
+    "description": "在 Spider@b7b5b8c 的示例评分约定中，gold 的 COUNT(DISTINCT PetType) 与 pred 的 COUNT(PetType) 在 pets_1 上分别返回 2 和 3，但结构完全匹配仍通过；该结果说明该 exact-match 口径忽略 DISTINCT，不能保证数据库执行语义等价。evaluation_examples/README.md 第 11 行；dev.sql 第 166-170 行；gold_example.txt/pred_example.txt 第 56-57 行；evaluation.py DISABLE_DISTINCT 与 rebuild_col_unit_col；test-suite-sql-eval@e97acc5 执行和结构比较入口",
+    "method": "静态核对固定示例、评分源码和报告，独立复算 pets_1 的 DISTINCT 计数 2 与普通计数 3，并核对 25 条数字不同示例及执行/结构两列结果。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "未复现论文测试集、完整多库套件或线上模型成绩；不据此推断分数变化、模型错误或作者意图。该宽松规则在固定版本 README 中已公开说明。",
+    "independence": "各项对照共用同一示例数据库和结构评分规则。同源结果不计为独立复现。",
+    "group": "spider-count-distinct",
+    "credit": "Spider 论文及所列公开材料，@ShimaKZ 核查并提交（PR #173）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@ShimaKZ",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7102531f81df216d8a7a86d3d95a4fbfa48ce73d/submissions/spider-count-distinct/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7102531f81df216d8a7a86d3d95a4fbfa48ce73d/submissions/spider-count-distinct/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7102531f81df216d8a7a86d3d95a4fbfa48ce73d/submissions/spider-count-distinct/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000142",
+    "caseId": "PIR-2026-000115",
+    "position": "支持",
+    "source": "https://github.com/tianyi-lab/HallusionBench/blob/744007c232c292942c7f80eb61edb2465482da31/utils.py#L340-L402",
+    "description": "HallusionBench v5 的表 2 将 Easy 和 Hard 列标为 aAcc。arXiv:2310.14566v5 图 2、§4.1–4.2 式（3）（5）、表 2。同提交 HallusionBench.json、evaluation.py 66–82、111–114、131–132 行及 README 114、122、133 行。",
+    "method": "重分官方 625 和 504 个样本，得到 455 和 430 组。一组两题只对一题，逐题为 50%，组内全对为 0%。从表 2 重算有 12/18 行总值高于两列，Qwen-VL 高出较大列 7.72 个百分点。按组数舍入可匹配 18、17 行，容许截断均为 18 行。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "可能沿用逐题表头。文中另述 GPT-4 三次取均值，分母匹配仅为旁证。未核 CVPR 正式版或重放历史判分，不能推算各模型逐题分数变化。当前 leaderboard.json 未列 Easy 和 Hard，不据此改判主榜。",
+    "independence": "各项对照共用同一批题目、分组和公开评分程序。同源结果不计为独立复现。",
+    "group": "hallusionbench-easy-hard-744007c2",
+    "credit": "HallusionBench 论文及所列公开材料，@samar1tan 核查并提交（PR #179）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/71c082b0b7628fed42cc850274112785d572cd12/submissions/hallusionbench-easy-hard-conjunction/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_hallusionbench_easy_hard.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/71c082b0b7628fed42cc850274112785d572cd12/submissions/hallusionbench-easy-hard-conjunction/evidence/verify_hallusionbench_easy_hard.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000143",
+    "caseId": "PIR-2026-000116",
+    "position": "支持",
+    "source": "https://github.com/xfactlab/orpo/blob/208d2d648068e700cbb1ae0e8320b1dc99b014ec/src/orpo_trainer.py#L32-L86",
+    "description": "ORPO 预印本式（1）按回答长度求平均。arXiv:2403.07691v2 §4.1–4.2 式（1）（4）（5），208d2d64 的 main.py 34–35、108–128、176–196 行，scripts/run_mistral_orpo_beta.sh 5、15 行，作者仓库 issues/35#issuecomment-2249895896。",
+    "method": "对照移位目标和掩码，追到正负两支及优势比。提示与回答各长 2，右补一位时目标掩码由 0110 变为 0111，无填充均为 011。按合成输入复算优势比的对数由 0.457546 变为 −2.540754。上游 #35 已讨论末位预测。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "合成输入只检验函数。原例首词概率不能同属一个确定性分布，改用首词对数概率 −1 和 −1.1 后仍可翻转。填充编号与结束符相同，设计意图未定。未核实权重训练版本、重训或重算榜单，不外推至 TRL。",
+    "independence": "各项对照共用同一右填充实现和上游讨论 35。同源结果不计为独立复现。",
+    "group": "orpo-compute-logps-208d2d64",
+    "credit": "ORPO 论文及所列公开材料，@samar1tan 核查并提交（PR #180）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/a21012127e2d1cdb748f3e35b6f1dfbf3d99ec2e/submissions/orpo-compute-logps-mask-shift/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · repro_orpo_mask_shift.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a21012127e2d1cdb748f3e35b6f1dfbf3d99ec2e/submissions/orpo-compute-logps-mask-shift/evidence/repro_orpo_mask_shift.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000144",
+    "caseId": "PIR-2026-000117",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2112.03227v4#page=7",
+    "description": "CALVIN 预印本 v4 图 8 标注 LH-MTLC 共 1000 条链。arXiv:2112.03227v4（2022-07-13）第5–7页 III-C.2、图7、图8及第V节，对照 v1/v2 第6页与 v3 第7页。mees/calvin@fa03f01f 的 evaluate_policy.py:39,101–119、utils.py:77–95。",
+    "method": "提取四版 PDF 各 72 个百分数逐格比对，数值未变，表头从 1158 链变为 1000 链。静查默认评测路径，按印刷精度独立枚举整数计数。1000 链时 489 次对应 48.9%，四种舍入下均有 8/39 个非零长程格无解。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "1158 链向下截断、1200 链四舍五入或六轮各 1000 链等权汇总再四舍五入都能兼容表值。无原始日志，未核 IEEE 排版版或重跑仿真，无法确定历史分母或归因，不改变五步成功率很低的定性结论。",
+    "independence": "同一张图的舍入与分母对照，另案 PR 215 检查后来的存档逻辑。同源结果不计为独立复现。",
+    "group": "calvin-lh-mtlc-2112-03227",
+    "credit": "CALVIN 论文及所列公开材料，@samar1tan 核查并提交（PR #181）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7cfec17467feb85a90318843573d69c881903073/submissions/calvin-lh-mtlc-denominator/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_calvin_lh_mtlc.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7cfec17467feb85a90318843573d69c881903073/submissions/calvin-lh-mtlc-denominator/evidence/verify_calvin_lh_mtlc.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000145",
+    "caseId": "PIR-2026-000118",
+    "position": "支持",
+    "source": "https://github.com/octo-models/octo/issues/140",
+    "description": "Octo 固定实现按观测历史和动作块取值时，计算目标剩余步数的索引比动作索引小 2。沿用代码的非正即屏蔽判据，在有效观测、有效动作维度且窗口覆盖相应位置时，目标时刻和下一步都可进入训练损失。arXiv:2405.12213v2 第5页 III-C/D。Octo 241fb351 的 README:148、octo_pretrain_config.py:54–60,110,122–130、traj_transforms.py:34–97、action_heads.py:515–525。上游 https://github.com/octo-models/octo/issues/140 已提出该疑问。",
+    "method": "静态追踪目标重标注、动作截断、掩码和预训练、微调损失。独立枚举两帧历史、四步动作和十帧轨迹，目标为第 9 帧（从 0 计）。第 5 帧两法都保留 8 槽，第 9 帧按观测索引保留 1 槽，现码保留 5 槽。假设误差为 1 和 9，掩码均值分别为 1 和 7.4。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "论文没有给出掩码公式，四步来自官方配置。若允许目标时刻的动作，仍多放行其后一步。上游问题单与投稿指向同一实现。未执行 TensorFlow/JAX、重训或做真机评测，示例不能估计实际损失、成功率或排名变化。",
+    "independence": "同一套切块与掩码代码，上游问题 140 已指出相关索引差异。同源结果不计为独立复现。",
+    "group": "octo-chunk-act-obs-241fb351",
+    "credit": "Octo 论文及所列公开材料，@samar1tan 核查并提交（PR #182）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c489751402c865fcb0cc4dab8682c7bad805934e/submissions/octo-chunk-act-obs-mask-shift/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_octo_task_completed.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c489751402c865fcb0cc4dab8682c7bad805934e/submissions/octo-chunk-act-obs-mask-shift/evidence/verify_octo_task_completed.py"
+      }
+    ],
+    "code": "https://github.com/octo-models/octo/blob/241fb3514b7c40957a86d869fecb7c7fc353f540/octo/data/traj_transforms.py#L34-L97"
+  },
+  {
+    "id": "EVID-000146",
+    "caseId": "PIR-2026-000119",
+    "position": "支持",
+    "source": "https://github.com/google-research/bert/blob/eedf5716ce1268e56f0a50264a88cafad334ac61/optimization.py#L118-L156",
+    "description": "BERT 附录 A.2 写明预训练使用 Adam。NAACL 2019 第 4183 页 A.2，Adam arXiv:1412.6980v9 第 2 页算法 1，BERT eedf5716 的 run_pretraining.py 第 177–178 行与 optimization.py 第 25–84、117–167 行，上游 #153。",
+    "method": "核查预训练入口、零初值、预热调度和 bias 衰减豁免。两式共用 ε=10⁻⁶，令第 t 步学习率为 (t−1)×10⁻⁸。逐步复算得到第二步位移约 4.2495×10⁻⁸ 与 9.99999×10⁻⁹，万步累计 0.506760095 与 0.499949500。另核对零梯度和无预热对照。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "上游作者已说明合理预热可减轻影响。投稿人在 TensorFlow 兼容模式下从原入口第二次读到约 2×10⁻⁸。固定序列只隔离公式差异，未核实原 TPU 执行顺序，未重跑预训练或测量任务表现。",
+    "independence": "各项对照共用同一优化器及作者对预热的说明。同源结果不计为独立复现。",
+    "group": "bert-adam-1810-04805",
+    "credit": "BERT 论文及所列公开材料，@Grivn 核查并提交（PR #184）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@Grivn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/57c2aacaf80f038821ca846e22ff8b678ac61664/submissions/bert-adam-warmup/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/57c2aacaf80f038821ca846e22ff8b678ac61664/submissions/bert-adam-warmup/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/57c2aacaf80f038821ca846e22ff8b678ac61664/submissions/bert-adam-warmup/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000147",
+    "caseId": "PIR-2026-000120",
+    "position": "支持",
+    "source": "https://github.com/google-research/simclr/blob/383d4143fd8cf7879ae10f1046a9baeb753ff438/objective.py#L75-L88",
+    "description": "在单副本、默认等权、相同归一化投影与温度下，SimCLR 公开实现对两个方向各取 N 题均值再相加，返回的对比损失为算法 1 按 2N 题平均所得的两倍。作者在 2021 年已确认该系数。ICML 2020 正式版第 2 页式（1）、第 3 页算法 1。同提交 model.py 70–94 行、tf2/objective.py 83–89 行、tf2/run.py 577–622 行、lars_optimizer.py 98–118 行。作者答复 https://github.com/google-research/simclr/issues/51#issuecomment-860226024",
+    "method": "静查两版归约及上游调用，自算五组输入。单图同为零，两图等相似时分别为 ln 3 和 2 ln 3。非对称例两方向均值约 0.456130 和 0.611704，论文平均 0.533917，实现相加为 1.067834。另核半权和 LARS 首步对照。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "两版实现与作者答复同源。倍数只适用于对比项。无衰减时 LARS 的层自适应可抵消梯度缩放，排除项可能不同。未重建历史配置、跨 TPU 训练或重算分类结果，不能推断准确率和排名变化。",
+    "independence": "各项对照共用同一对比项与上游问题 51 的答复。同源结果不计为独立复现。",
+    "group": "simclr-contrastive-loss-383d414",
+    "credit": "SimCLR 论文及所列公开材料，@LingBengYing 核查并提交（PR #186）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@LingBengYing",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/97c14ee65c08e0eaeee4caa0713672892ea345ba/submissions/simclr-loss-scale/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/97c14ee65c08e0eaeee4caa0713672892ea345ba/submissions/simclr-loss-scale/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/97c14ee65c08e0eaeee4caa0713672892ea345ba/submissions/simclr-loss-scale/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000148",
+    "caseId": "PIR-2026-000121",
+    "position": "支持",
+    "source": "https://github.com/cure-lab/LTSF-Linear/blob/a65bd85be6dd2f73f7b3fcea5e26374b0592e44b/data_provider/data_factory.py#L18-L52",
+    "description": "DLinear 旧版 a65bd85 在 ILI 多变量预测 36 周、批大小 32 时，只计入 158 个重叠测试窗口中的前 128 个。AAAI 2023 表 1、2，arXiv:2205.13504v3 第 5 页。a65bd85 的 ili.sh、data_loader.py 第 235–290 行和 exp_main.py 第 212–304 行，对照 0c11366 的 exp_main.py 第 281–290 行及上游 #58。",
+    "method": "核对 966 周公开数据及两个版本的测试路径。193 周测试段有 193−36+1=158 个起点，每窗含 36×7 个误差项。按投稿日志将前 128 窗和末 30 窗的均方误差 2.074076、2.923753 按窗数加权，得 2.235407。另核四种预测长度及等误差对照。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "上游已修复。若各模型使用相同批大小，可能漏算相同子集。尾段误差较小时，补回会降低均值。仅一个本地训练种子，未取得论文权重、执行版本或逐窗输出，不能推断原表分母、分数变化或排名。",
+    "independence": "各项对照共用同一批窗口和投稿人训练的单份权重。同源结果不计为独立复现。",
+    "group": "dlinear-ili-2205-13504",
+    "credit": "DLinear 论文及所列公开材料，@Grivn 核查并提交（PR #187）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@Grivn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c482f20490161d503176d25e2109cee7dafc0219/submissions/dlinear-test-tail/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c482f20490161d503176d25e2109cee7dafc0219/submissions/dlinear-test-tail/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c482f20490161d503176d25e2109cee7dafc0219/submissions/dlinear-test-tail/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000149",
+    "caseId": "PIR-2026-000122",
+    "position": "支持",
+    "source": "https://github.com/voidism/DoLa/blob/805230e57e63ca561cb759994681b122ff6f81f0/dola.py#L181-L198",
+    "description": "DoLa v2 用标准 Jensen–Shannon 散度最大值动态选层。固定版本的多候选实现将均值分布 M 放在 KL 的第一项，按词表取均值后仍可与标准公式选出不同层。arXiv:2309.03883v2 §2.2 与附录 A，DoLa 805230e 的 dola.py 181–198、generation/utils.py 2678–2695、3571–3588，transformers v4.51.3 同文件 5203–5242。",
+    "method": "查 PyTorch KL 的 target 语义，按批量 1 用熵差和反向 KL 复算。P=(0.7,0.2,0.1)，A=(0.75,0.25−10⁻⁸,10⁻⁸)，B=(0.1,0.45,0.45)。标准 JSD 为 0.036480、0.211447，代码均值为 0.123375、0.087576。把 A 换为 (0.65,0.25,0.1) 时均选 B。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "词表大小是共同因子。另一种对称散度可在部分输入上保持次序。DoLa 议题 #22 已指出相同问题。未重跑模型，无法确认历史运行版本、选层改变频率、基准分数或排名变化。",
+    "independence": "各项对照共用同一动态选层代码和上游问题 22。同源结果不计为独立复现。",
+    "group": "dola-dynamic-jsd-805230e",
+    "credit": "DoLa 论文及所列公开材料，@samar1tan 核查并提交（PR #191）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/999f6799d666e1e1246cb69092473499ef390dbf/submissions/dola-kl-div-reversal-vs-jsd/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_dola_jsd.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/999f6799d666e1e1246cb69092473499ef390dbf/submissions/dola-kl-div-reversal-vs-jsd/evidence/verify_dola_jsd.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000150",
+    "caseId": "PIR-2026-000123",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2404.18532v2#page=8",
+    "description": "MileBench v2 表 2 中 GPT-4V、GPT-4o 的诊断总分均为 99.4%，恰与 N-1、N-2 均值相同。arXiv:2404.18532v2 §3.1.2、§4.2.1、表 2 的 N-1、N-2、I-1 和 Overall Diag.，对照表 4、6 与 v1 表 2，MileBench/MileBench 9583e1f 的 score.py 27–83。",
+    "method": "按表 2 逐行重算，20 个非 GPT 模型与三项均值相差不超过 0.067 个百分点，表 4 的 GPT-4V 算得 49.1%。两行的前两项均为 99.7、99.1，第三项为 86.7、88.8。若三项分别有 320、320、600 个等权二元结果，反推整数后等权为 95.14% 和 95.86%。按显示分项复算五个闭源模型平均为 77.7%。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "两行与只计前两项相符，无法确定制表过程或是否使用特殊口径。未取得原始逐题预测与正式版全文。按三项等权，原并列的两行分开，GPT-4o 在前，两者仍高于 Gemini 1.5。",
+    "independence": "各项对照共用同一张表的分项和总计。同源结果不计为独立复现。",
+    "group": "milebench-diag-2404-18532v2",
+    "credit": "MileBench 论文及所列公开材料，@samar1tan 核查并提交（PR #192）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/ca4c0aca13acc18041aab77ce0ffab09604056f3/submissions/milebench-diag-overall-gpt4/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_milebench_diag.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ca4c0aca13acc18041aab77ce0ffab09604056f3/submissions/milebench-diag-overall-gpt4/evidence/verify_milebench_diag.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000151",
+    "caseId": "PIR-2026-000124",
+    "position": "支持",
+    "source": "https://github.com/jquesnelle/yarn/blob/995db5b575e75230b3384d658f8b944c9662f775/scaled_rope/modeling_llama_yarn.py#L273-L283",
+    "description": "YaRN v3 式（11）在旋转圈数 r 上做线性插值。公开 Llama 实现按频率对下标线性插值并对边界取整。由于 r 随下标指数下降，两者在过渡区给出不同权重。arXiv:2309.00071v3 第5页式（10）至（13）及脚注 ‡，jquesnelle/yarn 995db5b 的 scaled_rope/modeling_llama_yarn.py 103–120、273–283、338–348、492–506。",
+    "method": "按 α=1、β=32、底数10000、维度128、原长度4096 逐对复算。连续下标中点的两种权重为0.150221和0.5。代码端点取20与46，64对中39对在两端一致，i=30 时公式0.248168、实现0.615385，取整本身最多改变0.037345。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "斜坡可以有不同设计。脚注讨论混合频率的替代方式，未消除插值变量差异。仓库议题 #60 已提问。未核实历史实验的实际运行版本，未测困惑度、长文本检索效果或排名。",
+    "independence": "各项对照共用同一公式与 Llama 频率实现。同源结果不计为独立复现。",
+    "group": "yarn-ntk-ramp-995db5b",
+    "credit": "YaRN 论文及所列公开材料，@samar1tan 核查并提交（PR #193）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/9f9df51d8c70e4ae24c4c59f06c441dfa98c78b9/submissions/yarn-ramp-domain-mismatch/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_yarn.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9f9df51d8c70e4ae24c4c59f06c441dfa98c78b9/submissions/yarn-ramp-domain-mismatch/evidence/verify_yarn.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000152",
+    "caseId": "PIR-2026-000125",
+    "position": "支持",
+    "source": "https://github.com/danijar/dreamerv3/blob/e01491fad6434b2245a3b8ca201dd7faedcc458c/embodied/jax/heads.py#L101-L115",
+    "description": "DreamerV3 预印本 v2 的方法和表 4 给出 1% 的动作均匀混合。arXiv:2301.04104v2 第 18、20 页和第 21 页表 4。公开复现 e01491fa 的 dreamerv3/configs.yaml:100–103、agent.py:60–63、125–126、411–414，embodied/jax/heads.py:26–115、outs.py:208–234，README 免责声明。",
+    "method": "静态追踪配置经 MLPHead、DictHead 到分类头和采样、熵计算，对照 OneHot 与 RSSM。四个动作等值时概率均为 0.25。最大 logit 比其余高 10 时，混合与未混合的最小概率约为 0.002545 和 0.00004539，相差 56.06 倍。差 110 时，前者约 0.0025，后者在 float32 下为 0，稳定对数概率仍约为 −110。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "上游 #219、#240、#250 已有讨论。公开仓自述为复现，无法据此还原论文实验或判断设计意图。对照只涉及该离散策略路径，初始尺度与熵正则可能缓和影响。未运行 JAX 或重新训练，回报与排名影响未知。",
+    "independence": "各项对照共用公开复现仓库的同一条离散策略路径。同源结果不计为独立复现。",
+    "group": "dreamerv3-actor-unimix-e01491fa",
+    "credit": "DreamerV3 论文及所列公开材料，@samar1tan 核查并提交（PR #195）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/25e60bb7da85f61a126df9449e71739f80265c8c/submissions/dreamerv3-actor-unimix-dropped/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_dreamerv3_unimix.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/25e60bb7da85f61a126df9449e71739f80265c8c/submissions/dreamerv3-actor-unimix-dropped/evidence/verify_dreamerv3_unimix.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000153",
+    "caseId": "PIR-2026-000126",
+    "position": "支持",
+    "source": "https://github.com/carlosferrazza/humanoid-bench/blob/cb1189039151c8aadaaa987b442da54383c87fab/humanoid_bench/envs/cabinet.py#L94-L119",
+    "description": "HumanoidBench 的 cabinets 任务规定全部完成当步另奖 1000 分。arXiv:2403.10506v2 第 19 页附录 B-E 第 14 项、第 24 页表 V 和 VI。cb118903 的 humanoid_bench/envs/cabinet.py:53、71–251，tasks.py:12、60–69，__init__.py:19，assets/tasks/cabinet.xml 及 DreamerV3 的 from_gymnasium.py:71–80。",
+    "method": "追踪注册、计奖、终止、重置和关节范围。奖励函数每步只调一个子任务，第四项完成加 400 后编号才变为 5，随即终止。四项一次性奖励共 1000，名义范围内每步密集分至多 1。按密集分全取 1 的假设，第 501 步完成时公开路径合计 1501，按论文当步加奖则为 2501。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "2000 是按名义限位推得的上界。前两项未硬裁剪关节超限值。环境仍能返回 success，受影响的是按回报达标的判定。表 VI 汇总的三种子最高回报不足以触发四项完成奖。未运行仿真、还原历史训练或重训，无法推断修复后的排名。",
+    "independence": "各项对照共用同一任务的计奖和终止条件。同源结果不计为独立复现。",
+    "group": "humanoidbench-cabinet-cb118903",
+    "credit": "HumanoidBench 论文及所列公开材料，@samar1tan 核查并提交（PR #200）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/44bda9d57f72869a6c730d4e1f2b086e941ea292/submissions/humanoidbench-cabinet-unreachable-bonus/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_humanoid_bench_cabinet.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/44bda9d57f72869a6c730d4e1f2b086e941ea292/submissions/humanoidbench-cabinet-unreachable-bonus/evidence/verify_humanoid_bench_cabinet.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000154",
+    "caseId": "PIR-2026-000127",
+    "position": "支持",
+    "source": "https://github.com/Farama-Foundation/Metaworld/blob/a98086ababc81560772e27e7f63fe5d120c4cc50/metaworld/envs/mujoco/sawyer_xyz/v2/sawyer_drawer_close_v2.py#L49-L68",
+    "description": "Meta-World 的 drawer-close 在预印本 v2 表 12 按距离小于 0.055 米判成功，2021 年公开代码和 3.1.2 默认实现按不超过 0.065 米判定。arXiv:1910.10897v2 第 4 节、第 35 页 E.1.15、第 40 页表 12，PMLR 100 附录 B 表 3。v2.0.0 基类 sawyer_xyz_env.py:88 和任务文件第 10、59、70–107、134 行，另对照 2021 年 ffe2cd37 与 PyPI 3.1.2。",
+    "method": "基类 TARGET_RADIUS 为 0.05，子类的 _TARGET_RADIUS 是另一名称。由关节位置 q 和 XML 偏移复算距离 √((q−0.01)²+0.05²)，逐行核对扫描与奖励。q 为 −0.02 米时距离约 0.05831 米，仅满足代码与早期正式版。相对 v2 表 12，分歧点占代码成功点 58.9%，网格端点相距 1.85 厘米。",
+    "model": "投稿人披露使用 WorkBuddy 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "预印本 E.1.15 的奖励覆盖阈值与代码一致，早期正式版成功阈值为 0.08 米，可能存在版本差异。网格点比例不代表成功率差。所附 50 个脚本策略回合按任一步成功均为 50/50。未重跑仿真或原训练，无法推出论文成绩变化。 仅登记关抽屉任务，不采纳关于 hammer 奖励阈值的旁述。",
+    "independence": "各项对照共用相同抽屉模型下的网格和策略回放。同源结果不计为独立复现。",
+    "group": "metaworld-drawer-close-a98086ab",
+    "credit": "Meta-World 论文及所列公开材料，@hzeyu3958-cloud 核查并提交（PR #202）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@hzeyu3958-cloud",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/README.md",
+    "attachments": [
+      {
+        "label": "对照数据 · census_v2.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/census_v2.csv"
+      },
+      {
+        "label": "互动配图 · fig_sweep.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/fig_sweep.png"
+      },
+      {
+        "label": "复算脚本 · make_fig.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/make_fig.py"
+      },
+      {
+        "label": "复算脚本 · repro_census_v2.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/repro_census_v2.py"
+      },
+      {
+        "label": "复算脚本 · repro_rollout.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/repro_rollout.py"
+      },
+      {
+        "label": "复算脚本 · repro_sweep.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/repro_sweep.py"
+      },
+      {
+        "label": "对照数据 · rollout_drawer.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/rollout_drawer.csv"
+      },
+      {
+        "label": "对照数据 · sweep_drawer.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dd5f29006b12ef3cb8f66e44bb372d1db240611c/submissions/metaworld-drawer-close-threshold/evidence/sweep_drawer.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000155",
+    "caseId": "PIR-2026-000128",
+    "position": "支持",
+    "source": "https://github.com/microsoft/LoRA/issues/190",
+    "description": "在 microsoft/LoRA a0a92e0 的 Linear 中，开启合并且低秩更新非零时，eval() 后序列化完整 state_dict 并载入同配置的全新未合并层，无 dropout 的前向会在已合并的权重之外再加一次低秩更新。论文 v2 §4.1 式(3)与部署段，layers.py 第 27–29、90–152 行，utils.py 第 33–36 行，README Quickstart 4–5 和 Additional Notes 4，上游 issue #190。",
+    "method": "静态对照合并、保存与前向分支和 PyTorch v2.5.1 的状态保存规则。单位基座、零偏置、缩放 1，输入 (1,1) 的更新为 (9,12)。直接推理及合并前完整保存重载均得 (10,13)，合并后完整重载得 (19,25)。",
+    "model": "投稿人披露使用 Codex 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "README 推荐先加载原基座再加载 LoRA 参数，此例得 (10,13)。上游已有相关报告。未运行 PyTorch 或论文实验，不能据此推断论文成绩或推理延迟有误。",
+    "independence": "各项对照共用同一 Linear 实现和上游问题 190。同源结果不计为独立复现。",
+    "group": "lora-linear-a0a92e0",
+    "credit": "LoRA 论文及所列公开材料，@yjjq1218 核查并提交（PR #209）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@yjjq1218",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/0cf44c51754de59c4e7d2d0a42cb0828ad23539f/submissions/lora-state-dict-double-merge/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · merge_state_repro.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0cf44c51754de59c4e7d2d0a42cb0828ad23539f/submissions/lora-state-dict-double-merge/evidence/merge_state_repro.py"
+      },
+      {
+        "label": "核查输出 · merge_state_repro.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0cf44c51754de59c4e7d2d0a42cb0828ad23539f/submissions/lora-state-dict-double-merge/evidence/merge_state_repro.txt"
+      },
+      {
+        "label": "核查说明 · interactive_card_record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0cf44c51754de59c4e7d2d0a42cb0828ad23539f/submissions/lora-state-dict-double-merge/interactive_card_record.md"
+      }
+    ],
+    "code": "https://github.com/microsoft/LoRA/blob/a0a92e0f26c067cf94747bdbf1ce73793fa44d19/loralib/layers.py#L127-L152"
+  },
+  {
+    "id": "EVID-000156",
+    "caseId": "PIR-2026-000129",
+    "position": "支持",
+    "source": "https://github.com/GT-Vision-Lab/VQA/blob/a013f0043c1e2cdc995922dfe257f7149aa9af06/PythonEvaluationTools/vqaEvaluation/vqaEval.py#L86-L145",
+    "description": "VQA 论文说明开放式回答在比较前转小写。arXiv v7 第 4 页 §3，官方 vqaEval.py 2021 版第 86–113、144 行与 2016 版 458a8b2 第 86–101 行，issue #14 作者回复，v1 验证集与 v2 minival 存档 257、258。",
+    "method": "静查两版评分器和加载器，独立重算 v1 全部 121,512 题。固定 yes 改为 Yes，2021 版损失 15,361 分，2016 版无差异。对照官方十票重算同批 25,994 题，仅将完整 yes 改成 Yes，257 和 258 两份预测由 49.63% 对 48.20% 变成 42.25% 对 43.58%。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "作者回忆可能为保留图片文字。预先转小写可消除此例。大写为人为改写，存档事后选取，16 份汇总中 120 对有 7 对反转。未重跑模型，不能推断历史、线上分数或排名变化。",
+    "independence": "各项对照共用同一批答案和两版公开评分器。同源结果不计为独立复现。",
+    "group": "vqa-a013f004-unanimity",
+    "credit": "VQA 论文及所列公开材料，@ShimaKZ 核查并提交（PR #211）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@ShimaKZ",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/eb67029b6cc4211ed1ead4a6cda0b1a2ca5ea938/submissions/vqa-unanimity/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eb67029b6cc4211ed1ead4a6cda0b1a2ca5ea938/submissions/vqa-unanimity/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eb67029b6cc4211ed1ead4a6cda0b1a2ca5ea938/submissions/vqa-unanimity/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000157",
+    "caseId": "PIR-2026-000130",
+    "position": "支持",
+    "source": "https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py#L42-L45",
+    "description": "CALVIN 公开评测代码 fa03f01 在同一目录连续保存 epoch=N.ckpt 的结果时，提取编号的分支漏了返回值。CALVIN arXiv:2112.03227v4 第 5 页 §III-C.2 介绍五步链。fa03f01 的 evaluation/evaluate_policy.py 第 42–45、95–119、229–252 行及 evaluation/utils.py 第 87–130、146–156 行。上游 #126 与 #127。",
+    "method": "核对默认命名、文件顺序及 JSON 合并。字符串 null 与 Python 的 None 序列化为同名键，重读只保留后者。独立构造两组记录并比对字节，复算六种写入顺序，其中两种最终摘要漏掉最高分。按 #127 从头写入可区分两组，事后追加第 44 轮的 2 分仍无法区分。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "使用人工构造链长，未运行模型、仿真或完整评测。单次得分不变，其他日志可能保留历史。问题由 2023 年的代码变更引入，不能推断 2022 年论文分数或排名受到影响。",
+    "independence": "同一组构造记录和上游修复提案 127，另案 PR 181 核查论文分母。同源结果不计为独立复现。",
+    "group": "calvin-checkpoints-fa03f01",
+    "credit": "CALVIN 论文及所列公开材料，@daemonx666 核查并提交（PR #215）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8e2406e524443a96e97c4e1448d247647e2b7f81/submissions/calvin-checkpoint-records/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8e2406e524443a96e97c4e1448d247647e2b7f81/submissions/calvin-checkpoint-records/evidence/check.py"
+      },
+      {
+        "label": "复算数据 · result.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8e2406e524443a96e97c4e1448d247647e2b7f81/submissions/calvin-checkpoint-records/evidence/result.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000158",
+    "caseId": "PIR-2026-000131",
+    "position": "支持",
+    "source": "https://huggingface.co/datasets/gamma-lab-umd/MMAU-Pro/blob/b8516c217464d53be36d6dc334fda3cd578ed103/test.parquet",
+    "description": "在 MMAU-Pro 的 325 道空间题中，Listen-to-Reason 公开加载器匹配到 321 题。MMAU-Pro 预印本 2508.13992v1 第 5 页。Listen-to-Reason 2610.10749v1 附录 D 第 24–25 页，f310606 的 l2r/benchmarks.py 第 66–77、135–153 行及 l2r/reason/reader.py 第 58–63 行。",
+    "method": "静读加载、提示和字母计分，核对 ZIP 目录，按种子 20260925 与题号重排并独立复算。唯一大写项移至非首位的 135 题中，选该项全中，固定选第一项全错。音乐题相同条件中仅 8/44 命中。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "4 道空间题未匹配。规则是观察数据后选取，排版习惯可能形成线索。未解码音频、运行模型或按原论文向量匹配重评，不能推出模型利用该线索或排名变化。",
+    "independence": "各项对照共用同一空间题集和重排规则。同源结果不计为独立复现。",
+    "group": "mmau-pro-b8516c2",
+    "credit": "MMAU-Pro 与 Listen-to-Reason 论文及所列公开材料，@stvlynn 核查并提交（PR #217）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c4b9aba28e4ac1113fb4c468dd17ae4044d3fa45/submissions/mmau-pro-capital/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c4b9aba28e4ac1113fb4c468dd17ae4044d3fa45/submissions/mmau-pro-capital/evidence/audit.py"
+      },
+      {
+        "label": "对照数据 · results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c4b9aba28e4ac1113fb4c468dd17ae4044d3fa45/submissions/mmau-pro-capital/evidence/results.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000159",
+    "caseId": "PIR-2026-000132",
+    "position": "支持",
+    "source": "https://huggingface.co/datasets/3dlg-hcvc/ReVSI/blob/345a811321e2c9ec2b91a2e8df13e3a124584fa8/all_frame/test-00000-of-00001.parquet",
+    "description": "ReVSI 全帧版 311 道路线题中，允许起步掉头、只排除走动后再掉头的路线，会排除 423 个错项和 1 个正解。逐题均匀猜测的期望正确率由 26.42% 升至 45.87%。ICML 2026 会议版图 4、第 6.1 节、表 3、附录 B.8 及表 9。ReVSI 345a8113 的 all_frame/test 表筛选 route_planning，核对 6378、6246。VSI-Bench 3a6a1cf9 作对照。",
+    "method": "核对六份题表摘要，按题干步骤与候选转向筛选，逐题计算保留正解时的均匀命中概率。30 题仅留一项，29 题正确。按 148 个场景等权为 45.78%。同为四步四选项时，ReVSI 和原 VSI-Bench 分别排除 149/402、1/192 个错项。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "探索性规则可能利用行路常识。按题计算的期望与论文随机行不同。不同帧数及删题前后共享样本，未重跑模型，不能据此判断模型策略、视觉贡献或新题表现。",
+    "independence": "各项对照共用同题不同帧数的路线及选项。同源结果不计为独立复现。",
+    "group": "revsi-route-345a8113",
+    "credit": "ReVSI 论文及所列公开材料，@stvlynn 核查并提交（PR #221）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8357c65d972583220b6972dcae7259f1914af747/submissions/revsi-turn-back/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8357c65d972583220b6972dcae7259f1914af747/submissions/revsi-turn-back/evidence/audit.py"
+      },
+      {
+        "label": "复算数据 · summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8357c65d972583220b6972dcae7259f1914af747/submissions/revsi-turn-back/evidence/summary.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000160",
+    "caseId": "PIR-2026-000133",
+    "position": "支持",
+    "source": "https://github.com/ruixiangcui/AGIEval/blob/84ab72d94318290aad2e4ec820d535a95a1f7552/data/v1_1/gaokao-mathqa.jsonl#L149-L150",
+    "description": "AGIEval v1.1 声明选择题均为单答案，但 gaokao-mathqa 的 351 条记录里有 7 条多字母标签。arXiv:2304.06364v2 表 1–3、5。84ab72d 的 README 第 11 行，数学题第 149、150、246–248、286、287 行，src/post_process.py 第 179–196 行、src/evaluation.py 第 17–25 行及 post_process_and_evaluation.py 第 89–119 行。",
+    "method": "静查首版和 v1.1 入口及 19 个选择题文件。两版题表相同。按四种设置自行复算，D 保持 D，AD 只取 A。344 条单字母标签全中，7 条多字母标签均未命中。既有线索见上游议题 20 及 OpenCompass 议题 2842。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "上限针对公开判分路径，不保证每条题文和参考标签都正确。表中 33.1% 可由两次舍入解释。未取得历史逐题输出，改分母只是固定命中数的估算，无法据此确定模型实际损失或排名变化。",
+    "independence": "各项对照共用同一批标签和单选提取路径。同源结果不计为独立复现。",
+    "group": "agieval-gaokao-mathqa-d246f127",
+    "credit": "AGIEval 论文及所列公开材料，@samar1tan 核查并提交（PR #223）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/1875dc758ca0f05fa2c19069a5b000421afe74da/submissions/agieval-gaokao-mathqa-multiselect/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_agieval.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1875dc758ca0f05fa2c19069a5b000421afe74da/submissions/agieval-gaokao-mathqa-multiselect/evidence/verify_agieval.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000161",
+    "caseId": "PIR-2026-000134",
+    "position": "支持",
+    "source": "https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/train/ssl_meta_arch.py#L291-L342",
+    "description": "DINOv2 附录 B.1 写明单卡上只用第一张全局裁剪的类别令牌计算权重为 0.1 的 KoLeo 正则。公开默认配置分别计算两组损失，反向传播用 0.1×(L₁+L₂)，日志中的 KoLeo 项为其一半。arXiv:2304.07193v2（2024-02-02）第 29 页附录 B.1 KoLeo regularization，第 5 页第 4 节。代码 7764ea0f 的 ssl_default_config.yaml:49、collate.py:16、koleo_loss.py:18–48、ssl_meta_arch.py:311–320,342 及 train.py:277–292。",
+    "method": "静查裁剪顺序、权重、反向传播和日志。两组均取单位圆四等分点，按附录、优化项和日志分别得 −0.034657、−0.069315、−0.034657。只将第二组一个点移到 0.1 弧度，优化项变为 +0.063164，其对该点纵坐标的中心差分约 −0.497087，附录口径为零。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "源码注释说明沿用旧日志尺度。两项相等时优化项才是第一项的两倍，一般批次的损失和梯度没有这种固定比例。未确认历史训练版本，未重跑预训练或下游评测。",
+    "independence": "各项对照共用同一训练入口的优化项与日志。同源结果不计为独立复现。",
+    "group": "dinov2-koleo-7764ea0f",
+    "credit": "DINOv2 论文及所列公开材料，@samar1tan 核查并提交（PR #224）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7df9cf704ef35eb8c0c822ecea1a92ef045dab9f/submissions/dinov2-koleo-both-crops/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_dinov2_koleo.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7df9cf704ef35eb8c0c822ecea1a92ef045dab9f/submissions/dinov2-koleo-both-crops/evidence/verify_dinov2_koleo.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000162",
+    "caseId": "PIR-2026-000135",
+    "position": "支持",
+    "source": "https://github.com/allenai/procthor-rl/blob/ed4feaf4944a01ad1d8b12a3dfc46f2c9cb4c992/procthor_objectnav/tasks/object_nav.py#L223-L240",
+    "description": "AllenAct 的 PointNav、ObjectNav 和 ProcTHOR-RL 的 ObjectNav 在计算内部 SPL 时漏掉起点至首步的位移。ProcTHOR v1 附录 F.1、AllenAct v1 图 3。object_nav.py 第 80–87、223–240、347–352 行，allenai/allenact@d055fc9d 的 robothor_tasks.py 第 24–38、67–108、191–195、232–292、397–401 行。",
+    "method": "静态追踪空轨迹、非结束动作追加坐标、分支外累加及日志写入，另算七组假设轨迹。成功且最短路为 0.25 米时，原地转向再前进 0.25 米并结束，内部计 0.50 米，SPL 从 1 降为 0.5。前进四步再转向结束，最短路 0.50 米时从 0.5 升至约 0.667。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "误差可相抵，也可能被最短路下限截断。RoboTHOR Challenge 转换脚本另取含起点的 followed_path，非测试集重新计分。未运行仿真或取得原始轨迹，无法确定已发表成绩或名次变化。",
+    "independence": "各项对照共用同源的轨迹累计逻辑。同源结果不计为独立复现。",
+    "group": "allenact-robothor-spl-d055fc9d",
+    "credit": "AllenAct 与 ProcTHOR-RL 论文及所列公开材料，@samar1tan 核查并提交（PR #225）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/fa3b6ace127cf074bd107e837a0d9a0c6ac28eaf/submissions/allenact-procthor-spl-double-bug/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · repro_allenact_spl.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fa3b6ace127cf074bd107e837a0d9a0c6ac28eaf/submissions/allenact-procthor-spl-double-bug/evidence/repro_allenact_spl.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000163",
+    "caseId": "PIR-2026-000136",
+    "position": "支持",
+    "source": "https://aclanthology.org/2025.acl-long.736.pdf#page=16",
+    "description": "MMMU-Pro 附录 B 式 (2) 用未写解答过程的题数占比估算这组题的猜对率。该比例通常不等于从扩充选项中均匀猜测的概率。577 题高档总行列 493 题，直接代入式 (2) 得 495 题。ACL 2025 正式版 PDF 第 5、16–17 页，表 1、附录 B 式 (1)(2) 及表 5。arXiv:2409.02813v3 的 appendix/X_human_performance.tex 第 22–99 行。",
+    "method": "从 v3 表 5 源码逐行复算并对照正式版。假设 100 道十选一题中有 50 道写出过程且答对，另 50 道均匀猜测，期望合计 55 题，式 (2) 得 75 题。中高档 60 个分科值均符合该式，中档分科和、大类和及总行依次为 464、465、466。低档四项合计为 625。",
+    "model": "投稿人披露使用 Gemini 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "选项数最多为 10，实际期望取决于每题选项数。汇总层级、舍入或排版可能造成部分差异。低档错列还原是推断，未获原始人类日志，未重跑模型，不能据此修订模型成绩或排名。",
+    "independence": "各项对照共用同一张人类基准表的多级汇总。同源结果不计为独立复现。",
+    "group": "mmmu-pro-human-2409.02813v3",
+    "credit": "MMMU-Pro 论文及所列公开材料，@samar1tan 核查并提交（PR #227）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/13c81bf9c4ff035d7e6a6104c890b6709a4246c2/submissions/mmmu-pro-human-eq2-guessing/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_mmmu_pro_human_eq2.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13c81bf9c4ff035d7e6a6104c890b6709a4246c2/submissions/mmmu-pro-human-eq2-guessing/evidence/verify_mmmu_pro_human_eq2.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000164",
+    "caseId": "PIR-2026-000137",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2604.05014v1#page=12",
+    "description": "v1 表 3 的四项均值为 32.1%，v2 已将 48.3% 改为 32.1%。arXiv:2604.05014v1（2026-04-06）与 v2（2026-12-27）PDF 第 12 页表 3 的 π₀-FAST 行。项目 SimplerEnv 文档 WidowX 表。OFT 背景见 starVLA/starVLA#424 和 docs/model_zoo.md@14a6ef9b 第 36、40 行。",
+    "method": "对照两版表 3 及官网，(29.1+21.9+10.8+66.6)/4=32.1。作对照，StarVLA-OFT 65K 行四项均值为 64.625%，两版同列 64.6%。另核上游问题单、两个模型库的权重目录、配置和模型卡，确认不能直接将 5K、10K 权重与 65K 的成绩对应。",
+    "model": "投稿人披露使用 Gemini 和 Codex 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "基线旧值可能源于转录或汇总口径差异，官网可能有缓存。OFT 上传问题另有维护者说明，现有日志未绑定权重内容，问题单的多模型对照同源。未重跑评测，不能由基线修订推断 OFT 成绩有误。",
+    "independence": "各项对照共用两个预印本版本、项目文档和同源日志。同源结果不计为独立复现。",
+    "group": "starvla-2604.05014-widowx-table3",
+    "credit": "StarVLA 论文及所列公开材料，@vero-void 核查并提交（PR #230）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@vero-void",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/3f003cba84e1c5f8c412b968b9dae2f4fb837d5f/submissions/starvla-oft-artifacts-and-eval/README.md",
+    "attachments": [
+      {
+        "label": "对照数据 · artifact_manifest.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3f003cba84e1c5f8c412b968b9dae2f4fb837d5f/submissions/starvla-oft-artifacts-and-eval/evidence/artifact_manifest.csv"
+      },
+      {
+        "label": "复算脚本 · recomputation.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3f003cba84e1c5f8c412b968b9dae2f4fb837d5f/submissions/starvla-oft-artifacts-and-eval/evidence/recomputation.py"
+      },
+      {
+        "label": "核查说明 · sources.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3f003cba84e1c5f8c412b968b9dae2f4fb837d5f/submissions/starvla-oft-artifacts-and-eval/evidence/sources.md"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000165",
+    "caseId": "PIR-2026-000138",
+    "position": "支持",
+    "source": "https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/agentic_eval/agentic_checker.py#L6-L23",
+    "description": "在 BFCL V4 固定版本的默认提示解码和末条非调用消息评分路径中，逐题返回同一段由公开答案构成的 2747 字符文本，能匹配全部搜索和记忆答案。6ea5797 的 bfcl_eval/data/README.md 第 171–191 行、CHANGELOG.md 第 8–29 行，eval_runner.py 第 72–163、271–297 行，eval_runner_helper.py 第 436–461、478–519 行。对照 ICML 2025 §4.5。",
+    "method": "用两张公开表逐题首项构造同一文本，复算带词界的匹配，搜索 100/100、记忆 155/155，五子项共享对应答案。核对默认语法、四类多轮要求和汇总，Agentic 40 加 Irrelevance 10 个百分点。",
+    "model": "投稿人披露使用 DeepSeek 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "论文 §4.5 描述专用字段严格相等，V4 此实现只检查包含关系，可能只关心结果。依赖已知答案，未运行完整 runner、模型或工具，不能推断论文、线上榜单分数、污染或模型行为。",
+    "independence": "各项对照共用同一版公开答案、解码器与汇总规则。同源结果不计为独立复现。",
+    "group": "bfcl-v4-agentic-6ea5797",
+    "credit": "BFCL 论文及所列公开材料，@kakaisjr 核查并提交（PR #231）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/34fe40db440692d0538f38575054ff668c270c6b/submissions/bfcl-agentic-answer-wall/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_agentic_answer_wall.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/34fe40db440692d0538f38575054ff668c270c6b/submissions/bfcl-agentic-answer-wall/evidence/verify_agentic_answer_wall.py"
+      },
+      {
+        "label": "核查输出 · verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/34fe40db440692d0538f38575054ff668c270c6b/submissions/bfcl-agentic-answer-wall/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000166",
+    "caseId": "PIR-2026-000139",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2607.10110v2#page=11",
+    "description": "CHASE v2 第 9 页和图 3 图注称全计算区间内自适应曲线更高。370M 右图在平均 3.9 次循环处线性插值约 37.014%，比固定深度的 38.128% 低约 1.114 个百分点。arXiv:2607.10110v2 第 9 页右栏、第 11 页图 3 右图和图注，表 4、15。",
+    "method": "用图 3 右图网格定标 PDF 矢量路径，对最后两段在 3.9 次处分别插值。与表 15 四个固定深度均值及表 4 的 2.04 次、38.32% 对照。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "只检查图文一致性。3.9 次非共同实测预算，未跑模型或评估波动。作者已说明固定四次峰值较高，约两次的优势仍成立，亦可能原意仅指节省计算的区间。",
+    "independence": "各项对照共用同一份 PDF 的曲线与汇总值。同源结果不计为独立复现。",
+    "group": "chase-2607-10110v2-figure3",
+    "credit": "CHASE 论文及所列公开材料，@rashawnnamita 核查并提交（PR #233）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@rashawnnamita",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f1148eb0aaf145432ec482f0452ab14b964f5be3/submissions/chase-370m-figure3/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1148eb0aaf145432ec482f0452ab14b964f5be3/submissions/chase-370m-figure3/evidence/check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000167",
+    "caseId": "PIR-2026-000140",
+    "position": "支持",
+    "source": "https://github.com/graphdml-uiuc-jlu/geom-gcn/tree/f1fc0d14b3b019c562737240d06ec83b07d16a8f",
+    "description": "Squirrel 十组公开划分中，按去自环的无向邻居集合精确匹配训练页并投票，没匹配的全算错也有 4138/10410（39.75%），超过表 3 的 38.14%，低于表 4 的 46.01%。Geom-GCN v2 §4.2、表 3–5。f1fc0d1 的 NewTableThreeGeomGCN_runs.txt 第 181–190 行、new_data/squirrel、splits 和 structural_neighborhood。Platonov 等 arXiv:2302.11640v2 §3.1。",
+    "method": "按固定划分重建无向、带类型入边等邻居集合，只用训练标签投票。复算两图十组、阻断匹配、每组各 30 次打乱及同档等量随机删除、60/20/20 重划分。Squirrel 阻断后 20.35%，带类型入边 24.99%。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "每组训练约 48%，论文称 60%。同页可跨组，全图可见且名单重合未必是副本。已有研究提出重复节点问题。Chameleon 同一方法未超主表，未重训或估算模型实际受益、排名变化。",
+    "independence": "各项对照共用同一张图的十组重叠划分。同源结果不计为独立复现。",
+    "group": "geom-gcn-squirrel-f1fc0d1",
+    "credit": "Geom-GCN 论文及所列公开材料，@joey-nju 核查并提交（PR #238）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@joey-nju",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8073459062f22693838f126d70f16afab2d3f689/submissions/geom-gcn-neighbors/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8073459062f22693838f126d70f16afab2d3f689/submissions/geom-gcn-neighbors/evidence/audit.py"
+      },
+      {
+        "label": "复算脚本 · check_path.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8073459062f22693838f126d70f16afab2d3f689/submissions/geom-gcn-neighbors/evidence/check_path.py"
+      },
+      {
+        "label": "核查日志 · path.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8073459062f22693838f126d70f16afab2d3f689/submissions/geom-gcn-neighbors/evidence/path.log"
+      },
+      {
+        "label": "复算数据 · results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8073459062f22693838f126d70f16afab2d3f689/submissions/geom-gcn-neighbors/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000168",
+    "caseId": "PIR-2026-000141",
+    "position": "支持",
+    "source": "https://github.com/mani-skill/ManiSkill/issues/1544",
+    "description": "LiftPegUpright-v1 任务卡要求检查 Y 角，62ff3a5 的成功判定读取 XYZ 欧拉角的第三项。任务卡 table_top_gripper 第 235–242 行，环境定义第 31 行、判据第 89–99 行和旋转奖励第 111–121 行。",
+    "method": "核对源码哈希和旋转换算。两个姿态的长轴竖直分量绝对值分别为 1 和 0。近竖直的纯俯仰也判失败。按均匀随机旋转计算，Z 角条件和长轴条件的理论通过率分别约为 5.093% 和 0.320%，与投稿人 50 万次抽样的 5.089% 和 0.321% 相近。",
+    "model": "投稿人披露使用 DeepSeek 辅助调查。维护侧用 Codex 核对来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "文档的 Y 角和几何长轴条件也不完全等价。欧拉角在奇异位置依赖分支，加入自转后同样竖直的销可以通过。只验算姿态，未重跑脚本、仿真或策略，不能估计实际得分。",
+    "independence": "各项对照共用同一姿态函数、任务卡与上游问题 1544。同源结果不计为独立复现。",
+    "group": "maniskill-liftpeg-62ff3a5",
+    "credit": "ManiSkill3 论文及所列公开材料，@kakaisjr 核查并提交（PR #239）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/a3dc817ce6a0cccf7f3921c26055d84715f63c26/submissions/maniskill-liftpeg-upright/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · verify_liftpeg_upright.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a3dc817ce6a0cccf7f3921c26055d84715f63c26/submissions/maniskill-liftpeg-upright/evidence/verify_liftpeg_upright.py"
+      },
+      {
+        "label": "核查输出 · verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a3dc817ce6a0cccf7f3921c26055d84715f63c26/submissions/maniskill-liftpeg-upright/evidence/verify_output.txt"
+      }
+    ],
+    "code": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/lift_peg_upright.py#L89-L121"
+  }
+]

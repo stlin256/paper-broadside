@@ -1,0 +1,68 @@
+[
+  {
+    "id": "PIR-2026-000084",
+    "title": "Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them",
+    "journal": "Findings of ACL 2023",
+    "published": "2023-07-09",
+    "paperUrl": "https://aclanthology.org/2023.findings-acl.824/",
+    "doi": "10.18653/v1/2023.findings-acl.824",
+    "scope": "泛 AI",
+    "claim": "在 BBH 日期理解题中，只按候选日期各字段的重复次数计分，并列最高计错，命中 190/250。用同一背景的其他答案日期替换干扰项后，逐题等权命中率为 8.50%。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "同一模型在原选项、替换干扰项和无选项条件下，逐题表现如何变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000085",
+    "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+    "journal": "ACL 2024 · arXiv:2401.13649v2",
+    "published": "2024-06-06",
+    "paperUrl": "https://arxiv.org/abs/2401.13649v2",
+    "doi": "10.18653/v1/2024.acl-long.50",
+    "scope": "泛 AI",
+    "claim": "VisualWebArena 论文要求解释任务为何不可行。公开评分器对 46 个不可行任务均接受单独的 N/A，精确匹配后给满分，跳过理由评审。",
+    "category": "评分实现",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 1 各基线在这些任务上实际输出了什么？统一要求给出理由后，各行成绩会怎样变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000086",
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "journal": "arXiv:2303.04137v5",
+    "published": "2024-03-14",
+    "paperUrl": "https://arxiv.org/abs/2303.04137v5",
+    "doi": "10.48550/arxiv.2303.04137",
+    "scope": "泛 AI",
+    "claim": "Diffusion Policy 报告平均提升 46.9%。取表 1、2 的 12 个 ph 列右侧得分和表 4 全部六列，逐列比较最佳变体与最佳基线，平均提升 39.6683%。",
+    "category": "数值与统计",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "附录 B.2 的 0.46858 使用了哪些列、检查点和未舍入分数？",
+        "resolved": false
+      }
+    ]
+  }
+]

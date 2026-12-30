@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000091",
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "journal": "arXiv:2303.04137v5",
+    "published": "2024-03-14",
+    "paperUrl": "https://arxiv.org/abs/2303.04137v5",
+    "doi": "10.48550/arxiv.2303.04137",
+    "scope": "泛 AI",
+    "claim": "Diffusion Policy 表 1、2 将 Push-T 右侧分数描述为最后 10 个检查点的均分。用作者公开汇总日志逐列扫描，按此规则找不到让同一列所有方法都与表值吻合的共同截止轮次。按每组训练损失最低的 10 点取分则能找到。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 1、2 的 Push-T 各方法分别使用哪版日志、哪些检查点及汇总规则？各方法是否共用截止轮次？",
+        "resolved": false
+      }
+    ]
+  }
+]

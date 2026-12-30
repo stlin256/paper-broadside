@@ -1,0 +1,305 @@
+{
+  "mean": {
+    "version": 1,
+    "evidence": "EVID-000047",
+    "spec": {
+      "root": "lab",
+      "state": {
+        "value": 479
+      },
+      "elements": {
+        "lab": {
+          "type": "Experiment",
+          "props": {},
+          "children": [
+            "figure",
+            "control",
+            "result"
+          ]
+        },
+        "figure": {
+          "type": "Bars",
+          "props": {
+            "value": {
+              "$state": "/value"
+            },
+            "left": "表中均值 · 34.0",
+            "right": "试算均值",
+            "max": 50,
+            "reference": 34,
+            "offset": 2358,
+            "divisor": 80
+          },
+          "children": []
+        },
+        "control": {
+          "type": "Range",
+          "props": {
+            "value": {
+              "$bindState": "/value"
+            },
+            "label": "方向题得分",
+            "note": "按字母统计是 36.3，按方向含义统计是 47.9。其他七项固定不变。",
+            "max": 1000,
+            "presets": [
+              363,
+              479
+            ],
+            "scale": 10
+          },
+          "children": []
+        },
+        "result": {
+          "type": "Compare",
+          "props": {
+            "value": {
+              "$state": "/value"
+            },
+            "formula": "mean"
+          },
+          "children": []
+        }
+      }
+    }
+  },
+  "vote": {
+    "version": 1,
+    "evidence": "EVID-000080",
+    "spec": {
+      "root": "lab",
+      "state": {
+        "value": 4
+      },
+      "elements": {
+        "lab": {
+          "type": "Experiment",
+          "props": {},
+          "children": [
+            "figure",
+            "control",
+            "result"
+          ]
+        },
+        "figure": {
+          "type": "Bars",
+          "props": {
+            "value": {
+              "$state": "/value"
+            },
+            "left": "第一张 · 6 票",
+            "right": "第二张",
+            "max": 10,
+            "reference": 6,
+            "offset": 0,
+            "divisor": 1
+          },
+          "children": []
+        },
+        "control": {
+          "type": "Range",
+          "props": {
+            "value": {
+              "$bindState": "/value"
+            },
+            "label": "第二张图有几个人回答“是”？",
+            "note": "模拟十人投票。第一张图有六人答“是”，两张图都猜“是”。",
+            "max": 10,
+            "presets": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "scale": 1
+          },
+          "children": []
+        },
+        "result": {
+          "type": "Compare",
+          "props": {
+            "value": {
+              "$state": "/value"
+            },
+            "formula": "vote"
+          },
+          "children": []
+        }
+      }
+    }
+  },
+  "position": {
+    "version": 1,
+    "evidence": "EVID-000083",
+    "spec": {
+      "root": "lab",
+      "state": {
+        "value": 160
+      },
+      "elements": {
+        "lab": {
+          "type": "Experiment",
+          "props": {},
+          "children": [
+            "figure",
+            "control",
+            "result"
+          ]
+        },
+        "figure": {
+          "type": "Distance",
+          "props": {
+            "value": {
+              "$state": "/value"
+            }
+          },
+          "children": []
+        },
+        "control": {
+          "type": "Range",
+          "props": {
+            "value": {
+              "$bindState": "/value"
+            },
+            "label": "苹果向上移动多少像素？",
+            "note": "模拟两个宽 100 像素的检测框，中心左右相距 120 像素。试试 159 和 160。",
+            "max": 200,
+            "presets": [
+              0,
+              159,
+              160,
+              200
+            ],
+            "scale": 1
+          },
+          "children": []
+        },
+        "result": {
+          "type": "Compare",
+          "props": {
+            "value": {
+              "$state": "/value"
+            },
+            "formula": "position"
+          },
+          "children": []
+        }
+      }
+    }
+  },
+  "average": {
+    "version": 1,
+    "evidence": "EVID-000038",
+    "spec": {
+      "root": "lab",
+      "state": {
+        "value": 0
+      },
+      "elements": {
+        "lab": {
+          "type": "Experiment",
+          "props": {},
+          "children": [
+            "figure",
+            "control",
+            "result"
+          ]
+        },
+        "figure": {
+          "type": "Checklist",
+          "props": {
+            "value": {
+              "$state": "/value"
+            }
+          },
+          "children": []
+        },
+        "control": {
+          "type": "Range",
+          "props": {
+            "value": {
+              "$bindState": "/value"
+            },
+            "label": "第二轮完成几项？",
+            "note": "模拟两轮家务。第一轮只有一项，已经完成。第二轮有四项。",
+            "max": 4,
+            "presets": [
+              0,
+              2,
+              4
+            ],
+            "scale": 1
+          },
+          "children": []
+        },
+        "result": {
+          "type": "Compare",
+          "props": {
+            "value": {
+              "$state": "/value"
+            },
+            "formula": "average"
+          },
+          "children": []
+        }
+      }
+    }
+  },
+  "order": {
+    "version": 1,
+    "evidence": "EVID-000081",
+    "spec": {
+      "root": "lab",
+      "state": {
+        "value": 0
+      },
+      "elements": {
+        "lab": {
+          "type": "Experiment",
+          "props": {},
+          "children": [
+            "figure",
+            "control",
+            "result"
+          ]
+        },
+        "figure": {
+          "type": "Pair",
+          "props": {
+            "value": {
+              "$state": "/value"
+            }
+          },
+          "children": []
+        },
+        "control": {
+          "type": "Range",
+          "props": {
+            "value": {
+              "$bindState": "/value"
+            },
+            "label": "把多少对题的先后顺序交换？",
+            "note": "按公开答案的排列规律推演。每对都先选 A，再选 B，两题全对才得分。",
+            "max": 150,
+            "presets": [
+              0,
+              75,
+              150
+            ],
+            "scale": 1
+          },
+          "children": []
+        },
+        "result": {
+          "type": "Compare",
+          "props": {
+            "value": {
+              "$state": "/value"
+            },
+            "formula": "order"
+          },
+          "children": []
+        }
+      }
+    }
+  }
+}

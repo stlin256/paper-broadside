@@ -1,0 +1,45 @@
+{
+  "original": {
+    "rows": 151,
+    "digest": "a65c015af481e196cb432e70abc361e86eee7edf1012c175a6c5358fa524d4c5",
+    "first": 175,
+    "pairs": 7,
+    "gains": 0,
+    "losses": 0,
+    "same_choices_within_pair": 137,
+    "different_choices": 0,
+    "different_score_vectors": 0,
+    "ties": 0,
+    "pairs_excluding_two": 6
+  },
+  "shuffled": {
+    "rows": 151,
+    "digest": "a65c015af481e196cb432e70abc361e86eee7edf1012c175a6c5358fa524d4c5",
+    "first": 175,
+    "pairs": 7,
+    "gains": 0,
+    "losses": 0,
+    "same_choices_within_pair": 137,
+    "different_choices": 0,
+    "different_score_vectors": 0,
+    "ties": 0,
+    "pairs_excluding_two": 6
+  },
+  "explicit_id": {
+    "rows": 153,
+    "digest": "118acb52e076f038f7aa50043e9e345433d91dddc98097e02d0913481f9c3916",
+    "first": 253,
+    "pairs": 7,
+    "gains": 7,
+    "losses": 7,
+    "same_choices_within_pair": 139,
+    "different_choices": 80,
+    "different_score_vectors": 300,
+    "ties": 0,
+    "pairs_excluding_two": 7
+  },
+  "shuffled_request_parity": {
+    "pairs": 44,
+    "rows": 160
+  }
+}

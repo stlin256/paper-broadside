@@ -1,0 +1,10 @@
+delta=
+[[3. 6.]
+ [4. 8.]]
+normal_unmerged= [10.0, 13.0]
+normal_full_state_reload= [10.0, 13.0]
+after_eval= [10.0, 13.0]
+full_state_saved_after_eval_then_train_reload= [19.0, 25.0]
+safe_lora_only_reload= [10.0, 13.0]
+expected_double_merge= [19.0, 25.0]
+PASS: the documented pre-eval control and LoRA-only path preserve output; post-eval full-state reload doubles BA.

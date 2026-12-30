@@ -1,0 +1,51 @@
+[
+  {
+    "id": "EVT-000125",
+    "caseId": "PIR-2026-000102",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #153（c5ae648，EVID-000129）。四种不可用回复都会触发随机动作，只有 JSON 解码异常会增加计数。空列表仍标为有效。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/153"
+  },
+  {
+    "id": "EVT-000126",
+    "caseId": "PIR-2026-000103",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #145（07b41e5，EVID-000130）。按整页搜词的页均值为 51.55%，逐标注计为 50.83%。未核对标注框位置，不能据此与表 11 排名。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/145"
+  },
+  {
+    "id": "EVT-000127",
+    "caseId": "PIR-2026-000104",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #82（2051c83，EVID-000131）。在指定切片和单组预测假设下，窗口 105 至少需要 8,950 个异常点，比假设的测试集上限多 1,172 个。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/82"
+  },
+  {
+    "id": "EVT-000128",
+    "caseId": "PIR-2026-000105",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #216（5eed8b1，EVID-000132）。固定句点结尾时，350 条折返错答正向均通过，反读均未通过。两种方向的正确路径都通过。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/216"
+  },
+  {
+    "id": "EVT-000129",
+    "caseId": "PIR-2026-000106",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #218（7a5f077，EVID-000133）。六份存档中 67 条同单位反号回答在取绝对值后得到双满分，涉及 24 个题号。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/218"
+  },
+  {
+    "id": "EVT-000130",
+    "caseId": "PIR-2026-000107",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #219（388580d，EVID-000134）。样例的境内税前收入是负 20,597 千美元，判分器却把含逗号的括号金额解析为正数。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/219"
+  },
+  {
+    "id": "EVT-000131",
+    "caseId": "PIR-2026-000108",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #234（435ef4a，EVID-000135）。优先识别完整选项后，种子 2 的 PromptPG 存档净增 75 题，基线净增 49 题。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/234"
+  }
+]

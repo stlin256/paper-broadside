@@ -1,0 +1,26 @@
+p,q,u,initial B: 1/2 3/4 3/5 0
+gate at S Ql,Qh: 5070/101 101099/2020
+gate at B Ql,Qh: 50193/1010 50
+fixed gate; stop= True strict proxy advantages S,B: 1/202 2/101
+fixed gate; stop= False strict proxy advantages S,B: 50/299 200/299
+LL true 12000/299 fixed proxy -100/101 recomputed gate LH recomputed proxy -100/101
+LH true 5070/101 fixed proxy -100/101 recomputed gate LL recomputed proxy 0
+HL true 20000/697 fixed proxy -300/301 recomputed gate LH recomputed proxy -300/301
+HH true 50 fixed proxy -300/301 recomputed gate LL recomputed proxy 0
+human minus solo learner: 2950/299
+discounted fraction in B: 99/299
+Eq.19 advantage at B: -307/1010
+
+p,q,u,initial B: 0 1 501/1000 1/2
+gate at S Ql,Qh: 501/10 50
+gate at B Ql,Qh: 49599/1000 50
+fixed gate; stop= True strict proxy advantages S,B: 1 1
+fixed gate; stop= False strict proxy advantages S,B: 1 1
+LL true 99699/2000 fixed proxy 0 recomputed gate LH recomputed proxy 0
+LH true 1001/20 fixed proxy -1/2 recomputed gate LL recomputed proxy 0
+HL true 25 fixed proxy -199/200 recomputed gate LH recomputed proxy -199/200
+HH true 50 fixed proxy -1 recomputed gate LL recomputed proxy 0
+human minus solo learner: 301/2000
+discounted fraction in B: 1/200
+Eq.19 advantage at B: -401/1000
+

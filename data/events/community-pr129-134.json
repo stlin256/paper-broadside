@@ -1,0 +1,44 @@
+[
+  {
+    "id": "EVT-000103",
+    "caseId": "PIR-2026-000065",
+    "date": "2026-12-30",
+    "description": "采纳 PR #129（e7b937f）的同源补证 EVID-000107，关联 EVID-000069。公开实现允许有共同数值。只在单个参考片段含多个不同数值时要求集合相等，平均 F1 从 83.57603% 降至 83.46267%，EM 不变。保留原案待查问题，维持 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/129"
+  },
+  {
+    "id": "EVT-000104",
+    "caseId": "PIR-2026-000084",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #130（24acab5，EVID-000108）。规则从公开题探索得出，替换项使用上游答案。规则唯一选错的 19 题中，存档 Codex 思维链仍答对 16 题。未重跑模型。材料和步骤可供核查，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/130"
+  },
+  {
+    "id": "EVT-000105",
+    "caseId": "PIR-2026-000085",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #131（c16bcc2，EVID-000109）。46/910 只表示这些任务在评分中的权重。一份提示词的指令要求直接答 N/A。未运行网页环境或真实裁判，缺少基线轨迹，无法据此修正表 1 得分。材料和步骤可供核查，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/131"
+  },
+  {
+    "id": "EVT-000106",
+    "caseId": "PIR-2026-000048",
+    "date": "2026-12-30",
+    "description": "采纳 PR #132（77a231c）的同源补证 EVID-000110，关联 EVID-000052。同名行仅吻合 45/65 格。两条 CoT 行交叉比对更吻合，原案的重评分比较应按存档路径解读。保留原案待查问题，维持 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/132"
+  },
+  {
+    "id": "EVT-000107",
+    "caseId": "PIR-2026-000034",
+    "date": "2026-12-30",
+    "description": "采纳 PR #133（dfa0436）的同源补证 EVID-000111，关联 EVID-000038。该入口跳过加载失败的回合。八行两折均能构造出同时符合两种权重的计数，原始汇总过程仍待核查。保留原案待查问题，维持 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/133"
+  },
+  {
+    "id": "EVT-000108",
+    "caseId": "PIR-2026-000086",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #134（35ee76d，EVID-000112）。45 种方案的印刷值均未直接还原附录的 46.858%，其中五种的舍入区间覆盖它。公开重跑日志不能替代原表的未舍入输入，未复现实验。材料和步骤可供核查，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/134"
+  }
+]

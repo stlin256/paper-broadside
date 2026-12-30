@@ -1,0 +1,30 @@
+[
+  {
+    "id": "EVT-000172",
+    "caseId": "PIR-2026-000148",
+    "date": "2026-12-30",
+    "description": "登记 PR #81（c59faf3，EVID-000176）。在 VSR 公开随机测试集上，不看图只反选训练集中同句的多数标签，平局或未见时猜真，可答对 1605/2195（73.12%），比照抄多 954 题。公开材料支持上述有限结论，首次列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/81"
+  },
+  {
+    "id": "EVT-000173",
+    "caseId": "PIR-2026-000149",
+    "date": "2026-12-30",
+    "description": "登记 PR #83（80662cc，EVID-000177）。One Fits All 十个公开分类脚本均使用 TEST 准确率选择最佳模型。完整运行每个脚本的单次 50 轮训练会评估 TEST 27 次。公开材料支持上述有限结论，首次列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/83"
+  },
+  {
+    "id": "EVT-000174",
+    "caseId": "PIR-2026-000150",
+    "date": "2026-12-30",
+    "description": "登记 PR #250（92815c2，EVID-000178）。Meta-World+ 的 ML25_V3 训练与测试列表均含 basketball-v3，占五个测试任务类型之一。ML10 和 ML45 对照没有重叠。公开材料支持上述有限结论，首次列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/250"
+  },
+  {
+    "id": "EVT-000175",
+    "caseId": "PIR-2026-000151",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #254（d7f118f，EVID-000179）。MMAU 无选项标号的 test-mini 在 110127f 版有 9 道题共 12 个非标准选项也能得分。第 55 题的四个选项顺序不同，词集合却相同。按公开输入和规则可复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/254"
+  }
+]

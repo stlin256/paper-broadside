@@ -1,0 +1,45 @@
+[
+  {
+    "id": "EVT-000166",
+    "caseId": "PIR-2026-000143",
+    "date": "2026-12-30",
+    "description": "登记 PR #212（07252d3，EVID-000170）。若每个种子各评测 50 次、三个种子等权平均，robomimic 八表 352 个均值有 8 个不能由四舍五入得到，其中 5 个与截断相容。公开材料支持上述有限结论，首次列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/212"
+  },
+  {
+    "id": "EVT-000167",
+    "caseId": "PIR-2026-000144",
+    "date": "2026-12-30",
+    "description": "登记 PR #213（106da7a，EVID-000171）。π0 预印本 v1–v3 第 IV 节从噪声到动作的线性路径与训练目标符号相反。v4 已修正，公开实现采用相反时间方向且自洽。公开材料支持上述有限结论，首次列为 E2、未评估。更正仅指预印本版本变化。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/213",
+    "status": "更正"
+  },
+  {
+    "id": "EVT-000168",
+    "caseId": "PIR-2026-000145",
+    "date": "2026-12-30",
+    "description": "登记 PR #228（6b6e205，EVID-000172）。对 LoCoMo 的 1986 道题统一回答未提及，指定短语在 446 道对抗题上全得分，按题平均约为 23.30%。公开材料支持上述有限结论，首次列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/228"
+  },
+  {
+    "id": "EVT-000169",
+    "caseId": "PIR-2026-000146",
+    "date": "2026-12-30",
+    "description": "登记 PR #241（9132c3d，EVID-000173）。InfiniteBench 固定版 README 的 En.MC 与 Code.Debug 共 14 格，用 51d9b37 评分规则重计公开预测只匹配 1 格，改用修改前规则匹配 13 格。公开材料支持上述有限结论，首次列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/241"
+  },
+  {
+    "id": "EVT-000170",
+    "caseId": "PIR-2026-000147",
+    "date": "2026-12-30",
+    "description": "登记 PR #245（1451774，EVID-000174）。SciCode 在 e3158ea 的 inspect_ai 评分器跳过已给步骤却保留总步数。即使生成步骤全通过，问题 13、62、76 的主问题也会判失败。公开材料支持上述有限结论，首次列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/245"
+  },
+  {
+    "id": "EVT-000171",
+    "caseId": "PIR-2026-000091",
+    "date": "2026-12-30",
+    "description": "登记 PR #242（e4a8571，EVID-000175）。图像 Push-T 的 DP-T 按时间选点得 0.649376，按低损失选点得 0.655688。指定截止规则下，26 列第一名均不变。同源补证，维持 E2、未评估及原待查问题。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/242"
+  }
+]

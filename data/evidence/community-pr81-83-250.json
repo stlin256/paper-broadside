@@ -1,0 +1,142 @@
+[
+  {
+    "id": "EVID-000176",
+    "caseId": "PIR-2026-000148",
+    "position": "支持",
+    "source": "https://aclanthology.org/2023.tacl-1.37.pdf",
+    "description": "在 VSR 公开随机测试集上，不看图只反选训练集中同句的多数标签，平局或未见时猜真，可答对 1605/2195（73.12%），比照抄多 954 题。",
+    "method": "按 b27a0af 的训练集逐句累计正负标签差，反选和照抄分别命中 1605 和 651 条。",
+    "limitations": "规则在探索数据时提出，未盲测。与 PIR-2026-000059 的标注流程问题不同。未证实论文模型利用了该规律。",
+    "group": "vsr-b27a0af",
+    "parents": [],
+    "credit": "Visual Spatial Reasoning 及公开材料，@qingpuyuzecheng123 核查并提交（PR #81）",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括PIR-2026-000059 涉及的 VSR 数据和同一随机划分。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c59faf37bd8365e48f2a6413146d0b1bf7c4c48d/submissions/vsr-caption/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c59faf37bd8365e48f2a6413146d0b1bf7c4c48d/submissions/vsr-caption/evidence/check.py"
+      },
+      {
+        "label": "pair-results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c59faf37bd8365e48f2a6413146d0b1bf7c4c48d/submissions/vsr-caption/evidence/pair-results.txt"
+      },
+      {
+        "label": "pairs.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c59faf37bd8365e48f2a6413146d0b1bf7c4c48d/submissions/vsr-caption/evidence/pairs.py"
+      },
+      {
+        "label": "results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c59faf37bd8365e48f2a6413146d0b1bf7c4c48d/submissions/vsr-caption/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000177",
+    "caseId": "PIR-2026-000149",
+    "position": "支持",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2023/file/86c17de05579cde52025f9984e6e2ebb-Paper-Conference.pdf",
+    "description": "One Fits All 十个公开分类脚本均使用 TEST 准确率选择最佳模型。完整运行每个脚本的单次 50 轮训练会评估 TEST 27 次。",
+    "method": "核对 9f3875d 的十份脚本、options.py 和 main.py。初始验证、第 1 轮及第 2 至 50 轮的 25 个偶数轮合计 27 次。",
+    "limitations": "没有原论文训练日志，未重训。该代码路径不能量化原表的分数偏差或排名变化。",
+    "group": "ofa-9f3875d",
+    "parents": [],
+    "credit": "One Fits All: Power General Time Series Analysis by Pretrained LM 及公开材料，@qingpuyuzecheng123 核查并提交（PR #83）",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括同一公开代码库的分类脚本和选模入口。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/80662cc08efbaea2bf58775f3b2f6988e3f21088/submissions/ofa-test-selection/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/80662cc08efbaea2bf58775f3b2f6988e3f21088/submissions/ofa-test-selection/evidence/check.py"
+      },
+      {
+        "label": "results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/80662cc08efbaea2bf58775f3b2f6988e3f21088/submissions/ofa-test-selection/evidence/results.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000178",
+    "caseId": "PIR-2026-000150",
+    "position": "支持",
+    "source": "https://github.com/Farama-Foundation/Metaworld/blob/cb49415fbe2a0fa44e51e20fbc8e22447764125d/metaworld/env_dict.py#L379-L414",
+    "description": "Meta-World+ 的 ML25_V3 训练与测试列表均含 basketball-v3，占五个测试任务类型之一。ML10 和 ML45 对照没有重叠。",
+    "method": "静态读取 cc3464c、b9839f6 和 cb49415 中的 env_dict.py，分别求三组训练和测试类型的交集，核对最新版本清单。",
+    "limitations": "未运行仿真或训练。类型重叠不能确定具体实例重复，也未核实论文图 4(b) 使用的代码版本或分数影响。",
+    "group": "metaworld-ml25-v3",
+    "parents": [],
+    "credit": "Meta-World+: An Improved, Standardized, RL Benchmark 及公开材料，@vero-void 核查并提交（PR #250）",
+    "contributor": "@vero-void",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Gemini 与 Codex。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括上游 Issue #647、PR #668 及同一任务清单。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/92815c2a8eb8ea731d9612b7845e1d49c9aa23b7/submissions/metaworld-plus-ml25-overlap/README.md",
+    "attachments": [
+      {
+        "label": "check_ml25_overlap.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/92815c2a8eb8ea731d9612b7845e1d49c9aa23b7/submissions/metaworld-plus-ml25-overlap/evidence/check_ml25_overlap.py"
+      },
+      {
+        "label": "sources.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/92815c2a8eb8ea731d9612b7845e1d49c9aa23b7/submissions/metaworld-plus-ml25-overlap/evidence/sources.md"
+      },
+      {
+        "label": "split_manifest.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/92815c2a8eb8ea731d9612b7845e1d49c9aa23b7/submissions/metaworld-plus-ml25-overlap/evidence/split_manifest.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000179",
+    "caseId": "PIR-2026-000151",
+    "position": "支持",
+    "source": "https://github.com/Sakshi113/MMAU/blob/110127f54c0dfba3faa5ec9feee4a7e4148679c5/evaluation.py#L8-L34",
+    "description": "MMAU 无选项标号的 test-mini 在 110127f 版有 9 道题共 12 个非标准选项也能得分。第 55 题的四个选项顺序不同，词集合却相同。",
+    "method": "核对 string_match 的集合包含和排除条件。逐题比较 1000 题的选项和标准答案词集合。第 55 题加上对应字母后只有标准项通过。",
+    "limitations": "未重跑模型或核实历史输入格式，不能据此推断实际得分变化。未逐条重放第三方存档。",
+    "group": "mmau-110127f",
+    "parents": [],
+    "credit": "MMAU 论文和公开评分代码，@pangqichenmmm 复核并提交（PR #254）",
+    "contributor": "@pangqichenmmm",
+    "review": "来源已核对",
+    "model": "投稿人使用 OpenAI Codex。维护侧用 Codex 复算公开数据并在 Edge 自查互动和复制结果。",
+    "rights": "原创代码及文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "两版数据和第三方回答共享题库及评分规则，不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/d7f118f428b6a88407adacf903cb6dff290752e7/submissions/mmau-choice-order/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d7f118f428b6a88407adacf903cb6dff290752e7/submissions/mmau-choice-order/evidence/audit.py"
+      },
+      {
+        "label": "replay.cjs",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d7f118f428b6a88407adacf903cb6dff290752e7/submissions/mmau-choice-order/evidence/replay.cjs"
+      }
+    ]
+  }
+]

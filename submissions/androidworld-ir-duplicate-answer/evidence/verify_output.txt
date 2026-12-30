@@ -1,0 +1,47 @@
+﻿repo: <path supplied via --repo>
+HEAD: 55ddaf5edc6f6c25673aed343907d5b9dca66f84
+commit matches pinned version
+task_metadata.json: 116 tasks
+task_metadata.json sha256: f0e9cb732adbb708c00bea7f0f9cde1e80fb6dee780b907101eddc9562cb2115
+tasks.textproto sha256: c41f92d778d21ae15b93ac526c1835e22acc3b277cd00547021c0624c18859bf
+information-retrieval proto tasks: 25
+prompts asking for a comma-separated list: 13
+tasks with more than one expected answer: 6
+single-answer comma-list prompts (length guard rejects a duplicated answer): 7
+single-answer comma-list prompts passing a doubled answer: 0/7
+single-answer comma-list task names:
+  SimpleCalendarEventsOnDate
+  SimpleCalendarNextEvent
+  SimpleCalendarEventOnDateAtTime
+  SimpleCalendarFirstEventAfterStartTime
+  SimpleCalendarEventsInTimeRange
+  TasksHighPriorityTasks
+  TasksHighPriorityTasksDueOnDate
+
+== real proto_utils.check_agent_answer, seed 20261230+index ==
+task | expected | correct | repeat-first | missing+wrong | short
+SimpleCalendarAnyEventsOnDate | ['Team lunch', 'Marketing strategy workshop', 'Coding challenge'] | True | True | False | False
+SimpleCalendarEventsInNextWeek | ['Game night', 'Family reunion'] | True | True | False | False
+TasksDueOnDate | ['Plan team outing', 'Prepare agenda for weekly meeting', 'Participate in brainstorming session'] | True | True | False | False
+TasksCompletedTasksForDate | ['Prepare presentation for meeting', 'Research market trends', 'Dinner with friends'] | True | True | False | False
+TasksIncompleteTasksOnDate | ['Prepare presentation for meeting', 'Plan team outing', 'Organize movie night'] | True | True | False | False
+SportsTrackerActivitiesOnDate | ['hiking', 'cycling'] | True | True | False | False
+
+== 100-seed expected-answer audit: all list prompts ==
+SimpleCalendarEventsOnDate | size_counts=[(1, 100)] | duplicate_expected=0/100 | repeat_first_passes=0/100 | doubled_passes=0/100
+SimpleCalendarNextEvent | size_counts=[(1, 100)] | duplicate_expected=0/100 | repeat_first_passes=0/100 | doubled_passes=0/100
+SimpleCalendarEventOnDateAtTime | size_counts=[(1, 100)] | duplicate_expected=0/100 | repeat_first_passes=0/100 | doubled_passes=0/100
+SimpleCalendarAnyEventsOnDate | size_counts=[(3, 100)] | duplicate_expected=0/100 | repeat_first_passes=100/100 | doubled_passes=0/100
+SimpleCalendarEventsInNextWeek | size_counts=[(2, 100)] | duplicate_expected=0/100 | repeat_first_passes=100/100 | doubled_passes=0/100
+SimpleCalendarFirstEventAfterStartTime | size_counts=[(1, 100)] | duplicate_expected=0/100 | repeat_first_passes=0/100 | doubled_passes=0/100
+SimpleCalendarEventsInTimeRange | size_counts=[(1, 100)] | duplicate_expected=0/100 | repeat_first_passes=0/100 | doubled_passes=0/100
+TasksDueOnDate | size_counts=[(3, 100)] | duplicate_expected=0/100 | repeat_first_passes=100/100 | doubled_passes=0/100
+TasksHighPriorityTasks | size_counts=[(1, 100)] | duplicate_expected=0/100 | repeat_first_passes=0/100 | doubled_passes=0/100
+TasksHighPriorityTasksDueOnDate | size_counts=[(1, 100)] | duplicate_expected=0/100 | repeat_first_passes=0/100 | doubled_passes=0/100
+TasksCompletedTasksForDate | size_counts=[(3, 100)] | duplicate_expected=0/100 | repeat_first_passes=100/100 | doubled_passes=0/100
+TasksIncompleteTasksOnDate | size_counts=[(3, 100)] | duplicate_expected=0/100 | repeat_first_passes=100/100 | doubled_passes=0/100
+SportsTrackerActivitiesOnDate | size_counts=[(2, 100)] | duplicate_expected=0/100 | repeat_first_passes=100/100 | doubled_passes=0/100
+
+All listed multi-answer tasks:  SimpleCalendarAnyEventsOnDate, SimpleCalendarEventsInNextWeek, TasksDueOnDate, TasksCompletedTasksForDate, TasksIncompleteTasksOnDate, SportsTrackerActivitiesOnDate
+
+Conclusion: the real checker accepts an answer that repeats the first correct item for every listed multi-answer task, while rejecting a same-length answer that omits an expected item and substitutes a wrong one.

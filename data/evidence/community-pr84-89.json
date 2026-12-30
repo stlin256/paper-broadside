@@ -1,0 +1,119 @@
+[
+  {
+    "id": "EVID-000075",
+    "caseId": "PIR-2026-000071",
+    "position": "支持",
+    "description": "在冻结版 1d933b2 上，规则答对 152 题、答错 13 题、弃答 35 题，准确率为 76%。表 5 的均匀随机基线为 25%。",
+    "source": "https://arxiv.org/html/2410.07752v4#S5.T5",
+    "credit": "TVBench 论文及公开材料，@YogLhuh 核查并投稿（PR #84）",
+    "rights": "原创文档与代码按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对照 BMVC 2025 表 5 和公开 ES 标注。逐题寻找唯一无法通过交换两个动作变成其他任一选项的序列。没有唯一解时弃答，以全部 200 题为分母。",
+    "model": "投稿人使用 OpenAI Codex 辅助检索、复算和起草。维护侧使用 OpenAI Codex 整理投稿和复核记录。",
+    "limitations": "规则在查看标签后选定，未在独立留出集验证。结果仅适用于冻结版 ES，无法推断模型是否利用了该线索。",
+    "contributor": "@YogLhuh",
+    "review": "来源已核对",
+    "independence": "两种实现使用同源标注，版本对照未提供独立样本。",
+    "parents": [],
+    "group": "tvbench-2410-07752",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/1d0acf17b307b81d511e54567cd4abea48cc91ae/submissions/tvbench-es-swap/README.md",
+    "code": "https://github.com/daniel-cores/tvbench/blob/c3543228c873a56e835221467ff5e3b728d0785c/vqa_dataset.py#L131-L142",
+    "attachments": [
+      {
+        "label": "ES 交换规则与版本对照脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1d0acf17b307b81d511e54567cd4abea48cc91ae/submissions/tvbench-es-swap/evidence/check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000076",
+    "caseId": "PIR-2026-000072",
+    "position": "支持",
+    "description": "4,000 道题共有 14,648 个选项。题数除以选项总数为 27.31%。反事实推理一项中，该算法得到 30.91%，逐题等概率期望为 34.83%。",
+    "source": "https://arxiv.org/html/2311.17005v4#S4.T2",
+    "credit": "MVBench 论文及公开材料，@yueguangfengye 核查并投稿（PR #87）",
+    "rights": "原创文档与代码按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对照 CVPR 2024 表 2 和示例程序。按每题选项数从 1 至 5 分组，题数依次为 5、118、1301、2376、200。各组题数除以对应选项数后求和，再除以 4,000。",
+    "model": "投稿人使用 OpenAI Codex 辅助检索、复算和起草。维护侧使用 OpenAI Codex 整理投稿和复核记录。",
+    "limitations": "表注未指定抽样单位。公开程序可还原表值，无法确认原始制表过程。未重跑模型。",
+    "contributor": "@yueguangfengye",
+    "review": "来源已核对",
+    "independence": "两版公开题集与示例程序来自同一项目。",
+    "parents": [],
+    "group": "mvbench-2311-17005",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/58d032fee0a0c1be022026e8222102c7197db00d/submissions/mvbench-random-baseline/README.md",
+    "code": "https://github.com/OpenGVLab/Ask-Anything/blob/71ac7a28183a3d9610ad149f19ee2195cc31c65e/video_chat2/mvbench.ipynb",
+    "attachments": [
+      {
+        "label": "两版题集随机基线复算脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/58d032fee0a0c1be022026e8222102c7197db00d/submissions/mvbench-random-baseline/evidence/check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000077",
+    "caseId": "PIR-2026-000073",
+    "position": "支持",
+    "description": "MoDE 成功率列合计 543.05%。OpenVLA、Octo Base、MoDE 的名次列分别合计 40、44、34，等权均值为 2.00、2.20、1.70，表列为 1.95、2.1、1.65。",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/2bfc4acb2e5c4af1576d14b0df9a664c-Paper-Conference.pdf#page=20",
+    "credit": "MoDE 论文及公开材料，@yueguangfengye 核查并投稿（PR #88）",
+    "rights": "原创文档与代码按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对照 ICLR 2025 正式版和预印本第 20 页。保留重复任务、四个 Partial 行和原表并列名次，排除 Average 行。投稿正文附复算程序和可还原六个汇总值的共同非等权权重。",
+    "model": "投稿人使用 OpenAI Codex 辅助检索、复算和起草。维护侧使用 OpenAI Codex 整理投稿和复核记录。",
+    "limitations": "权重为事后构造，未取得逐次日志。等权差异不足以判定实验成绩有误。",
+    "contributor": "@yueguangfengye",
+    "review": "来源已核对",
+    "independence": "两版表格同源，加权反例使用同一组分项。",
+    "parents": [],
+    "group": "mode-2412-12953",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/731b8df8630a551fab3379dc1494e57f6845db16/submissions/mode-simpler-table6.md"
+  },
+  {
+    "id": "EVID-000078",
+    "caseId": "PIR-2026-000074",
+    "position": "支持",
+    "description": "上层方块只接触下层方块，碰撞包围盒完全高于碗。叠放和分别入碗的累计奖励均为 1.0，第二块放在远处桌面时为 0.5。",
+    "source": "https://arxiv.org/pdf/2109.12098v1#page=16",
+    "credit": "CLIPort 论文及公开材料，@yueguangfengye 核查并投稿（PR #89）",
+    "rights": "原创文档与代码按 MITNC-1.0 授权，原创汇总数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "对照 CoRL 补充材料 A.4 与公开实现 2be5c47。脚本控制机械臂改变第二块的放置位置，记录接触、包围盒和奖励。评分逐块检查水平距离，同一目标可被重复命中。",
+    "model": "投稿人使用 OpenAI Codex 辅助检索、复算和起草。维护侧使用 OpenAI Codex 整理投稿和复核记录。",
+    "limitations": "任务可能有意简化放置精度。仿真依赖版本与原项目不同，未重跑论文策略或实机，不能推算论文成绩变化。",
+    "contributor": "@yueguangfengye",
+    "review": "来源已核对",
+    "independence": "仿真与离线复算共享上游实现及测量记录。",
+    "parents": [],
+    "group": "cliport-2109-12098",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/73a8e5d67128b1753d58699705543e8d6764d965/submissions/cliport-bowl-reuse/README.md",
+    "code": "https://github.com/cliport/cliport/blob/2be5c47b5bb9bb7040ad90693288b87b1e18e7ad/cliport/tasks/task.py#L176-L190",
+    "attachments": [
+      {
+        "label": "仿真场景与测量脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/73a8e5d67128b1753d58699705543e8d6764d965/submissions/cliport-bowl-reuse/evidence/reproduce.py"
+      },
+      {
+        "label": "三种放置方式的测量记录",
+        "url": "https://github.com/stlin256/paper-broadside/blob/73a8e5d67128b1753d58699705543e8d6764d965/submissions/cliport-bowl-reuse/evidence/measurements.csv"
+      },
+      {
+        "label": "离线复算脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/73a8e5d67128b1753d58699705543e8d6764d965/submissions/cliport-bowl-reuse/evidence/check.py"
+      }
+    ]
+  }
+]

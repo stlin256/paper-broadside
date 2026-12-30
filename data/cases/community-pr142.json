@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000089",
+    "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+    "journal": "arXiv:2307.13854v4",
+    "published": "2024-04-16",
+    "paperUrl": "https://arxiv.org/abs/2307.13854v4",
+    "doi": "10.48550/arxiv.2307.13854",
+    "scope": "泛 AI",
+    "claim": "WebArena 表 1 第 4 个示例将查看指派给自己的合并请求写为 URL 精确匹配。公开任务 156 仅按 URL 评分，保留指派用户名时，路径追加 XYZ 或 /closed、查询增加 state=closed 或 state=merged 均得满分。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "在原始部署中，哪些附加路径或筛选条件会保留在最终 URL 中且改变页面内容？按实际页面和历史轨迹复查后，有多少次成功判定会改变？",
+        "resolved": false
+      }
+    ]
+  }
+]

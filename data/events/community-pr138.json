@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000109",
+    "caseId": "PIR-2026-000087",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #138（eee6f36，EVID-000113）。两版公开生成器和第三方快照的五组复算均与投稿相符，采纳固定词位与逐题重排对照，列为 E2、未评估。实际模型的表现变化仍待核查。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/138"
+  }
+]

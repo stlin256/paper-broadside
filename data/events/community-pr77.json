@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000070",
+    "caseId": "PIR-2026-000070",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #77 修订稿 5ae4b3d（EVID-000074）。采纳明确粗体终答的规则复算，列为 E2、未评估。按图像序号解读歧义回答的结果单列为敏感性分析，不据此判定模型意图。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/77"
+  }
+]

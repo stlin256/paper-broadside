@@ -1,0 +1,170 @@
+{
+  "revision": "b7f222394aeb06af2f8f8511b910bf8a413f9339",
+  "python": "3.12.16",
+  "packages": {
+    "absl-py": "2.5.0",
+    "immutabledict": "4.2.2",
+    "nltk": "3.9.2",
+    "langdetect": "1.0.9"
+  },
+  "random_seed": 0,
+  "language_seed": 0,
+  "summary": {
+    "all": {
+      "n": 541,
+      "strict": 417,
+      "loose": 431,
+      "common": 426,
+      "changed_keys": [
+        1627,
+        1825,
+        2549,
+        3371,
+        3718
+      ]
+    },
+    "conflict": {
+      "n": 5,
+      "strict": 0,
+      "loose": 3,
+      "common": 0,
+      "changed_keys": [
+        1627,
+        3371,
+        3718
+      ]
+    },
+    "rest": {
+      "n": 536,
+      "strict": 417,
+      "loose": 428,
+      "common": 426,
+      "changed_keys": [
+        1825,
+        2549
+      ]
+    },
+    "repeat_nonconflict": {
+      "n": 36,
+      "strict": 23,
+      "loose": 23,
+      "common": 23,
+      "changed_keys": []
+    },
+    "nonrepeat": {
+      "n": 500,
+      "strict": 394,
+      "loose": 405,
+      "common": 403,
+      "changed_keys": [
+        1825,
+        2549
+      ]
+    },
+    "exclude_random_letter": {
+      "n": 539,
+      "strict": 415,
+      "loose": 429,
+      "common": 424,
+      "changed_keys": [
+        1627,
+        1825,
+        2549,
+        3371,
+        3718
+      ]
+    }
+  },
+  "changed_rows": [
+    {
+      "key": 1627,
+      "repeat": true,
+      "conflict": true,
+      "strict": false,
+      "loose": true,
+      "common": false,
+      "instruction_ids": [
+        "combination:repeat_prompt",
+        "detectable_format:title",
+        "punctuation:no_comma"
+      ],
+      "variant_bits": [
+        "11010010",
+        "11111111",
+        "00001001"
+      ]
+    },
+    {
+      "key": 1825,
+      "repeat": false,
+      "conflict": false,
+      "strict": false,
+      "loose": true,
+      "common": false,
+      "instruction_ids": [
+        "punctuation:no_comma",
+        "detectable_content:postscript",
+        "keywords:existence"
+      ],
+      "variant_bits": [
+        "00011011",
+        "11100100",
+        "11010010"
+      ]
+    },
+    {
+      "key": 2549,
+      "repeat": false,
+      "conflict": false,
+      "strict": false,
+      "loose": true,
+      "common": false,
+      "instruction_ids": [
+        "length_constraints:nth_paragraph_first_word",
+        "keywords:existence",
+        "detectable_content:postscript"
+      ],
+      "variant_bits": [
+        "00010010",
+        "11010010",
+        "11100100"
+      ]
+    },
+    {
+      "key": 3371,
+      "repeat": true,
+      "conflict": true,
+      "strict": false,
+      "loose": true,
+      "common": false,
+      "instruction_ids": [
+        "combination:repeat_prompt",
+        "keywords:existence",
+        "keywords:forbidden_words"
+      ],
+      "variant_bits": [
+        "11010010",
+        "11110110",
+        "00100100"
+      ]
+    },
+    {
+      "key": 3718,
+      "repeat": true,
+      "conflict": true,
+      "strict": false,
+      "loose": true,
+      "common": false,
+      "instruction_ids": [
+        "detectable_format:title",
+        "combination:repeat_prompt",
+        "punctuation:no_comma"
+      ],
+      "variant_bits": [
+        "11111111",
+        "11010010",
+        "00101101"
+      ]
+    }
+  ]
+}

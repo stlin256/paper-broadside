@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EVID-000170",
+    "caseId": "PIR-2026-000143",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2108.03298v2",
+    "description": "若每个种子各评测 50 次、三个种子等权平均，robomimic 八表 352 个均值有 8 个不能由四舍五入得到，其中 5 个与截断相容。",
+    "method": "枚举 0 至 150 个成功的显示值，逐行核对附件。124/150 四舍五入得 82.7%，截断得 82.6%。",
+    "limitations": "表 26–29 未逐表明确三种子，表 29 还比较其他选点方法。不能确定原分母或成因。",
+    "group": "arxiv-2108.03298v2",
+    "parents": [],
+    "credit": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation 及公开材料，@hzeyu3958-cloud 核查并提交（PR #212）",
+    "contributor": "@hzeyu3958-cloud",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 WorkBuddy。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括八表及正式版补充材料。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/07252d32d50ea87ac233fe5a0736246e9f698b81/submissions/robomimic-success-rate-grim/README.md",
+    "attachments": [
+      {
+        "label": "extract_values.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07252d32d50ea87ac233fe5a0736246e9f698b81/submissions/robomimic-success-rate-grim/evidence/extract_values.py"
+      },
+      {
+        "label": "fig_grim.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07252d32d50ea87ac233fe5a0736246e9f698b81/submissions/robomimic-success-rate-grim/evidence/fig_grim.png"
+      },
+      {
+        "label": "flagged_cells.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07252d32d50ea87ac233fe5a0736246e9f698b81/submissions/robomimic-success-rate-grim/evidence/flagged_cells.csv"
+      },
+      {
+        "label": "grim_check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07252d32d50ea87ac233fe5a0736246e9f698b81/submissions/robomimic-success-rate-grim/evidence/grim_check.py"
+      },
+      {
+        "label": "make_fig_grim.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07252d32d50ea87ac233fe5a0736246e9f698b81/submissions/robomimic-success-rate-grim/evidence/make_fig_grim.py"
+      },
+      {
+        "label": "reported_values.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/07252d32d50ea87ac233fe5a0736246e9f698b81/submissions/robomimic-success-rate-grim/evidence/reported_values.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000171",
+    "caseId": "PIR-2026-000144",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2410.24164v1",
+    "description": "π0 预印本 v1–v3 第 IV 节从噪声到动作的线性路径与训练目标符号相反。v4 已修正，公开实现采用相反时间方向且自洽。",
+    "method": "对路径求导得 A−ε。取动作 1、噪声 0，连续更新十步，原文、修正、openpi 和反转更新对照依次得 −1、1、1、−1。",
+    "limitations": "仅核对符号和积分方向，未验证原训练代码、权重和实验影响。",
+    "group": "arxiv-2410.24164v1",
+    "parents": [],
+    "credit": "π0: A Vision-Language-Action Flow Model for General Robot Control 及公开材料，@hzeyu3958-cloud 核查并提交（PR #213）",
+    "contributor": "@hzeyu3958-cloud",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 WorkBuddy。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括各版论文、公开实现及上游讨论 469。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/106da7a3734634a50d54b6ecb61310c1768ffca3/submissions/pi0-flow-matching-sign/README.md",
+    "attachments": [
+      {
+        "label": "fig_pi0.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/106da7a3734634a50d54b6ecb61310c1768ffca3/submissions/pi0-flow-matching-sign/evidence/fig_pi0.png"
+      },
+      {
+        "label": "make_fig_pi0.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/106da7a3734634a50d54b6ecb61310c1768ffca3/submissions/pi0-flow-matching-sign/evidence/make_fig_pi0.py"
+      },
+      {
+        "label": "pi0_sign_check.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/106da7a3734634a50d54b6ecb61310c1768ffca3/submissions/pi0-flow-matching-sign/evidence/pi0_sign_check.csv"
+      },
+      {
+        "label": "pi0_sign_check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/106da7a3734634a50d54b6ecb61310c1768ffca3/submissions/pi0-flow-matching-sign/evidence/pi0_sign_check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000172",
+    "caseId": "PIR-2026-000145",
+    "position": "支持",
+    "source": "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/evaluation.py#L189-L221",
+    "description": "对 LoCoMo 的 1986 道题统一回答未提及，指定短语在 446 道对抗题上全得分，按题平均约为 23.30%。",
+    "method": "对照 ACL 正式版表 2、5 和固定评分分支。补齐 444 条缺失的 answer 字段，按题累加约 462.672 分，除以 1986。",
+    "limitations": "对抗题设计上即期望拒答。常量基线只超过表 2 中两行模型，不说明模型分数有误。",
+    "group": "acl-2024-long-747",
+    "parents": [],
+    "credit": "Evaluating Very Long-Term Conversational Memory of LLM Agents 及公开材料，@kakaisjr 核查并提交（PR #228）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括同一数据集和评分器。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6b6e2054018133faffe845513858d3d114a0088c/submissions/locomo-adversarial-abstention/README.md",
+    "attachments": [
+      {
+        "label": "verify_constant_abstention.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6b6e2054018133faffe845513858d3d114a0088c/submissions/locomo-adversarial-abstention/evidence/verify_constant_abstention.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6b6e2054018133faffe845513858d3d114a0088c/submissions/locomo-adversarial-abstention/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000173",
+    "caseId": "PIR-2026-000146",
+    "position": "支持",
+    "source": "https://github.com/OpenBMB/InfiniteBench/blob/51d9b37b0f1790ead936df2243abbf7f0420e439/README.md#L74-L84",
+    "description": "InfiniteBench 固定版 README 的 En.MC 与 Code.Debug 共 14 格，用 51d9b37 评分规则重计公开预测只匹配 1 格，改用修改前规则匹配 13 格。",
+    "method": "按两版代码分别重写判断逻辑，复算七个模型各 229 和 394 条预测。GPT-4 的 Code.Debug 从 37.06% 变为 52.28%。",
+    "limitations": "未重跑模型，也未判断哪种提取方式更合理。父版仍无法解释 YaRN 的 Code.Debug。",
+    "group": "arxiv-2402.13718v3",
+    "parents": [],
+    "credit": "∞Bench: Extending Long Context Evaluation Beyond 100K Tokens 及公开材料，@kakaisjr 核查并提交（PR #241）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括相同预测与上游讨论 37、39。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/9132c3d4d9c5abe7ccdcf15de8fa781decc4ed04/submissions/infinitebench-readme-score-mismatch/README.md",
+    "attachments": [
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9132c3d4d9c5abe7ccdcf15de8fa781decc4ed04/submissions/infinitebench-readme-score-mismatch/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_readme_scores.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9132c3d4d9c5abe7ccdcf15de8fa781decc4ed04/submissions/infinitebench-readme-score-mismatch/evidence/verify_readme_scores.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000174",
+    "caseId": "PIR-2026-000147",
+    "position": "支持",
+    "source": "https://github.com/scicode-bench/SciCode/blob/e3158ea011d4235245a547460d3688d7ccbf9900/eval/inspect_ai/scicode.py#L253-L294",
+    "description": "SciCode 在 e3158ea 的 inspect_ai 评分器跳过已给步骤却保留总步数。即使生成步骤全通过，问题 13、62、76 的主问题也会判失败。",
+    "method": "核对评分器第 253–294 行。按投稿提供的步数，三题最多分别通过 14/15、5/6、3/4，未跳步对照可达 3/3。",
+    "limitations": "投稿模拟生成代码的子进程成功。维护侧仅复算计数，未运行模型或真实数值测试，历史成绩影响未知。",
+    "group": "arxiv-2407.13168v1",
+    "parents": [],
+    "credit": "SciCode: A Research Coding Benchmark Curated by Scientists 及公开材料，@kakaisjr 核查并提交（PR #245）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括上游 PR 68 与问题 12 所涉评分逻辑。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/14517740e238aff2030c65373dc70a0bc01f84a6/submissions/scicode-supplied-step-cap/README.md",
+    "attachments": [
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/14517740e238aff2030c65373dc70a0bc01f84a6/submissions/scicode-supplied-step-cap/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_scicode_given_steps.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/14517740e238aff2030c65373dc70a0bc01f84a6/submissions/scicode-supplied-step-cap/evidence/verify_scicode_given_steps.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000175",
+    "caseId": "PIR-2026-000091",
+    "position": "支持",
+    "source": "https://diffusion-policy.cs.columbia.edu/data/experiments/image/pusht/diffusion_policy_transformer/metrics/logs.json.txt",
+    "description": "图像 Push-T 的 DP-T 按时间选点得 0.649376，按低损失选点得 0.655688。指定截止规则下，26 列第一名均不变。",
+    "method": "从作者汇总日志复算第 51–60 行和第 60 行低损失字段。由附件逐列重排名，18 列相对提升均值为 43.24% 和 40.78%。",
+    "limitations": "三列提前截止，表 4 有 12 个固定基线。未复查全部训练日志，不能据此改写摘要或确认原选点规则。",
+    "group": "arxiv-2303.04137v5",
+    "parents": [
+      "EVID-000118"
+    ],
+    "credit": "Diffusion Policy 及公开材料，@QSam2023 核查并提交（PR #242）",
+    "contributor": "@QSam2023",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧以 Codex 比对材料、复算并在 Edge 切换步骤及核对复制结果，属于自动自查。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括EVID-000118 及 #157 的部分日志。同源材料不计独立复现。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e4a8571210dab9fd4bef82a2428f66ac541e3976/submissions/diffusion-policy-sim-checkpoints/README.md",
+    "attachments": [
+      {
+        "label": "columns.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e4a8571210dab9fd4bef82a2428f66ac541e3976/submissions/diffusion-policy-sim-checkpoints/evidence/columns.csv"
+      },
+      {
+        "label": "picks.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e4a8571210dab9fd4bef82a2428f66ac541e3976/submissions/diffusion-policy-sim-checkpoints/evidence/picks.csv"
+      },
+      {
+        "label": "scores.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e4a8571210dab9fd4bef82a2428f66ac541e3976/submissions/diffusion-policy-sim-checkpoints/evidence/scores.csv"
+      },
+      {
+        "label": "series.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e4a8571210dab9fd4bef82a2428f66ac541e3976/submissions/diffusion-policy-sim-checkpoints/evidence/series.csv"
+      },
+      {
+        "label": "sources.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e4a8571210dab9fd4bef82a2428f66ac541e3976/submissions/diffusion-policy-sim-checkpoints/evidence/sources.csv"
+      },
+      {
+        "label": "verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e4a8571210dab9fd4bef82a2428f66ac541e3976/submissions/diffusion-policy-sim-checkpoints/evidence/verify.py"
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+repo: <path supplied via --repo>
+HEAD: 9be4e980e9cd6bcb38373cd4aab7c32724bdd401
+commit matches pinned version
+== EBNavigationPlanner.json_to_action ==
+source: embodiedbench\planner\nav_planner.py
+reply_kind | returned_action | valid | output_json_error
+not JSON | 7 | False | 1
+missing executable_plan | 7 | False | 0
+wrong type for executable_plan | 7 | False | 0
+empty executable_plan | 7 | True | 0
+plan with string action_id | ['3'] | True | 0
+
+== EBNavigationEnv.step ==
+source: embodiedbench\envs\eb_navigation\EBNavEnv.py
+passed_action | type | sent_to_env | info['action_id']
+3 | int | 3 | 3
+np.int64(3) | int64 | 7 | 7
+'3' | str | 7 | 7
+3.0 | float | 7 | 7
+8 | int | 7 | 7
+-1 | int | 7 | 7
+
+== step-boundary check (valid action, no success) ==
+step_ordinal | start_counter | done | info['env_step']
+19 | 18 | False | 19
+20 | 19 | True | 20
+
+== shipped EB-Navigation datasets ==
+dataset | tasks | min_dist_m | max_dist_m | mean_dist_m
+base.json | 60 | 2.515 | 3.000 | 2.738
+common_sense.json | 60 | 2.515 | 3.000 | 2.738
+complex_instruction.json | 60 | 2.515 | 3.000 | 2.738
+long_horizon.json | 60 | 2.515 | 3.000 | 2.738
+visual_appearance.json | 60 | 2.515 | 3.000 | 2.738
+TOTAL | 300 | 2.515 | 3.000 | 2.738
+tasks already within the 1.0 m success radius: 0
+
+== simplified free-space fully-random-policy simulation ==
+episodes: 600000 (5 sets x 60 tasks x 2000 repeats)
+policy: uniform random action each step, 20 steps, no walls/furniture
+successes within 1.0 m: 707
+success rate: 0.1178%
+note: target on +x axis, agent starts at origin, no walls;
+      this frequency is NOT a real-scene upper bound and does NOT
+      estimate occasional single-step fallbacks in a real model run.

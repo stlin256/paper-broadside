@@ -1,0 +1,134 @@
+{
+  "PIR-2026-000001": {
+    "topic": "宫颈癌与 Tim-3",
+    "evidenceId": "EVID-000001"
+  },
+  "PIR-2026-000002": {
+    "topic": "二甲双胍与前列腺细胞",
+    "evidenceId": "EVID-000002",
+    "relatedIds": [
+      "EVID-000003"
+    ]
+  },
+  "PIR-2026-000003": {
+    "topic": "胰腺癌细胞生长",
+    "evidenceId": "EVID-000004",
+    "relatedIds": [
+      "EVID-000005"
+    ]
+  },
+  "PIR-2026-000004": {
+    "topic": "粪菌移植研究",
+    "evidenceId": "EVID-000006"
+  },
+  "PIR-2026-000005": {
+    "topic": "内皮素与缺氧反应",
+    "evidenceId": "EVID-000007",
+    "relatedIds": [
+      "EVID-000008"
+    ]
+  },
+  "PIR-2026-000006": {
+    "topic": "性别、文化与碳排放",
+    "evidenceId": "EVID-000009"
+  },
+  "PIR-2026-000007": {
+    "topic": "九种生物标志物",
+    "evidenceId": "EVID-000010",
+    "relatedIds": [
+      "EVID-000011"
+    ]
+  },
+  "PIR-2026-000008": {
+    "topic": "中巴经济走廊",
+    "evidenceId": "EVID-000012"
+  },
+  "PIR-2026-000009": {
+    "topic": "朊蛋白片段",
+    "evidenceId": "EVID-000013"
+  },
+  "PIR-2026-000010": {
+    "topic": "培美曲塞与细胞周期",
+    "evidenceId": "EVID-000014"
+  },
+  "PIR-2026-000011": {
+    "topic": "路易体病与受体信号",
+    "evidenceId": "EVID-000015"
+  },
+  "PIR-2026-000012": {
+    "topic": "衰老与 NAD+ 代谢",
+    "evidenceId": "EVID-000016"
+  },
+  "PIR-2026-000013": {
+    "topic": "路易体病与细胞自噬",
+    "evidenceId": "EVID-000017"
+  },
+  "PIR-2026-000014": {
+    "topic": "脂联素与肾脏结晶",
+    "evidenceId": "EVID-000018"
+  },
+  "PIR-2026-000015": {
+    "topic": "中药与肿瘤相关细胞",
+    "evidenceId": "EVID-000019"
+  },
+  "PIR-2026-000016": {
+    "topic": "被动免疫实验",
+    "evidenceId": "EVID-000020"
+  },
+  "PIR-2026-000017": {
+    "topic": "B 淋巴细胞发育",
+    "evidenceId": "EVID-000021"
+  },
+  "PIR-2026-000018": {
+    "topic": "口腔毛滴虫与牙周炎",
+    "evidenceId": "EVID-000022"
+  },
+  "PIR-2026-000019": {
+    "topic": "检测酶相关基因的芯片",
+    "evidenceId": "EVID-000023"
+  },
+  "PIR-2026-000020": {
+    "topic": "头虱和体虱的基因型",
+    "evidenceId": "EVID-000024"
+  },
+  "PIR-2026-000021": {
+    "topic": "野生动物与立克次体",
+    "evidenceId": "EVID-000025"
+  },
+  "PIR-2026-000022": {
+    "topic": "双图相关加密",
+    "evidenceId": "EVID-000026"
+  },
+  "PIR-2026-000023": {
+    "topic": "沿线国家绿色发展",
+    "evidenceId": "EVID-000027"
+  },
+  "PIR-2026-000024": {
+    "topic": "生产能力与制度",
+    "evidenceId": "EVID-000028"
+  },
+  "PIR-2026-000025": {
+    "topic": "营养成分与抗氧化活性",
+    "evidenceId": "EVID-000029"
+  },
+  "PIR-2026-000026": {
+    "topic": "中国体育产业",
+    "evidenceId": "EVID-000030"
+  },
+  "PIR-2026-000027": {
+    "topic": "经济政治改革与环境表现",
+    "evidenceId": "EVID-000031"
+  },
+  "PIR-2026-000028": {
+    "topic": "社会经济因素与环境表现",
+    "evidenceId": "EVID-000032"
+  },
+  "PIR-2026-000029": {
+    "topic": "物联网无线通信",
+    "evidenceId": "EVID-000033"
+  },
+  "PIR-2026-000030": {
+    "topic": "绿色投资与可持续表现",
+    "evidenceId": "EVID-000034"
+  }
+}

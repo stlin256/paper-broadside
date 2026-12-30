@@ -1,5 +1,7 @@
 ---
 import { base, repo } from "./lib";
+import { fields } from "./submission.mjs";
+import { DraftPreview } from "./Evidence.jsx";
 import AttachmentReader from "./AttachmentReader.astro";
 ---
 
@@ -16,8 +18,10 @@ import AttachmentReader from "./AttachmentReader.astro";
   <p>本页生成草稿，预览后到 GitHub 创建 PR。请勿填写私人资料。</p>
   <p>
     新投稿的原创代码和文档采用
-    <a href={repo + "/blob/main/LICENSE"}>MITNC-1.0（No Claude）</a>，原创数据采用
-    <a href={repo + "/blob/main/DATA-LICENSE.md"}>CC BY 4.0</a>。请在 PR 中确认授权。
+    <a href={repo + "/blob/main/LICENSE"}>MITNC-1.0（No Claude）</a>
+    ，原创数据采用
+    <a href={repo + "/blob/main/DATA-LICENSE.md"}>CC BY 4.0</a>。请在 PR
+    中确认授权。
   </p>
   <form id="entry" class="grid md:grid-cols-2 gap-3">
     <label>
@@ -32,15 +36,44 @@ import AttachmentReader from "./AttachmentReader.astro";
       关联编号或论文链接
       <input required name="ref" placeholder="PIR、DOI、arXiv 或公开链接" />
     </label>
-    <label class="md:col-span-2">
-      调查记录
-      <textarea
-        name="调查记录"
-        required
-        rows="5"
-        placeholder="哪里有疑问？给出能复查的来源或定位，说明发现、局限和可能的其他解释。如有 AI 辅助，请一并说明。格式自由。"
-      ></textarea>
-    </label>
+    <p class="md:col-span-2">
+      每篇新稿都要让读者能亲手核对。填写以下必填项后，页面会生成可切换的 GenUI
+      互动证据卡。先试着核对，再检查分享文案是否保留了局限和来源。
+    </p>
+    {fields.map(([key, max, hint]) => (
+      <label class="md:col-span-2">
+        {key} {max ? "（最多 " + max + " 字）" : ""}
+        <textarea
+          required
+          name={key}
+          maxlength={max || undefined}
+          rows={max ? 2 : 5}
+          placeholder={hint}
+        ></textarea>
+      </label>
+    ))}
+    <section
+      id="pasteArea"
+      tabindex="0"
+      class="md:col-span-2"
+      aria-label="粘贴互动配图"
+    >
+      <strong>GenUI 互动配图</strong>
+      <p>
+        点击此处粘贴截图（⌘V /
+        Ctrl+V），也可拖入或选择多张图片。在步骤文本框中粘贴会自动关联该步。
+      </p>
+      <input
+        type="file"
+        multiple
+        accept="image/png,image/jpeg,image/webp"
+        aria-label="选择互动配图"
+      />
+      <small>原图随 ZIP 打包。请先去除隐私和敏感元数据，确认有权公开。</small>
+      <ul></ul>
+      <div role="status"></div>
+    </section>
+    <p class="md:col-span-2" role="alert" id="readerError"></p>
     <label class="md:col-span-2">
       证据附件（可选，可多选）
       <input type="file" id="proof" multiple />
@@ -54,6 +87,7 @@ import AttachmentReader from "./AttachmentReader.astro";
   </form>
   <div id="preview" hidden>
     <h2>确认公开内容</h2>
+    <DraftPreview client:load />
     <pre class="whitespace-pre-wrap"></pre>
     <div id="download" hidden>
       <p>
@@ -80,6 +114,9 @@ import AttachmentReader from "./AttachmentReader.astro";
   </div>
 </section>
 <script>
+  import { figureInput } from "./figure-input";
+  import { figureSection } from "./figures.mjs";
+  import { parseSubmission } from "./submission.mjs";
   import { manifest, markdown, pack } from "./bundle.mjs";
   const proof = document.querySelector<HTMLInputElement>("#proof")!;
   const download = document.querySelector<HTMLElement>("#download")!;
@@ -100,6 +137,9 @@ import AttachmentReader from "./AttachmentReader.astro";
     pre = view.querySelector("pre")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
     a = view.querySelector<HTMLAnchorElement>("#create")!;
+  const figures = figureInput(f, () => {
+    view.hidden = true;
+  });
   f.oninput = (event) => {
     if (!(event.target as Element).closest("#attachments")) view.hidden = true;
   };
@@ -108,10 +148,39 @@ import AttachmentReader from "./AttachmentReader.astro";
     const values = new FormData(f);
     const body = [
       "# " + sel.value + " · " + values.get("ref"),
-      ...[...values].slice(2).map(([k, v]) => "## " + k + "\n\n" + v),
+      ...[...values]
+        .slice(2)
+        .filter(([, v]) => String(v).trim())
+        .map(([k, v]) => "## " + k + "\n\n" + v),
     ].join("\n\n");
+    const error = document.querySelector<HTMLElement>("#readerError")!;
     const items = manifest([...proof.files!]);
-    const md = markdown(body, items);
+    let md: string;
+    try {
+      const photos = figures();
+      const entry = parseSubmission(body);
+      md = markdown(body + figureSection(photos), items);
+      items.push(...photos);
+      document.dispatchEvent(
+        new CustomEvent("reader-preview", {
+          detail: {
+            ...entry,
+            images: photos.map(({ stage, caption, src }) => ({
+              stage,
+              caption,
+              src,
+            })),
+          },
+        }),
+      );
+      error.textContent = "";
+    } catch (e) {
+      error.textContent = (e as Error).message;
+      view.hidden = true;
+      error.scrollIntoView({ block: "center" });
+      return;
+    }
+
     const folder = "review-" + Date.now();
     download.hidden = !items.length;
     a.hidden = !!items.length;
@@ -157,3 +226,36 @@ import AttachmentReader from "./AttachmentReader.astro";
     view.scrollIntoView();
   };
 </script>
+
+<style>
+  #pasteArea {
+    border: 2px dashed var(--line);
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--wash);
+    min-width: 0;
+  }
+  #pasteArea:focus-within {
+    border-color: var(--sea);
+  }
+  #pasteArea :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  #pasteArea :global(img) {
+    width: 92px;
+    height: 76px;
+    object-fit: contain;
+  }
+  #pasteArea :global(input) {
+    max-width: 100%;
+    min-width: 0;
+    flex-basis: 240px;
+  }
+  #pasteArea small {
+    display: block;
+  }
+</style>

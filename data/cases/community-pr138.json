@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000087",
+    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+    "journal": "COLM 2024 · arXiv:2404.06654v3",
+    "published": "2024-08-06",
+    "paperUrl": "https://arxiv.org/abs/2404.06654v3",
+    "doi": "10.48550/arxiv.2404.06654",
+    "scope": "泛 AI",
+    "claim": "RULER 的 FWE 任务要求找出三个最高频编码词。在公开生成器的固定配置和种子下，实际词数相同的样本复用词位。用前 25 题校准后，按词数查表取三个词，在 db43f92 生成的 4K 留出集上召回率为 99.37%，逐题重排后为 25.26%。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "固定模型、提示模板和长度预算，保留每题词频与答案，逐题独立打乱词序后，模型在 FWE 上的召回率会怎样变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

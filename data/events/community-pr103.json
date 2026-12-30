@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000083",
+    "caseId": "PIR-2026-000083",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #103（fbc73fa，EVID-000087）。采纳五份归档与榜单的数值对照，区分选项换序与其他字母变化。列为 E2、未评估。正式分母和历史缺题原因待核实。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/103"
+  }
+]

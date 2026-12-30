@@ -1,4 +1,5 @@
 ---
+import Icon from "../../Icon.astro";
 import Layout from "../../Layout.astro";
 import Row from "../../Row.astro";
 import { cases, base } from "../../lib";
@@ -12,14 +13,14 @@ import { cases, base } from "../../lib";
   <p class="muted registryIntro">
     <span>首批 PLOS ONE 档案单列为跨领域参考。</span>
     <a href={base + "cases/?f8=泛%20AI"}>只看泛 AI</a>{" "}
-    <a href={base + "contribute/"}>＋ 新主张</a>
+    <a href={base + "contribute/"}>＋ 提交发现</a>
   </p>
   <form class="panel filters">
     <input
       class="basis-full"
       name="q"
       aria-label="全文搜索"
-      placeholder="标题、DOI 或编号"
+      placeholder="搜问题、关键词、论文或编号"
     />
     <button
       type="button"
@@ -75,7 +76,7 @@ import { cases, base } from "../../lib";
   <div class="flex justify-between my-3">
     <span aria-live="polite" id="count"></span>
     <a href={base + "registry.json"} download>
-      下载全库 JSON ↓
+      <Icon name="download" />下载全库 JSON
     </a>
   </div>
   <section hidden id="empty" class="panel">

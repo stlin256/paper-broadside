@@ -1,0 +1,67 @@
+[
+  {
+    "id": "PIR-2026-000094",
+    "title": "TempCompass: Do Video LLMs Really Understand Videos?",
+    "journal": "Findings of ACL 2024 · 8731–8772",
+    "published": "2024-08-11",
+    "paperUrl": "https://aclanthology.org/2024.findings-acl.517/",
+    "doi": "10.18653/v1/2024.findings-acl.517",
+    "claim": "TempCompass 的判断题总体有 1,226 个 Yes 和 1,227 个 No。保留同一视频、同一考察维度的分组和原序，每组前半答 Yes，其余答 No，答对 2,442/2,453 题。",
+    "category": "基准与数据泄漏",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "实际评测中，模型或外层程序能接触哪些分组和位置线索？隐藏组界并重新打乱题序后结果如何？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000095",
+    "title": "TempCompass: Do Video LLMs Really Understand Videos?",
+    "journal": "Findings of ACL 2024 · 8731–8772",
+    "published": "2024-08-11",
+    "paperUrl": "https://aclanthology.org/2024.findings-acl.517/",
+    "doi": "10.18653/v1/2024.findings-acl.517",
+    "claim": "TempCompass 描述匹配任务中，合看同一视频、同一考察维度的三道题，逐题选整组中出现次数更多的描述，平局选第一项，答对 1,375/1,503 题。",
+    "category": "基准与数据泄漏",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原评测中每次作答是否隔离其他题的选项？若每条正确描述仅出现一次，跨题计数结果如何？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000096",
+    "title": "TravelPlanner: A Benchmark for Real-World Planning with Language Agents",
+    "journal": "ICML 2024 · PMLR 235",
+    "published": "2024-07-08",
+    "paperUrl": "https://proceedings.mlr.press/v235/xie24j.html",
+    "claim": "TravelPlanner 公开训练集第 42 份行程连续两天在 San Antonio，却列了 7 个外地景点。修复城市检查前，45 份行程全部通过这一项。修复后只有第 42 份未通过。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "人工行程入选时实际使用的是哪个评分版本？该项修复对原评测的逐条结果有何影响？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000082",
+    "caseId": "PIR-2026-000082",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #115（4efc0b2，EVID-000086）。采纳固定首位、并列计分和五句互异子集的换序对照，列为 E2、未评估。原实验各模型的并列频率和处理方式待核实。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/115"
+  }
+]

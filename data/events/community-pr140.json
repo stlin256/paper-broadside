@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000110",
+    "caseId": "PIR-2026-000088",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #140（7d43d42，EVID-000114）。两域复跑和存档计数符合投稿，采纳固定版本评分器对直接转人工的结果及存档分解。列为 E2、未评估。实际政策合规情况仍待逐题核查。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/140"
+  }
+]

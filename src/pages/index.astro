@@ -1,8 +1,21 @@
 ---
+import { Preview } from "../Experiment.jsx";
+import cards from "../../data/genui.json";
+import Sponsor from "../Sponsor.astro";
+import Star from "../Star.astro";
+import Icon from "../Icon.astro";
 import Agent from "../Agent.astro";
 import Layout from "../Layout.astro";
 import Row from "../Row.astro";
 import { cases, base, data, tasks, link } from "../lib";
+const updates = cases
+  .flatMap((c) =>
+    c.evidence
+      .filter((e) => e.response || e.position === "反证")
+      .map((e) => ({ c, e })),
+  )
+  .sort((a, b) => b.e.date.localeCompare(a.e.date))
+  .slice(0, 3);
 ---
 
 <Layout title="科研证据登记库">
@@ -41,10 +54,121 @@ import { cases, base, data, tasks, link } from "../lib";
       </form>
       <div class="actions">
         <a href={base + "authors/"}>按作者查论文 →</a>
-        <a href={base + "contribute/"}>＋ 提交主张</a>
-        <a href={base + "methodology/"}>如何挑战？ ↗</a>
+        <a href={base + "contribute/"}>＋ 提交发现</a>
+        <a href={base + "methodology/"}>怎么看证据？ ↗</a>
       </div>
     </div>
+  </div>
+  <div class="sectionHead">
+    <h2>本期精选 · 动手试试</h2>
+    <a href={base + "cases/"}>浏览全部 →</a>
+  </div>
+  <div class="grid md:grid-cols-3 gap-4">
+    {cases
+      .filter((c) =>
+        ["position", "order", "average"].includes(c.explanation?.demo),
+      )
+      .sort((a, b) => b.id.localeCompare(a.id))
+      .slice(0, 3)
+      .map((c) => (
+        <a class="pick" href={link(c.id) + "#story"}>
+          <Preview spec={cards[c.explanation.demo].spec} />
+          <small>{c.title.split(":")[0]}</small>
+          <h3>{c.explanation.headline}</h3>
+          <span>
+            {cards[c.explanation.demo].spec.elements.control.props.label} →
+          </span>
+        </a>
+      ))}
+  </div>
+  <div class="discovery" id="discoveries">
+    <section>
+      <div class="sectionHead">
+        <h2>
+          <Icon name="news" />
+          最新发现
+        </h2>
+
+        <div class="tabs">
+          <button id="latest">最近更新</button>
+          <button id="added">最近新增</button>
+        </div>
+        <a href={base + "cases/"}>全部案件 →</a>
+      </div>
+      {[
+        cases,
+        [...cases].sort(
+          (a, b) =>
+            b.created.localeCompare(a.created) || b.id.localeCompare(a.id),
+        ),
+      ].map((group, i) => (
+        <div class="feed" hidden={i === 1}>
+          {group.slice(0, 4).map((c) => (
+            <Row c={c} />
+          ))}
+        </div>
+      ))}
+    </section>
+    <aside aria-label="调查动态">
+      <div class="sectionHead">
+        <h2>
+          <Icon name="microscope" />
+          待调查
+        </h2>
+        <a href={base + "queue/"}>全部 {tasks.length} 项 →</a>
+      </div>
+      {tasks.slice(0, 3).map((t) => (
+        <a class="sideItem" href={t.url}>
+          <small>{t.caseId}</small>
+          <span>{t.task}</span>
+        </a>
+      ))}
+      <div class="sectionHead">
+        <h2>回应与反证</h2>
+      </div>
+      {updates.map(({ c, e }) => (
+        <a class="sideItem" href={link(c.id) + "#" + e.id}>
+          <small>
+            {e.response ? "作者回应" : "反证"} · {e.date}
+          </small>
+          <span>{c.explanation?.headline ?? c.claim}</span>
+        </a>
+      ))}
+    </aside>
+  </div>
+  <div class="sectionHead">
+    <h2>再算一遍</h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4">
+    {cases
+      .filter((c) => ["mean", "vote"].includes(c.explanation?.demo))
+      .map((c) => (
+        <a class="pick" href={link(c.id) + "#story"}>
+          <h3>{c.explanation.headline}</h3>
+          <span>打开计算器 →</span>
+        </a>
+      ))}
+  </div>
+  <section class="belowFeed">
+    <div class="sectionHead">
+      <h2>后续进展 · 回应与反证</h2>
+    </div>
+    {updates.map(({ c, e }) => (
+      <article class="mb-3">
+        <small>
+          {e.date} · {e.response ? "回应" : "反证"} · {c.journal}
+        </small>
+        <h3>
+          <a href={link(c.id) + "#" + e.id}>
+            {c.explanation?.headline ?? c.claim} →
+          </a>
+        </h3>
+        <p>{e.description}</p>
+      </article>
+    ))}
+  </section>
+  <div class="sectionHead">
+    <h2>一起调查</h2>
   </div>
   <div class="overview">
     <Agent />
@@ -73,45 +197,31 @@ import { cases, base, data, tasks, link } from "../lib";
       </p>
     </div>
   </div>
-  <div class="sectionHead">
-    <h2>全库动态</h2>
-
-    <div class="tabs">
-      <button id="latest">最近更新</button>
-      <button id="added">最近新增</button>
+  <Sponsor />
+  <section class="belowFeed">
+    <div class="sectionHead">
+      <h2>
+        <Icon name="microscope" />
+        开放调查 · {tasks.length}
+      </h2>
+      <div class="actions">
+        <a href={base + "queue/"}>全部任务 →</a>
+        <a href={base + "contribute/"}>提交证据 ↗</a>
+      </div>
     </div>
-    <a href={base + "cases/"}>全部案件 →</a>
-  </div>
-  {[
-    cases,
-    [...cases].sort(
-      (a, b) => b.created.localeCompare(a.created) || b.id.localeCompare(a.id),
-    ),
-  ].map((group, i) => (
-    <div class="feed" hidden={i === 1}>
-      {group.slice(0, 4).map((c) => (
-        <Row c={c} />
+    <div class="taskGrid grid md:grid-cols-3 gap-4">
+      {tasks.slice(0, 3).map((t) => (
+        <article>
+          <code>{t.caseId}</code>
+          <p>{t.task}</p>
+          <div class="taskActions">
+            <a href={link(t.caseId) + "#questions"}>查看材料 →</a>
+          </div>
+        </article>
       ))}
     </div>
-  ))}
-  <div class="sectionHead">
-    <h2>开放调查 · {tasks.length}</h2>
-    <div class="actions">
-      <a href={base + "queue/"}>全部任务 →</a>
-      <a href={base + "contribute/"}>提交证据 ↗</a>
-    </div>
-  </div>
-  <div class="taskGrid grid md:grid-cols-3 gap-4">
-    {tasks.slice(0, 3).map((t) => (
-      <article>
-        <code>{t.caseId}</code>
-        <p>{t.task}</p>
-        <div class="taskActions">
-          <a href={link(t.caseId) + "#questions"}>查看材料 →</a>
-        </div>
-      </article>
-    ))}
-  </div>
+  </section>
+  <Star placement="home" />
 </Layout>
 <script>
   const feeds = document.querySelectorAll<HTMLElement>(".feed");
@@ -126,3 +236,114 @@ import { cases, base, data, tasks, link } from "../lib";
   tabs.forEach((b, i) => (b.onclick = () => show(i)));
   show(0);
 </script>
+
+<style>
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 16px;
+    border-radius: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pick:hover {
+    border-color: var(--sea);
+  }
+  .pick h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  .pick span {
+    margin-top: auto;
+    color: var(--sea);
+    font-size: 14px;
+  }
+</style>
+
+<style>
+  .discovery :global(.paperTitle) {
+    font:
+      400 12px/1.45 system-ui,
+      sans-serif;
+    color: var(--muted);
+    display: inline-block;
+    vertical-align: top;
+    max-width: 100%;
+  }
+  .discovery aside {
+    display: none;
+  }
+  @media (min-width: 1080px) {
+    .belowFeed {
+      display: none;
+    }
+    .discovery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 27%;
+      gap: 32px;
+    }
+    .discovery aside .sectionHead > h2:only-child {
+      margin-right: auto;
+      margin-left: 0;
+      font-size: 22px;
+    }
+    .discovery aside {
+      display: block;
+      min-width: 0;
+    }
+    .sideItem {
+      display: block;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .sideItem small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--sea);
+      font-size: 13px;
+    }
+    .sideItem:hover {
+      color: var(--sea);
+    }
+    .discovery :global(.row) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 9px 14px;
+      align-items: start;
+      padding: 18px 20px;
+    }
+    .discovery :global(.row > div:first-child),
+    .discovery :global(.row > div:nth-child(3)) {
+      display: flex;
+      align-items: center;
+      gap: 6px 14px;
+      flex-wrap: wrap;
+    }
+    .discovery :global(.row > div:nth-child(2)),
+    .discovery :global(.row > div:nth-child(3)) {
+      grid-column: 1/-1;
+    }
+    .discovery :global(.row > small:last-child) {
+      grid-area: 1/2;
+    }
+    .discovery :global(.row > div:first-child br),
+    .discovery :global(.row > div:nth-child(3) br),
+    .discovery :global(.row > small br) {
+      display: none;
+    }
+    .discovery :global(.row strong) {
+      font-size: 18px;
+    }
+    .discovery :global(.row p) {
+      font-size: 15px;
+      line-height: 1.65;
+    }
+  }
+</style>

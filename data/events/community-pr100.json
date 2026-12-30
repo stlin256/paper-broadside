@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000080",
+    "caseId": "PIR-2026-000080",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #100（d295a72，EVID-000084）。采纳指定版本的整数条件核查和 Most Common 复算，列为 E2、未评估。上游已修正脚本，尚未确认表 3 的实际筛选口径。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/100"
+  }
+]

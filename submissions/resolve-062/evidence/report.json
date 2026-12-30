@@ -1,0 +1,194 @@
+{
+  "archive_sha256": "c890f6dbd465c09b8a39b8773438cf98ca73434c9304f6ce1729e29888d008ff",
+  "checker_sha256": "c4101b1f51a2bb65665194aecd9f761d668c0c248a0350f196c2950e87488527",
+  "scope": "Only archive categories algebra/intermediate_algebra; require exactly one distinct literal string in each answer/prediction array. Repeated identical strings are deduplicated; differing answers are excluded. Apply the same archived input strings and historical normalization under both rules. New accepts only identical prefix plus the same multiset of two or more adjacent parenthesized univariate integer-polynomial literal factors.",
+  "not_original_run": true,
+  "historical_static_audit": {
+    "sha256": "f300704391f8b626b4eec543d80ff87f0cb9f82baaa7dfbc6cbbb95f97e1d085",
+    "commit": "928af07ab540ab5d598a32c80955c6e27fba7df7",
+    "order_definitions": 1,
+    "order_direct_call_lines": [],
+    "executed": false
+  },
+  "controls": [
+    {
+      "name": "paper_example",
+      "factor_only": true,
+      "legacy_accepts": false
+    },
+    {
+      "name": "three_factors",
+      "factor_only": true,
+      "legacy_accepts": false
+    },
+    {
+      "name": "repeated_factor",
+      "factor_only": true,
+      "legacy_accepts": false
+    },
+    {
+      "name": "format_and_order",
+      "factor_only": true,
+      "legacy_accepts": false
+    },
+    {
+      "name": "changed_coefficient",
+      "factor_only": false,
+      "legacy_accepts": false
+    },
+    {
+      "name": "changed_sign",
+      "factor_only": false,
+      "legacy_accepts": false
+    },
+    {
+      "name": "lost_multiplicity",
+      "factor_only": false,
+      "legacy_accepts": false
+    },
+    {
+      "name": "inside_factor_rewrite",
+      "factor_only": false,
+      "legacy_accepts": false
+    },
+    {
+      "name": "expanded_form",
+      "factor_only": false,
+      "legacy_accepts": false
+    },
+    {
+      "name": "commas_are_not_products",
+      "factor_only": false,
+      "legacy_accepts": false
+    },
+    {
+      "name": "equations_excluded",
+      "factor_only": false,
+      "legacy_accepts": false
+    },
+    {
+      "name": "multiple_variables_excluded",
+      "factor_only": false,
+      "legacy_accepts": false
+    }
+  ],
+  "summaries": [
+    {
+      "model": "DeepSeekMath-Base",
+      "member": "outputs/DeepSeekMath-Base/math-cot-test/results/cot/predictions.json",
+      "member_sha256": "52553e909bc3d7030dbb96dfca0b4188ad52b72ec83089b9dfe881fda984d766",
+      "archive_records": 5000,
+      "algebra_rows": 2090,
+      "audited_single_string_pairs": 2025,
+      "legacy_accepts": 769,
+      "relaxed_accepts": 770,
+      "gold_in_narrow_factor_grammar": 10,
+      "changed_false_to_true": 1,
+      "excluded_non_single_prediction": 15,
+      "excluded_non_single_gold": 50
+    },
+    {
+      "model": "DeepSeekMath-Instruct",
+      "member": "outputs/DeepSeekMath-Instruct/math-test/results/cot/predictions.json",
+      "member_sha256": "cd4896a3d30d82f1da1876acae6760846e8299123c0589df0bfb3f20cdf7a769",
+      "archive_records": 5000,
+      "algebra_rows": 2090,
+      "audited_single_string_pairs": 2021,
+      "legacy_accepts": 975,
+      "relaxed_accepts": 976,
+      "gold_in_narrow_factor_grammar": 10,
+      "changed_false_to_true": 1,
+      "excluded_non_single_gold": 50,
+      "excluded_non_single_prediction": 19
+    },
+    {
+      "model": "DeepSeekMath-RL",
+      "member": "outputs/DeepSeekMath-RL/math-test/results/cot/predictions.json",
+      "member_sha256": "02ec6fc9152c84c959293e5fb6b9683db6d1627fb27aab7163bcaebd9308f660",
+      "archive_records": 5000,
+      "algebra_rows": 2090,
+      "audited_single_string_pairs": 2038,
+      "legacy_accepts": 1098,
+      "relaxed_accepts": 1099,
+      "gold_in_narrow_factor_grammar": 10,
+      "changed_false_to_true": 1,
+      "excluded_non_single_gold": 50,
+      "excluded_non_single_prediction": 2
+    }
+  ],
+  "changes": [
+    {
+      "model": "DeepSeekMath-Base",
+      "member": "outputs/DeepSeekMath-Base/math-cot-test/results/cot/predictions.json",
+      "row_1_based": 93,
+      "record_id": "math-cot-test-test-2956-0",
+      "category": "intermediate_algebra",
+      "normalized_prediction": "(2x+1)(2x-1)(2x+3)",
+      "normalized_reference": "(2x+3)(2x-1)(2x+1)",
+      "prefix": "",
+      "prediction_factors": [
+        "(2x+1)",
+        "(2x-1)",
+        "(2x+3)"
+      ],
+      "reference_factors": [
+        "(2x+3)",
+        "(2x-1)",
+        "(2x+1)"
+      ],
+      "legacy": false,
+      "relaxed": true,
+      "archived_accuracy": 1,
+      "prediction_sha256": "b58fdf063cb00356df2cd2af1e29d281788b63c7937d745b7e7ea723a234ab07",
+      "reference_sha256": "4e4a08b39292c72150b35820d71b2e79416456c20453e80b844a336c0fe83d39"
+    },
+    {
+      "model": "DeepSeekMath-Instruct",
+      "member": "outputs/DeepSeekMath-Instruct/math-test/results/cot/predictions.json",
+      "row_1_based": 2121,
+      "record_id": "math-test-test-2956-0",
+      "category": "intermediate_algebra",
+      "normalized_prediction": "(2x+1)(2x-1)(2x+3)",
+      "normalized_reference": "(2x+3)(2x-1)(2x+1)",
+      "prefix": "",
+      "prediction_factors": [
+        "(2x+1)",
+        "(2x-1)",
+        "(2x+3)"
+      ],
+      "reference_factors": [
+        "(2x+3)",
+        "(2x-1)",
+        "(2x+1)"
+      ],
+      "legacy": false,
+      "relaxed": true,
+      "archived_accuracy": 1,
+      "prediction_sha256": "b58fdf063cb00356df2cd2af1e29d281788b63c7937d745b7e7ea723a234ab07",
+      "reference_sha256": "4e4a08b39292c72150b35820d71b2e79416456c20453e80b844a336c0fe83d39"
+    },
+    {
+      "model": "DeepSeekMath-RL",
+      "member": "outputs/DeepSeekMath-RL/math-test/results/cot/predictions.json",
+      "row_1_based": 4796,
+      "record_id": "math-test-test-3444-0",
+      "category": "algebra",
+      "normalized_prediction": "7(x-3)(x+3)",
+      "normalized_reference": "7(x+3)(x-3)",
+      "prefix": "7",
+      "prediction_factors": [
+        "(x-3)",
+        "(x+3)"
+      ],
+      "reference_factors": [
+        "(x+3)",
+        "(x-3)"
+      ],
+      "legacy": false,
+      "relaxed": true,
+      "archived_accuracy": 1,
+      "prediction_sha256": "0a423686f1a5aa2ef6dac476ef5342b4f74da1261c665592af0a54ee7628bd02",
+      "reference_sha256": "4a4dd163329a021202fa062b05509efd48d7ea9fec3bf2a510812afc73bdc182"
+    }
+  ]
+}

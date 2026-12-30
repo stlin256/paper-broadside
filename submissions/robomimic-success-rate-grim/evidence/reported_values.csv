@@ -1,0 +1,353 @@
+table,page,row,col,mean,std
+1,3,Lift (MG),BC,65.3,2.5
+1,3,Lift (MG),BC-RNN,70.7,3.4
+1,3,Lift (MG),BCQ,91.3,1.9
+1,3,Lift (MG),CQL,64.0,2.8
+1,3,Lift (MG),HBC,47.3,4.1
+1,3,Lift (MG),IRIS,96.0,1.6
+1,3,Can (MG),BC,64.7,3.4
+1,3,Can (MG),BC-RNN,68.7,2.5
+1,3,Can (MG),BCQ,75.3,0.9
+1,3,Can (MG),CQL,1.3,0.9
+1,3,Can (MG),HBC,40.7,3.4
+1,3,Can (MG),IRIS,48.0,6.5
+1,3,Lift (PH),BC,100.0,0.0
+1,3,Lift (PH),BC-RNN,100.0,0.0
+1,3,Lift (PH),BCQ,100.0,0.0
+1,3,Lift (PH),CQL,92.7,5.0
+1,3,Lift (PH),HBC,100.0,0.0
+1,3,Lift (PH),IRIS,100.0,0.0
+1,3,Can (PH),BC,95.3,0.9
+1,3,Can (PH),BC-RNN,100.0,0.0
+1,3,Can (PH),BCQ,88.7,0.9
+1,3,Can (PH),CQL,38.0,7.5
+1,3,Can (PH),HBC,100.0,0.0
+1,3,Can (PH),IRIS,100.0,0.0
+1,3,Square (PH),BC,78.7,1.9
+1,3,Square (PH),BC-RNN,84.0,0.0
+1,3,Square (PH),BCQ,50.0,4.9
+1,3,Square (PH),CQL,5.3,2.5
+1,3,Square (PH),HBC,82.6,0.9
+1,3,Square (PH),IRIS,78.7,2.5
+1,3,Transport (PH),BC,17.3,2.5
+1,3,Transport (PH),BC-RNN,71.3,6.6
+1,3,Transport (PH),BCQ,7.3,3.3
+1,3,Transport (PH),CQL,0.0,0.0
+1,3,Transport (PH),HBC,48.6,3.8
+1,3,Transport (PH),IRIS,41.3,3.4
+1,3,Tool Hang (PH),BC,29.3,0.9
+1,3,Tool Hang (PH),BC-RNN,19.3,5.0
+1,3,Tool Hang (PH),BCQ,0.0,0.0
+1,3,Tool Hang (PH),CQL,0.0,0.0
+1,3,Tool Hang (PH),HBC,30.0,7.1
+1,3,Tool Hang (PH),IRIS,11.3,2.5
+1,3,Lift (MH),BC,100.0,0.0
+1,3,Lift (MH),BC-RNN,100.0,0.0
+1,3,Lift (MH),BCQ,100.0,0.0
+1,3,Lift (MH),CQL,56.7,40.3
+1,3,Lift (MH),HBC,100.0,0.0
+1,3,Lift (MH),IRIS,100.0,0.0
+1,3,Can (MH),BC,86.0,4.3
+1,3,Can (MH),BC-RNN,100.0,0.0
+1,3,Can (MH),BCQ,62.7,8.2
+1,3,Can (MH),CQL,22.0,5.7
+1,3,Can (MH),HBC,91.3,2.5
+1,3,Can (MH),IRIS,92.7,0.9
+1,3,Square (MH),BC,52.7,6.6
+1,3,Square (MH),BC-RNN,78.0,4.3
+1,3,Square (MH),BCQ,14.0,4.3
+1,3,Square (MH),CQL,0.7,0.9
+1,3,Square (MH),HBC,60.7,5.0
+1,3,Square (MH),IRIS,52.7,5.0
+1,3,Transport (MH),BC,11.3,2.5
+1,3,Transport (MH),BC-RNN,65.3,7.4
+1,3,Transport (MH),BCQ,2.6,0.9
+1,3,Transport (MH),CQL,0.0,0.0
+1,3,Transport (MH),HBC,14.0,1.6
+1,3,Transport (MH),IRIS,10.7,0.9
+2,4,Can-Worse,BC,56.7,2.5
+2,4,Can-Worse,BC-RNN,92.0,1.6
+2,4,Can-Worse,BCQ,29.3,10.9
+2,4,Can-Worse,CQL,4.0,3.3
+2,4,Can-Worse,HBC,78.7,3.4
+2,4,Can-Worse,IRIS,77.3,1.9
+2,4,Can-Okay,BC,72.0,2.8
+2,4,Can-Okay,BC-RNN,95.3,1.9
+2,4,Can-Okay,BCQ,58.0,8.6
+2,4,Can-Okay,CQL,22.0,4.3
+2,4,Can-Okay,HBC,97.3,0.9
+2,4,Can-Okay,IRIS,96.0,0.0
+2,4,Can-Better,BC,83.3,2.5
+2,4,Can-Better,BC-RNN,99.3,0.9
+2,4,Can-Better,BCQ,62.0,5.9
+2,4,Can-Better,CQL,20.7,7.4
+2,4,Can-Better,HBC,96.7,0.9
+2,4,Can-Better,IRIS,96.0,0.0
+2,4,Can-Worse-Okay,BC,74.7,5.7
+2,4,Can-Worse-Okay,BC-RNN,98.7,1.9
+2,4,Can-Worse-Okay,BCQ,50.7,3.8
+2,4,Can-Worse-Okay,CQL,18.7,2.5
+2,4,Can-Worse-Okay,HBC,88.0,1.6
+2,4,Can-Worse-Okay,IRIS,87.3,1.9
+2,4,Can-Worse-Better,BC,76.0,4.3
+2,4,Can-Worse-Better,BC-RNN,100.0,0.0
+2,4,Can-Worse-Better,BCQ,48.0,4.9
+2,4,Can-Worse-Better,CQL,20.7,5.7
+2,4,Can-Worse-Better,HBC,90.0,1.6
+2,4,Can-Worse-Better,IRIS,91.3,2.5
+2,4,Can-Okay-Better,BC,90.7,1.9
+2,4,Can-Okay-Better,BC-RNN,100.0,0.0
+2,4,Can-Okay-Better,BCQ,68.7,2.5
+2,4,Can-Okay-Better,CQL,30.7,7.7
+2,4,Can-Okay-Better,HBC,99.3,0.9
+2,4,Can-Okay-Better,IRIS,98.0,1.6
+2,4,Square-Worse,BC,22.0,4.3
+2,4,Square-Worse,BC-RNN,39.3,3.8
+2,4,Square-Worse,BCQ,5.3,1.9
+2,4,Square-Worse,CQL,0.0,0.0
+2,4,Square-Worse,HBC,44.7,6.8
+2,4,Square-Worse,IRIS,38.7,0.9
+2,4,Square-Okay,BC,27.3,3.4
+2,4,Square-Okay,BC-RNN,45.3,2.5
+2,4,Square-Okay,BCQ,6.7,1.9
+2,4,Square-Okay,CQL,0.0,0.0
+2,4,Square-Okay,HBC,52.0,2.8
+2,4,Square-Okay,IRIS,42.0,3.3
+2,4,Square-Better,BC,58.7,2.5
+2,4,Square-Better,BC-RNN,66.0,2.8
+2,4,Square-Better,BCQ,32.0,4.3
+2,4,Square-Better,CQL,0.7,0.9
+2,4,Square-Better,HBC,61.3,1.9
+2,4,Square-Better,IRIS,60.0,1.6
+2,4,Square-Worse-Okay,BC,28.7,2.5
+2,4,Square-Worse-Okay,BC-RNN,55.3,0.9
+2,4,Square-Worse-Okay,BCQ,8.7,1.9
+2,4,Square-Worse-Okay,CQL,2.7,1.9
+2,4,Square-Worse-Okay,HBC,50.7,4.1
+2,4,Square-Worse-Okay,IRIS,43.3,2.5
+2,4,Square-Worse-Better,BC,46.7,5.7
+2,4,Square-Worse-Better,BC-RNN,73.3,6.2
+2,4,Square-Worse-Better,BCQ,15.3,2.5
+2,4,Square-Worse-Better,CQL,1.3,0.9
+2,4,Square-Worse-Better,HBC,65.3,3.4
+2,4,Square-Worse-Better,IRIS,56.7,3.4
+2,4,Square-Okay-Better,BC,56.7,4.1
+2,4,Square-Okay-Better,BC-RNN,74.0,2.8
+2,4,Square-Okay-Better,BCQ,22.0,4.3
+2,4,Square-Okay-Better,CQL,1.3,0.9
+2,4,Square-Okay-Better,HBC,63.3,4.1
+2,4,Square-Okay-Better,IRIS,56.7,3.8
+2,4,Can-Paired,BC,64.0,9.1
+2,4,Can-Paired,BC-RNN,70.0,4.3
+2,4,Can-Paired,BCQ,44.7,1.9
+2,4,Can-Paired,CQL,6.0,1.6
+2,4,Can-Paired,HBC,70.7,5.2
+2,4,Can-Paired,IRIS,75.3,1.9
+23,34,Lift-Worse,BC,100.0,0.0
+23,34,Lift-Worse,BC-RNN,100.0,0.0
+23,34,Lift-Worse,BCQ,97.3,0.9
+23,34,Lift-Worse,CQL,13.3,9.0
+23,34,Lift-Worse,HBC,100.0,0.0
+23,34,Lift-Worse,IRIS,100.0,0.0
+23,34,Lift-Okay,BC,96.0,1.6
+23,34,Lift-Okay,BC-RNN,100.0,0.0
+23,34,Lift-Okay,BCQ,100.0,0.0
+23,34,Lift-Okay,CQL,67.3,10.5
+23,34,Lift-Okay,HBC,100.0,0.0
+23,34,Lift-Okay,IRIS,100.0,0.0
+23,34,Lift-Better,BC,98.7,1.9
+23,34,Lift-Better,BC-RNN,100.0,0.0
+23,34,Lift-Better,BCQ,98.0,1.6
+23,34,Lift-Better,CQL,88.0,5.9
+23,34,Lift-Better,HBC,100.0,0.0
+23,34,Lift-Better,IRIS,100.0,0.0
+23,34,Lift-Worse-Okay,BC,98.7,1.9
+23,34,Lift-Worse-Okay,BC-RNN,100.0,0.0
+23,34,Lift-Worse-Okay,BCQ,100.0,0.0
+23,34,Lift-Worse-Okay,CQL,64.7,2.5
+23,34,Lift-Worse-Okay,HBC,99.3,0.9
+23,34,Lift-Worse-Okay,IRIS,100.0,0.0
+23,34,Lift-Worse-Better,BC,100.0,0.0
+23,34,Lift-Worse-Better,BC-RNN,100.0,0.0
+23,34,Lift-Worse-Better,BCQ,98.7,0.9
+23,34,Lift-Worse-Better,CQL,75.3,25.6
+23,34,Lift-Worse-Better,HBC,100.0,0.0
+23,34,Lift-Worse-Better,IRIS,100.0,0.0
+23,34,Lift-Okay-Better,BC,99.3,0.9
+23,34,Lift-Okay-Better,BC-RNN,100.0,0.0
+23,34,Lift-Okay-Better,BCQ,100.0,0.0
+23,34,Lift-Okay-Better,CQL,86.0,6.5
+23,34,Lift-Okay-Better,HBC,100.0,0.0
+23,34,Lift-Okay-Better,IRIS,100.0,0.0
+23,34,Transport-Worse-Worse,BC,0.6,0.9
+23,34,Transport-Worse-Worse,BC-RNN,4.7,0.9
+23,34,Transport-Worse-Worse,BCQ,0.0,0.0
+23,34,Transport-Worse-Worse,CQL,0.0,0.0
+23,34,Transport-Worse-Worse,HBC,4.0,1.6
+23,34,Transport-Worse-Worse,IRIS,6.0,0.0
+23,34,Transport-Okay-Okay,BC,0.7,0.9
+23,34,Transport-Okay-Okay,BC-RNN,6.7,0.9
+23,34,Transport-Okay-Okay,BCQ,0.0,0.0
+23,34,Transport-Okay-Okay,CQL,0.0,0.0
+23,34,Transport-Okay-Okay,HBC,7.3,1.9
+23,34,Transport-Okay-Okay,IRIS,7.7,1.9
+23,34,Transport-Better-Better,BC,3.3,0.9
+23,34,Transport-Better-Better,BC-RNN,18.7,3.8
+23,34,Transport-Better-Better,BCQ,2.0,0.0
+23,34,Transport-Better-Better,CQL,0.0,0.0
+23,34,Transport-Better-Better,HBC,24.0,3.3
+23,34,Transport-Better-Better,IRIS,22.0,3.3
+23,34,Transport-Worse-Okay,BC,1.3,0.9
+23,34,Transport-Worse-Okay,BC-RNN,5.3,0.9
+23,34,Transport-Worse-Okay,BCQ,0.0,0.0
+23,34,Transport-Worse-Okay,CQL,0.0,0.0
+23,34,Transport-Worse-Okay,HBC,4.0,0.0
+23,34,Transport-Worse-Okay,IRIS,3.3,0.9
+23,34,Transport-Worse-Better,BC,7.3,0.9
+23,34,Transport-Worse-Better,BC-RNN,22.7,2.5
+23,34,Transport-Worse-Better,BCQ,0.7,0.9
+23,34,Transport-Worse-Better,CQL,0.0,0.0
+23,34,Transport-Worse-Better,HBC,35.3,2.5
+23,34,Transport-Worse-Better,IRIS,25.3,1.9
+23,34,Transport-Okay-Better,BC,2.7,0.9
+23,34,Transport-Okay-Better,BC-RNN,7.3,2.5
+23,34,Transport-Okay-Better,BCQ,0.0,0.0
+23,34,Transport-Okay-Better,CQL,0.0,0.0
+23,34,Transport-Okay-Better,HBC,10.0,1.6
+23,34,Transport-Okay-Better,IRIS,11.3,3.4
+24,34,Lift-Worse,BC,98.0,0.0
+24,34,Lift-Worse,BC-RNN,100.0,0.0
+24,34,Lift-Okay,BC,97.3,0.9
+24,34,Lift-Okay,BC-RNN,100.0,0.0
+24,34,Lift-Better,BC,100.0,0.0
+24,34,Lift-Better,BC-RNN,100.0,0.0
+24,34,Lift-Worse-Okay,BC,99.3,0.9
+24,34,Lift-Worse-Okay,BC-RNN,100.0,0.0
+24,34,Lift-Worse-Better,BC,100.0,0.0
+24,34,Lift-Worse-Better,BC-RNN,100.0,0.0
+24,34,Lift-Okay-Better,BC,100.0,0.0
+24,34,Lift-Okay-Better,BC-RNN,100.0,0.0
+24,34,Transport-Worse-Worse,BC,3.3,0.9
+24,34,Transport-Worse-Worse,BC-RNN,4.0,0.0
+24,34,Transport-Okay-Okay,BC,8.7,0.9
+24,34,Transport-Okay-Okay,BC-RNN,6.7,0.9
+24,34,Transport-Better-Better,BC,32.0,3.7
+24,34,Transport-Better-Better,BC-RNN,39.3,5.0
+24,34,Transport-Worse-Okay,BC,5.3,0.9
+24,34,Transport-Worse-Okay,BC-RNN,4.0,0.0
+24,34,Transport-Worse-Better,BC,21.3,4.1
+24,34,Transport-Worse-Better,BC-RNN,30.7,13.6
+24,34,Transport-Okay-Better,BC,4.7,2.5
+24,34,Transport-Okay-Better,BC-RNN,8.7,2.5
+26,35,"Square (PH, ld)",Default,84.0,0.0
+26,35,"Square (PH, ld)",larger LR,86.0,2.8
+26,35,"Square (PH, ld)",no GMM,82.0,0.0
+26,35,"Square (PH, ld)",larger MLP,82.0,0.0
+26,35,"Square (PH, ld)",smaller RNN dim,81.3,0.9
+26,35,"Transport (PH, ld)",Default,71.3,6.6
+26,35,"Transport (PH, ld)",larger LR,64.0,5.9
+26,35,"Transport (PH, ld)",no GMM,69.3,3.4
+26,35,"Transport (PH, ld)",larger MLP,58.7,6.8
+26,35,"Transport (PH, ld)",smaller RNN dim,47.3,2.5
+26,35,"Square (MH, ld)",Default,78.0,4.3
+26,35,"Square (MH, ld)",larger LR,76.7,2.5
+26,35,"Square (MH, ld)",no GMM,58.0,1.6
+26,35,"Square (MH, ld)",larger MLP,73.3,3.4
+26,35,"Square (MH, ld)",smaller RNN dim,58.7,7.4
+26,35,"Transport (MH, ld)",Default,65.3,7.4
+26,35,"Transport (MH, ld)",larger LR,49.3,2.5
+26,35,"Transport (MH, ld)",no GMM,27.3,10.9
+26,35,"Transport (MH, ld)",larger MLP,46.0,3.3
+26,35,"Transport (MH, ld)",smaller RNN dim,27.3,12.4
+26,35,"Square (PH, im)",Default,82.0,0.0
+26,35,"Square (PH, im)",larger LR,41.3,7.7
+26,35,"Square (PH, im)",no GMM,84.0,3.3
+26,35,"Square (PH, im)",Shallow Conv,50.0,2.8
+26,35,"Square (PH, im)",smaller RNN dim,74.0,3.3
+26,35,"Transport (PH, im)",Default,72.0,4.3
+26,35,"Transport (PH, im)",larger LR,46.7,20.4
+26,35,"Transport (PH, im)",no GMM,74.0,4.3
+26,35,"Transport (PH, im)",Shallow Conv,54.0,3.2
+26,35,"Transport (PH, im)",smaller RNN dim,65.3,5.2
+26,35,"Square (MH, im)",Default,76.7,3.4
+26,35,"Square (MH, im)",larger LR,28.7,4.1
+26,35,"Square (MH, im)",no GMM,61.3,0.9
+26,35,"Square (MH, im)",Shallow Conv,48.0,3.3
+26,35,"Square (MH, im)",smaller RNN dim,58.0,4.3
+26,35,"Transport (MH, im)",Default,42.0,1.6
+26,35,"Transport (MH, im)",larger LR,23.3,4.1
+26,35,"Transport (MH, im)",no GMM,41.0,0.3
+26,35,"Transport (MH, im)",Shallow Conv,16.0,0.0
+26,35,"Transport (MH, im)",smaller RNN dim,34.0,0.0
+27,35,Lift (ld),20%,96.7,2.5
+27,35,Lift (ld),50%,100.0,0.0
+27,35,Lift (ld),100%,100.0,0.0
+27,35,Can (ld),20%,76.7,5.2
+27,35,Can (ld),50%,97.3,0.9
+27,35,Can (ld),100%,100.0,0.0
+27,35,Square (ld),20%,38.7,6.2
+27,35,Square (ld),50%,67.3,7.7
+27,35,Square (ld),100%,84.0,0.0
+27,35,Transport (ld),20%,6.7,0.9
+27,35,Transport (ld),50%,44.0,5.9
+27,35,Transport (ld),100%,71.3,6.6
+27,35,Lift (im),20%,100.0,0.0
+27,35,Lift (im),50%,100.0,0.0
+27,35,Lift (im),100%,100.0,0.0
+27,35,Can (im),20%,83.3,1.9
+27,35,Can (im),50%,97.3,0.9
+27,35,Can (im),100%,98.0,0.9
+27,35,Square (im),20%,29.3,4.1
+27,35,Square (im),50%,64.7,4.1
+27,35,Square (im),100%,82.0,0.0
+27,35,Transport (im),20%,30.7,4.1
+27,35,Transport (im),50%,60.1,4.1
+27,35,Transport (im),100%,72.0,4.3
+28,35,Lift (ld),20%,100.0,0.0
+28,35,Lift (ld),50%,100.0,0.0
+28,35,Lift (ld),100%,100.0,0.0
+28,35,Can (ld),20%,79.3,5.0
+28,35,Can (ld),50%,97.3,0.9
+28,35,Can (ld),100%,100.0,0.0
+28,35,Square (ld),20%,32.0,3.3
+28,35,Square (ld),50%,60.7,0.9
+28,35,Square (ld),100%,78.0,4.3
+28,35,Transport (ld),20%,7.3,2.5
+28,35,Transport (ld),50%,33.3,7.5
+28,35,Transport (ld),100%,65.3,7.4
+28,35,Lift (im),20%,98.0,0.0
+28,35,Lift (im),50%,100.0,0.0
+28,35,Lift (im),100%,100.0,0.0
+28,35,Can (im),20%,77.3,2.5
+28,35,Can (im),50%,87.3,1.9
+28,35,Can (im),100%,96.0,1.6
+28,35,Square (im),20%,27.3,1.9
+28,35,Square (im),50%,50.7,3.8
+28,35,Square (im),100%,76.7,3.4
+28,35,Transport (im),20%,8.0,3.3
+28,35,Transport (im),50%,25.3,3.8
+28,35,Transport (im),100%,42.0,1.6
+29,36,"Square (PH, ld)",Valid(BC),20.0,10.2
+29,36,"Square (PH, ld)",Last(BC),65.3,0.9
+29,36,"Square (PH, ld)",Max(BC),78.7,1.9
+29,36,"Square (PH, ld)",Valid(BC-RNN),7.3,5.0
+29,36,"Square (PH, ld)",Last(BC-RNN),74.0,7.5
+29,36,"Square (PH, ld)",Max(BC-RNN),84.0,0.0
+29,36,"Transport (PH, ld)",Valid(BC),0.0,0.0
+29,36,"Transport (PH, ld)",Last(BC),11.3,3.8
+29,36,"Transport (PH, ld)",Max(BC),17.3,2.5
+29,36,"Transport (PH, ld)",Valid(BC-RNN),4.0,5.7
+29,36,"Transport (PH, ld)",Last(BC-RNN),59.3,5.0
+29,36,"Transport (PH, ld)",Max(BC-RNN),71.3,6.6
+29,36,"Square (PH, im)",Valid(BC),20.6,14.0
+29,36,"Square (PH, im)",Last(BC),44.7,4.1
+29,36,"Square (PH, im)",Max(BC),62.0,4.9
+29,36,"Square (PH, im)",Valid(BC-RNN),35.3,10.0
+29,36,"Square (PH, im)",Last(BC-RNN),64.7,9.0
+29,36,"Square (PH, im)",Max(BC-RNN),82.0,0.0
+29,36,"Transport (PH, im)",Valid(BC),16.0,12.3
+29,36,"Transport (PH, im)",Last(BC),38.7,11.5
+29,36,"Transport (PH, im)",Max(BC),55.3,6.2
+29,36,"Transport (PH, im)",Valid(BC-RNN),0.0,0.0
+29,36,"Transport (PH, im)",Last(BC-RNN),58.7,5.7
+29,36,"Transport (PH, im)",Max(BC-RNN),72.0,4.3

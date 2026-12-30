@@ -1,4 +1,5 @@
 ---
+import Icon from "../Icon.astro";
 import Layout from "../Layout.astro";
 import { Content as Governance } from "../../GOVERNANCE.md";
 import { Content as License } from "../../DATA-LICENSE.md";
@@ -17,12 +18,22 @@ import { repo, base } from "../lib";
     <Governance />
     <License />
     <a href={repo + "/blob/main/LICENSE"}>MITNC-1.0 全文 ↗</a>
-    <h2>浏览量统计</h2>
+    <h2>
+      <Icon name="chart" />
+      浏览量统计
+    </h2>
     <p>
       每次打开或刷新本站页面，浏览器都会向{" "}
       <a href="https://countapi.mileshilliard.com/">CountAPI</a>
       发送一次请求，累计全站浏览量。请求不携带
       Cookie、页面地址或搜索词，服务方可见访客的 IP 地址。
+    </p>
+    <h2>GitHub 星数</h2>
+    <p>
+      页面打开、重新获得焦点或恢复可见时会向 GitHub 查询 Star
+      数。页面可见期间每分钟刷新一次。若首次查询失败，会尝试读取 Shields.io
+      的缓存。两者都不可用时保留最近一次读数或构建时的星数。请求不带 Cookie
+      或来源页面地址，接收请求的服务可见访客的 IP 地址。
     </p>
   </article>
 </Layout>

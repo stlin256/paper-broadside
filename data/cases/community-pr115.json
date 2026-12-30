@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000082",
+    "title": "When and why vision-language models behave like bags-of-words, and what to do about it?",
+    "journal": "ICLR 2023 · arXiv:2210.01936v3",
+    "published": "2023-03-23",
+    "paperUrl": "https://arxiv.org/abs/2210.01936v3",
+    "doi": "10.48550/arXiv.2210.01936",
+    "scope": "泛 AI",
+    "claim": "ARO 的 COCO Order 和 Flickr30k Order 将原句放在首位，最高分并列时取首项。仅按空白分词数的负值打分，公开评分器将 30,010 题全部计对，其中 27,906 题并列第一。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "表 5 各模型的逐题分数中，原句有多少次并列最高？原实验如何处理并列，若按并列项等分，各模型得分会怎样变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

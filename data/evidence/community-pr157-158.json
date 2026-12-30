@@ -1,0 +1,76 @@
+[
+  {
+    "position": "支持",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。论文、代码库和实验日志等第三方材料保留原许可。",
+    "contributor": "@QSam2023",
+    "review": "来源已核对",
+    "group": "arxiv-2303.04137v5",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "code": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/multirun_metrics.py#L30-L123",
+    "id": "EVID-000117",
+    "caseId": "PIR-2026-000086",
+    "parents": [
+      "EVID-000112"
+    ],
+    "source": "https://arxiv.org/pdf/2303.04137v5#page=17",
+    "credit": "Chi 等的论文、汇总代码与公开日志，@QSam2023 复算并提交（PR #157）",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/17f2f0371aedfb355c685612a2e86f6fe51a632b/submissions/diffusion-policy-046858/README.md",
+    "attachments": [
+      {
+        "label": "逐列输入和领先方法 · columns.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/17f2f0371aedfb355c685612a2e86f6fe51a632b/submissions/diffusion-policy-046858/evidence/columns.csv"
+      },
+      {
+        "label": "固定规则的 360 对分数 · direct.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/17f2f0371aedfb355c685612a2e86f6fe51a632b/submissions/diffusion-policy-046858/evidence/direct.csv"
+      },
+      {
+        "label": "检查点轮次与计数 · checkpoints.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/17f2f0371aedfb355c685612a2e86f6fe51a632b/submissions/diffusion-policy-046858/evidence/checkpoints.csv"
+      },
+      {
+        "label": "四组条件算例 · examples.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/17f2f0371aedfb355c685612a2e86f6fe51a632b/submissions/diffusion-policy-046858/evidence/examples.csv"
+      },
+      {
+        "label": "日志来源和校验值 · sources.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/17f2f0371aedfb355c685612a2e86f6fe51a632b/submissions/diffusion-policy-046858/evidence/sources.csv"
+      },
+      {
+        "label": "离线复算程序 · recompute.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/17f2f0371aedfb355c685612a2e86f6fe51a632b/submissions/diffusion-policy-046858/evidence/recompute.py"
+      }
+    ],
+    "description": "已知目标后，按表中领先方法选 15 列并允许不同截止轮次，算例 A 得 0.468583281341。图像 Lift 的两批训练轮次互不重合，均为 636/660，互换不改变均值。加入其他方法的公开参考分后，状态 Can 和 Transport 的领先方法改变，均值变为 0.469559824178。",
+    "method": "对照 v5 附录 B.2、表 1、2、4 及第 5.2 节。两种取点规则、十种截止规则分别配 45 种列集，在这些有重叠的组合中无一舍入为 0.46858。核对 64 份汇总日志和图像 Lift 的 3 份训练日志，复算两批计数、15 列均值与重选对照。",
+    "limitations": "15 列算例按已知结果反查，公开材料含重跑。未逐一核对其余训练日志，未重训或运行仿真。数值吻合不能确定原表的列、训练版本和检查点，也不能据此认定论文算错。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助检索、编程、复算、预览和撰稿。维护侧使用 OpenAI Codex 核对原文、日志、复算结果及互动复制。",
+    "independence": "承接 EVID-000112，沿用同一论文和作者实验材料。新算例与复算不计独立复现。"
+  },
+  {
+    "position": "支持",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。论文、代码库和实验日志等第三方材料保留原许可。",
+    "contributor": "@QSam2023",
+    "review": "来源已核对",
+    "group": "arxiv-2303.04137v5",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "code": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/multirun_metrics.py#L30-L123",
+    "id": "EVID-000118",
+    "caseId": "PIR-2026-000091",
+    "parents": [],
+    "source": "https://arxiv.org/pdf/2303.04137v5#page=7",
+    "credit": "Chi 等的论文、汇总代码与 Push-T 实验日志，@QSam2023 复算并提交（PR #158）",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/936de9f1f4b6d112328a2e5e13949220c57e3109/submissions/diffusion-policy-checkpoint-selection/README.md",
+    "description": "图像 DP-T 到第 2950 轮，最后 10 点均分为 0.649376，保留两位小数为 0.65。按每组训练损失最低的 10 点取分为 0.655688，舍入到表 2 的 0.66。按后一规则，状态列在第 4450、4500 轮，图像列在第 2950 轮与各自整列均分吻合。",
+    "method": "对照 v5 第 5.2 节、表 1、2 和仓库说明。用 9 份公开汇总日志，逐一核对状态输入的 91 个、图像输入的 52 个共同截止位置，比较连续 10 点均分与按训练损失选点的汇总值。",
+    "limitations": "同列共用截止轮次是检验假设。去掉可能引用外部结果的 BeT 和 IBC，连续取点也能在部分位置匹配剩余方法。公开日志可能与制表版本不同。未复核全部逐回合记录或重跑实验，不能确定原始选法。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助查重、复算、撰稿和组件测试。维护侧使用 OpenAI Codex 对照原文、代码，复算公开日志并自查卡片。",
+    "independence": "与 PIR-2026-000086 共用论文和部分公开日志。此处核对 Push-T 的检查点选择，未独立复现实验。"
+  }
+]

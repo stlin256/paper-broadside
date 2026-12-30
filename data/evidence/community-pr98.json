@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000083",
+    "caseId": "PIR-2026-000079",
+    "position": "支持",
+    "description": "两框各宽 100 像素，水平间距固定为 120 像素。垂直间距从 0 调到 200 像素，附录公式对 46 条左右提示均判通过，两版代码均从 46 条通过降到 0 条。按整数像素逐步增加垂直间距，159 像素时仍通过，160 像素时水平分量恰为 0.5，因严格不等式而不通过。",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a3bf71c7c63f0c3bcb7ff67c67b1e7b1-Paper-Datasets_and_Benchmarks.pdf#page=18",
+    "credit": "Ghosh 等的 GenEval 论文、代码和提示元数据，@daemonx666 核查并提交复算脚本（PR #98）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "method": "核对 NeurIPS 2023 附录 C.3 第 18 页与 arXiv v1，按默认系数 0.1 重跑投稿脚本。用公开元数据的 27 条向右和 19 条向左提示，将合成框传入 d927da8 与 af4902f 两版评分函数。另用整数不等式复核两个方向的判定边界。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助检索、核对、编程和起草。维护侧使用 OpenAI Codex 核对来源、复跑和复算。",
+    "limitations": "46 条提示重复使用同一组几何配置。额外阈值可能用于排除方向不明确的斜向布局。未运行生成或检测模型，未确认原实验使用的版本，不能据此推算论文分数或排名变化。",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "independence": "两版代码来自同一项目。投稿和维护侧复核共用公开规则与合成框，未独立生成检测结果。",
+    "parents": [],
+    "group": "geneval-2310-11513",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e1ff98522b1023909d59799cc0e4b87f78768092/submissions/geneval-horizontal-position/README.md",
+    "code": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py#L140-L221",
+    "attachments": [
+      {
+        "label": "左右关系合成框复核脚本",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e1ff98522b1023909d59799cc0e4b87f78768092/submissions/geneval-horizontal-position/evidence/audit.py"
+      },
+      {
+        "label": "首发版评分函数",
+        "url": "https://github.com/djghosh13/geneval/blob/d927da8e42fde2b1b5cd743da4df5ff83c1654ff/evaluation/evaluate_images.py#L155-L235"
+      },
+      {
+        "label": "官方提示元数据",
+        "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl"
+      }
+    ]
+  }
+]

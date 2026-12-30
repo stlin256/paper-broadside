@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000112",
+    "caseId": "PIR-2026-000090",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #149（609ab41，EVID-000116）。采纳公开任务的颜色顺序和离散枚举，复算与附件一致。编号 49 的正反序对照仅为手算示例。列为 E2、未评估，原评测中的策略和影响仍待核查。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/149"
+  }
+]

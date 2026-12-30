@@ -1,0 +1,220 @@
+[
+  {
+    "id": "EVT-000134",
+    "caseId": "PIR-2026-000111",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #169（e53c407，EVID-000138）。VirtualHome 目标解释评测器在 524f6806 版可重复计入同一动作目标，令漏检数变为负数。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/169"
+  },
+  {
+    "id": "EVT-000135",
+    "caseId": "PIR-2026-000112",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #170（7cb6ae1，EVID-000139）。RULER 报告每项每个长度评测 500 例。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/170"
+  },
+  {
+    "id": "EVT-000136",
+    "caseId": "PIR-2026-000113",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #171（e71e3ae，EVID-000140）。在 ACT@742c753 的 temporal_agg 实现中，actions_for_curr_step 以所有关节均非零为条件保留整行；合成预测只将新行第一分量改为 0 时，论文加权平均的第二分量应为 1.995000041666，原代码却丢弃新行并得到 1。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/171"
+  },
+  {
+    "id": "EVT-000137",
+    "caseId": "PIR-2026-000114",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #173（7102531，EVID-000141）。在 Spider@b7b5b8c 的示例评分约定中，gold 的 COUNT(DISTINCT PetType) 与 pred 的 COUNT(PetType) 在 pets_1 上分别返回 2 和 3，但结构完全匹配仍通过；该结果说明该 exact-match 口径忽略 DISTINCT，不能保证数据库执行语义等价。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/173"
+  },
+  {
+    "id": "EVT-000138",
+    "caseId": "PIR-2026-000115",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #179（71c082b，EVID-000142）。HallusionBench v5 的表 2 将 Easy 和 Hard 列标为 aAcc。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/179"
+  },
+  {
+    "id": "EVT-000139",
+    "caseId": "PIR-2026-000116",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #180（a210121，EVID-000143）。ORPO 预印本式（1）按回答长度求平均。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/180"
+  },
+  {
+    "id": "EVT-000140",
+    "caseId": "PIR-2026-000117",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #181（7cfec17，EVID-000144）。CALVIN 预印本 v4 图 8 标注 LH-MTLC 共 1000 条链。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/181"
+  },
+  {
+    "id": "EVT-000141",
+    "caseId": "PIR-2026-000118",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #182（c489751，EVID-000145）。Octo 固定实现按观测历史和动作块取值时，计算目标剩余步数的索引比动作索引小 2。沿用代码的非正即屏蔽判据，在有效观测、有效动作维度且窗口覆盖相应位置时，目标时刻和下一步都可进入训练损失。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/182"
+  },
+  {
+    "id": "EVT-000142",
+    "caseId": "PIR-2026-000119",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #184（57c2aac，EVID-000146）。BERT 附录 A.2 写明预训练使用 Adam。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/184"
+  },
+  {
+    "id": "EVT-000143",
+    "caseId": "PIR-2026-000120",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #186（97c14ee，EVID-000147）。在单副本、默认等权、相同归一化投影与温度下，SimCLR 公开实现对两个方向各取 N 题均值再相加，返回的对比损失为算法 1 按 2N 题平均所得的两倍。作者在 2021 年已确认该系数。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/186"
+  },
+  {
+    "id": "EVT-000144",
+    "caseId": "PIR-2026-000121",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #187（c482f20，EVID-000148）。DLinear 旧版 a65bd85 在 ILI 多变量预测 36 周、批大小 32 时，只计入 158 个重叠测试窗口中的前 128 个。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/187"
+  },
+  {
+    "id": "EVT-000145",
+    "caseId": "PIR-2026-000122",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #191（999f679，EVID-000149）。DoLa v2 用标准 Jensen–Shannon 散度最大值动态选层。固定版本的多候选实现将均值分布 M 放在 KL 的第一项，按词表取均值后仍可与标准公式选出不同层。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/191"
+  },
+  {
+    "id": "EVT-000146",
+    "caseId": "PIR-2026-000123",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #192（ca4c0ac，EVID-000150）。MileBench v2 表 2 中 GPT-4V、GPT-4o 的诊断总分均为 99.4%，恰与 N-1、N-2 均值相同。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/192"
+  },
+  {
+    "id": "EVT-000147",
+    "caseId": "PIR-2026-000124",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #193（9f9df51，EVID-000151）。YaRN v3 式（11）在旋转圈数 r 上做线性插值。公开 Llama 实现按频率对下标线性插值并对边界取整。由于 r 随下标指数下降，两者在过渡区给出不同权重。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/193"
+  },
+  {
+    "id": "EVT-000148",
+    "caseId": "PIR-2026-000125",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #195（25e60bb，EVID-000152）。DreamerV3 预印本 v2 的方法和表 4 给出 1% 的动作均匀混合。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/195"
+  },
+  {
+    "id": "EVT-000149",
+    "caseId": "PIR-2026-000126",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #200（44bda9d，EVID-000153）。HumanoidBench 的 cabinets 任务规定全部完成当步另奖 1000 分。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/200"
+  },
+  {
+    "id": "EVT-000150",
+    "caseId": "PIR-2026-000127",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #202（dd5f290，EVID-000154）。Meta-World 的 drawer-close 在预印本 v2 表 12 按距离小于 0.055 米判成功，2021 年公开代码和 3.1.2 默认实现按不超过 0.065 米判定。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/202"
+  },
+  {
+    "id": "EVT-000151",
+    "caseId": "PIR-2026-000128",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #209（0cf44c5，EVID-000155）。在 microsoft/LoRA a0a92e0 的 Linear 中，开启合并且低秩更新非零时，eval() 后序列化完整 state_dict 并载入同配置的全新未合并层，无 dropout 的前向会在已合并的权重之外再加一次低秩更新。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/209"
+  },
+  {
+    "id": "EVT-000152",
+    "caseId": "PIR-2026-000129",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #211（eb67029，EVID-000156）。VQA 论文说明开放式回答在比较前转小写。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/211"
+  },
+  {
+    "id": "EVT-000153",
+    "caseId": "PIR-2026-000130",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #215（8e2406e，EVID-000157）。CALVIN 公开评测代码 fa03f01 在同一目录连续保存 epoch=N.ckpt 的结果时，提取编号的分支漏了返回值。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/215"
+  },
+  {
+    "id": "EVT-000154",
+    "caseId": "PIR-2026-000131",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #217（c4b9aba，EVID-000158）。在 MMAU-Pro 的 325 道空间题中，Listen-to-Reason 公开加载器匹配到 321 题。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/217"
+  },
+  {
+    "id": "EVT-000155",
+    "caseId": "PIR-2026-000132",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #221（8357c65，EVID-000159）。ReVSI 全帧版 311 道路线题中，允许起步掉头、只排除走动后再掉头的路线，会排除 423 个错项和 1 个正解。逐题均匀猜测的期望正确率由 26.42% 升至 45.87%。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/221"
+  },
+  {
+    "id": "EVT-000156",
+    "caseId": "PIR-2026-000133",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #223（1875dc7，EVID-000160）。AGIEval v1.1 声明选择题均为单答案，但 gaokao-mathqa 的 351 条记录里有 7 条多字母标签。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/223"
+  },
+  {
+    "id": "EVT-000157",
+    "caseId": "PIR-2026-000134",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #224（7df9cf7，EVID-000161）。DINOv2 附录 B.1 写明单卡上只用第一张全局裁剪的类别令牌计算权重为 0.1 的 KoLeo 正则。公开默认配置分别计算两组损失，反向传播用 0.1×(L₁+L₂)，日志中的 KoLeo 项为其一半。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/224"
+  },
+  {
+    "id": "EVT-000158",
+    "caseId": "PIR-2026-000135",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #225（fa3b6ac，EVID-000162）。AllenAct 的 PointNav、ObjectNav 和 ProcTHOR-RL 的 ObjectNav 在计算内部 SPL 时漏掉起点至首步的位移。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/225"
+  },
+  {
+    "id": "EVT-000159",
+    "caseId": "PIR-2026-000136",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #227（13c81bf，EVID-000163）。MMMU-Pro 附录 B 式 (2) 用未写解答过程的题数占比估算这组题的猜对率。该比例通常不等于从扩充选项中均匀猜测的概率。577 题高档总行列 493 题，直接代入式 (2) 得 495 题。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/227"
+  },
+  {
+    "id": "EVT-000160",
+    "caseId": "PIR-2026-000137",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #230（3f003cb，EVID-000164）。v1 表 3 的四项均值为 32.1%，v2 已将 48.3% 改为 32.1%。公开材料支持上述限定范围的复算，列为 E2、未评估。更正指预印本表值的版本变化，未核实是否有单独的出版方公告。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/230",
+    "status": "更正"
+  },
+  {
+    "id": "EVT-000161",
+    "caseId": "PIR-2026-000138",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #231（34fe40d，EVID-000165）。在 BFCL V4 固定版本的默认提示解码和末条非调用消息评分路径中，逐题返回同一段由公开答案构成的 2747 字符文本，能匹配全部搜索和记忆答案。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/231"
+  },
+  {
+    "id": "EVT-000162",
+    "caseId": "PIR-2026-000139",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #233（f1148eb，EVID-000166）。CHASE v2 第 9 页和图 3 图注称全计算区间内自适应曲线更高。370M 右图在平均 3.9 次循环处线性插值约 37.014%，比固定深度的 38.128% 低约 1.114 个百分点。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/233"
+  },
+  {
+    "id": "EVT-000163",
+    "caseId": "PIR-2026-000140",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #238（8073459，EVID-000167）。Squirrel 十组公开划分中，按去自环的无向邻居集合精确匹配训练页并投票，没匹配的全算错也有 4138/10410（39.75%），超过表 3 的 38.14%，低于表 4 的 46.01%。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/238"
+  },
+  {
+    "id": "EVT-000164",
+    "caseId": "PIR-2026-000141",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #239（a3dc817，EVID-000168）。LiftPegUpright-v1 任务卡要求检查 Y 角，62ff3a5 的成功判定读取 XYZ 欧拉角的第三项。公开材料支持上述限定范围的复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/239"
+  }
+]

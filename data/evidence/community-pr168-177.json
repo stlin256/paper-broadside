@@ -1,0 +1,68 @@
+[
+  {
+    "id": "EVID-000136",
+    "caseId": "PIR-2026-000109",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/1905.13648v2#page=8",
+    "description": "保留空格时，严格小于和允许等号两种规则都只符合 31 个标色。删除空格后严格规则符合全部 32 个标色。arXiv v2 第 5 页式（1）下方、第 8 页图 6 第二行第一列及第一行第三列。分母见 v1 第 5 页。",
+    "method": "从原图抽取 8 组参考、32 个回答及颜色，独立计算最小编辑距离。公交线路为 6/12，商品标签为 3/6。严格小于与允许等号各符合 31 个标色。静读 MMF 8dbafae 的 STVQAANLSEvaluator 保留半分，Pix2Struct 110d666 的 anls_metric 在等号处给零分。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "去空格后公交题距离为 5/11，严格规则能解释全部标色。另有参考答案、大小写处理或人工着色也可能影响结果。未还原历史评分服务或表 2 的逐题记录，无法推断总分和排名变化。",
+    "independence": "标色对照共用图 6 的 32 个样例。后来的评分器展示两种实现选择，不能代替当年的服务器记录。",
+    "group": "stvqa-anls-1905-13648",
+    "credit": "ST-VQA 论文、竞赛说明及两套公开评分实现，@samar1tan 核查并提交（PR #168）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/37aaa6ceaaa9632486794912f2916a068d729e79/submissions/stvqa-anls-threshold/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/37aaa6ceaaa9632486794912f2916a068d729e79/submissions/stvqa-anls-threshold/evidence/check.py"
+      },
+      {
+        "label": "对照记录 · results.tsv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/37aaa6ceaaa9632486794912f2916a068d729e79/submissions/stvqa-anls-threshold/evidence/results.tsv"
+      }
+    ],
+    "code": "https://github.com/facebookresearch/mmf/blob/8dbafaeadd60d66867d682752e005eb3daf3bf61/mmf/utils/m4c_evaluators.py#L274-L296"
+  },
+  {
+    "id": "EVID-000137",
+    "caseId": "PIR-2026-000110",
+    "position": "支持",
+    "source": "https://github.com/Tiiiger/bert_score/blob/19e7f551fe4fa43fdd07b8129ae947015b902b2d/bert_score/utils.py#L517-L546",
+    "description": "固定 MiniLM 词向量时，零填充可取代原本为负的最佳匹配。同一句对改用 DistilBERT 时未观察到变化。ICLR 2020，arXiv:1904.09675v3 第 3 节第 4–5 页。19e7f55 的 score.py 第 93–142 行及 utils.py 第 499–546、604–662 行。上游 PR #209 的 549b393。",
+    "method": "对照逐词最大余弦公式与分批后先乘掩码再取最大值的路径。用二维向量检验单侧及双侧补齐。从投稿人输出复算，Thank you. 对 A dog sleeps. 的首个内容词最佳匹配从 −0.060400 变为 0，P 从约 0.054659 升至 0.074792，R 约 0.133155 不变。固定向量日志也显示此差异。",
+    "model": "投稿人披露使用 Codex（GPT-6） 辅助调查。维护侧使用 Codex 核对公开来源、复算和自查导读，在 Edge 切换互动步骤并复制比对。自动核查未计作人工科学复核。",
+    "limitations": "上游 #209 已指出机制，使用其提议的 −1 掩码后该例差异消失。换 DistilBERT 第 5 层两批 F1 均约 0.630275。样例经筛选，MiniLM 为另选模型，未复跑论文评测，实际频率及排名影响未知。",
+    "independence": "补零机制已有上游报告。批大小和固定词向量对照共用筛选出的句对，未计作独立复现。",
+    "group": "bertscore-padding-1904-09675",
+    "credit": "BERTScore 论文、公开实现与上游 PR #209，@Grivn 核查并提交（PR #177）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@Grivn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/80c2a8772a36b4a6c879bc983d042b91c228554b/submissions/bertscore-padding-max/README.md",
+    "attachments": [
+      {
+        "label": "复算脚本 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/80c2a8772a36b4a6c879bc983d042b91c228554b/submissions/bertscore-padding-max/evidence/check.py"
+      },
+      {
+        "label": "核查输出 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/80c2a8772a36b4a6c879bc983d042b91c228554b/submissions/bertscore-padding-max/evidence/results.txt"
+      }
+    ],
+    "code": "https://github.com/Tiiiger/bert_score/pull/209"
+  }
+]

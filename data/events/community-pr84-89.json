@@ -1,0 +1,30 @@
+[
+  {
+    "id": "EVT-000071",
+    "caseId": "PIR-2026-000071",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #84（1d0acf1，EVID-000075）。材料和步骤可供复核，列为 E2、未评估。规则在查看标签后选定，未在独立留出集验证。结果仅适用于冻结版 ES，无法推断模型是否利用了该线索。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/84"
+  },
+  {
+    "id": "EVT-000072",
+    "caseId": "PIR-2026-000072",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #87（58d032f，EVID-000076）。材料和步骤可供复核，列为 E2、未评估。表注未指定抽样单位。公开程序可还原表值，无法确认原始制表过程。未重跑模型。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/87"
+  },
+  {
+    "id": "EVT-000073",
+    "caseId": "PIR-2026-000073",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #88（731b8df，EVID-000077）。材料和步骤可供复核，列为 E2、未评估。权重为事后构造，未取得逐次日志。等权差异不足以判定实验成绩有误。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/88"
+  },
+  {
+    "id": "EVT-000074",
+    "caseId": "PIR-2026-000074",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #89（73a8e5d，EVID-000078）。材料和步骤可供复核，列为 E2、未评估。任务可能有意简化放置精度。仿真依赖版本与原项目不同，未重跑论文策略或实机，不能推算论文成绩变化。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/89"
+  }
+]

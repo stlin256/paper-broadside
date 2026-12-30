@@ -1,0 +1,23 @@
+[
+  {
+    "id": "EVT-000075",
+    "caseId": "PIR-2026-000075",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #95（6f81a5a，EVID-000079）。核对公开材料并复算，列为 E2、未评估。规则在查看全表后选定，使用其他测试题的答案。未重跑模型，无法据此判断训练泄漏或论文分数变化。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/95"
+  },
+  {
+    "id": "EVT-000076",
+    "caseId": "PIR-2026-000076",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #96（dc1cad0，EVID-000080）。核对公开材料并复算，列为 E2、未评估。逐对选择可行答案依赖已知标注。未取得论文成对统计的具体实现，不能据此改写模型成绩。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/96"
+  },
+  {
+    "id": "EVT-000077",
+    "caseId": "PIR-2026-000077",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #97（f6766ea，EVID-000081）。核对公开材料并复算，列为 E2、未评估。规律在查看答案后发现，依赖原始行序。论文说明逐题独立查询，未复测模型或评分器，不能推断模型利用了该规律。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/97"
+  }
+]

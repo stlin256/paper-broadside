@@ -1,0 +1,4 @@
+level,graphs,raw_pass,valid_fwd,valid_rev,extended_valid,extended_invalid,backstep_fwd,backstep_rev,adj_n,adj_fwd,adj_rev,adj_flips,gap_n,gap_fwd,gap_rev,gap_flips
+easy,150,0,150,150,300,0,150,0,537,537,64,473,623,0,0,0
+hard,200,0,200,200,400,0,200,0,1404,1404,94,1310,1496,0,0,0
+all,350,0,350,350,700,0,350,0,1941,1941,158,1783,2119,0,0,0

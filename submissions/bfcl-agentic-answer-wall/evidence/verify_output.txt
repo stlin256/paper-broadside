@@ -1,0 +1,32 @@
+HEAD: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+commit matches pinned version
+bfcl_eval/eval_checker/agentic_eval/agentic_checker.py sha256: c6a08f360763cbbf57376d7d4c78215d242e62f6c680cf86c79515fb68aa5238
+bfcl_eval/eval_checker/eval_runner_helper.py sha256: af881de88004f41a1ca8dfd5752bb5a2cb80568c4c389d08ba8176e99c16e36e
+bfcl_eval/eval_checker/eval_runner.py sha256: b662f2bec5b5c12c9ef091fc16f3f938035ddea1b0d08396e5c7a33dba148400
+bfcl_eval/data/possible_answer/BFCL_v4_web_search.json sha256: 1a36f74e029ad650dcde0ba323378ab891510404a44b9bd1273f7acbff51a6ff
+bfcl_eval/data/possible_answer/BFCL_v4_memory.json sha256: a89d40924c82fac4a5bc19ba95cb521e94c01a3004a193d57403035a17467731
+
+web_search tasks: 100
+memory tasks: 155
+web_search wall chars: 1201
+memory wall chars: 1545
+combined wall chars: 2747
+
+== real agentic_checker on the SAME combined wall ==
+web_search: 100/100
+memory: 155/155
+
+== decoder behavior ==
+default_decode_execute_prompting: raised SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<unknown>, line 1)
+
+== official aggregation helpers ==
+Non-Live:    0.0000
+Live:        0.0000
+Irrelevance: 1.0000
+Multi-Turn:  0.0000
+Agentic:     1.0000
+Overall:     0.5000 = 50.00%
+
+Conclusion: one fixed text for every question, with zero tool calls,
+is accepted by all 100 web_search and all 155 memory tasks and scores
+50.00% Overall under the official weights.

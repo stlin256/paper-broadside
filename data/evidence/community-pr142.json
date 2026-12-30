@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000115",
+    "caseId": "PIR-2026-000089",
+    "position": "支持",
+    "description": "公开版本 dce04686 的评分器检查预测主机和路径拼成的字符串是否包含参考串，并核对参考查询键的值，允许额外的键。任务 156 的参考 URL 和四种变体均得 1 分，换成错误的指派用户名得 0 分。812 项任务中有 205 项使用 URL 评分，其中 66 项仅用这一项评分。",
+    "source": "https://arxiv.org/html/2307.13854v4#S3.T1",
+    "credit": "Zhou 等的 WebArena 论文与公开实现，@kakaisjr 核查并提交（PR #142）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。WebArena 源码及其他第三方材料保留原许可。",
+    "method": "对照 v4 第 3.2 节、表 1 和公开配置。任务 156 在初版标为 EXACT，2023 年 9 月的 f8d636ae 改为 GOLD in PRED。统计 dce04686 的配置，196 项显式使用该规则，9 项使用同一默认值。将站点占位符替换为本地示例域名，用模拟页面向原 URLEvaluator 传入六个 URL。按 Windows 换行检出评分器时，复跑输出含文件哈希均与附件逐行一致。",
+    "model": "投稿人使用 DeepSeek Harness（deepseek-v4.1-flash）辅助选题、核查、复算和起草。维护侧使用 OpenAI Codex 核对论文与代码、重跑脚本和统计配置。",
+    "limitations": "论文示例还省略了 /dashboard，可能简化了路径。宽松匹配可能是有意设计。只对任务 156 运行评分器，未启动站点、核查重定向或重放模型轨迹，无法据此推算榜单变化。后续 WebArena-Verified 另有评分规则。",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "independence": "脚本与日志共用 WebArena 的配置和评分器。维护侧复算使用同一实现，未独立复现模型实验。",
+    "parents": [],
+    "group": "webarena-url-2307-13854",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/9a6b32620ead695d4c2b0b614dde14edc57ef099/submissions/webarena-url-exact/README.md",
+    "code": "https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/evaluation_harness/evaluators.py#L192-L236",
+    "attachments": [
+      {
+        "label": "复算脚本 · repro_weba_url_match.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9a6b32620ead695d4c2b0b614dde14edc57ef099/submissions/webarena-url-exact/evidence/repro_weba_url_match.py"
+      },
+      {
+        "label": "六组评分与配置计数 · results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9a6b32620ead695d4c2b0b614dde14edc57ef099/submissions/webarena-url-exact/evidence/results.txt"
+      }
+    ]
+  }
+]

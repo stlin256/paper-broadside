@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000142",
+    "title": "AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents",
+    "paperUrl": "https://arxiv.org/abs/2405.14573v5",
+    "journal": "arXiv:2405.14573v5",
+    "published": "2025-04-06",
+    "claim": "AndroidWorld@55ddaf5 的列表评分允许反复匹配同一项。投稿人在 6 道多答案信息检索题上分别测试 100 个种子，重复首个正确标题至指定长度，600 次均获通过。",
+    "category": "评分实现",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "公开轨迹中有多少次成功判定依赖重复标题？改用一一匹配后得分会怎样变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

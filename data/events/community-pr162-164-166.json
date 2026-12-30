@@ -1,0 +1,23 @@
+[
+  {
+    "id": "EVT-000117",
+    "caseId": "PIR-2026-000094",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #162（16f35bd，EVID-000121）。采纳公开判断题的位置复算及倒序对照。与 #166 同源，实际模型能否获取位置线索待查。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/162"
+  },
+  {
+    "id": "EVT-000118",
+    "caseId": "PIR-2026-000095",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #166（461ef28，EVID-000122）。采纳描述跨题复用的计数对照及相反答案反例。与 #162 同源，原模型上下文待查。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/166"
+  },
+  {
+    "id": "EVT-000119",
+    "caseId": "PIR-2026-000096",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #164（1e7cc30，EVID-000123）。采纳上游已修复问题在一份人工行程上的影响。原稿卡片中的 PDF 地址返回 404，登记时改用稿首同一正式版的 PMLR 页面。历史评分版本待查。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/164"
+  }
+]

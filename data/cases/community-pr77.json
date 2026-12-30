@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000070",
+    "title": "BLINK: Multimodal Large Language Models Can See but Not Perceive",
+    "journal": "Computer Vision – ECCV 2024",
+    "published": "2024-10-31",
+    "doi": "10.1007/978-3-031-73337-6_9",
+    "paperUrl": "https://arxiv.org/abs/2404.12390v4",
+    "scope": "泛 AI",
+    "claim": "BLINK 的公开答案抽取规则按空白分词。GPT-4o 在 Jigsaw 的 19 条验证集和 21 条测试集回答中，末段明确以粗体给出 (A)，规则却提取了前文的 (B)，与存档一致。",
+    "category": "可复现性",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "生成表 4 时使用了哪个版本的答案抽取程序？若在抽取前去掉粗体标记，测试端重评结果如何？",
+        "resolved": false
+      }
+    ]
+  }
+]

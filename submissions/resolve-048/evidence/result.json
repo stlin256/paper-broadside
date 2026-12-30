@@ -1,0 +1,1992 @@
+{
+  "archive_revision": "827910f3cad39653816236d6ff60dee29b8a2138",
+  "archives": {
+    "bard/output_bard.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 3,
+        "rounded": 3,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 348
+    },
+    "chatgpt/output_chatgpt.json": {
+      "complete": 998,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 1,
+        "rounded": 1,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 235
+    },
+    "chatgpt/output_chatgpt_2shot_code.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 6,
+        "rounded": 10,
+        "whole": 5
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 55,
+        "rounded": 55,
+        "whole": 34
+      },
+      "rows": 1000,
+      "saved_correct": 251
+    },
+    "chatgpt/output_chatgpt_2shot_code_use_caption.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 10,
+        "rounded": 10,
+        "whole": 8
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 34,
+        "rounded": 34,
+        "whole": 18
+      },
+      "rows": 1000,
+      "saved_correct": 298
+    },
+    "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": {
+      "complete": 1000,
+      "first_release_equal": [
+        true,
+        true
+      ],
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 12,
+        "rounded": 12,
+        "whole": 12
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 43,
+        "rounded": 43,
+        "whole": 28
+      },
+      "rows": 1000,
+      "saved_correct": 268
+    },
+    "chatgpt/output_chatgpt_2shot_code_use_ocr.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 6,
+        "rounded": 9,
+        "whole": 5
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 36,
+        "rounded": 36,
+        "whole": 16
+      },
+      "rows": 1000,
+      "saved_correct": 292
+    },
+    "chatgpt/output_chatgpt_2shot_solution.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 8,
+        "rounded": 8,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 268
+    },
+    "chatgpt/output_chatgpt_2shot_solution_use_caption.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 4,
+        "rounded": 4,
+        "whole": 3
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 8,
+        "rounded": 8,
+        "whole": 3
+      },
+      "rows": 1000,
+      "saved_correct": 328
+    },
+    "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": {
+      "complete": 1000,
+      "first_release_equal": [
+        true,
+        true
+      ],
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 3,
+        "rounded": 3,
+        "whole": 2
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 10,
+        "rounded": 10,
+        "whole": 2
+      },
+      "rows": 1000,
+      "saved_correct": 332
+    },
+    "chatgpt/output_chatgpt_2shot_solution_use_ocr.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 3,
+        "rounded": 4,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 11,
+        "rounded": 11,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 283
+    },
+    "claude/output_claude.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 3,
+        "rounded": 3,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 264
+    },
+    "claude/output_claude_2shot_solution.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 3,
+        "rounded": 3,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 244
+    },
+    "claude/output_claude_2shot_solution_use_caption.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 1,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 7,
+        "rounded": 7,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 340
+    },
+    "claude/output_claude_2shot_solution_use_caption_ocr.json": {
+      "complete": 1000,
+      "first_release_equal": [
+        true,
+        true
+      ],
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 1,
+        "rounded": 2,
+        "whole": 1
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 7,
+        "rounded": 7,
+        "whole": 1
+      },
+      "rows": 1000,
+      "saved_correct": 332
+    },
+    "claude/output_claude_2shot_solution_use_ocr.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 1,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 5,
+        "rounded": 5,
+        "whole": 1
+      },
+      "rows": 1000,
+      "saved_correct": 274
+    },
+    "gpt4/output_gpt4.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 1,
+        "float": 0,
+        "rounded": 1,
+        "whole": 1
+      },
+      "rows": 1000,
+      "saved_correct": 261,
+      "witnesses": {
+        "direct": [
+          "784"
+        ],
+        "float": [],
+        "rounded": [
+          "784"
+        ],
+        "whole": [
+          "784"
+        ]
+      }
+    },
+    "gpt4/output_gpt4_2shot_code.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 10,
+        "rounded": 12,
+        "whole": 9
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 57,
+        "rounded": 57,
+        "whole": 41
+      },
+      "rows": 1000,
+      "saved_correct": 260
+    },
+    "gpt4/output_gpt4_2shot_code_use_caption.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 15,
+        "rounded": 16,
+        "whole": 14
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 38,
+        "rounded": 38,
+        "whole": 21
+      },
+      "rows": 1000,
+      "saved_correct": 311
+    },
+    "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": {
+      "complete": 1000,
+      "first_release_equal": [
+        true,
+        true
+      ],
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 16,
+        "rounded": 17,
+        "whole": 15
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 36,
+        "rounded": 36,
+        "whole": 26
+      },
+      "rows": 1000,
+      "saved_correct": 339
+    },
+    "gpt4/output_gpt4_2shot_code_use_ocr.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 8,
+        "rounded": 13,
+        "whole": 7
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 36,
+        "rounded": 36,
+        "whole": 17
+      },
+      "rows": 1000,
+      "saved_correct": 278
+    },
+    "gpt4/output_gpt4_2shot_solution.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 292
+    },
+    "gpt4/output_gpt4_2shot_solution_use_caption.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 4,
+        "rounded": 4,
+        "whole": 4
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 6,
+        "rounded": 6,
+        "whole": 4
+      },
+      "rows": 1000,
+      "saved_correct": 313
+    },
+    "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": {
+      "complete": 1000,
+      "first_release_equal": [
+        true,
+        true
+      ],
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 1,
+        "rounded": 1,
+        "whole": 1
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 4,
+        "rounded": 4,
+        "whole": 1
+      },
+      "rows": 1000,
+      "saved_correct": 332
+    },
+    "gpt4/output_gpt4_2shot_solution_use_ocr.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 1,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 3,
+        "rounded": 3,
+        "whole": 1
+      },
+      "rows": 1000,
+      "saved_correct": 321
+    },
+    "idefics/output_idefics_9b_instruct.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 2,
+        "rounded": 3,
+        "whole": 2
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 11,
+        "rounded": 11,
+        "whole": 2
+      },
+      "rows": 1000,
+      "saved_correct": 198
+    },
+    "instruct_blip2/output_instruct_blip2_vicuna_13b.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 1,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 5,
+        "rounded": 5,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 253
+    },
+    "llama_adapter_v2/output_llama_adapter_v2.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 1,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 9,
+        "rounded": 9,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 239
+    },
+    "llava/output_llava_llama_2_13b.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 4,
+        "rounded": 4,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 261
+    },
+    "llavar/output_llavar.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 2,
+        "float": 0,
+        "rounded": 1,
+        "whole": 1
+      },
+      "prediction_disagreements": {
+        "direct": 11,
+        "float": 0,
+        "rounded": 2,
+        "whole": 10
+      },
+      "rows": 1000,
+      "saved_correct": 252,
+      "witnesses": {
+        "direct": [
+          "189",
+          "421",
+          "616",
+          "672",
+          "729",
+          "742",
+          "770",
+          "803"
+        ],
+        "float": [],
+        "rounded": [
+          "813",
+          "917"
+        ],
+        "whole": [
+          "189",
+          "421",
+          "616",
+          "672",
+          "729",
+          "742",
+          "803",
+          "813"
+        ]
+      }
+    },
+    "minigpt4/output_minigpt4_llama2.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 5,
+        "rounded": 5,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 231
+    },
+    "mplugowl/output_mplugowl_7b_ft.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 1,
+        "rounded": 4,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 22,
+        "rounded": 22,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 222
+    },
+    "random/output_frequent_guess.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 263
+    },
+    "random/output_random_guess.json": {
+      "complete": 1000,
+      "flag_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "prediction_disagreements": {
+        "direct": 0,
+        "float": 0,
+        "rounded": 0,
+        "whole": 0
+      },
+      "rows": 1000,
+      "saved_correct": 179
+    }
+  },
+  "candidate_rules": {
+    "direct": "str(int(x))",
+    "float": "str(int(float(x)))",
+    "rounded": "str(round(float(x)))",
+    "whole": "float(x), reject non-whole, then str(int(x))"
+  },
+  "cross_row_paper_matches": {
+    "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": {
+      "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": 13,
+      "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": 0,
+      "claude/output_claude_2shot_solution_use_caption_ocr.json": 0,
+      "gpt4/output_gpt4.json": 0,
+      "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": 1,
+      "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": 0,
+      "llavar/output_llavar.json": 0
+    },
+    "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": {
+      "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": 0,
+      "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": 3,
+      "claude/output_claude_2shot_solution_use_caption_ocr.json": 12,
+      "gpt4/output_gpt4.json": 1,
+      "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": 0,
+      "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": 2,
+      "llavar/output_llavar.json": 0
+    },
+    "claude/output_claude_2shot_solution_use_caption_ocr.json": {
+      "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": 0,
+      "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": 13,
+      "claude/output_claude_2shot_solution_use_caption_ocr.json": 3,
+      "gpt4/output_gpt4.json": 1,
+      "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": 0,
+      "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": 1,
+      "llavar/output_llavar.json": 0
+    },
+    "gpt4/output_gpt4.json": {
+      "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": 0,
+      "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": 1,
+      "claude/output_claude_2shot_solution_use_caption_ocr.json": 1,
+      "gpt4/output_gpt4.json": 13,
+      "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": 0,
+      "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": 0,
+      "llavar/output_llavar.json": 0
+    },
+    "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": {
+      "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": 1,
+      "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": 0,
+      "claude/output_claude_2shot_solution_use_caption_ocr.json": 0,
+      "gpt4/output_gpt4.json": 0,
+      "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": 13,
+      "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": 1,
+      "llavar/output_llavar.json": 0
+    },
+    "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": {
+      "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": 0,
+      "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": 1,
+      "claude/output_claude_2shot_solution_use_caption_ocr.json": 2,
+      "gpt4/output_gpt4.json": 0,
+      "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": 1,
+      "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": 13,
+      "llavar/output_llavar.json": 1
+    },
+    "llavar/output_llavar.json": {
+      "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": 0,
+      "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": 0,
+      "claude/output_claude_2shot_solution_use_caption_ocr.json": 0,
+      "gpt4/output_gpt4.json": 0,
+      "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": 0,
+      "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": 1,
+      "llavar/output_llavar.json": 13
+    }
+  },
+  "extraction_protocol": {
+    "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": {
+      "counts": {
+        "api_or_quick_path_required": 242,
+        "blank_extraction": 258,
+        "default_verify_extraction_would_raise": 283,
+        "deterministic_early_return_inputs": 758,
+        "deterministic_input_extraction_disagreements": 284,
+        "explicit_execution_error": 189,
+        "explicit_execution_error_saved_correct": 19,
+        "extraction_type_float": 20,
+        "extraction_type_int": 263,
+        "extraction_type_str": 717,
+        "n": 1000,
+        "nonblank_cache_differs_from_forced": 284
+      },
+      "input_field": "execution",
+      "witnesses": {
+        "blank_forced_nonblank": [],
+        "default_cache_type_error": [
+          "2",
+          "4",
+          "13",
+          "16",
+          "19",
+          "21"
+        ],
+        "execution_error_saved_correct": [
+          "31",
+          "62",
+          "228",
+          "257",
+          "357",
+          "425"
+        ],
+        "nonblank_cache_differs_from_forced": [
+          "2",
+          "4",
+          "13",
+          "16",
+          "19",
+          "21"
+        ]
+      }
+    },
+    "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": {
+      "counts": {
+        "api_or_quick_path_required": 1000,
+        "blank_extraction": 0,
+        "explicit_execution_error": 0,
+        "explicit_execution_error_saved_correct": 0,
+        "extraction_type_str": 1000,
+        "n": 1000
+      },
+      "input_field": "response",
+      "witnesses": {
+        "blank_forced_nonblank": [],
+        "default_cache_type_error": [],
+        "execution_error_saved_correct": [],
+        "nonblank_cache_differs_from_forced": []
+      }
+    },
+    "claude/output_claude_2shot_solution_use_caption_ocr.json": {
+      "counts": {
+        "api_or_quick_path_required": 998,
+        "blank_extraction": 0,
+        "deterministic_early_return_inputs": 2,
+        "explicit_execution_error": 0,
+        "explicit_execution_error_saved_correct": 0,
+        "extraction_type_str": 1000,
+        "n": 1000
+      },
+      "input_field": "response",
+      "witnesses": {
+        "blank_forced_nonblank": [],
+        "default_cache_type_error": [],
+        "execution_error_saved_correct": [],
+        "nonblank_cache_differs_from_forced": []
+      }
+    },
+    "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": {
+      "counts": {
+        "api_or_quick_path_required": 231,
+        "blank_extraction": 161,
+        "blank_forced_nonblank": 3,
+        "default_verify_extraction_would_raise": 332,
+        "deterministic_early_return_inputs": 769,
+        "deterministic_input_extraction_disagreements": 335,
+        "explicit_execution_error": 41,
+        "explicit_execution_error_saved_correct": 5,
+        "extraction_type_float": 33,
+        "extraction_type_int": 299,
+        "extraction_type_str": 668,
+        "n": 1000,
+        "nonblank_cache_differs_from_forced": 332
+      },
+      "input_field": "execution",
+      "witnesses": {
+        "blank_forced_nonblank": [
+          "997",
+          "999",
+          "1000"
+        ],
+        "default_cache_type_error": [
+          "1",
+          "2",
+          "4",
+          "11",
+          "13",
+          "16"
+        ],
+        "execution_error_saved_correct": [
+          "5",
+          "244",
+          "257",
+          "357",
+          "575"
+        ],
+        "nonblank_cache_differs_from_forced": [
+          "1",
+          "2",
+          "4",
+          "11",
+          "13",
+          "16"
+        ]
+      }
+    },
+    "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": {
+      "counts": {
+        "api_or_quick_path_required": 1000,
+        "blank_extraction": 0,
+        "explicit_execution_error": 0,
+        "explicit_execution_error_saved_correct": 0,
+        "extraction_type_str": 1000,
+        "n": 1000
+      },
+      "input_field": "response",
+      "witnesses": {
+        "blank_forced_nonblank": [],
+        "default_cache_type_error": [],
+        "execution_error_saved_correct": [],
+        "nonblank_cache_differs_from_forced": []
+      }
+    }
+  },
+  "first_public_revision": "ed0d56de2146e75ec9d389ffce6e8af05431e846",
+  "input_sha256": {
+    "0974c94b76933e5a08e4199afe82b37e96f98d05/evaluation/calculate_score.py": "57fa96abd92d063c26ad0620a524b7dfa8ecc564a7bfafed2faeb5664529372c",
+    "1cb97077e6f18b81aa79e9bb4843a4d435aeb50a/evaluation/calculate_score.py": "47f8dd49f1a4371cac4ae54da6acff37b12cd94b7996e2460b2e880e9a19f08b",
+    "2a249bbeb72cf1c25520c2677376def9b6fb4304/evaluation/calculate_score.py": "2e71ee3ba1e1261b2eb633212594b8bcfcebd8411f0ce47dc6fbe463a9972661",
+    "5f6b4deca69ecd1b8a1a4f338cee085e50524e4b/evaluation/calculate_score.py": "abcd0ff68ec3ed76c3f343be4d01d0f4b88238b660a64e6b998b5f15e3ef56d1",
+    "6d11ee18e98ee92e83763df7d6b1aad2e54c4de7/evaluation/calculate_score.py": "21762f6dbec098557a48dd70cbcb85d596a465726bebc9970c2f1049d55324f1",
+    "749b9125ca93f2ee7b4800d461484e55b87b830f/evaluation/calculate_score.py": "14725d40abdb8d892af381a76dd6fec5894d78e8dc2961e4cf456c97427e5e4b",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/bard/output_bard.json": "f5f36fd074413ced3b52b9c9deb6a4ad667aa82e16229f7d411d6e90e106ee99",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/bard/scores_bard.json": "ac0aec5ae2a79be1f3b99109f59b901324130b546f756d1794fa399f1fd343fa",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt.json": "52766b3c5d1b554d495148bf482b6460feff7acdc5cd7b3cb8a7981b4760ed62",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_code.json": "e3c5a4dabe40774c609fea2bfc5ae0697e27f549a32245e5fcd21719be61dc55",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_code_use_caption.json": "782b2414a910b295a84984af9db81e2fef882b9ac43424e6a505756d3e6db858",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": "69c0fa3307ae3c7c89c16a02902475f8eff37add9076e38ee4acb858ca459e95",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_code_use_ocr.json": "5514f33d8e0a2ed5965feb69fba904db41723b7ec07c4dc40be0e696de14f8e9",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_solution.json": "c5d8f6c8a87ffcbc1226f72b834fb114af338fc9e8d6c677990aa7e1802851ba",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_solution_use_caption.json": "fe35a0eac1725776c23eb4ab0b31d2b51b66b1f02fdfaaf07f3c1065a9eb35e5",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": "3127528d2d94a6e7dc70f275eb8a850468ee38eae267956f5a6f39a97c70b3b5",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/output_chatgpt_2shot_solution_use_ocr.json": "b9f401c53e6702fd4d1da81c8ac333d4ed827cfa0207fe541676158dc8390215",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt.json": "ab77b4ba0bee8308d9fc7a829e559112f4170ba26e6b13d0521d41129a98c0ea",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_code.json": "d233567aede639ce706cdd9bd2866f15381c17f0307e1c2341c0dc2503aeea67",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_code_use_caption.json": "52ca00240e602dec055fe612019e299f20d9220af18532286a8a0965fcfb48e3",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_code_use_caption_ocr.json": "c0cd43016e3befd7675d76231b66c8bf2f4df47a443690e422b8c3553d6126e9",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_code_use_ocr.json": "7ff5e242945b4ee3d227218f76203f181a1f55640771f0c9da2e9fda2b92a353",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_solution.json": "059decc482f999db5b3ab7e5c7259032078a0ef70f3793ebd8b537c8b8b632e4",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_solution_use_caption.json": "a8192843248008985373d8aa69a85de1e4127eb96b1a21669f911d4a67d26428",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_solution_use_caption_ocr.json": "b561b3b087b62a3fb477199530cced0a7c6c8e118c191c522d225e6746fc2ccd",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/chatgpt/scores_chatgpt_2shot_solution_use_ocr.json": "6cea4c9aa29b02d6b1c4b28cc68a3e49f3b76456a01a71b2be1a5da91edc7fb2",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/output_claude.json": "a701979100c51d8b0692ae5cdbe361d129ebd93726250652815411380adbe51b",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/output_claude_2shot_solution.json": "9b835b5b73881b87b69dd646ff49c76620c2b5cf9198ee6be3919af35d7204a1",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/output_claude_2shot_solution_use_caption.json": "24e7e749a4f47666f0f942f99320d3f3c965ffb780651e9cb0e7bbe71d36b3d4",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/output_claude_2shot_solution_use_caption_ocr.json": "8c49242e8e77ba16382f249924b07f44fb672a30d77b62ecd65a82d8c748f66a",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/output_claude_2shot_solution_use_ocr.json": "998f263b193f8f9b05a6b960ef107690fe6a29b6c3cd193e9646784935ae665c",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/scores_claude.json": "e72a11349d22a1c5c63eb325150ab7be0c39becfd6cb0b9040dfcd8a7c732981",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/scores_claude_2shot_solution.json": "57bf15a499509855351850f21a5711090555e2468417edf090e875d6671026d0",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/scores_claude_2shot_solution_use_caption.json": "80182fe6f3c79267263e1179b51c210647736a75d36487fee84a053dc11290c2",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/scores_claude_2shot_solution_use_caption_ocr.json": "e38ba967576be91e463c75dc19b466f93f9902abcc20de27df1127bf779b7045",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/claude/scores_claude_2shot_solution_use_ocr.json": "fdbd93a7e6a718df9e1e4a0fb549d24637a9ac9c212b488358c4b494c04039a0",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4.json": "eb369c9be0c0f01986ed3abb25e3bbe2d5003747c689dd7d1134c7a1d6bb5af8",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_code.json": "5c3b87545a39db6f57ed2e2ac6f2f5d62528649e0c07c2b915e1772a1e958dd7",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_code_use_caption.json": "beb48b28da207b036f726fadbb08b4aa16e9ff0a1f203d5733ecf3273dc73d15",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_code_use_caption_ocr.json": "dc4ea4812823843ea56a74409d3cca427294e09825adda2da63cf7aadb32bfc8",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_code_use_ocr.json": "dbadd6ea6792fa4d7eeb3b7ad0497ddbe39084d4c6a40737d73b225d52088d73",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_solution.json": "2a6760b85ce284663a0aed94889de114ba1dc437cfca72df8e98fdac49f815ee",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_solution_use_caption.json": "50e681f0793e4e46709eaf664bf140b237cc8c50dc175d1f4e8eb2fdde7fcd42",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": "d6728fc20e775d67cc3e22391a3ef6633e433e26dc1d1dbbf641011ff907220e",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/output_gpt4_2shot_solution_use_ocr.json": "a91f61fb7223dddd92c3792f2884638c168a2eca52a051516903adaaad3ff415",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4.json": "02e2f9fbf86ac0999960f028c47b06f6185200be386c4c219c2812aac9338ec2",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_code.json": "5cae08f7e5a167e61940d0196df88ee0e29e57f3015be2ad0d6bd7e03489b45d",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_code_use_caption.json": "5afd4c46cd9d4ec0916269e9abf930a2b2f20a942abf4142044629eaa823d5ed",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_code_use_caption_ocr.json": "a496a0c853e952a843b8971c37829a5230de833ea800f7b2497cdb3d6c0ac076",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_code_use_ocr.json": "f41e9a5b0d66fd60376991e0d5465f7b6ce4eaf23d513557d946568d44a32a3b",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_solution.json": "2da6a4f33e906a1bcb99dc878ed8ca7796352b704860a18a86275e1a25b1cf54",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_solution_use_caption.json": "1cfde3d7f1bd477f5ad989f90625b6250b0d451cc11bab429e52ac7dcbd34f01",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_solution_use_caption_ocr.json": "3effca4a9383d2117f25ce0ebcf037f71bcc26abb748f2306a58b942708f8614",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/gpt4/scores_gpt4_2shot_solution_use_ocr.json": "87ff7fd1a90a217d2f73cc942f868cfb45ec6a2a8309d69bfe98c8578947942d",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/idefics/output_idefics_9b_instruct.json": "0a01feefc73790e8ef48417dff1702fd1363a60b3289845b95ee77ae62978c0a",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/idefics/scores_idefics_9b_instruct.json": "43c177fdd0c9be0f3bf2bf4e39f3084bf8e4cd5871632ad52d695e1efa411099",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/instruct_blip2/output_instruct_blip2_vicuna_13b.json": "58c4af69265f6b9d2c54dbfb00b387cce5855a8d0e6be4d34533f11486bc27e5",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/instruct_blip2/scores_instruct_blip2_vicuna_13b.json": "0d252d09ac9b6586454bd76281d070d6ab42724144bb410e8b38bd7026afcd9f",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/llama_adapter_v2/output_llama_adapter_v2.json": "758c13d38a8e8aafa0fc0e3c1c60e602659cec013d479b74e872aa6fdaea6069",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/llama_adapter_v2/scores_llama_adapter_v2.json": "0274a8ce292af1e8721a9c35702e8fc8568949f3a48a44b942653c082a1ac9c0",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/llava/output_llava_llama_2_13b.json": "4e338776500fe1bf8d906f202c7f7c836973103f80df66c5dbfa33140ced4423",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/llava/scores_llava_llama_2_13b.json": "be406fa1f6be8fb794b3e0e071c5d1c930f7403e3f31f8b9e8e9ca6057beeddc",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/llavar/output_llavar.json": "268a81e9bd4dce902b5dacf5e1966f907b8b14dc54547745155ccdeb7887df13",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/llavar/scores_llavar.json": "bc86097ffa82921baaf04b8dd27fb1a3398698ba67865f9d9b69490f951f5cee",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/minigpt4/output_minigpt4_llama2.json": "1fd79797c9c9659eec1934d01e15a7ba151dba929338e82cc4afc337ab9d935d",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/minigpt4/scores_minigpt4_llama2.json": "346d5438917c3a6a5e59a438f5eaec99651d6fad4254b86e0de705997f2953c5",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/mplugowl/output_mplugowl_7b_ft.json": "8f838b0206845ec068c584dc4033ae7aeb3620a1f89b64b67b13a30c2f4a83be",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/mplugowl/scores_mplugowl_7b_ft.json": "ab89c6bd4601f010411e3bb1c36fe252fe6e4b5f97b17145f9b633a8cdb93eee",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/random/output_frequent_guess.json": "6673eda8b09486024118d602bb4ab517f03f6e47ea6fd62f97fd65ec3d37f8c2",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/random/output_random_guess.json": "7c3c878df8b7cbd5afc673cfa864301fe155e1e7c40f85deffdd8b97f4ee7ea1",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/random/scores_frequent_guess.json": "9a293a7bc792110d9685b13ab9b5085e9468c172013b1a8399a6c044d1ebf51b",
+    "827910f3cad39653816236d6ff60dee29b8a2138/results/random/scores_random_guess.json": "6c16f4fe5a8942b13b8326604b733d4ab91b3c4b7b51c7edd93d762a01878c17",
+    "827910f3cad39653816236d6ff60dee29b8a2138/scripts/run_chatgpt_2shot_code_use_caption_ocr.sh": "02e86fd6265b2e0fe6e1df6a1b504745ce7e22555fb52a78a9b1211470d6aa17",
+    "827910f3cad39653816236d6ff60dee29b8a2138/scripts/run_chatgpt_2shot_solution_use_caption_ocr.sh": "8c0e48b01be3050da6c2e1d7eaec78f1f3a95d73f93ada258c7e90ae1df84121",
+    "827910f3cad39653816236d6ff60dee29b8a2138/scripts/run_claude_2shot_solution_use_caption_ocr.sh": "bbf5b874e9e5589f263a259a87c5a4fdd353e6c6e8a3810af1f72a6bdad8a349",
+    "827910f3cad39653816236d6ff60dee29b8a2138/scripts/run_gpt4_2shot_code_use_caption_ocr.sh": "dbc21e5c83bb4a1afe323cc8c7fff07a7f3be23b0026d509b5889c33a18358a3",
+    "827910f3cad39653816236d6ff60dee29b8a2138/scripts/run_gpt4_2shot_solution_use_caption_ocr.sh": "bb898a0adbca1cfa41711033d92770c2152b67e63738611e914f24ef749e53ea",
+    "9d65741c1f0a136989c2589e6e6e57e687261c07/evaluation/calculate_score.py": "abcd0ff68ec3ed76c3f343be4d01d0f4b88238b660a64e6b998b5f15e3ef56d1",
+    "b531183393c4b74459a274c4795dc29e2ebe3133/evaluation/calculate_score.py": "47f8dd49f1a4371cac4ae54da6acff37b12cd94b7996e2460b2e880e9a19f08b",
+    "b822eee828a03fea3ddfcfb6f9600eb9436ac063/evaluation/calculate_score.py": "aa28f59a91190f3b5315142e9af480ff80b32cb9e11b78a8391041e072100bad",
+    "c8221f04042cf2ae36624a4b01b4f05a828372c6/evaluation/calculate_score.py": "5e27f97e6d8d48f9268399499c48cd99c124ece55d901789dba54810d4a61242",
+    "e67a5ec04f600bfa2b98c2a94edac82c7e02551d/evaluation/calculate_score.py": "3412d9ee1878c7356b4a81a7d6efffcdf17ad4647fedef26d30bfe698e5ea5b9",
+    "e999481e7c42e70b8c97094bb5c7729d4a69c201/evaluation/calculate_score.py": "e81758991898308c415ea6575a11b9e5fe92444b9d19cd52d098655ffd8ede28",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/evaluation/calculate_score.py": "1b518f93c03bf80130424498fc5a78e05206b681fb559685df01a0c3d0765cf5",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/evaluation/extract_answer.py": "596c251f23034cbd991e41a72a28d3fce142d7b18795d4cd11db10fc87c827b2",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/evaluation/generate_response.py": "4c1b5ae750cb3127e1fe14e320b836bb438f99fd931817d6f35868f438946258",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": "69c0fa3307ae3c7c89c16a02902475f8eff37add9076e38ee4acb858ca459e95",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": "3127528d2d94a6e7dc70f275eb8a850468ee38eae267956f5a6f39a97c70b3b5",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/chatgpt/scores_chatgpt_2shot_code_use_caption_ocr.json": "c0cd43016e3befd7675d76231b66c8bf2f4df47a443690e422b8c3553d6126e9",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/chatgpt/scores_chatgpt_2shot_solution_use_caption_ocr.json": "b561b3b087b62a3fb477199530cced0a7c6c8e118c191c522d225e6746fc2ccd",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/claude/output_claude_2shot_solution_use_caption_ocr.json": "8c49242e8e77ba16382f249924b07f44fb672a30d77b62ecd65a82d8c748f66a",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/claude/scores_claude_2shot_solution_use_caption_ocr.json": "e38ba967576be91e463c75dc19b466f93f9902abcc20de27df1127bf779b7045",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/gpt4/output_gpt4_2shot_code_use_caption_ocr.json": "dc4ea4812823843ea56a74409d3cca427294e09825adda2da63cf7aadb32bfc8",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": "d6728fc20e775d67cc3e22391a3ef6633e433e26dc1d1dbbf641011ff907220e",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/gpt4/scores_gpt4_2shot_code_use_caption_ocr.json": "a496a0c853e952a843b8971c37829a5230de833ea800f7b2497cdb3d6c0ac076",
+    "ed0d56de2146e75ec9d389ffce6e8af05431e846/results/gpt4/scores_gpt4_2shot_solution_use_caption_ocr.json": "3effca4a9383d2117f25ce0ebcf037f71bcc26abb748f2306a58b942708f8614",
+    "fb7fae14adecedb0aeab1d13bba21ac943449bd7/evaluation/calculate_score.py": "5e27f97e6d8d48f9268399499c48cd99c124ece55d901789dba54810d4a61242"
+  },
+  "path_prefix": "https://raw.githubusercontent.com/lupantech/MathVista/",
+  "pipeline_sources": [
+    {
+      "delete_statement_lines": [],
+      "path": "evaluation/extract_answer.py",
+      "relevant_assignments": [
+        {
+          "key": "extraction",
+          "line": 144
+        }
+      ],
+      "sha256": "596c251f23034cbd991e41a72a28d3fce142d7b18795d4cd11db10fc87c827b2"
+    },
+    {
+      "delete_statement_lines": [],
+      "path": "evaluation/generate_response.py",
+      "relevant_assignments": [],
+      "sha256": "4c1b5ae750cb3127e1fe14e320b836bb438f99fd931817d6f35868f438946258"
+    }
+  ],
+  "publication_pdf_metadata_from_prior_source_check": {
+    "arxiv_v1": {
+      "page_number": 6,
+      "sha256": "e6b25f084c455b9657f5e43b73cdf38b2473bc2db7cf198ab261e78d70ef99b0",
+      "url": "https://arxiv.org/pdf/2310.02255v1"
+    },
+    "arxiv_v2": {
+      "page_number": 7,
+      "sha256": "cc93970065643be4b97b5b11ecdabe1615f7b759f9dd8c9815aa80bc4592bd7d",
+      "url": "https://arxiv.org/pdf/2310.02255v2"
+    },
+    "arxiv_v3": {
+      "page_number": 7,
+      "sha256": "ee5a616e9481f0f0d6b8ccc9e6d261f1c35fcb0b9c64d1c5c9d2d9462d6fc5e9",
+      "url": "https://arxiv.org/pdf/2310.02255v3"
+    },
+    "iclr": {
+      "page_number": 6,
+      "sha256": "95d79baf90ff46923a73fe29f1a33e05115c5e068b2d923906b50d63070628ba",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/663bce02a0050c4a11f1eb8a7f1429d3-Paper-Conference.pdf"
+    }
+  },
+  "source_versions": [
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 134,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 175
+            },
+            {
+              "key": "true_false",
+              "line": 176
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            157
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))"
+      ],
+      "revision": "ed0d56de2146e75ec9d389ffce6e8af05431e846"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 194,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 241
+            },
+            {
+              "key": "true_false",
+              "line": 242
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            216
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))",
+        "int(precision)"
+      ],
+      "revision": "9d65741c1f0a136989c2589e6e6e57e687261c07"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 194,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 241
+            },
+            {
+              "key": "true_false",
+              "line": 242
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            216
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))",
+        "int(precision)"
+      ],
+      "revision": "e67a5ec04f600bfa2b98c2a94edac82c7e02551d"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 195,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 242
+            },
+            {
+              "key": "true_false",
+              "line": 243
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            217
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(value)",
+        "int(precision)"
+      ],
+      "revision": "749b9125ca93f2ee7b4800d461484e55b87b830f"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 195,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 242
+            },
+            {
+              "key": "true_false",
+              "line": 243
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            217
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(value)",
+        "int(precision)"
+      ],
+      "revision": "6d11ee18e98ee92e83763df7d6b1aad2e54c4de7"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 195,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 242
+            },
+            {
+              "key": "true_false",
+              "line": 243
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            217
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(value)",
+        "int(precision)"
+      ],
+      "revision": "0974c94b76933e5a08e4199afe82b37e96f98d05"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 138,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 179
+            },
+            {
+              "key": "true_false",
+              "line": 180
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            161
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))"
+      ],
+      "revision": "2a249bbeb72cf1c25520c2677376def9b6fb4304"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 156,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 203
+            },
+            {
+              "key": "true_false",
+              "line": 204
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            178
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))"
+      ],
+      "revision": "b822eee828a03fea3ddfcfb6f9600eb9436ac063"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 156,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 203
+            },
+            {
+              "key": "true_false",
+              "line": 204
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            178
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))"
+      ],
+      "revision": "fb7fae14adecedb0aeab1d13bba21ac943449bd7"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 156,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 203
+            },
+            {
+              "key": "true_false",
+              "line": 204
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            178
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))"
+      ],
+      "revision": "c8221f04042cf2ae36624a4b01b4f05a828372c6"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 156,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 203
+            },
+            {
+              "key": "true_false",
+              "line": 204
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            178
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))",
+        "int(precision)"
+      ],
+      "revision": "e999481e7c42e70b8c97094bb5c7729d4a69c201"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 194,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 241
+            },
+            {
+              "key": "true_false",
+              "line": 242
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            216
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(float(extraction))",
+        "int(precision)"
+      ],
+      "revision": "5f6b4deca69ecd1b8a1a4f338cee085e50524e4b"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 204,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 251
+            },
+            {
+              "key": "true_false",
+              "line": 252
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            226
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(value)",
+        "int(precision)"
+      ],
+      "revision": "b531183393c4b74459a274c4795dc29e2ebe3133"
+    },
+    {
+      "full_evaluation_loops": [
+        {
+          "for_line": 204,
+          "unconditional_field_writes": [
+            {
+              "key": "prediction",
+              "line": 251
+            },
+            {
+              "key": "true_false",
+              "line": 252
+            }
+          ],
+          "unconditional_normalize_call_lines": [
+            226
+          ]
+        }
+      ],
+      "int_call_expressions": [
+        "int(value)",
+        "int(precision)"
+      ],
+      "revision": "1cb97077e6f18b81aa79e9bb4843a4d435aeb50a"
+    }
+  ],
+  "table2_comparison": {
+    "chatgpt/output_chatgpt_2shot_code_use_caption_ocr.json": {
+      "n": [
+        1000,
+        269,
+        208,
+        186,
+        158,
+        179,
+        281,
+        353,
+        239,
+        37,
+        144,
+        122,
+        301
+      ],
+      "paper_percent": [
+        26.8,
+        24.5,
+        26.4,
+        23.7,
+        33.5,
+        27.9,
+        27.8,
+        26.1,
+        28.0,
+        18.9,
+        13.2,
+        33.6,
+        29.9
+      ],
+      "public_scorer_correct": [
+        280,
+        66,
+        55,
+        54,
+        55,
+        50,
+        80,
+        102,
+        68,
+        7,
+        19,
+        41,
+        98
+      ],
+      "saved_correct": [
+        268,
+        66,
+        55,
+        44,
+        53,
+        50,
+        78,
+        92,
+        67,
+        7,
+        19,
+        41,
+        90
+      ],
+      "saved_count_equals_scores_file": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "saved_rounds_to_paper": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "chatgpt/output_chatgpt_2shot_solution_use_caption_ocr.json": {
+      "n": [
+        1000,
+        269,
+        208,
+        186,
+        158,
+        179,
+        281,
+        353,
+        239,
+        37,
+        144,
+        122,
+        301
+      ],
+      "paper_percent": [
+        33.2,
+        27.5,
+        29.3,
+        36.0,
+        49.4,
+        29.1,
+        31.0,
+        32.9,
+        31.0,
+        16.2,
+        17.4,
+        50.8,
+        37.2
+      ],
+      "public_scorer_correct": [
+        335,
+        70,
+        66,
+        67,
+        77,
+        55,
+        92,
+        116,
+        79,
+        6,
+        26,
+        67,
+        110
+      ],
+      "saved_correct": [
+        332,
+        70,
+        66,
+        66,
+        76,
+        54,
+        91,
+        114,
+        79,
+        6,
+        25,
+        67,
+        109
+      ],
+      "saved_count_equals_scores_file": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "saved_rounds_to_paper": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "claude/output_claude_2shot_solution_use_caption_ocr.json": {
+      "n": [
+        1000,
+        269,
+        208,
+        186,
+        158,
+        179,
+        281,
+        353,
+        239,
+        37,
+        144,
+        122,
+        301
+      ],
+      "paper_percent": [
+        33.2,
+        26.0,
+        31.7,
+        35.5,
+        48.1,
+        30.2,
+        32.4,
+        32.3,
+        33.0,
+        16.2,
+        17.4,
+        54.9,
+        36.2
+      ],
+      "public_scorer_correct": [
+        333,
+        74,
+        61,
+        68,
+        78,
+        52,
+        87,
+        117,
+        74,
+        6,
+        25,
+        62,
+        113
+      ],
+      "saved_correct": [
+        332,
+        74,
+        61,
+        67,
+        78,
+        52,
+        87,
+        116,
+        74,
+        6,
+        25,
+        62,
+        112
+      ],
+      "saved_count_equals_scores_file": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "saved_rounds_to_paper": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "gpt4/output_gpt4.json": {
+      "n": [
+        1000,
+        269,
+        208,
+        186,
+        158,
+        179,
+        271,
+        339,
+        222,
+        37,
+        141,
+        118,
+        303
+      ],
+      "paper_percent": [
+        26.1,
+        22.3,
+        37.0,
+        7.0,
+        39.2,
+        27.4,
+        33.6,
+        17.4,
+        35.6,
+        16.2,
+        9.2,
+        45.8,
+        19.5
+      ],
+      "public_scorer_correct": [
+        261,
+        60,
+        77,
+        13,
+        62,
+        49,
+        91,
+        59,
+        79,
+        6,
+        13,
+        54,
+        59
+      ],
+      "saved_correct": [
+        261,
+        60,
+        77,
+        13,
+        62,
+        49,
+        91,
+        59,
+        79,
+        6,
+        13,
+        54,
+        59
+      ],
+      "saved_count_equals_scores_file": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "saved_rounds_to_paper": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "gpt4/output_gpt4_2shot_code_use_caption_ocr.json": {
+      "n": [
+        1000,
+        269,
+        208,
+        186,
+        158,
+        179,
+        281,
+        353,
+        239,
+        37,
+        144,
+        122,
+        301
+      ],
+      "paper_percent": [
+        33.9,
+        30.1,
+        39.4,
+        30.6,
+        39.9,
+        31.3,
+        37.4,
+        31.7,
+        41.0,
+        18.9,
+        20.1,
+        44.3,
+        37.9
+      ],
+      "public_scorer_correct": [
+        355,
+        83,
+        82,
+        69,
+        64,
+        57,
+        106,
+        125,
+        98,
+        7,
+        30,
+        54,
+        123
+      ],
+      "saved_correct": [
+        339,
+        81,
+        82,
+        57,
+        63,
+        56,
+        105,
+        112,
+        98,
+        7,
+        29,
+        54,
+        114
+      ],
+      "saved_count_equals_scores_file": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "saved_rounds_to_paper": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "gpt4/output_gpt4_2shot_solution_use_caption_ocr.json": {
+      "n": [
+        1000,
+        269,
+        208,
+        186,
+        158,
+        179,
+        281,
+        353,
+        239,
+        37,
+        144,
+        122,
+        301
+      ],
+      "paper_percent": [
+        33.2,
+        27.9,
+        31.7,
+        31.2,
+        51.9,
+        28.5,
+        33.5,
+        30.9,
+        32.2,
+        13.5,
+        12.5,
+        58.2,
+        37.9
+      ],
+      "public_scorer_correct": [
+        333,
+        75,
+        66,
+        59,
+        82,
+        51,
+        94,
+        110,
+        77,
+        5,
+        18,
+        71,
+        115
+      ],
+      "saved_correct": [
+        332,
+        75,
+        66,
+        58,
+        82,
+        51,
+        94,
+        109,
+        77,
+        5,
+        18,
+        71,
+        114
+      ],
+      "saved_count_equals_scores_file": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "saved_rounds_to_paper": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "llavar/output_llavar.json": {
+      "n": [
+        1000,
+        269,
+        208,
+        186,
+        158,
+        179,
+        281,
+        353,
+        239,
+        37,
+        144,
+        122,
+        301
+      ],
+      "paper_percent": [
+        25.2,
+        21.9,
+        25.0,
+        16.7,
+        34.8,
+        30.7,
+        24.2,
+        22.1,
+        23.0,
+        13.5,
+        15.3,
+        42.6,
+        21.9
+      ],
+      "public_scorer_correct": [
+        252,
+        59,
+        52,
+        31,
+        55,
+        55,
+        68,
+        78,
+        55,
+        5,
+        22,
+        52,
+        66
+      ],
+      "saved_correct": [
+        252,
+        59,
+        52,
+        31,
+        55,
+        55,
+        68,
+        78,
+        55,
+        5,
+        22,
+        52,
+        66
+      ],
+      "saved_count_equals_scores_file": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "saved_rounds_to_paper": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "table2_headers": [
+    "ALL",
+    "FQA",
+    "GPS",
+    "MWP",
+    "TQA",
+    "VQA",
+    "ALG",
+    "ARI",
+    "GEO",
+    "LOG",
+    "NUM",
+    "SCI",
+    "STA"
+  ]
+}

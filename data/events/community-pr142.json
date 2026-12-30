@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000111",
+    "caseId": "PIR-2026-000089",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #142（9a6b326，EVID-000115）。核对表 1 和配置变更，六组输入的评分与投稿一致。采纳任务 156 的 URL 判定差异及配置计数，列为 E2、未评估。真实站点和历史得分影响仍待核查。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/142"
+  }
+]

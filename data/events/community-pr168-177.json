@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000132",
+    "caseId": "PIR-2026-000109",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #168（37aaa6c，EVID-000136）。保留空格时，严格小于和允许等号两种规则都只符合 31 个标色。删除空格后严格规则符合全部 32 个标色。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/168"
+  },
+  {
+    "id": "EVT-000133",
+    "caseId": "PIR-2026-000110",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #177（80c2a87，EVID-000137）。固定 MiniLM 词向量时，零填充可取代原本为负的最佳匹配。同一句对改用 DistilBERT 时未观察到变化。公开材料足以复算，列为 E2、未评估，保留原实验适用范围的疑问。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/177"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "PIR-2026-000148",
+    "title": "Visual Spatial Reasoning",
+    "journal": "TACL 2023",
+    "published": "2023-06-20",
+    "paperUrl": "https://aclanthology.org/2023.tacl-1.37/",
+    "scope": "泛 AI",
+    "category": "数据划分",
+    "claim": "在 VSR 公开随机测试集上，不看图只反选训练集中同句的多数标签，平局或未见时猜真，可答对 1605/2195（73.12%），比照抄多 954 题。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "按句子分组划分后，原模型的成绩会怎样变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000149",
+    "title": "One Fits All: Power General Time Series Analysis by Pretrained LM",
+    "journal": "NeurIPS 2023",
+    "published": "2023-12-10",
+    "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2023/file/86c17de05579cde52025f9984e6e2ebb-Paper-Conference.pdf",
+    "scope": "泛 AI",
+    "category": "检查点选择",
+    "claim": "One Fits All 十个公开分类脚本均使用 TEST 准确率选择最佳模型。完整运行每个脚本的单次 50 轮训练会评估 TEST 27 次。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史实验如何选择检查点？换用独立验证集时各方法成绩如何？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000150",
+    "title": "Meta-World+: An Improved, Standardized, RL Benchmark",
+    "journal": "arXiv:2505.11289v2",
+    "published": "2025-11-21",
+    "paperUrl": "https://arxiv.org/abs/2505.11289v2",
+    "scope": "泛 AI",
+    "category": "任务划分",
+    "claim": "Meta-World+ 的 ML25_V3 训练与测试列表均含 basketball-v3，占五个测试任务类型之一。ML10 和 ML45 对照没有重叠。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "论文实验实际使用哪版任务清单、哪些目标和初始状态？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000151",
+    "title": "MMAU: A Massive Multi-Task Audio Understanding and Reasoning Benchmark",
+    "journal": "ICLR 2025",
+    "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d36f208919582785db965fe648b9fe59-Paper-Conference.pdf",
+    "published": "2025-04-24",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "level": "E2",
+    "status": "未发现公开处理",
+    "assessment": "未评估",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "claim": "MMAU 无选项标号的 test-mini 在 110127f 版有 9 道题共 12 个非标准选项也能得分。第 55 题的四个选项顺序不同，词集合却相同。",
+    "questions": [
+      {
+        "text": "实际提交给评分器的回答、选项和答案是否带有字母标号？",
+        "resolved": false
+      }
+    ]
+  }
+]

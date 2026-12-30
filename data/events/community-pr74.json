@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000069",
+    "caseId": "PIR-2026-000069",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #74（EVID-000073）。核对公开来源并复算合成样例，列为 E2、未评估。仅登记评分器对时序的近似，表 10 实际筛选过程仍待核实。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/74"
+  }
+]

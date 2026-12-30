@@ -5,13 +5,20 @@
   "scripts": {
     "dev": "astro dev",
     "build": "npm test && astro build && node scripts/verify.mjs",
-    "test": "node --test scripts/test.mjs && node scripts/check.mjs"
+    "test": "node --test scripts/test.mjs scripts/audit-registrations.test.mjs && node scripts/check.mjs",
+    "eval:light-review": "node evals/light-review/score.mjs",
+    "audit:registrations": "node scripts/audit-registrations.mjs"
   },
   "dependencies": {
+    "@astrojs/react": "7.1.11",
     "@citation-js/core": "^0.9.0",
     "@citation-js/plugin-bibtex": "^0.9.1",
     "@citation-js/plugin-ris": "^0.9.1",
+    "@json-render/core": "0.24.0",
+    "@json-render/react": "0.24.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
     "astro": "^7.5.4",
@@ -20,7 +27,10 @@
     "markdown-it": "^15.2.2",
     "orcid-utils": "^1.2.4",
     "papaparse": "^5.7.2",
-    "tailwindcss": "^4.3.5"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "prettier": "^3.10.3",

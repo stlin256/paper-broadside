@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000123",
+    "caseId": "PIR-2026-000100",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #163（cd7cb3f，EVID-000127）。采纳指定代码和投稿仿真表的几何对照，未核定历史成绩。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/163"
+  },
+  {
+    "id": "EVT-000124",
+    "caseId": "PIR-2026-000101",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #165（8d3d14c，EVID-000128）。采纳指令与驱动目标的区别及补发对照，未调整表 15 的结果。列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/165"
+  }
+]

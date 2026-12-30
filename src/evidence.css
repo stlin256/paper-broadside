@@ -1,0 +1,55 @@
+.proofCard {
+  max-width: 820px;
+  margin: 24px auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 32px);
+  overflow-wrap: anywhere;
+}
+.proofCard h3 {
+  font-size: 1.35rem;
+  margin: 8px 0;
+}
+.proofCard .reading {
+  background: var(--wash);
+  padding: 18px;
+  border-radius: 10px;
+  margin: 12px 0;
+  white-space: pre-line;
+}
+.proofCard small {
+  display: block;
+  margin-bottom: 12px;
+}
+.proofCard [aria-pressed="false"] {
+  background: var(--wash);
+  color: var(--ink);
+}
+.proofCard button {
+  padding: 8px 12px;
+}
+.proofCard textarea {
+  width: 100%;
+  min-height: 140px;
+}
+.proofPictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.proofPictures figure {
+  margin: 0;
+  min-width: 0;
+}
+.proofPictures img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  background: var(--wash);
+  border-radius: 8px;
+}
+.proofPictures figcaption {
+  font-size: 14px;
+  margin-top: 6px;
+}

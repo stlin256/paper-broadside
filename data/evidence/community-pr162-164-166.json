@@ -1,0 +1,109 @@
+[
+  {
+    "id": "EVID-000121",
+    "caseId": "PIR-2026-000094",
+    "position": "支持",
+    "source": "https://aclanthology.org/2024.findings-acl.517.pdf#page=13",
+    "code": "https://github.com/llyx97/TempCompass/blob/e1b463166400633e6061962d890a9ae85db29f70/eval_yes_no.py#L10-L60",
+    "description": "按每组题数的一半向下取整，501 组中 495 组全对。倒序后只对 10 题，组内均匀打乱的期望正确率约为 49.997%。只保留元信息非空的 500 组，答对 2,436/2,447 题。",
+    "method": "对照正式版第 3.2.1、3.4 节、附录 A.2、A.3 和图 5、6。复核制题顺序与单题推理路径。以 e1b4631 的 yes_no.json 重跑原规则评分和对照，逐行核对镜像、四份存档的题文与标签，另用位置公式复算。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助查证、编程、运行和写作。维护侧使用 OpenAI Codex 核对来源、复算并在 Edge 中实测互动与复制，完成可读性自查。",
+    "limitations": "制题示例先列正题，可能保留顺序。单题输入且无位置提示时不能直接使用。未重跑视频模型，也无法据此推算论文成绩和排名。论文日期取正式版首页所列会期首日。",
+    "independence": "与同一题库的另一子任务共用视频、考察维度和制题流程。镜像、原评分器和对照复算共用题目，不计独立印证。",
+    "group": "tempcompass-e1b4631",
+    "credit": "Liu 等的论文与 TempCompass 公开题库，@stvlynn 核查并提交（PR #162）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/16f35bd33ced6b333975d0737e9ca6486e6f04af/submissions/tempcompass-order/README.md",
+    "attachments": [
+      {
+        "label": "仅按题数预测 · position.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/16f35bd33ced6b333975d0737e9ca6486e6f04af/submissions/tempcompass-order/evidence/position.py"
+      },
+      {
+        "label": "评分与对照 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/16f35bd33ced6b333975d0737e9ca6486e6f04af/submissions/tempcompass-order/evidence/audit.py"
+      },
+      {
+        "label": "汇总计数 · results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/16f35bd33ced6b333975d0737e9ca6486e6f04af/submissions/tempcompass-order/evidence/results.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000122",
+    "caseId": "PIR-2026-000095",
+    "position": "支持",
+    "source": "https://aclanthology.org/2024.findings-acl.517.pdf#page=13",
+    "code": "https://github.com/llyx97/TempCompass/blob/e1b463166400633e6061962d890a9ae85db29f70/utils/eval_utils.py#L78-L103",
+    "description": "仅使用此前同组题目的选项频次时答对 1,157 题。合看三题时，改变题序不影响选择。26 对题面相同而答案相反的组中只对 78/156 题。同一维度跨视频重组 1,000 轮，平均答对 51.0440%。",
+    "method": "对照正式版第 3.1 节、附录 A.2 和图 5、6。将 e1b4631 的 caption_matching.json 中相同描述映射成同一整数，检查制题与评分程序，重跑三个规则评分、重排和跨视频对照，核对公开镜像并另按原文频次复算。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助查证、编程、运行和写作。维护侧使用 OpenAI Codex 核对来源、复算并在 Edge 中实测互动与复制，完成可读性自查。",
+    "limitations": "复用正确描述可以产生这种规律。模型若仅能接收一道题且无历史，无法跨题计数。未运行视频模型，不能推断其利用这些线索或据此调整排名。论文日期取正式版首页所列会期首日。",
+    "independence": "与同一题库的另一子任务共用视频、考察维度和制题流程。镜像、原评分器和对照复算共用题目，不计独立印证。",
+    "group": "tempcompass-e1b4631",
+    "credit": "Liu 等的论文与 TempCompass 公开题库，@stvlynn 核查并提交（PR #166）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/461ef28e6359ab671bb0a47a61086117e1b22c4b/submissions/tempcompass-caption/README.md",
+    "attachments": [
+      {
+        "label": "匿名选项计数 · choose.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/461ef28e6359ab671bb0a47a61086117e1b22c4b/submissions/tempcompass-caption/evidence/choose.py"
+      },
+      {
+        "label": "原评分和重组对照 · audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/461ef28e6359ab671bb0a47a61086117e1b22c4b/submissions/tempcompass-caption/evidence/audit.py"
+      },
+      {
+        "label": "汇总结果 · results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/461ef28e6359ab671bb0a47a61086117e1b22c4b/submissions/tempcompass-caption/evidence/results.csv"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000123",
+    "caseId": "PIR-2026-000096",
+    "position": "支持",
+    "source": "https://raw.githubusercontent.com/mlresearch/v235/91df884f2c364af966dbe5261d3596f580673f2d/assets/xie24j/xie24j.pdf#page=4",
+    "code": "https://github.com/OSU-NLP-Group/TravelPlanner/blob/72d34bca6ae21c05adf4e040bf59f5b6778157c7/evaluation/commonsense_constraint.py#L236-L317",
+    "description": "旧版在单城日逐字符匹配。第 4 天的 3 个景点在 San Angelo，第 5 天的 4 个在 Houston。修复后先在第 4 天失败。只换该日景点则在第 5 天失败，两天都换为本地景点才通过此项。",
+    "method": "对照 ICML 正式版表 1、人工标注说明、表 A.1 和上游问题单 #50。核实两版训练数据字节一致，对比 da7c1d41 和 72d34bca 的第 249 行。重跑四版检查和替换对照，逐行核对 45 份记录。",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）辅助查证、编程、运行和写作。维护侧使用 OpenAI Codex 核对来源、复算并在 Edge 中实测互动与复制，完成可读性自查。",
+    "limitations": "旧版通过与按当时脚本筛选相容。修复后仍按完整城名查找子串。只检查训练集的一项约束，没有当时运行记录，未重跑模型，不能推断问题无解或估计分数变化。",
+    "independence": "四个代码版本对照同一批 45 份训练行程。上游已披露并修复程序问题。替换对照只定位影响，不增加样本量。",
+    "group": "travelplanner-training-8736504",
+    "credit": "Xie 等的论文与 TravelPlanner 公开训练数据，上游问题单 #50 已指出代码问题，@stvlynn 核查并提交（PR #164）",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "parents": [],
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/1e7cc308e97c6ef3fe1f4823072cbe9b6f4a8f82/submissions/travelplanner-human/README.md",
+    "attachments": [
+      {
+        "label": "四版城市检查与替换对照 · check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1e7cc308e97c6ef3fe1f4823072cbe9b6f4a8f82/submissions/travelplanner-human/evidence/check.py"
+      },
+      {
+        "label": "45 份行程逐项结果 · results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1e7cc308e97c6ef3fe1f4823072cbe9b6f4a8f82/submissions/travelplanner-human/evidence/results.csv"
+      }
+    ]
+  }
+]

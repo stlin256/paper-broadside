@@ -1,0 +1,45 @@
+TF 2.16.2 compat.v1 CPU; float32 measurement, Python float reference
+create_optimizer, fetch_lr = False
+t global_step m v abs_delta observed_lr inferred_lr
+1 1 0.1 0.001 3.16217736e-08 - 9.9999991e-09
+2 2 0.19 0.0019990001 8.4989928e-08 - 2e-08
+3 3 0.271 0.0029970012 1.48504327e-07 - 2.9999997e-08
+create_optimizer, fetch_lr = True
+t global_step m v abs_delta observed_lr inferred_lr
+1 1 0.1 0.001 3.16217736e-08 9.9999991e-09 9.9999991e-09
+2 2 0.19 0.0019990001 8.4989928e-08 1.9999998e-08 2e-08
+3 3 0.271 0.0029970012 1.48504327e-07 2.9999995e-08 2.9999997e-08
+apply_gradients, prescribed schedule: g=1 warmup=10000 steps=10000
+t measured_m measured_v measured_x measured_step_magnitude
+  calculated: alpha raw_magnitude corrected_magnitude
+1 0.100000001 0.00100000005 0 0
+  calculated: 0 0 0
+2 0.189999998 0.00199900009 -4.24949675e-08 4.24949675e-08
+  calculated: 1e-08 4.24949664e-08 9.99999e-09
+10 0.65132153 0.0099551212 -2.76575292e-06 5.87503337e-07
+  calculated: 9e-08 5.87503375e-07 8.999991e-08
+100 0.999973476 0.0952079445 -0.000202680472 3.20837717e-06
+  calculated: 9.9e-07 3.20838048e-06 9.8999901e-07
+1000 0.999999762 0.632301629 -0.00766723556 1.25630759e-05
+  calculated: 9.99e-06 1.25632436e-05 9.98999001e-06
+10000 0.999999762 0.999952316 -0.506761074 0.000100016594
+  calculated: 9.999e-05 9.99921585e-05 9.99899e-05
+calculated totals, raw=0.506760095 corrected=0.4999495
+calculated cumulative ratio=1.0136226
+apply_gradients, prescribed schedule: g=0 warmup=10000 steps=2
+t measured_m measured_v measured_x measured_step_magnitude
+  calculated: alpha raw_magnitude corrected_magnitude
+1 0 0 0 0
+  calculated: 0 0 0
+2 0 0 0 0
+  calculated: 1e-08 0 0
+calculated totals, raw=0 corrected=0
+apply_gradients, prescribed schedule: g=1 warmup=0 steps=2
+t measured_m measured_v measured_x measured_step_magnitude
+  calculated: alpha raw_magnitude corrected_magnitude
+1 0.100000001 0.00100000005 -0.000316217745 0.000316217745
+  calculated: 0.0001 0.000316217766 9.99999e-05
+2 0.189999998 0.00199900009 -0.000741166994 0.000424949249
+  calculated: 9.99999e-05 0.000424949239 9.99998e-05
+calculated totals, raw=0.000741167006 corrected=0.0001999997
+calculated cumulative ratio=3.7058406

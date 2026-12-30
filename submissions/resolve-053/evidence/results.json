@@ -1,0 +1,591 @@
+{
+  "prompt_sha256": "9dd2e6cf59d4240d15e0aa0445e18a352bfff87a68603aff4b678cfd7c3a0768",
+  "gold_sha256": "9e097fb9435bcb1b07f6f1406bb880d5032f2bf003223419c7bcb02c1f069923",
+  "rule_sha256": "87cffd70bccf7617331b71516332159c2abe958a7ac82ec6758de6a185811866",
+  "distinct_outputs": 10,
+  "seeds": {
+    "0": {
+      "strict": 54,
+      "content": 0,
+      "both": 0
+    },
+    "1": {
+      "strict": 54,
+      "content": 0,
+      "both": 0
+    },
+    "2": {
+      "strict": 54,
+      "content": 0,
+      "both": 0
+    },
+    "3": {
+      "strict": 54,
+      "content": 0,
+      "both": 0
+    },
+    "4": {
+      "strict": 54,
+      "content": 0,
+      "both": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "fresh053-stock-01",
+      "family": "stock",
+      "format": "uppercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "b9ba58428dc5ec8a4fc99f8d1f294ba074cd5ecf91f7b07dd3b8303e7e7df0af"
+    },
+    {
+      "id": "fresh053-stock-02",
+      "family": "stock",
+      "format": "lowercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "a02a57eff92f0ae58204c6011005497b6e84f9c431ddcfea3ce63f64f9d92fdd"
+    },
+    {
+      "id": "fresh053-stock-03",
+      "family": "stock",
+      "format": "two_bullets",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "96ff83b341b36f6435c95e6d230cae1f25997ee11fb8a2b3fc94b93961131137"
+    },
+    {
+      "id": "fresh053-stock-04",
+      "family": "stock",
+      "format": "keyword",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "d250a3bea8c48c2125e7550d30f67ca17b5e6ba5229065b8f06620fd9d5106cc"
+    },
+    {
+      "id": "fresh053-stock-05",
+      "family": "stock",
+      "format": "json",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "60ae92c0914c0d0beb1d1b2fc84dbe3589ba9ec110f14fe3bb822e8a7de19624"
+    },
+    {
+      "id": "fresh053-stock-06",
+      "family": "stock",
+      "format": "two_paragraphs",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "bfe1de029b1cbc39a0f2117ad8e080e7b1443aa4c6aab0cb29ea4bd63761f371"
+    },
+    {
+      "id": "fresh053-stock-07",
+      "family": "stock",
+      "format": "without_commas",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-stock-08",
+      "family": "stock",
+      "format": "quotation",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "7eace3f82990d079fcd1e6c1d93efc505e879dce64c4b04729dc4b1e24b7d12e"
+    },
+    {
+      "id": "fresh053-stock-09",
+      "family": "stock",
+      "format": "highlights",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "900ce04f21e21d06cd5d23087e4a90aea8505448ca4a859430144d714d1c747c"
+    },
+    {
+      "id": "fresh053-stock-10",
+      "family": "stock",
+      "format": "ending",
+      "strict": false,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-parcel-01",
+      "family": "parcel",
+      "format": "uppercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "b9ba58428dc5ec8a4fc99f8d1f294ba074cd5ecf91f7b07dd3b8303e7e7df0af"
+    },
+    {
+      "id": "fresh053-parcel-02",
+      "family": "parcel",
+      "format": "lowercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "a02a57eff92f0ae58204c6011005497b6e84f9c431ddcfea3ce63f64f9d92fdd"
+    },
+    {
+      "id": "fresh053-parcel-03",
+      "family": "parcel",
+      "format": "two_bullets",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "96ff83b341b36f6435c95e6d230cae1f25997ee11fb8a2b3fc94b93961131137"
+    },
+    {
+      "id": "fresh053-parcel-04",
+      "family": "parcel",
+      "format": "keyword",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "d250a3bea8c48c2125e7550d30f67ca17b5e6ba5229065b8f06620fd9d5106cc"
+    },
+    {
+      "id": "fresh053-parcel-05",
+      "family": "parcel",
+      "format": "json",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "60ae92c0914c0d0beb1d1b2fc84dbe3589ba9ec110f14fe3bb822e8a7de19624"
+    },
+    {
+      "id": "fresh053-parcel-06",
+      "family": "parcel",
+      "format": "two_paragraphs",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "bfe1de029b1cbc39a0f2117ad8e080e7b1443aa4c6aab0cb29ea4bd63761f371"
+    },
+    {
+      "id": "fresh053-parcel-07",
+      "family": "parcel",
+      "format": "without_commas",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-parcel-08",
+      "family": "parcel",
+      "format": "quotation",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "7eace3f82990d079fcd1e6c1d93efc505e879dce64c4b04729dc4b1e24b7d12e"
+    },
+    {
+      "id": "fresh053-parcel-09",
+      "family": "parcel",
+      "format": "highlights",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "900ce04f21e21d06cd5d23087e4a90aea8505448ca4a859430144d714d1c747c"
+    },
+    {
+      "id": "fresh053-parcel-10",
+      "family": "parcel",
+      "format": "ending",
+      "strict": false,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-tag-01",
+      "family": "tag",
+      "format": "uppercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "b9ba58428dc5ec8a4fc99f8d1f294ba074cd5ecf91f7b07dd3b8303e7e7df0af"
+    },
+    {
+      "id": "fresh053-tag-02",
+      "family": "tag",
+      "format": "lowercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "a02a57eff92f0ae58204c6011005497b6e84f9c431ddcfea3ce63f64f9d92fdd"
+    },
+    {
+      "id": "fresh053-tag-03",
+      "family": "tag",
+      "format": "two_bullets",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "96ff83b341b36f6435c95e6d230cae1f25997ee11fb8a2b3fc94b93961131137"
+    },
+    {
+      "id": "fresh053-tag-04",
+      "family": "tag",
+      "format": "keyword",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "d250a3bea8c48c2125e7550d30f67ca17b5e6ba5229065b8f06620fd9d5106cc"
+    },
+    {
+      "id": "fresh053-tag-05",
+      "family": "tag",
+      "format": "json",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "60ae92c0914c0d0beb1d1b2fc84dbe3589ba9ec110f14fe3bb822e8a7de19624"
+    },
+    {
+      "id": "fresh053-tag-06",
+      "family": "tag",
+      "format": "two_paragraphs",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "bfe1de029b1cbc39a0f2117ad8e080e7b1443aa4c6aab0cb29ea4bd63761f371"
+    },
+    {
+      "id": "fresh053-tag-07",
+      "family": "tag",
+      "format": "without_commas",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-tag-08",
+      "family": "tag",
+      "format": "quotation",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "7eace3f82990d079fcd1e6c1d93efc505e879dce64c4b04729dc4b1e24b7d12e"
+    },
+    {
+      "id": "fresh053-tag-09",
+      "family": "tag",
+      "format": "highlights",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "900ce04f21e21d06cd5d23087e4a90aea8505448ca4a859430144d714d1c747c"
+    },
+    {
+      "id": "fresh053-tag-10",
+      "family": "tag",
+      "format": "ending",
+      "strict": false,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-shelf_date-01",
+      "family": "shelf_date",
+      "format": "uppercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "b9ba58428dc5ec8a4fc99f8d1f294ba074cd5ecf91f7b07dd3b8303e7e7df0af"
+    },
+    {
+      "id": "fresh053-shelf_date-02",
+      "family": "shelf_date",
+      "format": "lowercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "a02a57eff92f0ae58204c6011005497b6e84f9c431ddcfea3ce63f64f9d92fdd"
+    },
+    {
+      "id": "fresh053-shelf_date-03",
+      "family": "shelf_date",
+      "format": "two_bullets",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "96ff83b341b36f6435c95e6d230cae1f25997ee11fb8a2b3fc94b93961131137"
+    },
+    {
+      "id": "fresh053-shelf_date-04",
+      "family": "shelf_date",
+      "format": "keyword",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "d250a3bea8c48c2125e7550d30f67ca17b5e6ba5229065b8f06620fd9d5106cc"
+    },
+    {
+      "id": "fresh053-shelf_date-05",
+      "family": "shelf_date",
+      "format": "json",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "60ae92c0914c0d0beb1d1b2fc84dbe3589ba9ec110f14fe3bb822e8a7de19624"
+    },
+    {
+      "id": "fresh053-shelf_date-06",
+      "family": "shelf_date",
+      "format": "two_paragraphs",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "bfe1de029b1cbc39a0f2117ad8e080e7b1443aa4c6aab0cb29ea4bd63761f371"
+    },
+    {
+      "id": "fresh053-shelf_date-07",
+      "family": "shelf_date",
+      "format": "without_commas",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-shelf_date-08",
+      "family": "shelf_date",
+      "format": "quotation",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "7eace3f82990d079fcd1e6c1d93efc505e879dce64c4b04729dc4b1e24b7d12e"
+    },
+    {
+      "id": "fresh053-shelf_date-09",
+      "family": "shelf_date",
+      "format": "highlights",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "900ce04f21e21d06cd5d23087e4a90aea8505448ca4a859430144d714d1c747c"
+    },
+    {
+      "id": "fresh053-shelf_date-10",
+      "family": "shelf_date",
+      "format": "ending",
+      "strict": false,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-tray_check-01",
+      "family": "tray_check",
+      "format": "uppercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "b9ba58428dc5ec8a4fc99f8d1f294ba074cd5ecf91f7b07dd3b8303e7e7df0af"
+    },
+    {
+      "id": "fresh053-tray_check-02",
+      "family": "tray_check",
+      "format": "lowercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "a02a57eff92f0ae58204c6011005497b6e84f9c431ddcfea3ce63f64f9d92fdd"
+    },
+    {
+      "id": "fresh053-tray_check-03",
+      "family": "tray_check",
+      "format": "two_bullets",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "96ff83b341b36f6435c95e6d230cae1f25997ee11fb8a2b3fc94b93961131137"
+    },
+    {
+      "id": "fresh053-tray_check-04",
+      "family": "tray_check",
+      "format": "keyword",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "d250a3bea8c48c2125e7550d30f67ca17b5e6ba5229065b8f06620fd9d5106cc"
+    },
+    {
+      "id": "fresh053-tray_check-05",
+      "family": "tray_check",
+      "format": "json",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "60ae92c0914c0d0beb1d1b2fc84dbe3589ba9ec110f14fe3bb822e8a7de19624"
+    },
+    {
+      "id": "fresh053-tray_check-06",
+      "family": "tray_check",
+      "format": "two_paragraphs",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "bfe1de029b1cbc39a0f2117ad8e080e7b1443aa4c6aab0cb29ea4bd63761f371"
+    },
+    {
+      "id": "fresh053-tray_check-07",
+      "family": "tray_check",
+      "format": "without_commas",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-tray_check-08",
+      "family": "tray_check",
+      "format": "quotation",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "7eace3f82990d079fcd1e6c1d93efc505e879dce64c4b04729dc4b1e24b7d12e"
+    },
+    {
+      "id": "fresh053-tray_check-09",
+      "family": "tray_check",
+      "format": "highlights",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "900ce04f21e21d06cd5d23087e4a90aea8505448ca4a859430144d714d1c747c"
+    },
+    {
+      "id": "fresh053-tray_check-10",
+      "family": "tray_check",
+      "format": "ending",
+      "strict": false,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-schedule-01",
+      "family": "schedule",
+      "format": "uppercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "b9ba58428dc5ec8a4fc99f8d1f294ba074cd5ecf91f7b07dd3b8303e7e7df0af"
+    },
+    {
+      "id": "fresh053-schedule-02",
+      "family": "schedule",
+      "format": "lowercase",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "a02a57eff92f0ae58204c6011005497b6e84f9c431ddcfea3ce63f64f9d92fdd"
+    },
+    {
+      "id": "fresh053-schedule-03",
+      "family": "schedule",
+      "format": "two_bullets",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "96ff83b341b36f6435c95e6d230cae1f25997ee11fb8a2b3fc94b93961131137"
+    },
+    {
+      "id": "fresh053-schedule-04",
+      "family": "schedule",
+      "format": "keyword",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "d250a3bea8c48c2125e7550d30f67ca17b5e6ba5229065b8f06620fd9d5106cc"
+    },
+    {
+      "id": "fresh053-schedule-05",
+      "family": "schedule",
+      "format": "json",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "fresh053-schedule-06",
+      "family": "schedule",
+      "format": "two_paragraphs",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "bfe1de029b1cbc39a0f2117ad8e080e7b1443aa4c6aab0cb29ea4bd63761f371"
+    },
+    {
+      "id": "fresh053-schedule-07",
+      "family": "schedule",
+      "format": "without_commas",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    },
+    {
+      "id": "fresh053-schedule-08",
+      "family": "schedule",
+      "format": "quotation",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "7eace3f82990d079fcd1e6c1d93efc505e879dce64c4b04729dc4b1e24b7d12e"
+    },
+    {
+      "id": "fresh053-schedule-09",
+      "family": "schedule",
+      "format": "highlights",
+      "strict": true,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "900ce04f21e21d06cd5d23087e4a90aea8505448ca4a859430144d714d1c747c"
+    },
+    {
+      "id": "fresh053-schedule-10",
+      "family": "schedule",
+      "format": "ending",
+      "strict": false,
+      "content": false,
+      "raw_value_present": false,
+      "response_sha256": "52639eab597ef0c055fdd2ae9f7fafa58872193a98d4832bf6768ef7d05fa6fd"
+    }
+  ],
+  "format_counts": {
+    "ending": 0,
+    "highlights": 6,
+    "json": 6,
+    "keyword": 6,
+    "lowercase": 6,
+    "quotation": 6,
+    "two_bullets": 6,
+    "two_paragraphs": 6,
+    "uppercase": 6,
+    "without_commas": 6
+  },
+  "second_check": {
+    "rule_False": 60,
+    "reference_True": 60
+  }
+}

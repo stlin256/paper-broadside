@@ -1,0 +1,5 @@
+condition,n,edited_predictions,em_hits,mean_f1,em_changes,f1_changes
+original,1668,0,766,0.588794964,0,0
+drop_commas,1668,8,761,0.585797362,5,5
+drop_brackets,1668,8,766,0.588794964,0,0
+alternate_sign_parser,1668,0,765,0.588195444,1,1
