@@ -1,5 +1,5 @@
 ---
-import { link, positions } from "./lib";
+import { link, positions, levelLabels, assessmentLabels, statusLabels } from "./lib";
 import { filesFor } from "./attachments.mjs";
 const { c } = Astro.props;
 const count = c.evidence.flatMap(filesFor).length;
@@ -26,7 +26,9 @@ const count = c.evidence.flatMap(filesFor).length;
       <code>{c.id}</code>
     </a>
     <br />
-    {c.category} · {c.level}
+    {c.category}
+    <br />
+    <span>{levelLabels[c.level]}</span>
     <br />
     <small>{c.scope}</small>
   </div>
@@ -48,10 +50,10 @@ const count = c.evidence.flatMap(filesFor).length;
   </div>
   <div>
     <span class="badge">
-      {c.assessment === "未评估" ? "尚无最终判断" : c.assessment}
+      {assessmentLabels[c.assessment]}
     </span>{" "}
     {c.explanation?.demo && <a href={link(c.id) + "#story"}>动手试试 →</a>}{" "}
-    {c.status}
+    {statusLabels[c.status]}
     <br />
     <small class="tally">
       {positions.map((p) => (

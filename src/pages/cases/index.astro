@@ -2,7 +2,12 @@
 import Icon from "../../Icon.astro";
 import Layout from "../../Layout.astro";
 import Row from "../../Row.astro";
-import { cases, base } from "../../lib";
+import { cases, base, levelLabels, assessmentLabels, statusLabels } from "../../lib";
+const filterLabels: Record<number, Record<string, string>> = {
+  1: levelLabels,
+  2: assessmentLabels,
+  4: statusLabels,
+};
 ---
 
 <Layout title="案件库">
@@ -35,7 +40,7 @@ import { cases, base } from "../../lib";
       {[
         "问题类型",
         "证据等级",
-        "主张评估",
+        "对发现的判断",
         "作者回应",
         "出版状态",
         "发表年份",
@@ -67,7 +72,7 @@ import { cases, base } from "../../lib";
           ]
             .sort()
             .map((v) => (
-              <option>{v}</option>
+              <option value={v}>{filterLabels[i]?.[v] ?? v}</option>
             ))}
         </select>
       ))}

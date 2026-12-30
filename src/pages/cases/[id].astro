@@ -9,12 +9,28 @@ import Layout from "../../Layout.astro";
 import AttachmentReader from "../../AttachmentReader.astro";
 import { filesFor } from "../../attachments.mjs";
 import { snapshots } from "../../snapshots.mjs";
-import { cases, positions, base, repo, tasks, link } from "../../lib";
+import {
+  cases,
+  positions,
+  base,
+  repo,
+  tasks,
+  link,
+  levelLabels,
+  assessmentLabels,
+  statusLabels,
+} from "../../lib";
 import { otherCasesForPaper } from "../../cases.mjs";
 export function getStaticPaths() {
   return cases.map((c) => ({ params: { id: c.id }, props: { c } }));
 }
 const { c } = Astro.props;
+const levelNotes: Record<string, string> = {
+  E0: "目前只有公开线索，还缺少能直接核对的原始材料。",
+  E1: "你可以查阅原始公告或具体材料。有没有人得到相同结果，另看独立复查记录。",
+  E2: "你可以按给出的步骤复查。是否已有其他人得到相同结果，另看独立复查记录。",
+  E3: "不同团队或独立方法得到了相同结果，网站也核查了它们是否使用了共同来源。",
+};
 const related = otherCasesForPaper(cases, c);
 const files = c.evidence.flatMap(filesFor).map((file) => {
   const snapshot = snapshots.get(file.url);
@@ -67,13 +83,10 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     )}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-6">
       {[
-        ["证据成熟度", c.level],
-        [
-          "目前的判断",
-          c.assessment === "未评估" ? "尚无最终判断" : c.assessment,
-        ],
-        ["出版状态", c.status],
-        ["独立复现", c.independent ? c.independent + " 组" : "暂无记录"],
+        ["证据等级", levelLabels[c.level]],
+        ["对调查发现的判断", assessmentLabels[c.assessment]],
+        ["论文出版状态", statusLabels[c.status]],
+        ["独立复查得到相同结果", c.independent ? c.independent + " 组" : "暂无记录"],
       ].map(([k, v]) => (
         <div>
           <small>{k}</small>
@@ -81,10 +94,11 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
         </div>
       ))}
     </div>
+    <p class="mt-4">{levelNotes[c.level]}</p>
     <small class="caseMeta">
       登记 {c.created} · 更新 {c.updated}{" "}
-      <a href={base + "methodology/"}>如何解读？</a>
-      　出版处理不代表对研究者的定性。
+      <a href={base + "methodology/"}>查看各等级和状态的含义</a>
+      　出版状态只描述论文的处理进展，不评价研究者个人。
     </small>
     {related.length > 0 && (
       <details class="mt-4">
