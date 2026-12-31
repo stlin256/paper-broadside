@@ -118,11 +118,33 @@ export function checkSelfConfirmation({ headSha, prAuthor, prBody, authorComment
   };
 }
 
-export function checkQuota({ author, authorAssociation, openCountByAuthor, config }) {
+export function isLikelyEngineeringTitle(title) {
+  const t = String(title || "");
+  if (/\[(新主张|反证|支持|补充|纠错|回应|挑战)\]/.test(t)) return false;
+  return /^\[工程\]|^\[(?:feat|fix|docs|ci|refactor|perf|test|chore)\b|^(?:feat|fix|docs|ci|refactor|perf|test|chore)(?:\([^)]+\))?:/i.test(t);
+}
+
+/**
+ * 统计作者当前同时开放的「投稿 PR」数（与 CONTRIBUTING 口径一致，不计工程/纯文档 PR）。
+ * @param {Array<{number:number, changedFiles?:string[], isSubmission?:boolean}>} authorOpenPrs
+ */
+export function countAuthorSubmissionPrs(authorOpenPrs) {
+  let count = 0;
+  for (const p of authorOpenPrs) {
+    if (typeof p.isSubmission === "boolean") {
+      if (p.isSubmission) count += 1;
+    } else if (Array.isArray(p.changedFiles)) {
+      if (p.changedFiles.some(isSubmissionFile)) count += 1;
+    }
+  }
+  return count;
+}
+
+export function checkQuota({ author, authorAssociation, openCountByAuthor, countAtLeast = false, config }) {
   const login = String(author || "").toLowerCase();
   const count = Number(openCountByAuthor) || 0;
   if (EXEMPT_ASSOCIATIONS.has(String(authorAssociation || "").toUpperCase())) {
-    return { exceeded: false, exempt: true, limit: Infinity, count, tier: "maintainer" };
+    return { exceeded: false, exempt: true, limit: Infinity, count, countAtLeast: false, tier: "maintainer" };
   }
   const inAllowlist = (config.allowlist || []).includes(login);
   const limit = inAllowlist ? config.allowlistMaxOpen : config.defaultMaxOpen;
@@ -131,6 +153,7 @@ export function checkQuota({ author, authorAssociation, openCountByAuthor, confi
     exempt: false,
     limit,
     count,
+    countAtLeast: Boolean(countAtLeast),
     tier: inAllowlist ? "allowlist" : "default",
   };
 }
@@ -236,6 +259,7 @@ export function evaluateSubmissionPr({
   changedFiles,
   submissionContents,
   openCountByAuthor,
+  openCountAtLeast = false,
   registeredCases,
   openPrSummaries,
   config,
@@ -287,7 +311,13 @@ export function evaluateSubmissionPr({
     registeredCases,
     openPrSummaries,
   });
-  const quota = checkQuota({ author: prAuthor, authorAssociation, openCountByAuthor, config });
+  const quota = checkQuota({
+    author: prAuthor,
+    authorAssociation,
+    openCountByAuthor,
+    countAtLeast: openCountAtLeast,
+    config,
+  });
 
   return {
     isSubmission: true,
@@ -347,7 +377,7 @@ export function renderTriageComment(result) {
     `| 正文与八段格式 | ${fmtIcon} | ${result.formatOk ? `通过（已核对 ${result.mainFiles.length} 份正文）` : escapeInline(result.formatErrors.join("；"))} |`,
     `| 本人确认声明（SHA） | ${confIcon} | ${result.confirmation.detail} |`,
     `| 论文查重（库内 / Open PR） | ${dupIcon} | ${result.duplicates.length === 0 ? "未发现同 arXiv / DOI 冲突（仍请人工复核标题）" : result.duplicates.slice(0, 5).map((d) => `${d.ref}（${escapeInline(d.reason)}）`).join("、")} |`,
-    `| 单人并发配额 | ${quotaIcon} | ${result.quota.exempt ? `维护者豁免（当前 Open ${result.quota.count} 个）` : result.quota.exceeded ? `当前同时挂起 **${result.quota.count}** 个 Open PR，超过上限 **${result.quota.limit}** 个（请先完成或收拢旧稿再继续开新 PR）` : `正常（当前 Open ${result.quota.count} / ${result.quota.limit}）`} |`,
+    `| 单人并发配额 | ${quotaIcon} | ${result.quota.exempt ? `维护者豁免（当前开放投稿 ${result.quota.count} 个）` : result.quota.exceeded ? `当前同时挂起 **${result.quota.countAtLeast ? `至少 ${result.quota.count}` : result.quota.count}** 个开放投稿 PR，超过上限 **${result.quota.limit}** 个（请先完成或收拢旧稿再继续开新 PR）` : `正常（当前开放投稿 ${result.quota.count} / ${result.quota.limit}）`} |`,
   ];
 
   if (result.formatWarnings.length) {
@@ -451,7 +481,34 @@ async function runForPr({ repo, prNumber, token, dryRun }) {
     .filter((c) => c.user?.login === authorLogin)
     .map((c) => c.body || "");
 
-  const openCountByAuthor = openPrs.filter((p) => p.user?.login?.toLowerCase() === authorLogin.toLowerCase()).length;
+  const authorOpenPrs = openPrs.filter((p) => p.user?.login?.toLowerCase() === authorLogin.toLowerCase());
+  const limitForAuthor = config.allowlist.includes(authorLogin.toLowerCase())
+    ? config.allowlistMaxOpen
+    : config.defaultMaxOpen;
+  // 按实际改动文件精确统计该作者同时开放的「投稿 PR」数（剔除工程/纯文档 PR）；
+  // 达到超限阈值 + 1 即可提前停止额外拉取，避免超大堆积账号触发 API 限流。
+  const authorSubRecords = [];
+  let countedSubs = 0;
+  let truncatedCount = false;
+  const maxInspect = Math.max(limitForAuthor + 5, 15);
+  for (const p of authorOpenPrs) {
+    if (p.number === pr.number) {
+      const isSub = changedFiles.some(isSubmissionFile);
+      authorSubRecords.push({ number: p.number, isSubmission: isSub });
+      if (isSub) countedSubs += 1;
+      continue;
+    }
+    if (authorSubRecords.length >= maxInspect && countedSubs > limitForAuthor) {
+      truncatedCount = true;
+      break;
+    }
+    const pFiles = await ghPaginate(`https://api.github.com/repos/${repo}/pulls/${p.number}/files`, token, 2);
+    const names = pFiles.filter((f) => f.status !== "removed").map((f) => f.filename);
+    const isSub = names.some(isSubmissionFile);
+    authorSubRecords.push({ number: p.number, isSubmission: isSub });
+    if (isSub) countedSubs += 1;
+  }
+  const openCountByAuthor = countAuthorSubmissionPrs(authorSubRecords);
   const openPrSummaries = openPrs.map((p) => {
     const ids = extractPaperIdentifiers(`${p.title || ""}\n${p.body || ""}`);
     return { number: p.number, title: p.title || "", arxiv: ids.arxiv, doi: ids.doi };
@@ -470,6 +527,7 @@ async function runForPr({ repo, prNumber, token, dryRun }) {
     changedFiles,
     submissionContents,
     openCountByAuthor,
+    openCountAtLeast: truncatedCount,
     registeredCases,
     openPrSummaries,
     config,
@@ -534,11 +592,41 @@ async function runForPr({ repo, prNumber, token, dryRun }) {
   return result;
 }
 
+async function refreshQuotaForAuthor({ repo, closedPrNumber, token, dryRun }) {
+  const config = loadConfig();
+  const quotaLabel = config.labels.quotaExceeded;
+  const closedPr = await ghFetch(`https://api.github.com/repos/${repo}/pulls/${closedPrNumber}`, token);
+  const author = closedPr.user?.login;
+  if (!author) return;
+  const openPrs = await ghPaginate(`https://api.github.com/repos/${repo}/pulls?state=open`, token, 10);
+  const targets = openPrs
+    .filter(
+      (p) =>
+        p.user?.login?.toLowerCase() === author.toLowerCase() &&
+        (p.labels || []).some((l) => l.name === quotaLabel),
+    )
+    .slice(0, 10);
+  if (!targets.length) {
+    console.log(`PR #${closedPrNumber} 关闭：@${author} 无挂着 ${quotaLabel} 的剩余 Open PR，无需刷新。`);
+    return;
+  }
+  console.log(`PR #${closedPrNumber} 关闭：刷新 @${author} 挂着 ${quotaLabel} 的 ${targets.length} 个剩余 Open PR…`);
+  for (const t of targets) {
+    await runForPr({ repo, prNumber: t.number, token, dryRun });
+  }
+}
+
 function parseCliArgs(argv) {
-  const args = { repo: process.env.GITHUB_REPOSITORY || "stlin256/paper-broadside", pr: Number(process.env.PR_NUMBER || 0), dryRun: false };
+  const args = {
+    repo: process.env.GITHUB_REPOSITORY || "stlin256/paper-broadside",
+    pr: Number(process.env.PR_NUMBER || 0),
+    refreshAuthorOfClosedPr: process.env.PR_ACTION === "closed",
+    dryRun: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--pr" && argv[i + 1]) args.pr = Number(argv[++i]);
     else if (argv[i] === "--repo" && argv[i + 1]) args.repo = argv[++i];
+    else if (argv[i] === "--on-closed") args.refreshAuthorOfClosedPr = true;
     else if (argv[i] === "--dry-run") args.dryRun = true;
   }
   return args;
@@ -549,10 +637,13 @@ if (isDirectRun) {
   const cli = parseCliArgs(process.argv.slice(2));
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
   if (!cli.pr || Number.isNaN(cli.pr)) {
-    console.error("用法：node scripts/pr-triage.mjs --pr <编号> [--repo owner/name] [--dry-run]");
+    console.error("用法：node scripts/pr-triage.mjs --pr <编号> [--repo owner/name] [--on-closed] [--dry-run]");
     process.exit(1);
   }
-  runForPr({ repo: cli.repo, prNumber: cli.pr, token, dryRun: cli.dryRun }).catch((err) => {
+  const task = cli.refreshAuthorOfClosedPr
+    ? refreshQuotaForAuthor({ repo: cli.repo, closedPrNumber: cli.pr, token, dryRun: cli.dryRun })
+    : runForPr({ repo: cli.repo, prNumber: cli.pr, token, dryRun: cli.dryRun });
+  task.catch((err) => {
     console.error(err);
     process.exit(1);
   });

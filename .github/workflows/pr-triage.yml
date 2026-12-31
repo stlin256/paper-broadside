@@ -2,12 +2,18 @@ name: PR Triage Bot
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, edited, ready_for_review, converted_to_draft]
+    types: [opened, synchronize, reopened, edited, ready_for_review, converted_to_draft, closed]
   issue_comment:
     types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "手动重新体检的 PR 编号"
+        required: true
+        type: string
 
 concurrency:
-  group: pr-triage-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: pr-triage-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
   cancel-in-progress: true
 
 permissions:
@@ -19,6 +25,7 @@ jobs:
   triage:
     if: >-
       github.event_name == 'pull_request_target' ||
+      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.pull_request != null &&
        github.event.sender.type != 'Bot')
@@ -37,5 +44,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
+          PR_ACTION: ${{ github.event.action }}
         run: node scripts/pr-triage.mjs --pr "$PR_NUMBER"

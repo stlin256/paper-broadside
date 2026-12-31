@@ -4,6 +4,7 @@ import {
   COMMENT_MARKER,
   checkQuota,
   checkSelfConfirmation,
+  countAuthorSubmissionPrs,
   decideLabels,
   evaluateSubmissionPr,
   extractPaperIdentifiers,
@@ -107,6 +108,37 @@ test("单人并发配额支持普通上限、白名单放宽与维护者豁免",
   assert.equal(
     checkQuota({ author: "maintainer", authorAssociation: "COLLABORATOR", openCountByAuthor: 30, config }).exceeded,
     false,
+  );
+});
+
+test("混合工程 PR 与投稿 PR 计数时，工程 PR 不占用投稿并发配额", () => {
+  const config = loadConfig();
+  // 4 个未结投稿 + 1 个工程修复 + 新开第 5 个投稿 => 实际仅 5 稿，不应超限
+  const mixedAtLimit = [
+    { number: 1, changedFiles: ["submissions/a/README.md"] },
+    { number: 2, changedFiles: ["submissions/b/README.md"] },
+    { number: 3, changedFiles: ["submissions/c/README.md"] },
+    { number: 4, changedFiles: ["submissions/d/README.md"] },
+    { number: 5, changedFiles: ["src/style.css", "scripts/verify.mjs"] },
+    { number: 6, changedFiles: ["submissions/e/README.md"] },
+  ];
+  const subCount5 = countAuthorSubmissionPrs(mixedAtLimit);
+  assert.equal(subCount5, 5);
+  assert.equal(
+    checkQuota({ author: "normaluser", authorAssociation: "NONE", openCountByAuthor: subCount5, config }).exceeded,
+    false,
+  );
+
+  // 再多开第 6 个投稿（含 1 个工程 PR，共 7 Open）=> 投稿为 6 稿，触发超限
+  const mixedOverLimit = [
+    ...mixedAtLimit,
+    { number: 7, changedFiles: ["submissions/f/README.md"] },
+  ];
+  const subCount6 = countAuthorSubmissionPrs(mixedOverLimit);
+  assert.equal(subCount6, 6);
+  assert.equal(
+    checkQuota({ author: "normaluser", authorAssociation: "NONE", openCountByAuthor: subCount6, config }).exceeded,
+    true,
   );
 });
 
