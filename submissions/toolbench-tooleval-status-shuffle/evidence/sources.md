@@ -26,8 +26,8 @@
 | `toolbench/tooleval/evaluators/registered_cls/base.py` L78–L95 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/base.py#L78-L95 | **Bug A（`#387`）**：L80–L82 随机打乱 `indexs` 并重排 `answers_projected`，L91 却原样传入未打乱的 `answer_statuss`，L94 以 `indexs.index(preferred_index)` 映射回原索引。 |
 | `toolbench/tooleval/evaluators/registered_cls/rtl.py` L99–L107 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/rtl.py#L99-L107 | `check_task_solvable` 在 `has_been_solved=True` 时立即返回 `TaskStatus.Solvable`（防止单次评估中出现 `Solved` + `Unsolvable`）。 |
 | `toolbench/tooleval/evaluators/registered_cls/rtl.py` L131–L154 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/rtl.py#L131-L154 | `Solved` 返回 `Passed`；`Unsolved`/`Unsure` 在 `TaskStatus.Unsolvable` 下均返回 `Passed`。 |
-| `toolbench/tooleval/evaluators/registered_cls/rtl.py` L202–L226 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/rtl.py#L202-L226 | **Bug A（`#387`）**：`normalized_openai_completions` 在 `len(solves)==1` 或 `len(unsures)==1` 时直接返回索引，不调用 LLM。 |
-| `toolbench/tooleval/eval_preference.py` L45–L47, L172–L186, L209–L243 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_preference.py#L170-L243 | 默认评估器 `tooleval_gpt-3.5-turbo_default`；**Bug E（`PR #178`）**：L176–L179 首次插入仅初始化 `round_i`，第 2 轮 `i=1` 索引 `round_1` 触发 `KeyError('round_1')`，且 L181–L186 短路未标记 `round_i="complete"`。**Bug B**：L209 与 L232 `if i % 2 == 0 or i >= 0:` 恒真，`else` 分支不可达。 |
+| `toolbench/tooleval/evaluators/registered_cls/rtl.py` L202–L226 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/rtl.py#L202-L226 | **Bug A（`#387`）与反向对照**：L203–L205 在 `answer_statuss[0] is None`（`--use_pass_rate false`）时对已打乱的 `answers` 重算状态；否则 L207–L225 在 `len(solves)==1` 或 `len(unsures)==1` 时直接返回索引，不调用 LLM。 |
+| `toolbench/tooleval/eval_preference.py` L45–L47, L172–L186, L198–L207, L209–L243 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_preference.py#L170-L243 | 默认评估器 `tooleval_gpt-3.5-turbo_default`；**L46 `--use_pass_rate` 默认 `'false'`**，L198–L207 仅在 `'true'` 且解析未抛异常时传入预设 `answer_statuss`，否则传 `[None, None]`。**Bug E（`PR #178`）**：L176–L179 首次插入仅初始化 `round_i`，第 2 轮 `i=1` 索引 `round_1` 触发 `KeyError('round_1')`，且 L181–L186 短路未标记 `round_i="complete"`。**Bug B**：L209 与 L232 `if i % 2 == 0 or i >= 0:` 恒真，`else` 分支不可达。 |
 | `toolbench/tooleval/eval_pass_rate.py` L25–L47, L77–L91, L104–L132, L152–L175 | https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_pass_rate.py#L25-L175 | **Bug D**：`write_results` L34–L38（制表符 `\t` 分隔）平票随机标 `passed`/`failed`，与 L173 控制台 `pass_rate`（`failed <= passed` 计通过）口径不一致。L77–L91 传递 `has_been_solved`。L152–L165 累计票数并覆盖 `is_solved`/`task_solvable`。**Bug C（`#384`）**：L130–L131 与 L175 排除缺失 `test_ids` 出分母。 |
 
 ## 3. 上游与目标仓库先期公开披露（`parents`/`group`）
@@ -43,8 +43,8 @@
 
 | 附件（相对路径） | 来源 | 用途 | 许可与公开范围 | 核验命令 |
 |---|---|---|---|---|
-| [`./repro_tooleval_bugs.py`](./repro_tooleval_bugs.py) | 原创 Python 3 纯标准库脚本，引用 `OpenBMB/ToolBench`（`Apache-2.0`） | 离线最小快照与 `16×7` `pinned_artifacts.csv` 校验；`--fetch` 抓取固定源码并运行隔离 AST 提取逻辑（Bugs A–E，零 `assert`，兼容 `python3 -O`） | 原创脚本拟按 `MITNC-1.0 (No Claude)` 贡献；参考逻辑归属 `Apache-2.0` | 见第 5 节 |
-| [`./pinned_artifacts.csv`](./pinned_artifacts.csv) | 原创结构化清单（`d56fdd89faf8`） | 记录 `16` 项关键代码定位、许可与缺陷标签（无完整源码转储） | 原创结构化数据（拟按 `CC BY 4.0` 贡献） | 见第 5 节 |
+| [`./repro_tooleval_bugs.py`](./repro_tooleval_bugs.py) | 原创 Python 3 纯标准库脚本，引用 `OpenBMB/ToolBench`（`Apache-2.0`） | 离线最小快照与 `17×7` `pinned_artifacts.csv` 校验；`--fetch` 抓取固定源码并运行隔离 AST 提取逻辑（Bugs A–E 含 `--use_pass_rate false` 反向对照，零 `assert`，兼容 `python3 -O`） | 原创脚本拟按 `MITNC-1.0 (No Claude)` 贡献；参考逻辑归属 `Apache-2.0` | 见第 5 节 |
+| [`./pinned_artifacts.csv`](./pinned_artifacts.csv) | 原创结构化清单（`d56fdd89faf8`） | 记录 `17` 项关键代码定位、许可与缺陷标签（无完整源码转储） | 原创结构化数据（拟按 `CC BY 4.0` 贡献） | 见第 5 节 |
 | [`./sources.md`](./sources.md) | 原创索引与简短中文概述 | 固定 URL、UTC 时间戳、许可边界、先期披露与复核命令 | 原创说明文档（拟按 `MITNC-1.0 (No Claude)` 贡献） | 见第 5 节 |
 
 ## 5. 独立复核命令
@@ -56,13 +56,13 @@ python3 -O ./evidence/repro_tooleval_bugs.py
 python3 ./evidence/repro_tooleval_bugs.py --fetch
 python3 -O ./evidence/repro_tooleval_bugs.py --fetch
 
-# 2. 校验 pinned_artifacts.csv（预期 16 行 × 7 列，拒绝 None 键、None 值与空字符串，不使用 assert）
-python3 -c "import csv, sys; r=list(csv.DictReader(open('./evidence/pinned_artifacts.csv', encoding='utf-8', newline=''))); sys.exit('CSV CHECK FAILED') if len(r)!=16 or any(None in x or len(x)!=7 or any(v is None or v=='' for v in x.values()) for x in r) else print('CSV OK:', len(r))"
+# 2. 校验 pinned_artifacts.csv（预期 17 行 × 7 列，拒绝 None 键、None 值与空字符串，不使用 assert）
+python3 -c "import csv, sys; r=list(csv.DictReader(open('./evidence/pinned_artifacts.csv', encoding='utf-8', newline=''))); sys.exit('CSV CHECK FAILED') if len(r)!=17 or any(None in x or len(x)!=7 or any(v is None or v=='' for v in x.values()) for x in r) else print('CSV OK:', len(r))"
 
 # 3. 直接查看固定 commit 的关键代码行
 curl -sSL https://raw.githubusercontent.com/OpenBMB/ToolBench/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/base.py | nl -ba | sed -n '78,95p'
 curl -sSL https://raw.githubusercontent.com/OpenBMB/ToolBench/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/rtl.py | nl -ba | sed -n '99,107p;131,154p;202,226p'
-curl -sSL https://raw.githubusercontent.com/OpenBMB/ToolBench/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_preference.py | nl -ba | sed -n '172,186p;209,243p'
+curl -sSL https://raw.githubusercontent.com/OpenBMB/ToolBench/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_preference.py | nl -ba | sed -n '45,47p;172,186p;198,243p'
 curl -sSL https://raw.githubusercontent.com/OpenBMB/ToolBench/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_pass_rate.py | nl -ba | sed -n '25,47p;77,91p;104,132p;152,175p'
 curl -sSL https://raw.githubusercontent.com/OpenBMB/ToolBench/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/convert_to_answer_format.py | nl -ba | sed -n '182,192p'
 ```

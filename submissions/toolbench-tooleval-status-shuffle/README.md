@@ -10,23 +10,23 @@ ToolBench 的 ToolEval 用于比较两个候选答案的优劣。为了消除位
 
 ## 原说法
 
-base.py L78–95 先用 indexs 打乱 answers 得到 answers_projected，最后用 indexs.index(preferred_index) 映射回原答案；eval_preference.py 默认评估器调用 rtl.py:202–225 的 normalized_openai_completions。
+eval_preference.py:46 默认 --use_pass_rate='false'（L198–207 传 [None,None]，rtl.py:203–205 在打乱答案上重算）；run_preference.sh:16 设为 'true' 时将预设标签传入 base.py:80–94。
 
 ## 动手核对
 
-看 d56fdd89faf8 的 base.py L80–91，对比 answers_projected 与 answer_statuss 是否同按 indexs 重排；再看 rtl.py L209–225。运行 repro_tooleval_bugs.py --fetch，核对排列 [0,1] 与 [1,0] 的返回索引。
+前提：--use_pass_rate true（run_preference.sh:16）、双方 machine_label="passed"（过 L181–186）、预设 ['Unsolved','Solved']。手推 base.py:80–94+rtl.py:207–212 在 [0,1]/[1,0] 的结果，再对比 false（[None,None]）反向对照。
 
 ## 核对结果
 
-隔离复现（人工状态 ['Unsolved','Solved']，非 LLM）：排列 [0,1] 返回索引 1（正确），排列 [1,0] 返回索引 0（反转）；seed=0 共 1000 次判反 503 次（均匀置换理论 50%）。此为局部逻辑演示，非真实错误率。另见调查记录 Bug B–E。
+true 时 [0,1]→1（对）、[1,0]→0（反），seed=0 为 503/1000（合成演示，非真实错误率）；反向对照 false（[None,None]）在 rtl.py:203–205 重算，[0,1]/[1,0] 均→1（0/1000 错）。见 Bug B–E。
 
 ## 证据边界
 
-本复现使用人工构造状态及 2025-05-21 公开代码版本。仓库缺少对应历史评测日志，无法确认与论文（2023 arXiv v2 / ICLR 2024）实验快照一致，也不能量化 Table 4 影响。上游 #387 与 PR #178 已披露；Bug C（#384）已合入 PR #344。
+--use_pass_rate 默认 false，缺陷仅在显式设 true 且传入非 None 预设标签时触发。复现用人工状态及 2025-05-21 代码，缺历史日志，难量化 Table 4 影响；#387 与 PR #178 已披露；Bug C 已合入 PR #344（PIR-2026-000191）。
 
 ## 来源定位
 
-https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/base.py#L78-L95 L80–L94；同仓 rtl.py L99–107/L131–154/L202–226、eval_preference.py L45/L172–186/L209/L232、eval_pass_rate.py L25–47/L77–91/L130–131/L173–175、Issue #387/PR #178；论文 arXiv:2307.16789v2。
+https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/base.py#L78-L95 L80–L94；同仓 eval_preference.py L45–46/L172–186/L198–207/L209/L232、run_preference.sh L16、rtl.py L99–107/L131–154/L202–226、eval_pass_rate.py L25–47/L77–91/L130–131/L173–175、Issue #387/PR #178；论文 arXiv:2307.16789v2。
 
 ## 调查记录
 
@@ -44,7 +44,7 @@ https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cf
 
 ### 二、核心主张：Bug A（`#387`）代码定位、可达性修正与置换复现
 
-- **默认评测链路确认**：`toolbench/tooleval/eval_preference.py` L45 默认使用 `tooleval_gpt-3.5-turbo_default`，对应 `ReinforceToolLearningEvaluator`（`rtl.py`）与 `normalized_openai_completions`；`toolbench/tooleval/README.md` L95–L104 与 `run_preference.sh` L8–L17 均传入 `--use_pass_rate true`。
+- **默认评测链路与 `--use_pass_rate` 前置条件**：`toolbench/tooleval/eval_preference.py` L45 默认使用 `tooleval_gpt-3.5-turbo_default`（对应 `ReinforceToolLearningEvaluator` 与 `normalized_openai_completions`）；**L46 `--use_pass_rate` 默认为 `'false'`**。L198–L207 仅在 `--use_pass_rate == 'true'` 且 `ref_pass_result_dict`/`output_pass_result_dict` 解析未抛异常时传入预设 `answer_statuss`；默认 `'false'` 或 `except:` 回退时传入 `[None, None]`，`rtl.py:203–205` 会对**已经打乱的** `answers_projected` 重新调用 `check_is_solved` 计算 `status`（**反向对照**：`[0,1]` 与 `[1,0]` 均返回 `1`，`seed=0` 为 `0/1000` 错）。`toolbench/tooleval/README.md` L95–L104 与 `run_preference.sh` L16 均显式传入 `--use_pass_rate true`。
 - **错位位置**：
   - `toolbench/tooleval/evaluators/registered_cls/base.py` L78–L95：`random.shuffle(indexs)`（L80）并构造 `answers_projected = [answers[idx] for idx in indexs]`（L82），但 **L91 将 `answer_statuss` 原样未打乱地传入** `self.fn_completions(..., answers_projected, task_status, answer_statuss)`；L94 以 `indexs.index(preferred_index)` 反查原索引。
   - `toolbench/tooleval/evaluators/registered_cls/rtl.py` L202–L226：当 `answer_statuss[0] is not None` 时（L207 `status = answer_statuss`），若 `len(solves) == 1`（L211–L212）或 `len(unsures) == 1`（L224–L225），函数**直接返回 `solves[0]` / `unsures[0]`，不调用任何 LLM**。
@@ -69,12 +69,12 @@ https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cf
 
 - **可能解释**：上述行为可能源于辅助状态未同步置换、轮次控制条件及不同聚合规则之间的不一致。其具体设计意图与历史实验采用的实现版本尚待维护者确认。
 - **2025 代码快照与 2023 论文实验的边界**：本稿核验的是公开仓库固定版本（`2025-05-21`）的评测实现。尚未确认该实现与论文（`2023 arXiv v2 / ICLR 2024`）实验当时使用的代码快照完全一致，也未获得对应评测日志，因此无法据此判定 `Table 4` 或其他历史成绩受到影响。
-- **已直接核实**：`arXiv:2307.16789v1/v2` 提交时间与 `nonexclusive-distrib/1.0` 许可；`OpenBMB/ToolBench` @ `d56fdd89faf8` 的 `Apache-2.0` 许可及上述 `16` 处代码位置；`Issue #387`/`#384`、`PR #178` 与 `stlin256/paper-broadside#344` 状态；`repro_tooleval_bugs.py` 全部 `4` 种模式（普通/`-O` × 离线/`--fetch`）退出 `0` 及 `4` 项 CSV 负向测试全部拒绝。
+- **已直接核实**：`arXiv:2307.16789v1/v2` 提交时间与 `nonexclusive-distrib/1.0` 许可；`OpenBMB/ToolBench` @ `d56fdd89faf8` 的 `Apache-2.0` 许可及上述 `17` 处代码位置（含 `eval_preference.py:46,198–207` 与 `rtl.py:203–205` 反向对照）；`Issue #387`/`#384`、`PR #178` 与 `stlin256/paper-broadside#344` 状态；`repro_tooleval_bugs.py` 全部 `4` 种模式（普通/`-O` × 离线/`--fetch`）退出 `0` 及 `4` 项 CSV 负向测试全部拒绝。
 - **未执行 / 核查缺口**：未调用 OpenAI API 或执行端到端 `eval_preference.py`；未重评归档模型预测；未检查非默认评估器。
 
 ### 五、确定性复核输出（`./evidence/repro_tooleval_bugs.py`）
 
-离线默认执行命令：`python3 ./evidence/repro_tooleval_bugs.py`（纯 Python 3 标准库，零 `assert` 语句，兼容 `python3 -O`，退出码 `0`）。**注意**：默认离线模式仅核验**内部最小逻辑快照与 `16×7` `pinned_artifacts.csv` 的一致性**（非实时运行）；加 `--fetch` 会从固定 commit `d56fdd89faf8` 抓取源码、校验关键行并执行隔离的 AST 提取逻辑（无 OpenAI/第三方依赖）。
+离线默认执行命令：`python3 ./evidence/repro_tooleval_bugs.py`（纯 Python 3 标准库，零 `assert` 语句，兼容 `python3 -O`，退出码 `0`）。**注意**：默认离线模式仅核验**内部最小逻辑快照与 `17×7` `pinned_artifacts.csv` 的一致性**（非实时运行）；加 `--fetch` 会从固定 commit `d56fdd89faf8` 抓取源码、校验关键行并执行隔离的 AST 提取逻辑（无 OpenAI/第三方依赖）。
 
 ```text
 === OFFLINE minimal snapshot logic check (NOT live runtime) ===
@@ -84,11 +84,12 @@ https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cf
 - Bug A (#387) synthetic ['Unsure','Solved'] (shared seed=0 perm seq, 1000 trials): wrong=503/1000
 - Bug A (#387) synthetic ['Unsolved','Unsure'] (shared seed=0 perm seq, 1000 trials): wrong=503/1000
 - Bug A unshuffled control (1000 trials): wrong=0/1000
+- Bug A reverse control (--use_pass_rate false, [None,None]): [0,1]->1, [1,0]->1, seed=0 wrong=0/1000
 - Bug B dead else (eval_preference.py:209,232; i in range(100)): else_reached=0/100
 - Bug C (#384; merged in paper-broadside PR #344) 4 test_ids / 2 pred files: submitted=100.00% (2/2) vs full-test-set=50.00% (2/4)
 - Bug D tie inconsistency (2 passed / 2 failed): write_results seed=0->'failed', seed=1->'passed' vs console pass_rate=100.00% (tie=True, 7-run 4/3=False)
 - Bug E (ToolBench PR #178) 1 query, 7 rounds, short-circuit: raised KeyError('round_1'), state={'q': {'r': 1, 'o': 0, 'round_0': 'incomplete'}}
-- pinned_artifacts.csv check: 16 rows x 7 cols, 0 empty/None fields, OK.
+- pinned_artifacts.csv check: 17 rows x 7 cols, 0 empty/None fields, OK.
 
 ALL CHECKS PASSED.
 ```
@@ -97,16 +98,16 @@ ALL CHECKS PASSED.
 
 | 附件（相对路径） | 来源 | 用途 | 许可与公开范围 | 核验命令 |
 |---|---|---|---|---|
-| [`./evidence/repro_tooleval_bugs.py`](./evidence/repro_tooleval_bugs.py) | 原创 Python 3 脚本，引用 `OpenBMB/ToolBench`（`Apache-2.0`） | 离线最小快照与 `16×7` CSV 校验；`--fetch` 运行隔离 AST 提取逻辑（Bugs A–E，零 `assert`） | 原创脚本拟按 `MITNC-1.0 (No Claude)` 贡献；参考逻辑归属 `Apache-2.0` | 见 `./evidence/sources.md` 第 5 节 |
-| [`./evidence/pinned_artifacts.csv`](./evidence/pinned_artifacts.csv) | 原创结构化清单（`d56fdd89faf8`） | 固化 `16` 项关键代码文件、行号、许可与缺陷标签（无完整源码转储） | 原创结构化数据（拟按 `CC BY 4.0` 贡献） | 见 `./evidence/sources.md` 第 5 节 |
+| [`./evidence/repro_tooleval_bugs.py`](./evidence/repro_tooleval_bugs.py) | 原创 Python 3 脚本，引用 `OpenBMB/ToolBench`（`Apache-2.0`） | 离线最小快照与 `17×7` CSV 校验；`--fetch` 运行隔离 AST 提取逻辑（Bugs A–E 含 `--use_pass_rate false` 反向对照，零 `assert`） | 原创脚本拟按 `MITNC-1.0 (No Claude)` 贡献；参考逻辑归属 `Apache-2.0` | 见 `./evidence/sources.md` 第 5 节 |
+| [`./evidence/pinned_artifacts.csv`](./evidence/pinned_artifacts.csv) | 原创结构化清单（`d56fdd89faf8`） | 固化 `17` 项关键代码文件、行号、许可与缺陷标签（无完整源码转储） | 原创结构化数据（拟按 `CC BY 4.0` 贡献） | 见 `./evidence/sources.md` 第 5 节 |
 | [`./evidence/sources.md`](./evidence/sources.md) | 原创索引与简短中文概述 | 固定 URL、UTC 时间戳、许可边界、先期披露与复核命令 | 原创说明文档（拟按 `MITNC-1.0 (No Claude)` 贡献） | 见 `./evidence/sources.md` 第 5 节 |
 
 ### 七、AI 参与披露、共享依赖与利益冲突声明
 
 - **多阶段 AI 辅助与复核披露**：
-  - **Multi-agent Gemini Helium XHigh workflow**：`llm-eval-scout` 初筛 `ToolLLM / ToolBench`；`verifier-embodied` 独立联网核验 `d56fdd89faf8` 源码及 `Issue #387`/`#384`；`author` 补齐 `has_been_solved` 约束、`convert_to_answer_format.py`、`write_results()`、`Bug E` 隔离复现，查出上游 `PR #178` 与 `stlin256/paper-broadside#344`，并加固 `16×7` CSV 校验与 `repro_tooleval_bugs.py`。
+  - **Multi-agent Gemini Helium XHigh workflow**：`llm-eval-scout` 初筛 `ToolLLM / ToolBench`；`verifier-embodied` 独立联网核验 `d56fdd89faf8` 源码及 `Issue #387`/`#384`；`author` 补齐 `has_been_solved` 约束、`convert_to_answer_format.py`、`write_results()`、`Bug E` 隔离复现，查出上游 `PR #178` 与 `stlin256/paper-broadside#344`，并加固 `17×7` CSV 校验与 `repro_tooleval_bugs.py`。
   - **GPT/Codex 两轮对抗性预审复核**：首轮发现 `Bug E`（第 2 轮 `KeyError('round_1')`）、`Bug D`（`write_results()` 与控制台平票口径冲突）、`Bug A` 的 `has_been_solved` 约束，并提出确定性双排列检验、去除未核验存档线索及 2025/2023 快照边界建议；二轮复审通过（`Approve with minor comments`），促成去重表述、`reachability` 措辞与 `fetch_text()` 重试加固。多次 AI 审查**不等同于**独立实验复现，均未调用 OpenAI API 或重评历史输出。
-- **共享依赖与人工复核**：Bug A、Bug E 与 Bug C 分别对应先期公开披露 `OpenBMB/ToolBench#387`、`PR #178` 与 `#384`（且 `#384` 已合入 `stlin256/paper-broadside#344` / **`PIR-2026-000191`**），入账时请按 `parents`/`group` 标注。提交前已在 `stlin256/paper-broadside`（`d77b775`，共 `396` 条 PR）复核查重（`answer_statuss` 与 `round_1` 正文检索均为 `0` 命中，唯一同论文 PR 为 `#344`），操作者已亲自完成 GenUI 卡片操作与证据卡核对并确认同意公开。
+- **共享依赖与人工复核**：Bug A、Bug E 与 Bug C 分别对应先期公开披露 `OpenBMB/ToolBench#387`、`PR #178` 与 `#384`（且 `#384` 已合入 `stlin256/paper-broadside#344` / **`PIR-2026-000191`**），入账时请按 `parents`/`group` 标注。提交前已在 `stlin256/paper-broadside`（`d77b775`，共 `396` 条 PR）复核查重（`answer_statuss` 与 `round_1` 正文检索均为 `0` 命中，唯一同论文 PR 为 `#344`），初版 PR 提交前操作者已完成 GenUI 卡片操作与证据卡核对；**后续修订（PR `#407` 审阅反馈）**：上游审阅者 `ZXLyyds100`（`2026-12-31T08:44:33Z`，标注 `AI 回复 · OpenAI Codex（GPT-6）`）建议将 `--use_pass_rate true` 前置条件及 `[None, None]` 反向对照提前至卡片字段，本版已据此修订并增补复现对照，**修订后卡片需在推送后于 `/contribute/` 或渲染预览中再次确认**。
 - **利益冲突披露**：无已知利益冲突（操作者提交前已本人确认）。
 
 ### 八、结案与更新条件

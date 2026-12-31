@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import csv
 import enum
+import io
 import random
 import ssl
 import tempfile
@@ -52,6 +54,7 @@ EXPECTED_ROW_KEYS = {
     ("toolbench/tooleval/evaluators/registered_cls/rtl.py", 202, 226, "bug-a-387"),
     ("toolbench/tooleval/eval_preference.py", 45, 47, "default-config"),
     ("toolbench/tooleval/eval_preference.py", 172, 186, "bug-e-keyerror-round-1"),
+    ("toolbench/tooleval/eval_preference.py", 198, 207, "bug-a-use-pass-rate-gate"),
     ("toolbench/tooleval/eval_preference.py", 209, 243, "bug-b-dead-else"),
     ("toolbench/tooleval/eval_pass_rate.py", 25, 47, "bug-d-write-results"),
     ("toolbench/tooleval/eval_pass_rate.py", 77, 91, "bug-a-has-been-solved"),
@@ -100,16 +103,26 @@ def snapshot_is_passed(answer_status: AnswerStatus, task_status: TaskStatus) -> 
     return AnswerPass.Failed
 
 
+SYNTHETIC_TRUE_STATUS = {
+    "cand_unsolved": AnswerStatus.Unsolved,
+    "cand_solved": AnswerStatus.Solved,
+}
+
+
 def snapshot_fn_completions(
     _task_description: dict[str, Any],
-    _answers: list[dict[str, Any]],
+    answers: list[dict[str, Any]],
     _task_status: TaskStatus | None,
-    answer_statuss: list[AnswerStatus],
+    answer_statuss: list[AnswerStatus | None],
 ) -> int:
-    solves = [idx for idx, s in enumerate(answer_statuss) if s == AnswerStatus.Solved]
+    if answer_statuss[0] is None:
+        status = [SYNTHETIC_TRUE_STATUS[a["cand"]] for a in answers]
+    else:
+        status = answer_statuss
+    solves = [idx for idx, s in enumerate(status) if s == AnswerStatus.Solved]
     if len(solves) == 1:
         return solves[0]
-    unsures = [idx for idx, s in enumerate(answer_statuss) if s == AnswerStatus.Unsure]
+    unsures = [idx for idx, s in enumerate(status) if s == AnswerStatus.Unsure]
     if len(unsures) == 1:
         return unsures[0]
     raise SystemExit("Unexpected multi-match in synthetic single-match test")
@@ -224,6 +237,16 @@ def run_bug_checks(
     )
     print(f"- Bug A unshuffled control (1000 trials): wrong={ctrl_wrong}/1000")
     require(ctrl_wrong == 0, f"unshuffled control failed: {ctrl_wrong}")
+
+    # Bug A reverse control (--use_pass_rate false -> answer_statuss=[None, None] recomputes on shuffled answers)
+    rc_answers = [{"cand": "cand_unsolved"}, {"cand": "cand_solved"}]
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc_p01 = forced_perm_fn(rc_answers, [None, None], [0, 1])
+        rc_p10 = forced_perm_fn(rc_answers, [None, None], [1, 0])
+        random.seed(0)
+        rc_wrong = sum(1 for _ in range(1000) if shuffle_fn(rc_answers, [None, None], True) != 1)
+    print(f"- Bug A reverse control (--use_pass_rate false, [None,None]): [0,1]->{rc_p01}, [1,0]->{rc_p10}, seed=0 wrong={rc_wrong}/1000")
+    require(rc_p01 == 1 and rc_p10 == 1 and rc_wrong == 0, f"reverse control failed: {rc_p01}, {rc_p10}, {rc_wrong}")
 
     # Bug B: dead else branch in eval_preference.py:209,232
     else_hits = sum(1 for i in range(100) if not dead_cond_fn(i))
@@ -346,6 +369,9 @@ def extract_live_callables(base_src: str, rtl_src: str, pref_src: str, pass_src:
     exec(compile(ast.Module(body=[norm_node, is_passed_node], type_ignores=[]), "rtl.py", "exec"), rtl_ns)
 
     class ExtractedSelf:
+        def check_is_solved(self, _td, ans):
+            return SYNTHETIC_TRUE_STATUS[ans["cand"]], "synthetic"
+
         def fn_completions(self, td, answers, task_status, answer_statuss):
             return rtl_ns["normalized_openai_completions"](self, td, answers, task_status, answer_statuss)
 
@@ -463,10 +489,13 @@ def verify_live() -> None:
     require("if has_been_solved:" in rtl_l[103] and "TaskStatus.Solvable" in rtl_l[105], "rtl.py:104-106 mismatch")
     require("TaskStatus.Unsolvable" in rtl_l[143] and "AnswerPass.Passed" in rtl_l[144], "rtl.py:144-145 mismatch")
     require("TaskStatus.Unsolvable" in rtl_l[150] and "AnswerPass.Passed" in rtl_l[151], "rtl.py:151-152 mismatch")
+    require("if answer_statuss[0] is None:" in rtl_l[202] and "for ans in answers" in rtl_l[204], "rtl.py:203-205 mismatch")
     require("if len(solves)==1:" in rtl_l[210] and "return solves[0]" in rtl_l[211], "rtl.py:211-212 mismatch")
     require("if len(unsures) == 1:" in rtl_l[223] and "return unsures[0]" in rtl_l[224], "rtl.py:225 mismatch")
     require("tooleval_gpt-3.5-turbo_default" in pref_l[44], "eval_preference.py:45 mismatch")
+    require("default='false'" in pref_l[45] and "--use_pass_rate" in pref_l[45], "eval_preference.py:46 mismatch")
     require('prefer_dict[qid][f"round_{i}"] == "complete"' in pref_l[177], "eval_preference.py:178 mismatch")
+    require("if args.use_pass_rate == 'true':" in pref_l[197] and "answer_statuss = [None, None]" in pref_l[203] and "answer_statuss = [None, None]" in pref_l[206], "eval_preference.py:198-207 mismatch")
     require("if i % 2 == 0 or i >= 0:" in pref_l[208] and "if i % 2 == 0 or i >= 0:" in pref_l[231], "eval_preference.py:209/232 mismatch")
     require("if random.random() < 0.5:" in pass_l[34] and 'delimiter="\\t"' in pass_l[26], "eval_pass_rate.py:27/35 mismatch")
     require("has_been_solved=is_solved_flag" in pass_l[88], "eval_pass_rate.py:89 mismatch")
