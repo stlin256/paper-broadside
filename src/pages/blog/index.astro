@@ -1,0 +1,187 @@
+---
+import Layout from "../../Layout.astro";
+import { base } from "../../lib";
+import { posts } from "../../posts.mjs";
+---
+
+<Layout title="核查博客">
+  <section class="journal">
+    <h1>核查博客</h1>
+    <p>从一张表、一段代码、一份公告，读懂一次核查。</p>
+    <div class="stories">
+      {posts.map((post) => (
+        <a href={base + "blog/" + post.slug + "/"}>
+          <div class="picture">
+            <img
+              src={base + post.art + ".webp"}
+              alt=""
+              width="230"
+              height="180"
+            />
+          </div>
+          <div class="story">
+            <span>
+              {post.topic}　·　{post.project}
+            </span>
+            <h2>{post.title}</h2>
+            <p>{post.intro}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="afterword">
+      <span>想自己试一遍？</span>
+      <a href={base + "queue/"}>找一个核查任务 →</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .journal {
+    max-width: 1152px;
+    margin: auto;
+  }
+  h1 {
+    margin-bottom: 5px;
+  }
+  p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.75;
+    font-weight: 430;
+  }
+  .stories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(22px, 3.3vw, 48px);
+    margin: 38px 0 52px;
+  }
+  .stories a {
+    display: block;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .picture {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.68;
+    isolation: isolate;
+    min-width: 0;
+  }
+  .picture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(
+      0% 3%,
+      25% 2%,
+      43% 3%,
+      66% 1%,
+      88% 2%,
+      99.5% 0%,
+      99% 38%,
+      100% 79%,
+      99% 98%,
+      77% 97%,
+      60% 100%,
+      42% 97%,
+      16% 99%,
+      1% 98%,
+      0 77%,
+      1% 46%
+    );
+    background: #eef1dd;
+    z-index: -1;
+  }
+  .stories a:nth-child(2) .picture::before {
+    background: #f9ebcb;
+    transform: scaleX(-1);
+  }
+  .stories a:nth-child(3) .picture::before {
+    background: #e2eef0;
+    transform: scaleY(-1);
+  }
+  .picture img {
+    position: absolute;
+    height: 74%;
+    width: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 2px #46352117);
+  }
+  .story {
+    margin-top: 21px;
+  }
+  .story span {
+    color: var(--sea);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  h2 {
+    font-size: clamp(19px, 1.65vw, 24px);
+    margin: 7px 0 9px;
+  }
+  .afterword {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: var(--stroke);
+    padding-top: 27px;
+  }
+  .stories a:is(:hover, :focus-visible) h2 {
+    color: var(--sea);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .picture img {
+      transition: transform 0.22s ease;
+    }
+    .stories a:hover img {
+      transform: translateY(-4px) rotate(-3deg);
+    }
+  }
+  @media (max-width: 800px) {
+    .stories {
+      grid-template-columns: 1fr;
+      gap: 27px;
+      margin-block: 28px 35px;
+    }
+    .stories a {
+      display: grid;
+      grid-template-columns: 32% minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+    }
+    .story {
+      margin: 0;
+    }
+    .picture {
+      aspect-ratio: 1.2;
+    }
+  }
+  @media (max-width: 600px) {
+    .journal > p {
+      font-size: 15px;
+    }
+    .stories a {
+      gap: 15px;
+    }
+    .story span {
+      font-size: 12px;
+    }
+    .story h2 {
+      margin: 4px 0;
+      font-size: 18px;
+    }
+    .story p {
+      font-size: 14px;
+    }
+    .picture {
+      aspect-ratio: 0.93;
+    }
+    .picture img {
+      width: 94%;
+    }
+  }
+</style>

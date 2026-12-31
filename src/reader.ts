@@ -129,7 +129,11 @@ export function initReader(root: HTMLElement) {
   function markdownView(html: string, file: Attachment) {
     const article = document.createElement("div");
     article.className = "file-markdown";
-    article.innerHTML = html;
+    // The attachment sits under the page heading and its own reader heading.
+    article.innerHTML = html.replace(
+      /<(\/?)h([1-6])(?=[\s>])/gi,
+      (_, end, depth) => "<" + end + "h" + Math.min(6, Number(depth) + 2),
+    );
     for (const link of article.querySelectorAll("a")) {
       try {
         const target = new URL(link.getAttribute("href")!, file.url);
@@ -316,6 +320,31 @@ export function initReader(root: HTMLElement) {
     show(media);
   }
 
+  // A shared evidence URL should open its own local snapshot. External
+  // resources still require an explicit click, including on history changes.
+  function followEvidence(initial = false) {
+    const target = /^#(?:reader-)?(EVID-\d{6})$/.exec(location.hash)?.[1];
+    const matched = target && files.some((file) => file.evidence === target);
+    if (
+      !initial &&
+      (!matched || files[picker.selectedIndex]?.evidence === target)
+    )
+      return;
+    const index = files.findIndex(
+      (file) =>
+        (!matched || file.evidence === target) && (file.local || file.snapshot),
+    );
+    if (index >= 0) return void select(index);
+    reset();
+    picker.selectedIndex = -1;
+    for (const button of list.children)
+      button.setAttribute("aria-pressed", "false");
+    find("[data-filename]").textContent = matched ? target : "附件阅读器";
+    evidence.hidden = source.hidden = true;
+    foot.textContent = "";
+    message("请选择附件，选中后会从原站加载。");
+  }
+
   function populate(items: Attachment[]) {
     reset();
     files = items;
@@ -337,14 +366,7 @@ export function initReader(root: HTMLElement) {
       );
     });
     if (!files.length) return;
-    const first = files.findIndex((file) => file.local || file.snapshot);
-    if (first >= 0) select(first);
-    else {
-      picker.selectedIndex = -1;
-      find("[data-filename]").textContent = "附件阅读器";
-      evidence.hidden = true;
-      message("请选择附件，选中后会从原站加载。");
-    }
+    followEvidence(true);
   }
 
   function move(target: HTMLElement) {
@@ -382,6 +404,10 @@ export function initReader(root: HTMLElement) {
         ...describe(file.url!),
       })),
     );
+    addEventListener("hashchange", () => followEvidence());
+    addEventListener("pageshow", (event) => {
+      if (event.persisted) followEvidence();
+    });
     for (const link of document.querySelectorAll<HTMLAnchorElement>(
       ".openFiles",
     )) {
@@ -389,7 +415,10 @@ export function initReader(root: HTMLElement) {
         const i = files.findIndex(
           (file) => file.evidence === link.dataset.evidence,
         );
-        if (i >= 0 && list.children[i].getAttribute("aria-pressed") !== "true")
+        if (
+          i >= 0 &&
+          files[picker.selectedIndex]?.evidence !== link.dataset.evidence
+        )
           select(i);
       };
     }

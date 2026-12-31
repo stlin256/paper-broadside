@@ -4,27 +4,142 @@ import AuthorCommand from "./AuthorCommand.astro";
 import prompt from "./prompt.txt?raw";
 ---
 
-<section id="agent" class="agent">
-  <div class="agentHead">
-    <img src={base + "coder.webp"} width="76" height="68" alt="" />
-    <div>
-      <div class="tag">AI REVIEW</div>
-      <h3>有多余 Token？来这儿烧烧，行善积德</h3>
-      <small>查原文、找反例、写草稿。你核对后再公开。</small>
-    </div>
+<section id="agent" class="panel" aria-labelledby="agent-title">
+  <div class="agent-title">
+    <h2 id="agent-title">用 AI 帮忙查证</h2>
+    <a href={base + "methodology/#ideas"}>核查方法 →</a>
   </div>
-  <button type="button" id="copy" aria-live="polite">
-    自由选题 · 复制　⧉
-  </button>
-  <details>
-    <summary>查看完整指令</summary>
-    <p id="prompt">{prompt.trim()}</p>
-  </details>
-  <a class="ideas" href={base + "methodology/#ideas"}>
-    查看论文核查 SOP →
-  </a>
-  <AuthorCommand />
+  <p>复制指令，交给你常用的 AI 查原文、找反例。公开前请逐项核实。</p>
+  <div class="prompts">
+    <div class="free">
+      <h3>自由选题</h3>
+      <p>让 AI 选一篇论文，从具体的结论查起。</p>
+      <div class="actions-line">
+        <button type="button" id="copy" aria-live="polite">
+          复制核查指令
+        </button>
+      </div>
+      <details>
+        <summary>查看完整指令</summary>
+        <p id="prompt">{prompt.trim()}</p>
+      </details>
+    </div>
+    <AuthorCommand />
+  </div>
 </section>
+<style>
+  #agent {
+    container-type: inline-size;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    padding: clamp(16px, 2.5vw, 26px);
+  }
+  .agent-title,
+  .actions-line {
+    display: flex;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .agent-title a {
+    font-size: 0.9rem;
+  }
+  .agent-title h2 span {
+    white-space: nowrap;
+  }
+  .agent-title h2 {
+    margin: 0;
+    flex: 1 1 150px;
+    font-size: clamp(1.1rem, 4cqw, 1.4rem);
+  }
+  #agent > p {
+    margin: 6px 0 20px;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .prompts {
+    display: grid;
+    gap: 18px 32px;
+  }
+  .prompts > :global(div) {
+    min-width: 0;
+  }
+  .free {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .prompts :global(h3) {
+    font:
+      650 1rem/1.5 system-ui,
+      sans-serif;
+    margin: 0;
+  }
+  .prompts :global(p) {
+    color: var(--muted);
+    margin: 4px 0 12px;
+    font-size: 0.9rem;
+  }
+  .prompts :global(button) {
+    background: var(--wash);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+  .prompts #copy {
+    background: var(--action);
+    color: var(--card);
+    border-color: var(--action);
+  }
+  @media (hover: hover) {
+    .prompts :global(button:hover) {
+      border-color: var(--sea);
+    }
+  }
+  .prompts :global(details) {
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+  .prompts :global(summary) {
+    cursor: pointer;
+    color: var(--sea);
+    padding-block: 3px;
+  }
+  .prompts :global(details p) {
+    background: var(--wash);
+    border-radius: 10px;
+    padding: 14px;
+    color: var(--ink);
+  }
+  @container (max-width: 460px) {
+    .agent-title a {
+      margin-inline-start: 68px;
+    }
+  }
+  @container (min-width: 500px) {
+    .prompts {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+      column-gap: clamp(16px, 3.5cqw, 28px);
+      align-items: start;
+    }
+    .prompts :global(div > h3 + p) {
+      min-height: 3.44em;
+      text-wrap: pretty;
+    }
+    .free {
+      padding: 0 clamp(12px, 3cqw, 24px) 0 0;
+      border-bottom: none;
+      border-right: 1px solid var(--line);
+    }
+  }
+  @container (min-width: 650px) {
+    .prompts :global(div > h3 + p) {
+      min-height: 0;
+    }
+  }
+</style>
 <script>
   const copy = document.querySelector<HTMLButtonElement>("#copy")!;
   let timer: number;
@@ -32,10 +147,10 @@ import prompt from "./prompt.txt?raw";
     const p = document.querySelector<HTMLElement>("#prompt")!;
     try {
       await navigator.clipboard.writeText(p.textContent!.trim());
-      copy.textContent = "已复制 ✓";
+      copy.textContent = "已复制";
       window.clearTimeout(timer);
       timer = window.setTimeout(
-        () => (copy.textContent = "自由选题 · 复制　⧉"),
+        () => (copy.textContent = "复制核查指令"),
         2400,
       );
     } catch {

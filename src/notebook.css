@@ -1,0 +1,445 @@
+.notebook {
+  max-width: 1112px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.book-head,
+.book-tools,
+.note-steps,
+.method,
+.context-links,
+.method label,
+.record-tools,
+.note-status,
+.note-book nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.book-head,
+.note-steps,
+.method,
+.note-status {
+  justify-content: space-between;
+}
+.book-head {
+  padding: 8px 0 28px;
+  gap: 18px;
+}
+.notebook h1 {
+  font-size: clamp(32px, 3vw, 41px);
+  line-height: 1.32;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.book-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.notebook button {
+  font-size: 15px;
+  min-height: 43px;
+}
+.book-tools button,
+.record-tools button,
+.note-book button.back,
+.note-book .add-step,
+.agent-line button {
+  padding: 9px 15px;
+  color: var(--sea);
+  border: var(--stroke);
+  background: var(--paper);
+}
+.notebook button:is(:hover, :focus-visible) {
+  border-color: var(--sea);
+}
+.notebook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  gap: clamp(46px, 6vw, 86px);
+  align-items: start;
+}
+.note-context {
+  padding-top: 19px;
+  position: sticky;
+  top: 18px;
+}
+.margin-note {
+  position: relative;
+  isolation: isolate;
+  padding: 27px 23px 20px;
+}
+.margin-note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #faf4e2;
+  clip-path: polygon(
+    0.5% 0.8%,
+    47% 0,
+    74% 0.9%,
+    100% 0.5%,
+    99.6% 55%,
+    100% 91%,
+    96% 99%,
+    88% 98.5%,
+    43% 100%,
+    0 98.6%,
+    0.6% 33%
+  );
+  z-index: -1;
+}
+[data-theme="dark"] .margin-note::before {
+  background: var(--wash);
+}
+.margin-note::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 35%;
+  width: 30%;
+  height: 21px;
+  background: #f9cf62be;
+  transform: rotate(-4deg);
+  clip-path: polygon(
+    0 0,
+    99% 0,
+    98% 20%,
+    100% 55%,
+    98% 68%,
+    100% 100%,
+    0 94%,
+    2% 59%
+  );
+}
+.margin-note img {
+  margin-bottom: 14px;
+  width: 120px;
+  height: auto;
+}
+.notebook h2 {
+  font-size: 21px;
+  margin: 0 0 9px;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.note-context .category,
+.last-note {
+  font-weight: 620;
+  font-size: 14px;
+  color: var(--sea);
+  display: block;
+  margin: 0 0 7px;
+}
+.last-note {
+  margin-bottom: 28px;
+}
+.margin-note p,
+.note-help,
+.note-status,
+.agent-line p,
+.references {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.margin-note p {
+  margin: 0 0 12px;
+}
+.context-links a,
+.note-context .another {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  font-size: 14px;
+}
+.note-context > .context-links {
+  margin: 16px 0 4px;
+}
+.note-context .another {
+  color: var(--muted);
+  margin-top: 8px;
+}
+.note-book {
+  outline: none;
+  min-width: 0;
+}
+.note-book nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 56px);
+  border-bottom: var(--stroke);
+  margin-bottom: 24px;
+}
+.note-book nav button {
+  gap: 8px;
+  position: relative;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 0 14px;
+  font-weight: 580;
+  white-space: nowrap;
+  border-radius: 0;
+  font-size: 16px;
+  flex-wrap: nowrap;
+}
+.note-book nav b {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 50%;
+  font-size: 14px;
+  width: 25px;
+  height: 25px;
+  background: var(--wash);
+}
+.note-book [aria-current="step"] b {
+  background: var(--sea);
+  color: var(--card);
+}
+.note-book [aria-current="step"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.note-book [aria-current="step"]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 5px;
+  background: #f2b735;
+  clip-path: polygon(0 25%, 97% 0, 100% 92%, 2% 100%);
+}
+.note-field label,
+.method label {
+  font-weight: 610;
+  font-size: 16px;
+}
+.note-field {
+  margin: 0 0 19px;
+}
+.note-book textarea,
+.note-book input {
+  width: 100%;
+  line-height: 1.55;
+  display: block;
+  margin: 6px 0 0;
+  resize: vertical;
+}
+.note-book [aria-invalid="true"] {
+  border-color: #bd432c;
+}
+.issue,
+.desk-message {
+  font-size: 14px;
+  color: var(--gold-ink);
+}
+.desk-message {
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: var(--gold-paper);
+}
+.note-steps {
+  margin-top: 22px;
+}
+.note-status {
+  margin-top: 17px;
+  border-top: var(--stroke);
+  padding: 9px 0;
+  font-size: 13px;
+}
+.note-book .note-status button,
+.method button {
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+  min-height: 36px;
+}
+.note-book fieldset {
+  min-width: 0;
+  border: 0;
+  border-top: var(--stroke);
+  padding: 12px 0 2px;
+  margin: 25px 0 0;
+}
+.note-book legend {
+  padding-right: 12px;
+  font-weight: 670;
+  color: var(--sea);
+  font-size: 18px;
+}
+.method {
+  margin: 0 0 17px;
+}
+.method select {
+  padding-block: 6px;
+  font-weight: 500;
+}
+.note-book .add-step {
+  margin: 0 0 25px;
+}
+.agent-line {
+  font-size: 15px;
+  color: var(--sea);
+}
+.agent-line summary {
+  font-weight: 580;
+  padding-block: 5px;
+}
+.agent-line pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 9px;
+  background: var(--wash);
+  color: var(--ink);
+  margin: 12px 0;
+  font-family: var(--sans);
+}
+.note-help {
+  margin: 8px 0 15px;
+}
+.references {
+  display: grid;
+  gap: 5px;
+  margin: 15px 0;
+}
+.replay-sheet {
+  white-space: pre-wrap;
+}
+.replay-sheet h2 {
+  font-size: 24px;
+}
+.replay-sheet h3 {
+  margin: 20px 0 9px;
+}
+.record-list li {
+  padding: 0 0 11px 20px;
+  border-left: 3px solid var(--dark-line);
+}
+.record-list li h3 span {
+  color: var(--sea);
+  font-size: 15px;
+}
+.record-list p {
+  margin: 5px 0;
+}
+.record-tools {
+  border-top: var(--stroke);
+  margin-top: 24px;
+  padding-top: 22px;
+}
+@media (max-width: 960px) {
+  .notebook-grid {
+    gap: 35px;
+  }
+  .note-context > .context-links {
+    gap: 0 12px;
+  }
+  .margin-note {
+    padding-inline: 16px;
+  }
+  .book-head {
+    padding-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .notebook-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .notebook h1 {
+    font-size: 27px;
+  }
+  .notebook .book-head {
+    padding-bottom: 14px;
+    gap: 10px;
+  }
+  .notebook .book-head p {
+    font-size: 14px;
+  }
+  .note-context {
+    position: static;
+    padding: 0;
+  }
+  .margin-note {
+    padding: 13px 15px;
+  }
+  .margin-note img,
+  .margin-note::after,
+  .margin-note .category,
+  .margin-note p {
+    display: none;
+  }
+  .margin-note h2 {
+    font-size: 17px;
+    margin: 0 0 2px;
+  }
+  .note-context .context-links {
+    gap: 8px 20px;
+  }
+  .note-context .another {
+    display: none;
+  }
+  .note-context > .context-links {
+    margin: 3px 0 0;
+  }
+  .margin-note .context-links a {
+    min-height: 32px;
+  }
+  .note-book nav {
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+  .note-book nav button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .note-book nav b {
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+  }
+  .note-field label,
+  .method label {
+    font-size: 15px;
+  }
+  .note-book .note-steps button {
+    font-size: 14px;
+    padding-inline: 11px;
+  }
+  .note-book .record-tools button,
+  .book-tools button {
+    font-size: 14px;
+    min-height: 39px;
+    padding: 6px 10px;
+  }
+  .book-tools,
+  .record-tools {
+    gap: 8px;
+  }
+  .last-note {
+    margin: 0 0 14px;
+  }
+}
+@media (max-width: 360px) {
+  .note-book nav button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .note-book nav b {
+    width: 17px;
+    height: 17px;
+  }
+  .note-book .record-tools button {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  .note-book .note-steps button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+}

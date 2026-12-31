@@ -1,0 +1,340 @@
+---
+import Lookup from "./Lookup.astro";
+import { base } from "./lib";
+---
+
+<header class="cover">
+  <div class="intro">
+    <p class="rubric">
+      <svg
+        viewBox="0 0 33 17"
+        width="33"
+        height="17"
+        aria-hidden="true"
+        fill="currentColor"
+      >
+        <path d="M1 16 9 1h6L7 16zm9 0 8-15h6l-8 15zm9 0 8-15h6l-8 15z" />
+      </svg>{" "}
+      开放众包平台
+    </p>
+    <h1>论文质检</h1>
+    <p class="lead">
+      <span>查原文，看证据，</span>
+      <span>动手算一遍。</span>
+    </p>
+  </div>
+  <div class="interval">
+    <div class="desk" id="cover-art">
+      <img
+        class="desk-art"
+        fetchpriority="high"
+        src={base + "coast/desk850.webp"}
+        srcset={[480, 850, 1200]
+          .map((w) => base + "coast/desk" + w + ".webp " + w + "w")
+          .join(", ")}
+        sizes="(max-width:710px) 42vw, (max-width:1280px) 40vw, 500px"
+        width="1992"
+        height="1482"
+        alt="放大镜下的论文图表和翻开的书"
+      />
+      <img
+        class="plane"
+        src={base + "coast/plane.webp"}
+        width="468"
+        height="288"
+        alt=""
+      />
+      <img
+        class="accent"
+        src={base + "coast/accent.webp"}
+        width="1992"
+        height="1482"
+        alt=""
+      />
+      <span class="lens" aria-hidden="true"></span>
+    </div>
+    <button
+      class="replay"
+      type="button"
+      aria-label="重播纸飞机动画"
+      title="重播纸飞机动画"
+      aria-controls="cover-art"
+    >
+      <svg
+        aria-hidden="true"
+        width="19"
+        height="19"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        stroke-width="1.9"
+      >
+        <path d="M3 5v6h6M3 11a9 9 0 1 1 1.9 7" />
+      </svg>
+    </button>
+  </div>
+  <Lookup />
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".replay")!;
+  const desk = document.getElementById("cover-art")!;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  function play() {
+    if (motion.matches) return;
+    desk.classList.remove("inspecting");
+    void desk.offsetWidth;
+    desk.classList.add("inspecting");
+  }
+  button.onclick = play;
+  if (document.readyState === "complete") play();
+  else window.addEventListener("load", play, { once: true });
+</script>
+<style>
+  .cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    gap: 0 5.5%;
+    align-items: center;
+    color: var(--ink);
+    padding: clamp(24px, 2.2vw, 38px) 0 clamp(38px, 3.8vw, 58px);
+    position: relative;
+  }
+  .intro {
+    align-self: end;
+  }
+  .rubric {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+    letter-spacing: 0.075em;
+    font-weight: 650;
+    margin: 0;
+    color: var(--sea);
+  }
+  .rubric svg {
+    color: #edac31;
+  }
+  h1 {
+    font-size: clamp(55px, 5.8vw, 79px);
+    font-weight: 850;
+    line-height: 1.15;
+    margin: 12px 0 14px;
+    letter-spacing: -0.045em;
+    color: var(--navy);
+  }
+  .lead {
+    font-weight: 460;
+    color: var(--muted);
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.6;
+    margin: 0 0 26px;
+    text-wrap: pretty;
+  }
+  .cover :global(.lookup) {
+    align-self: start;
+    grid-column: 1;
+  }
+  .interval {
+    grid-column: 2;
+    grid-row: 1/3;
+    position: relative;
+    isolation: isolate;
+  }
+  .desk {
+    width: 88%;
+    margin: 0 auto;
+    position: relative;
+    aspect-ratio: 1992/1482;
+  }
+  .desk img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .desk .plane {
+    inset: 8.03% auto auto 20.68%;
+    width: 23.5%;
+  }
+  .lens {
+    position: absolute;
+    left: 60.25%;
+    top: 33.3%;
+    width: 23.3%;
+    height: 30.8%;
+    border-radius: 50%;
+    overflow: hidden;
+    transform: rotate(16deg);
+  }
+  .lens::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(110%);
+    background: linear-gradient(
+      100deg,
+      transparent 36%,
+      #fff9 43%,
+      #fffa 46%,
+      transparent 48%,
+      #fff9 52%,
+      transparent 56%
+    );
+  }
+  .replay {
+    position: absolute;
+    bottom: 2%;
+    right: 1.5%;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: none;
+    border-radius: 50%;
+  }
+  .replay:hover {
+    background: var(--soft);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .inspecting .plane {
+      animation: flight 1.05s cubic-bezier(0.21, 0.61, 0.36, 1) both;
+    }
+    .inspecting .accent {
+      animation: glints 0.62s 0.72s ease-out both;
+    }
+    .inspecting .lens:after {
+      animation: shine 1.1s 0.93s ease-in-out both;
+    }
+    @keyframes flight {
+      0% {
+        opacity: 0;
+        transform: translate(-91%, 83%) rotate(-26deg);
+      }
+      23% {
+        opacity: 1;
+      }
+      66% {
+        transform: translate(-22%, -11%) rotate(15deg);
+      }
+      100% {
+        transform: translate(0, 0) rotate(0);
+      }
+    }
+    @keyframes glints {
+      0% {
+        opacity: 0;
+      }
+      55% {
+        opacity: 1;
+      }
+      78% {
+        opacity: 0.48;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    @keyframes shine {
+      from {
+        transform: translateX(-110%);
+      }
+      to {
+        transform: translateX(110%);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .replay {
+      display: none;
+    }
+  }
+  @media (max-width: 980px) {
+    .cover {
+      grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr);
+      gap: 0 3%;
+      padding: 37px 0;
+    }
+    .rubric {
+      font-size: 14px;
+    }
+    .rubric svg {
+      width: 26px;
+    }
+    .lead {
+      margin-bottom: 19px;
+    }
+  }
+  @media (max-width: 710px) {
+    .cover {
+      grid-template-columns: minmax(0, 1fr) 46%;
+      gap: 0 2%;
+      padding: 27px 0 21px;
+    }
+    .intro {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+    }
+    .interval {
+      grid-row: 1;
+      align-self: center;
+    }
+    .cover :global(.lookup) {
+      grid-column: span 2;
+      margin-top: 20px;
+    }
+    h1 {
+      font-size: clamp(35px, 10.3vw, 56px);
+      margin: 7px 0 10px;
+    }
+    .rubric {
+      font-size: clamp(13px, 3.3vw, 15px);
+      gap: 7px;
+      letter-spacing: 0.02em;
+    }
+    .rubric svg {
+      width: 21px;
+    }
+    .lead span {
+      display: block;
+    }
+    .lead {
+      font-size: clamp(14px, 3.7vw, 17px);
+      margin: 0;
+      text-wrap: balance;
+    }
+    .desk {
+      width: 97%;
+    }
+    .replay {
+      right: -6%;
+      bottom: -13%;
+      min-width: 34px;
+      min-height: 34px;
+    }
+    .replay svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+  @media (max-width: 365px) {
+    .cover {
+      padding-top: 18px;
+    }
+    .lead {
+      font-size: 13px;
+    }
+    .rubric {
+      font-size: 12px;
+    }
+    h1 {
+      font-size: 33px;
+    }
+  }
+</style>

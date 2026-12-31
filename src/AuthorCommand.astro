@@ -2,56 +2,41 @@
 import prompt from "./author-prompt.txt?raw";
 ---
 
-<div class="byname">
+<div id="byname">
+  <h3>
+    <label for="who">指定作者</label>
+  </h3>
+  <p>让 AI 先与你确认作者身份，再检索并逐篇核查。</p>
   <form id="authorCommand">
-    <label for="who">按作者审查</label>
     <input
       id="who"
-      placeholder="输入作者姓名"
+      placeholder="作者姓名"
       required
       maxlength="120"
       pattern=".*\S.*"
     />
     <button aria-live="polite">复制作者指令</button>
   </form>
-  <small>
-    只填姓名，AI 先确认身份，再跨库查论文、去重、逐篇复核。无需手动导入。
-  </small>
   <details>
-    <summary>查看作者指令</summary>
+    <summary>查看完整指令</summary>
     <p id="whoPrompt">{prompt.trim()}</p>
   </details>
 </div>
 <style>
-  .byname {
-    grid-column: 1/-1;
-    border-top: 1px solid var(--line);
-    padding-top: 12px;
-    margin-top: 6px;
-  }
-  form {
+  #authorCommand {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    gap: 8px;
+    align-items: stretch;
     flex-wrap: wrap;
-  }
-  label {
-    font-weight: 700;
-  }
-  input {
-    font-size: 16px;
-    flex: 1 1 170px;
-    padding: 8px 12px;
-  }
-  .byname details {
+    margin: 0;
     padding: 0;
-    margin: 4px 0;
-    font-size: 14px;
-    overflow-wrap: anywhere;
   }
-  small {
-    display: block;
-    margin-top: 6px;
+  #authorCommand input {
+    padding: 8px 12px;
+    min-height: 44px;
+    min-width: 0;
+    flex: 1 1 136px;
+    font-size: 1rem;
   }
 </style>
 <script>
@@ -72,10 +57,11 @@ import prompt from "./author-prompt.txt?raw";
     update();
     try {
       await navigator.clipboard.writeText(preview.textContent!);
-      form.querySelector("button")!.textContent = "已复制 ✓";
+      form.querySelector("button")!.textContent = "已复制";
     } catch {
       preview.parentElement!.setAttribute("open", "");
       window.getSelection()?.selectAllChildren(preview);
+      form.querySelector("button")!.textContent = "请手动复制";
     }
   };
 </script>

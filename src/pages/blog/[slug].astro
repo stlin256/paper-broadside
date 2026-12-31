@@ -1,0 +1,270 @@
+---
+import Layout from "../../Layout.astro";
+import Chart from "../../Chart.astro";
+import { posts } from "../../posts.mjs";
+import { cases, base, link } from "../../lib";
+import { jobPath } from "../../jobs.mjs";
+import { primaryPaperUrl } from "../../cases.mjs";
+import { trials, pct, editions } from "../../revisions.mjs";
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const c = cases.find((c) => c.id === post.caseId)!;
+const sources = c.evidence.filter((e) => post.evidence.includes(e.id));
+const edition = editions["EVT-000160"];
+const sourcesToRead =
+  post.slug === "checking-a-mean"
+    ? [
+        ["第 1 版 · 表 3", edition.url1],
+        ["第 2 版 · 表 3", edition.url2],
+      ]
+    : [
+        ["论文原文", primaryPaperUrl(c)],
+        [
+          post.slug === "reading-a-notice" ? "期刊公告" : "核查所用代码",
+          sources[0].source,
+        ],
+      ];
+---
+
+<Layout title={post.title} description={post.intro}>
+  <div class="essay">
+    <div class="index">
+      <a href={base + "blog/"}>← 核查博客</a>
+      <span>
+        {post.project} · {post.topic}
+      </span>
+    </div>
+    <header>
+      <h1>{post.title}</h1>
+      <p>{post.intro}</p>
+    </header>
+    {post.sections.map(([title, body], i) => (
+      <section>
+        <h2>{title}</h2>
+        <p>{body}</p>
+        {i === 0 && post.slug === "checking-a-mean" && (
+          <figure>
+            <ol>
+              {trials.map(([name, desc, , n]) => (
+                <li>
+                  <img
+                    src={base + "checks/" + name + ".webp"}
+                    alt=""
+                    width="84"
+                    height="66"
+                  />
+                  <span>{desc}</span>
+                  <strong>{pct(n)}</strong>
+                </li>
+              ))}
+            </ol>
+            <figcaption>表 3　π₀-FAST 的四项成功率</figcaption>
+          </figure>
+        )}
+        {i === 1 && post.slug === "repeat-the-control" && (
+          <figure>
+            <div class="graphic">
+              <Chart kind="tests" label={sources[0].description} />
+            </div>
+            <figcaption>相同实现的 CPU 小批量对照</figcaption>
+          </figure>
+        )}
+        {i === 0 && post.slug === "reading-a-notice" && (
+          <dl>
+            <div>
+              <dt>论文 DOI</dt>
+              <dd>{c.doi}</dd>
+            </div>
+            <div>
+              <dt>公告 DOI</dt>
+              <dd>{sources[0].source.split("doi.org/")[1]}</dd>
+            </div>
+          </dl>
+        )}
+      </section>
+    ))}
+    <section class="reading">
+      <h2>对照原始材料</h2>
+      <div>
+        {sourcesToRead.map(([label, href]) => (
+          <a href={href} target="_blank" rel="noopener">
+            {label} ↗
+          </a>
+        ))}
+      </div>
+      <p>
+        本文据<a href={link(c.id)}>{c.id}</a> 整理。材料来自{" "}
+        {[...new Set(sources.map((e) => e.contributor))].join("、")}。
+      </p>
+      <div>
+        {sources.map((e) => (
+          <a href={link(c.id) + "#" + e.id}>{e.id} →</a>
+        ))}
+      </div>
+    </section>
+    <nav aria-label="参与核查">
+      <a href={link(c.id)}>完整核查记录 →</a>
+      <a class="btn" href={base + jobPath(c, c.open[0]?.text)}>
+        在工作台复核
+      </a>
+    </nav>
+  </div>
+</Layout>
+<style>
+  .essay {
+    max-width: 754px;
+    margin: 0 auto 24px;
+    overflow-wrap: anywhere;
+  }
+  .index,
+  nav,
+  .reading div {
+    display: flex;
+    align-items: center;
+    gap: 8px 22px;
+    flex-wrap: wrap;
+  }
+  .index,
+  nav {
+    justify-content: space-between;
+  }
+  .index {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  header {
+    margin: 28px 0 34px;
+    border-bottom: var(--stroke);
+    padding-bottom: 24px;
+  }
+  h1 {
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+  h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  p {
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  header p,
+  figcaption {
+    color: var(--muted);
+  }
+  figure,
+  dl {
+    margin: 28px auto 38px;
+    max-width: 590px;
+  }
+  .graphic {
+    margin: auto;
+    width: min(100%, 420px);
+  }
+  ol,
+  dl {
+    background: var(--wash);
+    border-radius: 10px;
+    padding: 24px 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 6px;
+  }
+  li {
+    display: grid;
+    justify-items: center;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  img {
+    width: min(100%, 86px);
+    height: 67px;
+    object-fit: contain;
+    margin-bottom: 8px;
+  }
+  strong {
+    font-size: 20px;
+    color: var(--ink);
+  }
+  figcaption {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 13px;
+  }
+  dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 28px;
+    padding: 22px;
+  }
+  dt {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  dd {
+    font: 600 15px/1.7 var(--mono);
+  }
+  .reading {
+    margin-top: 37px;
+    padding: 24px 0;
+    border-block: var(--stroke);
+    font-size: 15px;
+  }
+  .reading h2 {
+    margin-top: 0;
+    font-size: 19px;
+  }
+  .reading p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 10px 0;
+  }
+  nav {
+    margin-top: 22px;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 620px) {
+    header {
+      margin: 17px 0 20px;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    p {
+      font-size: 16px;
+    }
+    ol {
+      padding: 15px 6px;
+    }
+    li {
+      font-size: 13px;
+    }
+    strong {
+      font-size: 16px;
+    }
+    img {
+      height: 48px;
+    }
+    dl {
+      grid-template-columns: 1fr;
+    }
+    nav {
+      font-size: 14px;
+    }
+    nav .btn {
+      font-size: 14px;
+      padding-inline: 12px;
+    }
+  }
+</style>

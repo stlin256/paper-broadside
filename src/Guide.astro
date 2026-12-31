@@ -1,0 +1,325 @@
+---
+import Icon from "./Icon.astro";
+import type { MarkdownHeading } from "astro";
+interface Props {
+  headings: MarkdownHeading[];
+}
+const sections = Astro.props.headings.filter((h) => h.depth <= 2);
+---
+
+<div class="guide">
+  <div class="guide-index">
+    <label for="section-select">
+      <Icon name="book" />
+      目录
+    </label>
+    <div class="chooser">
+      <select id="section-select" aria-label="目录，跳转到章节">
+        <option value="" selected>
+          跳转到章节
+        </option>
+        {sections.map(({ slug, text }) => (
+          <option value={slug}>{text}</option>
+        ))}
+      </select>
+      <i class="chev" aria-hidden="true"></i>
+    </div>
+    <button type="button" id="toggle-guide">
+      展开全文
+    </button>
+  </div>
+  <div class="guide-body">
+    <slot />
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>(".guide")!;
+  const picker = root.querySelector<HTMLSelectElement>("#section-select")!;
+  const all = root.querySelector<HTMLButtonElement>("#toggle-guide")!;
+  const chapters = Array.from(
+    root.querySelectorAll<HTMLDetailsElement>(".chapter"),
+  );
+  const expanded = () => chapters.every((d) => d.open);
+  const update = () => {
+    all.textContent = expanded() ? "收起全文" : "展开全文";
+  };
+  const open = (on: boolean) => {
+    for (const d of chapters) d.open = on;
+    update();
+  };
+  function visit(target: HTMLElement, focus: boolean) {
+    const d = target.closest<HTMLDetailsElement>("details");
+    if (d) d.open = true;
+    if (focus) {
+      const heading = d?.querySelector<HTMLElement>("summary") || target;
+      if (!d) heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    target.scrollIntoView({ block: "start" });
+  }
+  function reveal() {
+    if (!location.hash) return;
+    let id: string;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target && root.contains(target)) visit(target, false);
+  }
+  picker.onchange = () => {
+    const dest = document.getElementById(picker.value);
+    picker.selectedIndex = 0;
+    if (!dest) return;
+    location.hash = dest.id;
+    visit(dest, true);
+  };
+  all.onclick = () => {
+    const top = root.getBoundingClientRect().top;
+    open(!expanded());
+    if (top < 0) root.scrollIntoView();
+  };
+  chapters.forEach((ch) => ch.addEventListener("toggle", update));
+  const wasOpen = new Set<HTMLDetailsElement>();
+  addEventListener("beforeprint", () => {
+    for (const d of chapters) if (d.open) wasOpen.add(d);
+    open(true);
+  });
+  addEventListener("afterprint", () => {
+    for (const d of chapters) d.open = wasOpen.has(d);
+    wasOpen.clear();
+    update();
+  });
+  addEventListener("hashchange", reveal);
+  reveal();
+  update();
+</script>
+<style>
+  .guide {
+    max-width: 854px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  .guide-index {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--paper);
+    border-bottom: var(--stroke);
+    padding: 8px 0;
+  }
+  .guide-index label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 620;
+  }
+  .guide-index button {
+    margin-left: auto;
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--sea);
+    background: none;
+    min-height: 42px;
+    padding: 6px 0 6px 10px;
+  }
+  .chooser {
+    position: relative;
+    flex: auto;
+    max-width: 300px;
+    min-width: 0;
+  }
+  .chooser select {
+    width: 100%;
+    min-width: 0;
+    appearance: none;
+    text-overflow: ellipsis;
+    min-height: 42px;
+    font-size: 15px;
+    padding: 8px 36px 8px 12px;
+    line-height: 1.5;
+    border: 0;
+    background: var(--wash);
+    cursor: pointer;
+  }
+  .chooser .chev {
+    position: absolute;
+    right: 15px;
+    top: calc(50% - 6px);
+    pointer-events: none;
+  }
+  .guide-body :global(.doc) {
+    max-width: none;
+    padding: 32px 0 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    line-height: 1.85;
+    margin: 0;
+  }
+  .guide-body :global(.doc + .doc) {
+    padding-top: 46px;
+  }
+  .guide-body :global(.doc p) {
+    text-wrap: pretty;
+  }
+  .guide-body :global(.doc > h1),
+  .guide-body :global(.doc > h2) {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 2.8vw, 37px);
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+  }
+  .guide-body :global(.doc > h2) {
+    font-size: clamp(24px, 2.3vw, 30px);
+  }
+  .guide-body :global(.doc :is(h1, h2, h3, h4)[id]),
+  .guide-body :global(#ideas) {
+    scroll-margin-top: 72px;
+  }
+  .guide-body :global(.doc a) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .guide-body :global(.doc li::marker) {
+    color: var(--sea);
+    font-weight: 640;
+  }
+  .guide-body :global(.doc code) {
+    background: var(--wash);
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .guide-body :global(.doc > p:not(.jump)) {
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .guide-body :global(.chapter) {
+    border-top: var(--stroke);
+    clear: both;
+  }
+  .guide-body :global(.chapter summary) {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 17px 4px 17px 0;
+    cursor: pointer;
+  }
+  .guide-body :global(.chapter summary::-webkit-details-marker) {
+    display: none;
+  }
+  .guide-body :global(.chapter summary :is(h2, h3)) {
+    margin: 0;
+    padding: 0;
+    font-weight: 620;
+    font-size: 19px;
+    line-height: 1.48;
+  }
+  .guide-body :global(.chapter[open] summary) {
+    color: var(--sea);
+  }
+  .guide-body :global(.chapter[open] summary .chev) {
+    transform: rotate(225deg);
+  }
+  .guide-body :global(.article-text) {
+    padding-bottom: 18px;
+    overflow-wrap: anywhere;
+  }
+  .guide-body :global(.article-text :is(h3, h4)) {
+    font-size: 17px;
+    margin: 20px 0 12px;
+  }
+  .guide-body :global(.article-text > *:first-child) {
+    margin-top: 0;
+  }
+  .guide-body :global(.article-text :last-child) {
+    margin-bottom: 0;
+  }
+  .guide-body :global(.doc li) {
+    margin: 10px 0 10px 20px;
+  }
+  .guide-body :global(#证据成熟度) {
+    color: var(--sea);
+  }
+  .guide-body :global(.chapter:has(#证据成熟度) li) {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    list-style: none;
+    margin: 9px 0;
+    align-items: baseline;
+  }
+  .guide-body :global(.chapter:has(#证据成熟度) li strong) {
+    font-size: 15px;
+  }
+  @media (hover: hover) {
+    .guide-body :global(.chapter summary:hover) {
+      color: var(--sea);
+    }
+  }
+  @media (max-width: 600px) {
+    .guide-index {
+      gap: 9px;
+      padding: 6px 0;
+    }
+    .guide-index label {
+      gap: 5px;
+      font-size: 14px;
+    }
+    .guide-index button {
+      padding-left: 4px;
+    }
+    .chooser select {
+      font-size: 14px;
+      padding-inline: 9px 24px;
+    }
+    .chooser .chev {
+      right: 10px;
+    }
+    .guide-body :global(.doc) {
+      padding: 24px 0 0;
+      line-height: 1.78;
+    }
+    .guide-body :global(.doc + .doc) {
+      padding-top: 32px;
+    }
+    .guide-body :global(.doc > h1) {
+      font-size: 25px;
+    }
+    .guide-body :global(.doc > h2) {
+      font-size: 22px;
+    }
+    .guide-body :global(.doc :is(th, td)) {
+      min-width: 0;
+      padding: 7px 6px;
+    }
+    .guide-body :global(.doc th:first-child) {
+      min-width: 5em;
+    }
+    .guide-body :global(.chapter summary :is(h2, h3)) {
+      font-size: 17px;
+    }
+    .guide-body :global(.chapter summary) {
+      padding-block: 15px;
+    }
+    .guide-body :global(.chapter:has(#证据成熟度) li) {
+      display: block;
+      margin: 12px 0;
+    }
+    .guide-body :global(.chapter:has(#证据成熟度) li strong) {
+      display: block;
+      margin: 0 0 2px;
+    }
+  }
+  @media print {
+    .guide-index {
+      display: none;
+    }
+  }
+</style>

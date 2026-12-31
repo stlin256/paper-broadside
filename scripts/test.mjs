@@ -1383,7 +1383,7 @@ import {
   imageExtension,
 } from "../src/figures.mjs";
 test("互动配图保留步骤、说明、图片内容和相对链接", async () => {
-  const bytes = readDraft("public/reader.webp");
+  const bytes = readDraft("docs/artwork/reader.webp");
   assert.equal(imageExtension(bytes), "webp");
   const photos = ["全程显示", "核对结果"].map((stage, i) => ({
     stage,
@@ -2340,7 +2340,12 @@ test("书目 JSON 大小写容错、作者页跨标识案件查重与交互状�
     authorsPage.includes('direct?.kind === "orcid" && !isValid(direct.id)'),
   );
   assert(
-    /finally\s*\{\s*\$\("#clear"\)\.disabled = false;\s*\}/.test(authorsPage),
+    /finally\s*\{\s*if \(generation === token\) busy\(false\);\s*\}/.test(
+      authorsPage,
+    ) &&
+      /function busy\(on: boolean\)\s*\{[^}]*\$\("#clear"\)\.disabled = on;/.test(
+        authorsPage,
+      ),
   );
   assert(/finally\s*\{\s*files\.value = "";\s*\}/.test(authorsPage));
   assert(authorsPage.includes("ta.hidden = true;"));

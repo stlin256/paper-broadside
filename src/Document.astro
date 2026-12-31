@@ -1,0 +1,48 @@
+---
+// Only accepts rendered Markdown from this repository. Preserve every
+// original id and link when embedding a second document in the same page.
+interface Props {
+  nested?: boolean;
+  intro?: string;
+  expand?: string;
+  fold?: boolean;
+}
+const { nested = false, expand = "", fold = true, intro } = Astro.props;
+const html = await Astro.slots.render("default");
+const shift = (s: string) =>
+  nested
+    ? s.replace(
+        /<(\/?)h([1-5])(?=[\s>])/g,
+        (_, end, n) => "<" + end + "h" + (Number(n) + 1),
+      )
+    : s;
+const [first, ...parts] = fold ? html.split(/(?=<h2(?:\s|>))/) : [html];
+const opening = intro
+  ? first.replace(/<p>[^]*?<\/p>/, "<p>" + intro + "</p>")
+  : first;
+---
+
+<Fragment set:html={shift(opening)} />
+{parts.map((part) => {
+  const i = part.indexOf("</h2>") + 5;
+  if (i < 5) return <Fragment set:html={shift(part)} />;
+  const name = part.slice(0, i);
+  return (
+    <details
+      class="chapter"
+      open={!!expand && name.includes('id="' + expand + '"')}
+    >
+      <summary>
+        <Fragment set:html={shift(name)} />
+        <i class="chev" aria-hidden="true"></i>
+      </summary>
+      <div class="article-text">
+        <Fragment
+          set:html={shift(
+            part.slice(i).replaceAll("</strong>　", "</strong> "),
+          )}
+        />
+      </div>
+    </details>
+  );
+})}

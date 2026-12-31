@@ -1,69 +1,549 @@
 ---
-import { link, positions } from "./lib";
+import { jobPath, jobKind } from "./jobs.mjs";
+import { base, link } from "./lib";
+import { primaryPaperUrl } from "./cases.mjs";
+import { editions } from "./revisions.mjs";
+import { brief } from "./briefs.mjs";
 import { filesFor } from "./attachments.mjs";
-const { c } = Astro.props;
+import { identifiers, indexText } from "./find.mjs";
+const { c, t, fields, number } = Astro.props;
+const edition = c.events.find(
+  (e) =>
+    editions[e.id] &&
+    c.evidence.some((proof) => proof.id === editions[e.id].evidence),
+);
 const count = c.evidence.flatMap(filesFor).length;
+const levels = { E0: "待核查", E1: "有材料", E2: "有复核步骤", E3: "独立印证" };
+const first = c.evidence.find((e) => e.response || e.position === "反证");
+const answers = t
+  ? []
+  : c.questions.flatMap((q, i) =>
+      q.resolved ? [{ ...q, href: link(c.id) + "#answered-" + i }] : [],
+    );
+const counter = c.evidence.find((e) => e.position === "反证");
+const response = c.evidence.find((e) => e.response);
+const interventions = c.evidence.filter((e) => e.position === "反证").length;
+const href = t ? t.url : link(c.id);
+const lead = brief(c);
+const title = lead?.title || c.explanation.headline;
+const [name, ...question] = title.split(" · ");
+const archive = c.scope === "跨领域" && c.status === "撤稿";
+const notice =
+  !t && archive ? c.events.find((e) => e.status === "撤稿") : undefined;
+const topic = question.length ? name : t ? c.id : c.category;
+const questionText = notice
+  ? name
+  : question.length
+    ? question.join(" · ")
+    : title;
+const paper = primaryPaperUrl(c);
 ---
 
-<div
-  class="row"
-  data-search={JSON.stringify(c).toLowerCase()}
-  data-fields={JSON.stringify([
-    c.category,
-    c.level,
-    c.assessment,
-    c.response,
-    c.status,
-    c.published.slice(0, 4),
-    c.created.slice(0, 4),
-    c.open.length ? "待调查" : "无开放任务",
-    c.scope,
-  ])}
-  data-doi={c.doi?.toLowerCase()}
+<article
+  class:list={["row", { job: !!t }]}
+  id={t ? "task-" + number : c.id}
+  data-case={c.id}
+  data-ids={identifiers(c)}
+  data-search={indexText(
+    t
+      ? [
+          t.task,
+          jobKind(c),
+          lead?.title,
+          lead?.excerpt,
+          c.title,
+          c.explanation.headline,
+          c.claim,
+          c.category,
+          c.id,
+          c.journal,
+          c.doi,
+          c.paperUrl,
+        ]
+      : [c, brief(c)],
+  )}
+  data-fields={JSON.stringify(fields)}
+  data-reply={!!first ? "yes" : undefined}
+  data-interactive={c.explanation.demo}
+  data-answered={answers.length || undefined}
+  data-evidence-count={c.evidence.length}
+  data-added={c.created}
+  data-counter={counter?.id}
 >
-  <div>
-    <a href={link(c.id)}>
-      <code>{c.id}</code>
-    </a>
-    <br />
-    {c.category} · {c.level}
-    <br />
-    <small>{c.scope}</small>
-  </div>
-  <div>
-    <a href={link(c.id)}>
-      <strong>{c.explanation?.headline ?? c.claim}</strong>
-    </a>
-    {c.explanation && <p>{c.explanation.summary}</p>}
-    <small class="paperTitle">{c.title}</small>
-    <br />
-    <small>
-      {c.doi ?? c.paperUrl}
-      {count > 0 && (
-        <a class="ml-3 whitespace-nowrap" href={link(c.id) + "#attachments"}>
-          附件 {count} →
+  <div class="catalog-line">
+    <div class="shelf">
+      {notice ? (
+        <time datetime={notice.date}>{notice.date}</time>
+      ) : t ? (
+        <a href={link(c.id)}>
+          {topic} <span aria-hidden="true">↗</span>
+        </a>
+      ) : (
+        <span>{topic}</span>
+      )}
+    </div>
+    <div class="identity">
+      <h2>
+        <a href={href}>{t ? t.task : questionText}</a>
+      </h2>
+      {t && <small>{jobKind(c)}</small>}
+      {!t && (
+        <a href={paper} class="paper" title={c.title}>
+          <span>{c.title}</span>
+          <i aria-hidden="true">↗</i>
         </a>
       )}
-    </small>
+    </div>
+    {t ? (
+      <div class="joblinks">
+        <a href={link(c.id) + "#sources"} aria-label={"看材料 · " + topic}>
+          看材料
+        </a>
+        <a
+          class="claim"
+          aria-label={"开始核查 · " + t.task}
+          href={base + jobPath(c, t.task)}
+        >
+          开始核查 →
+        </a>
+      </div>
+    ) : (
+      <div class="materials">
+        {c.explanation.demo ? (
+          <a href={href + "#check"}>动手复算</a>
+        ) : edition ? (
+          <a href={href + "#" + edition.id}>版本对照</a>
+        ) : response ? (
+          <a href={href + "#" + response.id}>作者回应</a>
+        ) : answers.length ? (
+          <a href={answers[0].href}>已解答</a>
+        ) : notice ? (
+          <a href={notice.source}>读公告 ↗</a>
+        ) : null}
+        <button
+          type="button"
+          class="peek"
+          aria-expanded="false"
+          aria-controls={"proofs-" + c.id}
+        >
+          <span class="sr-only">展开</span>
+          {c.evidence.length} 条证据<i class="chev" aria-hidden="true"></i>
+        </button>
+        <a class="all-proofs" href={href + "#sources"}>
+          所有证据 →
+        </a>
+      </div>
+    )}
   </div>
-  <div>
-    <span class="badge">
-      {c.assessment === "未评估" ? "尚无最终判断" : c.assessment}
-    </span>{" "}
-    {c.explanation?.demo && <a href={link(c.id) + "#story"}>动手试试 →</a>}{" "}
-    {c.status}
-    <br />
-    <small class="tally">
-      {positions.map((p) => (
-        <span>
-          {p} <b>{c.evidence.filter((e) => e.position === p).length}</b>
-        </span>
-      ))}
-    </small>
-  </div>
-  <small>
-    更新于
-    <br />
-    {c.updated}
-  </small>
-</div>
+  {!t && (
+    <>
+      {answers.length > 0 && (
+        <div class="answers">
+          {answers.map((q) => (
+            <a href={q.href}>
+              <strong>{q.text}</strong>
+              <span>{q.answer.replace(/（EVID-\d{6}）$/, "")}</span>
+              <em>查看解答与证据 →</em>
+            </a>
+          ))}
+        </div>
+      )}
+      <div class="proofs" id={"proofs-" + c.id}>
+        {c.evidence.map((e) => (
+          <a
+            href={href + "#" + e.id}
+            data-kind={e.position}
+            data-response={e.response ? "yes" : undefined}
+          >
+            <div>
+              <strong>
+                {e.response
+                  ? "作者回应"
+                  : e.position === "支持"
+                    ? "支持材料"
+                    : e.position === "反证"
+                      ? "反证"
+                      : "背景材料"}
+                {e.response && e.position === "反证" ? " · 反证" : ""}
+              </strong>{" "}
+              <code>{e.id}</code>
+            </div>
+            <span>
+              {lead && c.explanation.sources[0]?.id === e.id
+                ? lead.excerpt
+                : e.description}
+            </span>
+            <em>核对来源与局限 →</em>
+          </a>
+        ))}
+        <div class="more-data">
+          <a href={paper}>论文原文 ↗</a>
+          <span>{c.category}</span>
+          <code>{c.id}</code>
+          <time datetime={c.updated}>更新于 {c.updated}</time>
+          <a href={base + "methodology/#证据成熟度"}>
+            {c.level} · {levels[c.level]}
+          </a>
+          {c.independent > 0 && <span>独立复现 {c.independent} 组</span>}
+          {c.assessment !== "未评估" && <span>{c.assessment}</span>}
+          {c.open.length > 0 && (
+            <a href={href + "#questions"}>{c.open.length} 项待查</a>
+          )}
+          {count > 0 && <a href={href + "#attachments"}>阅读 {count} 份附件</a>}
+          {counter && (
+            <a href={href + "#" + counter.id}>反证 {interventions}</a>
+          )}
+        </div>
+      </div>
+    </>
+  )}
+</article>
+<style>
+  .row {
+    background: none;
+    box-shadow: none;
+    border: none;
+    border-bottom: var(--stroke);
+    padding: 0;
+    border-radius: 0;
+  }
+  .row:target {
+    background: var(--reading-wash);
+  }
+  .catalog-line {
+    display: grid;
+    grid-template-columns: var(--col) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+  .identity {
+    min-width: 0;
+  }
+  .shelf {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+    font-size: 15px;
+    color: var(--sea);
+    line-height: 1.45;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .shelf a {
+    color: inherit;
+  }
+  .shelf time {
+    font-weight: 490;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  h2 {
+    font-size: 17px;
+    line-height: 1.56;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  h2 a {
+    color: var(--navy);
+    font-weight: 560;
+    display: block;
+  }
+  .paper {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .paper {
+    display: none;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    align-items: baseline;
+  }
+  .paper span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .row[data-peek] .paper,
+  :global(.entries[data-query]) .paper {
+    display: flex;
+  }
+  .paper i {
+    font-style: normal;
+  }
+  .materials,
+  .joblinks {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    justify-content: flex-end;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .materials a,
+  .joblinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    color: var(--sea);
+    font-weight: 570;
+  }
+  .materials .peek,
+  .joblinks .claim {
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 38px;
+    gap: 6px;
+    font-weight: 550;
+    border-radius: 8px;
+  }
+  .materials .peek {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 8px;
+    min-height: 42px;
+  }
+  .materials .peek[aria-expanded="true"] {
+    color: var(--sea);
+    background: var(--soft);
+    border-color: var(--dark-line);
+  }
+  .materials .peek i {
+    width: 7px;
+    height: 7px;
+    margin-left: 4px;
+  }
+  .proofs,
+  .answers,
+  .materials a.all-proofs {
+    display: none;
+  }
+  .row[data-peek] .proofs,
+  .row[data-exact] .proofs,
+  :global(
+      .entries:is(
+        [data-view="evidence"],
+        [data-view="counter"],
+        [data-view="reply"],
+        [data-view="response"]
+      )
+    )
+    .row
+    .proofs,
+  :global(.entries[data-view="answered"]) .row .answers {
+    display: grid;
+  }
+  .row[data-exact] .more-data,
+  .row[data-exact] .peek,
+  :global(
+      .entries:is(
+        [data-view="evidence"],
+        [data-view="counter"],
+        [data-view="reply"],
+        [data-view="response"]
+      )
+    )
+    .peek {
+    display: none;
+  }
+  .row[data-exact] a.all-proofs,
+  :global(
+      .entries:is(
+        [data-view="evidence"],
+        [data-view="counter"],
+        [data-view="reply"],
+        [data-view="response"]
+      )
+    )
+    a.all-proofs {
+    display: inline-flex;
+  }
+  .row[data-exact] .proofs > a:not(.matched),
+  :global(.entries[data-view="counter"])
+    .proofs
+    [data-kind]:not([data-kind="反证"]),
+  :global(.entries[data-view="response"])
+    .proofs
+    [data-kind]:not([data-response]),
+  :global(.entries[data-view="reply"])
+    .proofs
+    [data-kind]:not([data-kind="反证"], [data-response]) {
+    display: none;
+  }
+  .proofs,
+  .answers {
+    margin: 0 12px 19px calc(var(--col) + 24px);
+    padding: 6px 22px 10px;
+    background: var(--reading-wash);
+    border-left: 3px solid var(--dark-line);
+  }
+  .proofs > a,
+  .answers > a {
+    display: grid;
+    gap: 4px;
+    color: var(--ink);
+    line-height: 1.65;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 12px 0;
+    text-decoration: none;
+  }
+  .proofs > a + a,
+  .answers > a + a,
+  .more-data {
+    border-top: var(--stroke);
+  }
+  .proofs > a strong,
+  .answers > a strong {
+    font-weight: 680;
+    color: var(--ink);
+  }
+  .proofs > a code {
+    margin-left: 10px;
+  }
+  .proofs > a em,
+  .answers > a em {
+    color: var(--sea);
+    font-weight: 610;
+    font-style: normal;
+    font-size: 14px;
+  }
+  .more-data {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px 0 4px;
+  }
+  .proofs code {
+    color: var(--muted);
+    font-weight: 460;
+    letter-spacing: 0;
+    font-size: 13px;
+  }
+  @media (hover: hover) {
+    h2 a:hover,
+    .paper:hover,
+    .context:hover {
+      color: var(--sea);
+      text-decoration: underline;
+    }
+    .materials .peek:hover,
+    .joblinks .claim:hover {
+      background: var(--soft);
+      border-color: var(--dark-line);
+      text-decoration: none;
+    }
+    .proofs > a:hover em,
+    .answers > a:hover em {
+      text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .catalog-line {
+      padding: 12px;
+      gap: 10px;
+    }
+    .materials,
+    .joblinks {
+      gap: 10px;
+    }
+    .joblinks .claim {
+      padding: 7px 9px;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    .shelf {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 800px) {
+    .catalog-line {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 10px;
+      padding: 7px 0 15px;
+    }
+    .identity {
+      grid-column: 1/-1;
+      grid-row: 2;
+    }
+    h2 {
+      font-size: 17px;
+      text-wrap: pretty;
+    }
+    .shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 8px;
+      min-height: 36px;
+      align-items: center;
+    }
+    .proofs,
+    .answers {
+      margin: 0 0 16px;
+      padding: 2px 14px 9px;
+    }
+    .materials,
+    .joblinks {
+      gap: 13px;
+    }
+    .materials a,
+    .joblinks a,
+    .materials .peek,
+    .joblinks .claim {
+      min-height: 38px;
+      font-size: 13px;
+    }
+    .materials .peek {
+      padding: 5px 4px;
+    }
+    .joblinks .claim {
+      border: 0;
+      background: var(--soft);
+      color: var(--sea);
+      padding: 5px 10px;
+    }
+    .job .catalog-line {
+      padding-top: 13px;
+      row-gap: 8px;
+    }
+    .paper {
+      font-size: 14px;
+      white-space: normal;
+    }
+  }
+  @media (max-width: 375px) {
+    .materials,
+    .joblinks {
+      gap: 8px;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    .joblinks .claim {
+      padding: 5px 7px;
+    }
+    .shelf {
+      font-size: 14px;
+    }
+    .proofs > a,
+    .answers > a {
+      font-size: 14px;
+    }
+  }
+</style>

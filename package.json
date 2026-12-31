@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "npm test && astro build && node scripts/verify.mjs",
-    "test": "node --test scripts/test.mjs scripts/audit-registrations.test.mjs && node scripts/check.mjs",
+    "test": "node --test scripts/test.mjs scripts/audit-registrations.test.mjs scripts/interface.test.mjs && node scripts/check.mjs",
     "eval:light-review": "node evals/light-review/score.mjs",
     "audit:registrations": "node scripts/audit-registrations.mjs"
   },
@@ -19,6 +19,7 @@
     "@citation-js/plugin-ris": "^0.9.1",
     "@json-render/core": "0.24.0",
     "@json-render/react": "0.24.0",
+    "@remotion/player": "4.0.552",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
@@ -32,6 +33,7 @@
     "papaparse": "^5.7.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "remotion": "4.0.552",
     "tailwindcss": "^4.3.5",
     "zod": "4.6.7"
   },

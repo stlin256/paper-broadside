@@ -1,0 +1,553 @@
+---
+import { base, cases, tasks } from "./lib";
+import { jobKind } from "./jobs.mjs";
+import { brief } from "./briefs.mjs";
+import { identifiers, normalize } from "./find.mjs";
+const shortcuts = [
+  ["GenEval", "000079"],
+  ["word2vec", "000158"],
+  ["MT-Bench", "000161"],
+].filter(([, n]) => cases.some((c) => c.id === "PIR-2026-" + n));
+const suggestions = cases.map((c) => [
+  identifiers(c),
+  normalize(
+    [
+      c.title,
+      c.explanation.headline,
+      c.category,
+      c.claim,
+      brief(c)?.title,
+      brief(c)?.excerpt,
+    ].join(" "),
+  ),
+  c.id,
+  brief(c)?.title || c.explanation.headline,
+  c.open.map((q) => q.text).join(" "),
+  jobKind(c),
+]);
+---
+
+<div class="lookup">
+  <form
+    role="search"
+    aria-label="查询论文、任务和作者"
+    id="lookup"
+    action={base + "cases/"}
+    data-queue={base + "queue/"}
+    data-author={base + "authors/"}
+  >
+    <div class="mode">
+      <select aria-label="搜索范围" id="search-mode">
+        <option value="papers">论文</option>
+        <option value="tasks">任务</option>
+        <option value="authors">作者</option>
+      </select>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <input
+      aria-controls="quick-matches"
+      type="search"
+      name="q"
+      id="home-query"
+      placeholder="输入论文标题、链接、DOI 或编号"
+      aria-label="输入论文标题、链接、DOI 或编号"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+    />
+    <button id="find" type="submit">
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="2.4"
+        stroke="currentColor"
+        stroke-linecap="round"
+      >
+        <circle cx="10.5" cy="10.5" r="7.2" />
+        <path d="M16 16l5.2 5.2" />
+      </svg>
+      搜索
+    </button>
+    <div
+      class="matches"
+      id="quick-matches"
+      hidden
+      data-matches={JSON.stringify(suggestions)}
+      data-shortcuts={JSON.stringify(shortcuts.map(([, n]) => "PIR-2026-" + n))}
+      data-dir={base + "cases/"}
+    >
+      <span class="suggest-caption" role="status">
+        相关核查记录
+      </span>
+      <div class="hit-list"></div>
+      <button type="submit" class="entire">
+        查看所有搜索结果
+      </button>
+    </div>
+  </form>
+  <div id="directions">
+    <a href={base + "cases/"}>浏览 {cases.length} 条核查记录 →</a>
+    <a href={base + "queue/"}>参与 {tasks.length} 项任务 →</a>
+  </div>
+  <div id="notice" hidden>
+    姓名查询会发送给 ORCID 和 Semantic Scholar。
+  </div>
+</div>
+<script>
+  import { normalize, matches, queryFor, evidenceTarget } from "./find.mjs";
+  const form = document.querySelector<HTMLFormElement>("#lookup")!;
+  const query = form.querySelector<HTMLInputElement>("#home-query")!;
+  const mode = form.querySelector<HTMLSelectElement>("select")!;
+  const box = form.querySelector<HTMLElement>(".matches")!;
+  const list = box.querySelector<HTMLElement>(".hit-list")!;
+  const index: string[][] = JSON.parse(box.dataset.matches!);
+  const choices: string[] = JSON.parse(box.dataset.shortcuts!);
+  const paper = form.action,
+    placeholder = query.placeholder;
+  function change() {
+    const author = mode.value === "authors";
+    const task = mode.value === "tasks";
+    form.action = author
+      ? form.dataset.author!
+      : task
+        ? form.dataset.queue!
+        : paper;
+    const short = query.clientWidth < 180;
+    query.placeholder = task
+      ? short
+        ? "任务或编号"
+        : "任务、论文或编号"
+      : author
+        ? short
+          ? "姓名或 ID"
+          : "英文姓名或作者 ID"
+        : short
+          ? "标题或编号"
+          : query.clientWidth < 312
+            ? "标题、DOI 或编号"
+            : query.clientWidth < 393
+              ? "论文标题、链接、DOI 或编号"
+              : placeholder;
+    query.setAttribute(
+      "aria-label",
+      author
+        ? "作者姓名、ORCID 或 Semantic Scholar ID"
+        : task
+          ? "任务、论文或编号"
+          : placeholder,
+    );
+    query.required = author;
+    query.maxLength = author ? 140 : 1024;
+    query.setAttribute("aria-describedby", author ? "notice" : "directions");
+    document.querySelector<HTMLElement>("#directions")!.hidden = author;
+    document.querySelector<HTMLElement>("#notice")!.hidden = !author;
+    box.hidden = true;
+  }
+  function suggest() {
+    box.hidden = true;
+    if (mode.value === "authors" || query.value.trim().length === 1) return;
+    const empty = !query.value.trim();
+    const q = queryFor(query.value);
+    const task = mode.value === "tasks";
+    const rows = task
+      ? index
+          .filter(
+            ([ids, text, , , job, kind]) =>
+              job &&
+              (empty ||
+                matches(q, ids, text + " " + normalize(job + " " + kind))),
+          )
+          .slice(0, 3)
+      : empty
+        ? choices.map((id) => index.find((row) => row[2] === id)!)
+        : index.filter(([ids, text]) => matches(q, ids, text)).slice(0, 3);
+    list.replaceChildren();
+    const caption = box.querySelector<HTMLElement>(".suggest-caption")!;
+    box.querySelector<HTMLElement>(".entire")!.hidden = empty;
+    caption.textContent = task
+      ? "开放任务"
+      : empty
+        ? "从这些问题开始"
+        : q.kind === "record" && q.evidence
+          ? "找到对应证据"
+          : "相关核查记录";
+    for (const [ids, , id, title, job] of rows) {
+      const a = document.createElement("a");
+      const target = evidenceTarget(q, ids);
+      a.href = task
+        ? form.dataset.queue + "?q=" + id
+        : box.dataset.dir + id + "/" + (target ? "#" + target : "");
+      const small = document.createElement("small");
+      small.textContent = target ? target + " · 查看证据与来源" : id;
+      if (task) {
+        small.textContent = title.includes(" · ") ? title.split(" · ")[0] : id;
+        a.append(small);
+      } else if (target) a.append(small);
+      a.append(document.createTextNode(task ? job : title));
+      list.append(a);
+    }
+    box.hidden = !rows.length;
+  }
+  mode.onchange = () => {
+    change();
+    query.focus();
+    suggest();
+  };
+  query.oninput = suggest;
+  query.onfocus = suggest;
+  query.onclick = suggest;
+  form.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "Escape" && !box.hidden) {
+      event.preventDefault();
+      query.focus();
+      box.hidden = true;
+    }
+    if (!box.hidden && ["ArrowUp", "ArrowDown"].includes(event.key)) {
+      const entries = [
+        query,
+        ...box.querySelectorAll<HTMLElement>("a,button:not([hidden])"),
+      ];
+      const i = entries.indexOf(document.activeElement as HTMLElement);
+      if (i === -1) return;
+      event.preventDefault();
+      entries[
+        (i + entries.length + (event.key === "ArrowDown" ? 1 : -1)) %
+          entries.length
+      ].focus();
+    }
+  });
+  // On Safari the focus can land on the nearest focusable ancestor
+  // between pointerdown and click. Keep the selected link in place.
+  let choosing = false;
+  const clearChoice = () => {
+    choosing = false;
+  };
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      choosing = box.contains(event.target as Node);
+      if (!form.contains(event.target as Node)) box.hidden = true;
+    },
+    true,
+  );
+  document.addEventListener("pointercancel", clearChoice, true);
+  document.addEventListener("click", clearChoice, true);
+  document.addEventListener("keydown", clearChoice, true);
+  form.addEventListener("focusout", () => {
+    requestAnimationFrame(() => {
+      if (!choosing && !form.contains(document.activeElement))
+        box.hidden = true;
+    });
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!choosing && !form.contains(event.target as Node)) box.hidden = true;
+  });
+  form.onsubmit = (event) => {
+    query.value = query.value.trim();
+    if (mode.value === "authors" && !query.value) {
+      event.preventDefault();
+      query.reportValidity();
+      return;
+    }
+    const record = queryFor(query.value);
+    if (
+      mode.value === "papers" &&
+      record.kind === "record" &&
+      event.submitter !== box.querySelector(".entire")
+    ) {
+      const row = index.find(([ids, text]) => matches(record, ids, text));
+      if (row) {
+        event.preventDefault();
+        const target = evidenceTarget(record, row[0]);
+        location.assign(
+          box.dataset.dir + row[2] + "/" + (target ? "#" + target : ""),
+        );
+      }
+    }
+    box.hidden = true;
+  };
+  window.addEventListener("pageshow", change);
+  window.addEventListener("resize", () => {
+    if (!matchMedia("(pointer:coarse)").matches) change();
+  });
+  change();
+</script>
+<style>
+  .lookup {
+    min-width: 0;
+    position: relative;
+    z-index: 5;
+  }
+  #lookup {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--dark-line);
+    border-radius: 14px;
+    background: var(--card);
+    padding: 5px;
+    box-shadow: 0 2px 6px var(--shade);
+    position: relative;
+  }
+  .mode {
+    position: relative;
+    border-right: var(--stroke);
+    line-height: 1;
+  }
+  select {
+    appearance: none;
+    display: block;
+    height: 32px;
+    border: 0;
+    padding: 0 32px 0 13px;
+    color: var(--ink);
+    background: transparent;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .mode .chev {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    margin: -6px 0 0;
+    pointer-events: none;
+    color: var(--muted);
+  }
+  #lookup:focus-within {
+    border-color: var(--sea);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sea) 11%, transparent);
+  }
+  #home-query {
+    border: none;
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    outline: none;
+    font-size: 16px;
+    padding: 10px 12px;
+    line-height: 1.5;
+  }
+  #find {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 21px;
+    min-height: 46px;
+    border-radius: 10px;
+  }
+  #directions,
+  #notice {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.9vw, 28px);
+    margin-top: 12px;
+    min-height: 30px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  #directions a {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    font-weight: 600;
+  }
+  .hit-list :global(small) {
+    display: block;
+    color: var(--muted);
+    font: 500 12px/1.4 var(--mono);
+    margin-bottom: 3px;
+  }
+  .matches {
+    max-height: min(68dvh, 480px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline: 0;
+    background: var(--card);
+    border: var(--stroke);
+    box-shadow: 0 6px 26px #22221820;
+    border-radius: 13px;
+    padding: 10px;
+  }
+  .suggest-caption {
+    font-size: 13px;
+    color: var(--muted);
+    display: block;
+    padding: 2px 9px 6px;
+  }
+  .hit-list :global(a),
+  .entire {
+    display: block;
+    padding: 10px 9px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .hit-list :global(a:is(:hover, :focus-visible)) {
+    background: var(--soft);
+    text-decoration: none;
+  }
+  .entire {
+    color: var(--sea);
+    background: var(--wash);
+    margin-top: 5px;
+  }
+  @media (max-width: 1050px) {
+    #find {
+      padding-inline: 16px;
+    }
+    #find svg {
+      display: none;
+    }
+    #directions {
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 580px) {
+    .mode select {
+      padding: 0 21px 0 5px;
+      font-size: 15px;
+    }
+    .mode .chev {
+      right: 8px;
+      width: 6px;
+      height: 6px;
+      margin-top: -4px;
+    }
+    #lookup {
+      padding: 4px;
+      border-radius: 12px;
+    }
+    #find {
+      font-size: 15px;
+      min-height: 42px;
+      padding-inline: 14px;
+      border-radius: 8px;
+    }
+    #home-query {
+      padding-inline: 9px;
+      font-size: 16px;
+    }
+    #home-query::placeholder {
+      font-size: 14px;
+    }
+    #directions,
+    #notice {
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    #directions a {
+      min-height: 38px;
+    }
+    #notice {
+      font-size: 13px;
+    }
+    .matches {
+      padding: 6px;
+    }
+    .hit-list :global(a) {
+      font-size: 14px;
+      padding: 7px 9px;
+    }
+  }
+  @media (max-width: 372px) {
+    #directions {
+      font-size: 13px;
+    }
+    #find {
+      padding-inline: 10px;
+    }
+  }
+
+  #lookup {
+    padding: 5px;
+    border-radius: 13px;
+    border: 1.5px solid var(--dark-line);
+    box-shadow: 0 3px 12px #282b2010;
+  }
+  #find {
+    background: var(--action);
+    color: var(--card);
+    border-radius: 9px;
+  }
+  #lookup:focus-within {
+    border-color: var(--sea);
+    box-shadow: 0 0 0 3px var(--soft);
+  }
+  #directions,
+  #notice {
+    justify-content: flex-start;
+    gap: 6px clamp(11px, 1.35vw, 21px);
+    flex-wrap: wrap;
+  }
+
+  #directions a {
+    font-size: 15px;
+    font-weight: 550;
+    color: var(--sea);
+  }
+  @media (max-width: 875px) {
+    #home-query::placeholder {
+      font-size: 14px;
+    }
+    #find {
+      padding-inline: 14px;
+    }
+    .mode select {
+      padding: 0 24px 0 6px;
+    }
+    .mode .chev {
+      right: 10px;
+    }
+  }
+  @media (max-width: 710px) {
+    #directions,
+    #notice {
+      margin-top: 6px;
+      min-height: 35px;
+    }
+    #directions a {
+      font-size: 14px;
+    }
+    #lookup {
+      padding: 4px;
+    }
+    #notice {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 370px) {
+    #find {
+      padding-inline: 11px;
+    }
+  }
+  #directions a + a:before {
+    content: "";
+    width: 1px;
+    height: 13px;
+    background: var(--dark-line);
+    margin-right: clamp(11px, 1.35vw, 21px);
+  }
+  @media (max-width: 420px) {
+    #directions {
+      gap: 8px;
+    }
+    #directions a + a:before {
+      margin-right: 8px;
+    }
+    #directions a {
+      font-size: 13px;
+    }
+  }
+</style>

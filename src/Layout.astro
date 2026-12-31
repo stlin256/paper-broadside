@@ -4,6 +4,18 @@ import Icon from "./Icon.astro";
 import { repo, base } from "./lib";
 import "./style.css";
 import Meta from "./Meta.astro";
+const current = Astro.url.pathname.replace(base, "").split("/")[0];
+const routes = [
+  ["", "首页", "home"],
+  ["cases", "核查库", "layers"],
+  ["queue", "核查任务", "list"],
+  ["workbench", "工作台", "document"],
+  ["blog", "博客", "news"],
+  ["authors", "查作者", "user"],
+  ["contribute", "提交证据", "heart"],
+  ["methodology", "核查方法", "search"],
+  ["about", "关于", "link"],
+] as const;
 ---
 
 <!doctype html>
@@ -11,12 +23,11 @@ import Meta from "./Meta.astro";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href={base + "sleuth.webp"} type="image/webp" />
+    <link rel="icon" href={base + "coast/mark.webp"} type="image/webp" />
     <script is:inline>
       (() => {
         const root = document.documentElement;
         const media = matchMedia("(prefers-color-scheme: dark)");
-        const labels = { light: "日间", dark: "夜间", auto: "跟随系统" };
         let mode = "auto";
         try {
           const saved = localStorage.getItem("pb:theme");
@@ -27,125 +38,272 @@ import Meta from "./Meta.astro";
           root.dataset.theme =
             mode === "auto" ? (media.matches ? "dark" : "light") : mode;
           root.dataset.mode = mode;
-          const b = document.querySelector("#theme");
-          if (b) {
-            const label = labels[mode];
-            b.title = "当前" + label + "，点击切换主题";
-            b.setAttribute("aria-label", b.title);
-            b.querySelector("span").textContent = label;
-          }
+          const b = document.getElementById("theme");
+          if (!b) return;
+          const name = { auto: "跟随系统", light: "日间", dark: "夜间" }[mode];
+          b.title = "切换主题，当前" + name;
+          b.setAttribute("aria-label", b.title);
+          document.querySelectorAll("[data-choice]").forEach((el) => {
+            el.setAttribute("aria-pressed", String(el.dataset.choice === mode));
+          });
         }
         apply();
         media.addEventListener("change", apply);
         document.addEventListener("DOMContentLoaded", () => {
           apply();
-          document.querySelector("#theme").onclick = () => {
-            mode =
-              mode === "auto"
-                ? media.matches
-                  ? "light"
-                  : "dark"
-                : mode === "dark"
-                  ? "light"
-                  : "dark";
-            try {
-              localStorage.setItem("pb:theme", mode);
-            } catch {}
-            apply();
-          };
+          const b = document.querySelector("#theme");
+          const options = document.querySelector("#themes");
+          const popups = document.querySelectorAll("[data-popup]");
+          const mobile = document.querySelector("#mobile-nav"),
+            menu = document.querySelector("#navigation");
+          function nav(open) {
+            menu.classList.toggle("expanded", open);
+            mobile.setAttribute("aria-expanded", String(open));
+            mobile.setAttribute("aria-label", open ? "收起导航" : "打开导航");
+          }
+          mobile.addEventListener("click", () => {
+            nav(!menu.classList.contains("expanded"));
+            if (
+              menu.classList.contains("expanded") &&
+              mobile.matches(":focus-visible")
+            )
+              menu.querySelector("a").focus();
+          });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && menu.classList.contains("expanded")) {
+              nav(false);
+              mobile.focus();
+            }
+          });
+          for (const evt of ["focusin", "pointerdown"])
+            document.addEventListener(evt, (e) => {
+              if (!menu.contains(e.target) && !mobile.contains(e.target))
+                nav(false);
+            });
+          matchMedia("(max-width:760px)").addEventListener("change", () =>
+            nav(false),
+          );
+          function close(el, focus = false) {
+            el.querySelector("button").setAttribute("aria-expanded", "false");
+            el.querySelector("[data-options]").hidden = true;
+            if (focus) el.querySelector("button").focus();
+          }
+          popups.forEach((el) => {
+            const toggle = el.querySelector("button");
+            const list = el.querySelector("[data-options]");
+            toggle.onclick = () => {
+              const open = list.hidden;
+              popups.forEach((other) => close(other));
+              toggle.setAttribute("aria-expanded", String(open));
+              list.hidden = !open;
+            };
+            el.addEventListener("keydown", (e) => {
+              if (e.key === "Escape") close(el, true);
+              if (e.key === "Tab")
+                requestAnimationFrame(() => {
+                  if (!el.contains(document.activeElement)) close(el);
+                });
+            });
+            ["pointerdown"].forEach((evt) =>
+              document.addEventListener(evt, (e) => {
+                if (!el.contains(e.target)) close(el);
+              }),
+            );
+          });
+          options.querySelectorAll("button").forEach((el) => {
+            el.onclick = () => {
+              mode = el.dataset.choice;
+              try {
+                localStorage.setItem("pb:theme", mode);
+              } catch {}
+              apply();
+              close(b.parentElement, true);
+            };
+          });
         });
       })();
     </script>
     <Meta {...Astro.props} />
+    <noscript>
+      <style is:inline>
+        @media (max-width: 760px) {
+          #navigation {
+            display: flex;
+            position: static;
+            flex-wrap: wrap;
+            order: 3;
+            width: 100%;
+            flex-direction: row;
+          }
+          .mast-inner {
+            flex-wrap: wrap;
+          }
+          #mobile-nav {
+            display: none;
+          }
+        }
+        .replay,
+        .reel {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
-  <body>
-    <header>
-      <div class="wrap flex items-center justify-between flex-wrap gap-4">
-        <a class="brand flex items-center gap-3" href={base}>
-          <img width="43" height="40" src={base + "sleuth.webp"} alt="" />
-          Paper Broadside
+  <body
+    class:list={[
+      {
+        home: current === "",
+        inside: current !== "",
+        "article-page": !!Astro.props.record,
+      },
+    ]}
+  >
+    <a class="skip" href="#main">
+      跳到正文
+    </a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href={base} aria-label="Paper Broadside 首页">
+          <img width="46" height="43" src={base + "coast/mark.webp"} alt="" />
+          <span>Paper Broadside</span>
         </a>
-        <nav class="flex gap-5 flex-wrap">
-          {(
-            [
-              ["", "首页", "home"],
-              ["cases", "案件库", "layers"],
-              ["authors", "查作者", "user"],
-              ["queue", "调查任务", "list"],
-              ["contribute", "参与", "heart"],
-              ["methodology", "方法", "search"],
-              ["about", "关于", "link"],
-            ] as const
-          ).map(([p, n, icon]) => (
+        <nav class="sitenav" id="navigation" aria-label="主导航">
+          {routes.map(([p, n, icon], i) => (
             <a
-              aria-current={
-                Astro.url.pathname.replace(base, "").split("/")[0] === p
-                  ? "page"
-                  : undefined
-              }
+              class:list={["nav-link", { "wide-only": i > 4 }]}
+              aria-current={current === p ? "page" : undefined}
               href={base + (p ? p + "/" : "")}
             >
               <Icon name={icon} />
               {n}
             </a>
           ))}
+          <div class="more popup" data-popup>
+            <button
+              type="button"
+              aria-controls="more-links"
+              aria-expanded="false"
+              class:list={[
+                "nav-link",
+                { here: routes.slice(5).some(([p]) => p === current) },
+              ]}
+            >
+              更多 <span class="chev" aria-hidden="true"></span>
+            </button>
+            <div id="more-links" hidden data-options>
+              {routes.slice(5).map(([p, n, icon]) => (
+                <a
+                  aria-current={p === current ? "page" : undefined}
+                  href={base + p + "/"}
+                >
+                  <Icon name={icon} />
+                  {n}
+                </a>
+              ))}
+            </div>
+          </div>
         </nav>
-        <Star placement="header" />
-        <button id="theme" type="button" aria-label="切换主题">
-          <svg
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div class="utility">
+          <button
+            type="button"
+            id="mobile-nav"
+            aria-label="打开导航"
+            aria-controls="navigation"
+            aria-expanded="false"
           >
-            <path
-              class="moon"
-              d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"
-            />
-            <g class="sun">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5" />
-            </g>
-          </svg>
-          <span>主题</span>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              width="23"
+              height="23"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M3 5H21M3 12H21M3 19H21" />
+              <path d="m5 5 14 14M5 19 19 5" />
+            </svg>
+          </button>
+          <Star placement="header" />
+          <div class="popup" data-popup>
+            <button
+              type="button"
+              id="theme"
+              aria-label="切换主题"
+              aria-controls="themes"
+              aria-expanded="false"
+            >
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  class="moon"
+                  d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"
+                />
+                <g class="sun">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5" />
+                </g>
+              </svg>
+            </button>
+            <div id="themes" hidden data-options>
+              <button type="button" data-choice="auto">
+                跟随系统
+              </button>
+              <button type="button" data-choice="light">
+                日间
+              </button>
+              <button type="button" data-choice="dark">
+                夜间
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="wrap">
       <div>
-        <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
-        <br />
-        登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
-        <br />
-        <a href={repo}>GitHub ↗</a>{" "}
-        <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
-        <a href={base + "about/"}>许可与免责声明</a>{" "}
-        <a href={base + "registry.json"} download>
-          <Icon name="download" />
-          全量 JSON
-        </a>{" "}
-        <a href={base + "tasks.json"} download>
-          <Icon name="download" />
-          任务 JSON
-        </a>
+        <b>Paper Broadside · 论文质检</b>
+        <p>
+          登记或撤稿都不能单独证明学术不端。请核对原始来源，勿据此骚扰个人。
+        </p>
+        <div class="footlinks">
+          <a href={repo}>GitHub ↗</a>
+          <a href={base + "contribute/#fix"}>申请纠错</a>
+          <a href={base + "about/"}>许可与免责声明</a>
+          <a href={base + "registry.json"} download>
+            全量 JSON
+          </a>
+          <a href={base + "tasks.json"} download>
+            任务 JSON
+          </a>
+        </div>
       </div>
-      <a class="supply-slot" href="mailto:yjzlxljy@outlook.com?subject=Paper%20Broadside%20赞助合作">
-        <span>广告位招租</span>
-        <strong>招募补给官</strong>
+      <a
+        class="supply-slot"
+        href="mailto:yjzlxljy@outlook.com?subject=Paper%20Broadside%20赞助合作"
+      >
+        <span>合作与赞助</span>
+        <strong>支持项目</strong>
         <small>赞助不影响选题与评审</small>
         <em>洽谈赞助 ↗</em>
       </a>
     </footer>
     <script is:inline>
       if (
+        !location.pathname.includes("/workbench/") &&
         location.origin === "https://stlin256.github.io" &&
         (location.pathname === "/paper-broadside" ||
           location.pathname.startsWith("/paper-broadside/"))

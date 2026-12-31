@@ -12,7 +12,8 @@ const { files } = Astro.props;
   <div class="file-reader" hidden>
     <div class="file-head">
       <h2 id="files-title">
-        <Icon name="document" />{files ? "证据附件" : "附件预览"} <span class="badge" data-count></span>
+        <Icon name="document" />
+        {files ? "证据附件" : "附件预览"} <span class="badge" data-count></span>
       </h2>
       <a data-evidence-link></a>
       <button type="button" data-expand aria-haspopup="dialog">
@@ -51,7 +52,10 @@ const { files } = Astro.props;
   <dialog aria-labelledby="files-title"></dialog>
   {files && (
     <noscript>
-      <h2><Icon name="document" />证据附件 · {files.length}</h2>
+      <h2>
+        <Icon name="document" />
+        证据附件 · {files.length}
+      </h2>
       {files.map((file) => (
         <p>
           <a href={file.url}>{file.label} ↗</a> · {file.evidence}
@@ -64,7 +68,21 @@ const { files } = Astro.props;
 <script>
   import { initReader } from "./reader";
   const root = document.querySelector<HTMLElement>("#attachments");
-  if (root) initReader(root);
+  if (root) {
+    initReader(root);
+    const body = root.querySelector<HTMLElement>(".file-body")!;
+    // Markdown tables and code blocks scroll separately from their pane.
+    function updateStops() {
+      for (const block of body.querySelectorAll<HTMLElement>(
+        ".file-markdown :is(pre, table)",
+      )) {
+        if (block.scrollWidth > block.clientWidth) block.tabIndex = 0;
+        else block.removeAttribute("tabindex");
+      }
+    }
+    new MutationObserver(updateStops).observe(body, { childList: true });
+    new ResizeObserver(updateStops).observe(body);
+  }
 </script>
 
 <style is:global>
@@ -109,9 +127,12 @@ const { files } = Astro.props;
   #attachments h2 {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     margin: 0;
     font-size: 21px;
+  }
+  #attachments h2 .ui-icon {
+    margin-inline-end: 0;
   }
   .file-reader button,
   .file-tools a {
@@ -228,7 +249,8 @@ const { files } = Astro.props;
     font-size: 15px;
     line-height: 1.8;
   }
-  .file-body:focus-visible {
+  .file-body:focus-visible,
+  .file-markdown :is(pre, table):focus-visible {
     outline-offset: -3px;
   }
   .file-foot {
@@ -316,10 +338,10 @@ const { files } = Astro.props;
     margin: 1.4em 0 0.5em;
     font-size: 17px;
   }
-  #attachments .file-markdown h1 {
+  #attachments .file-markdown h3 {
     font-size: 22px;
   }
-  #attachments .file-markdown h2 {
+  #attachments .file-markdown h4 {
     font-size: 19px;
   }
   #attachments .file-markdown > :first-child {
@@ -370,7 +392,8 @@ const { files } = Astro.props;
     color: var(--muted);
     font-style: italic;
   }
-  .file-body :is(.hljs-keyword, .hljs-selector-tag, .hljs-name, .hljs-deletion) {
+  .file-body
+    :is(.hljs-keyword, .hljs-selector-tag, .hljs-name, .hljs-deletion) {
     color: light-dark(#aa2549, #ff92a3);
   }
   .file-body :is(.hljs-string, .hljs-regexp, .hljs-addition) {
@@ -393,6 +416,8 @@ const { files } = Astro.props;
     width: min(96vw, 1500px);
     max-width: none;
     height: 94dvh;
+    color: var(--ink);
+    overscroll-behavior: contain;
     max-height: none;
   }
   #attachments dialog::backdrop {
@@ -454,6 +479,8 @@ const { files } = Astro.props;
       width: 100%;
     }
     .file-tools :is(button, a) {
+      min-height: 38px;
+      line-height: 28px;
       padding: 5px 10px;
     }
     .file-foot {

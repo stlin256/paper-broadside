@@ -3,7 +3,8 @@ import Icon from "../Icon.astro";
 import template from "../author-prompt.txt?raw";
 import Layout from "../Layout.astro";
 import { base, repo, cases } from "../lib";
-const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
+const lookup = cases.map(({ id, doi, paperUrl, title, journal }) => ({
+  journal,
   id,
   doi,
   paperUrl,
@@ -11,167 +12,532 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
 }));
 ---
 
-<Layout title="作者论文索引">
-  <h1 class="mascot">
-    <img src={base + "doi.webp"} width="70" height="68" alt="" />
-    作者论文索引
-  </h1>
-  <p>
-    确认作者后，自动跨库检索、合并去重。也可以复制指令，让 AI 从姓名开始查。
-  </p>
-  <section
-    id="library"
-    class="panel"
-    data-base={base}
-    data-cases={JSON.stringify(lookup)}
-  >
-    <form class="searchAuthor">
-      <input
-        aria-label="作者"
-        placeholder="姓名或作者 ID"
-        required
-        maxlength="140"
-      />
-      <button>查找作者</button>
-      <button type="button" id="direct" aria-live="polite">
-        复制作者指令
-      </button>
-    </form>
-    <small>
-      支持英文姓名、ORCID 和 Semantic Scholar ID。姓名查询会发送至这两个平台。
-    </small>
-    <details id="previewCmd">
-      <summary>预览 AI 指令</summary>
-      <p id="command">{template.trim()}</p>
-    </details>
-    <p id="msg" role="status"></p>
-    <div id="choices"></div>
-    <details>
-      <summary>检索范围与其他来源</summary>
-      <p class="muted">
-        每个平台最多展示 20 位候选。确认后按作者编号关联 Crossref、OpenAlex 和
-        Europe PMC。同名档案不自动合并。也可以直接在以下平台核对。
-      </p>
-      <div id="links" class="flex gap-3 flex-wrap my-3"></div>
-    </details>
-    <details>
-      <summary>
-        <Icon name="database" />
-        导入已有书目
-      </summary>
-      <p class="muted">
-        从 Google Scholar 作者主页勾选论文，导出 BibTeX 后导入。arXiv 可用{" "}
-        <a href={repo + "/tree/main/skills/author-paper-review"}>Skill</a>{" "}
-        自动翻页并导出 JSON。也可选用 RIS。多次导入会合并，请勿混入同名作者。
-      </p>
-      <input
-        type="file"
-        multiple
-        accept=".bib,.bibtex,.ris,.json"
-        aria-label="导入书目"
-      />
-    </details>
-  </section>
-
-  <section id="results" hidden>
-    <div class="sectionHead">
-      <h2 id="summary"></h2>
-      <div class="resultActions">
-        <button id="save">下载清单</button>
-        <button id="copyReview">复制审查指令</button>
-        <button id="clear">清空</button>
+<Layout title="按作者查论文">
+  <div id="library" data-base={base} data-cases={JSON.stringify(lookup)}>
+    <div class="main-column">
+      <div class="search-surface">
+        <div class="intro-line">
+          <img
+            src={base + "checks/texts.webp"}
+            alt=""
+            width="109"
+            height="100"
+            class="reading-stack"
+          />
+          <h1>按作者查论文</h1>
+          <p class="intro">看看作者的哪些论文已有核查记录。</p>
+        </div>
+        <form
+          class="searchAuthor"
+          id="authorSearch"
+          role="search"
+          aria-label="查找作者"
+        >
+          <input
+            type="search"
+            name="q"
+            aria-label="作者姓名或编号"
+            aria-describedby="searchNote"
+            placeholder="英文姓名、ORCID 或 Semantic Scholar ID"
+            pattern=".*\S.*"
+            required
+            maxlength="140"
+            autocomplete="off"
+          />
+          <button>查找</button>
+        </form>
+        <p id="searchNote">姓名查询会发送至 ORCID 和 Semantic Scholar。</p>
+        <p id="msg" role="status"></p>
+        <div id="choices"></div>
       </div>
+      <section id="results" hidden aria-labelledby="summary">
+        <h2 id="summary" aria-live="polite"></h2>
+        <p id="coverage" class="muted"></p>
+        <div class="book-tools">
+          <button id="save">下载清单</button>
+          <button class="subtle" id="copyReview" aria-live="polite">
+            复制审查指令
+          </button>
+          <button id="clear">清空</button>
+        </div>
+        <textarea hidden readonly aria-label="审查指令"></textarea>
+        <p class="muted" id="instructions">
+          取消勾选误收的论文。下载时保留全部勾选项，包括被筛选隐藏的论文。
+        </p>
+        <div id="libraryFilters" hidden>
+          <div class="paper-filter">
+            <input
+              id="filterPapers"
+              type="search"
+              aria-label="在清单中搜索论文"
+              placeholder="在清单中查标题、年份或 DOI"
+              autocomplete="off"
+            />
+            <div class="paper-state">
+              <select id="paperState" aria-label="筛选清单">
+                <option value="">全部论文</option>
+                <option value="linked">库内有记录</option>
+                <option value="selected">已勾选</option>
+                <option value="skipped">未勾选</option>
+              </select>
+              <span class="chev" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="paper-status">
+            <span role="status" id="filteredCount"></span>
+            <button class="subtle" type="button" id="unfilter" hidden>
+              清除筛选
+            </button>
+          </div>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <details id="scope">
+        <summary>检索范围与数据来源</summary>
+        <p>
+          ORCID 和 Semantic Scholar 各列出最多 20 位候选。确认后，系统尝试用
+          ORCID 关联 Crossref、OpenAlex 和 Europe PMC
+          的论文。同名作者不会自动合并。
+        </p>
+        <p>
+          同一 DOI、arXiv
+          编号或链接的书目会合并。缺少标识时按标题、年份和作者匹配。公开索引可能漏收或误归，请核对来源。
+        </p>
+        <div id="links"></div>
+        <p class="authorSources">
+          数据与工具
+          <a href={repo + "/tree/main/skills/author-paper-review"}>
+            书目导入工具
+          </a>
+          <a href="https://orcid.org/">ORCID</a>
+          <a href="https://www.semanticscholar.org/">Semantic Scholar</a>
+          <a href="https://www.crossref.org/">Crossref</a>
+          <a href="https://openalex.org/">OpenAlex</a>
+          <a href="https://europepmc.org/">Europe PMC</a>
+          <a href={base + "orcid-utils-license.txt"}>orcid-utils</a>
+          <a href={base + "citation-license.txt"}>Citation.js</a>
+        </p>
+      </details>
     </div>
-    <p id="coverage" class="muted"></p>
-    <textarea hidden readonly aria-label="审查指令"></textarea>
-    <p>
-      同 DOI、arXiv
-      编号或链接的记录合并。缺少标识时按标题、年份和作者字段匹配，请复核。未收录不代表没有论文或没有问题。取消勾选可排除误归作品。将下载的
-      JSON 连同指令交给 AI。
-    </p>
-    <div id="rows"></div>
-  </section>
-  <p class="muted">
-    开放数据与工具 · <a href="https://orcid.org/">ORCID</a> ·{" "}
-    <a href="https://www.semanticscholar.org/">Semantic Scholar</a> ·{" "}
-    <a href="https://www.crossref.org/">Crossref</a> ·{" "}
-    <a href="https://openalex.org/">OpenAlex</a> ·{" "}
-    <a href="https://europepmc.org/">Europe PMC</a> ·{" "}
-    <a href={base + "orcid-utils-license.txt"}>orcid-utils</a> ·{" "}
-    <a href={base + "citation-license.txt"}>Citation.js</a>
-  </p>
+    <aside>
+      <section id="import">
+        <h2>
+          <Icon name="database" />
+          导入书目
+        </h2>
+        <p>在本机合并 BibTeX、RIS 或本站书目 JSON。</p>
+        <input
+          type="file"
+          multiple
+          accept=".bib,.bibtex,.ris,.json"
+          aria-label="导入书目"
+        />
+        <p id="importStatus" role="status"></p>
+      </section>
+      <section>
+        <h2>
+          <Icon name="microscope" />用 AI 补查
+        </h2>
+        <p>填入姓名或编号后，复制指令给 AI。</p>
+        <button type="button" id="direct" class="subtle" aria-live="polite">
+          复制作者指令
+        </button>
+        <details id="previewCmd">
+          <summary>查看完整指令</summary>
+          <p id="command">{template.trim()}</p>
+        </details>
+      </section>
+    </aside>
+  </div>
 </Layout>
 <style>
-  #library input[type="file"],
-  textarea {
-    width: 100%;
+  #library {
+    max-width: 950px;
+    margin: 2px auto 42px;
+    overflow-wrap: anywhere;
   }
-  form input {
-    flex: 1 1 300px;
+  #library :is(h1, h2) {
+    margin: 0;
   }
-  #msg {
-    color: var(--sea);
+  .intro-line {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 100px;
+    margin-bottom: 19px;
+    padding-right: 145px;
   }
-  #results :global(article),
-  #choices :global(article) {
-    padding: 14px;
-    margin: 8px 0;
+  .intro-line :global(.reading-stack) {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    width: 109px;
+    height: 100px;
+    transform: translateY(-50%);
   }
-  #results :global(label) {
-    font-weight: 650;
+  #library h1 {
+    margin: 0;
+    font-size: clamp(32px, 3vw, 41px);
+    letter-spacing: -0.025em;
+    line-height: 1.32;
   }
-  #results :global(input) {
-    margin-right: 10px;
+  .intro {
+    margin: 6px 0 0;
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 16px;
   }
-  #library :global(button),
-  #results button {
-    font-size: 14px;
-    padding: 10px;
+  #searchNote {
+    margin: 9px 0 0;
   }
-  #choices :global(button) {
-    margin: 6px;
+  #msg:empty,
+  #importStatus:empty {
+    display: none;
   }
   .searchAuthor {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 8px;
-    margin-bottom: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
   }
-  #direct,
-  #clear {
-    background: var(--wash);
-    color: var(--ink);
+  .searchAuthor input {
+    min-width: 0;
+    padding: 13px 16px;
+    font-size: 1rem;
+    background: var(--card);
+  }
+  #library :global(button) {
+    padding: 10px 16px;
+    font-size: 0.9375rem;
+    min-height: 44px;
+  }
+  .searchAuthor button {
+    padding-inline: 24px;
+  }
+  #searchNote,
+  #library details,
+  aside p,
+  .authorSources {
+    font-size: 0.9rem;
+    color: var(--muted);
   }
   #library details {
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-    margin-top: 10px;
-    font-size: 14px;
+    margin: 10px 0;
+    padding: 0;
   }
-  #msg:empty {
+  #library summary {
+    cursor: pointer;
+    color: var(--sea);
+    padding-block: 5px;
+    font-weight: 600;
+  }
+  #links,
+  .book-tools,
+  .authorSources {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+  }
+  #links {
+    margin-block: 16px;
+  }
+  #msg,
+  #importStatus {
+    color: var(--sea);
+    font-weight: 550;
+  }
+  #msg:not(:empty) {
+    margin-top: 22px;
+  }
+  #msg:empty,
+  #importStatus:empty,
+  #choices:empty {
     display: none;
   }
-  #library[aria-busy="true"] #msg::before {
-    content: "◷ ";
-    font-weight: bold;
+  #choices :global(article),
+  #rows :global(article) {
+    padding: 18px 0;
+    margin: 0;
+    box-shadow: none;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
   }
-  #library :global(article strong) {
-    overflow-wrap: anywhere;
+  #choices :global(article) {
+    display: flex;
+    gap: 10px 22px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #choices :global(article div) {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  #choices :global(summary) {
+    color: var(--sea);
+    padding-block: 10px;
+    font-weight: 600;
+    font-size: 0.93rem;
+    cursor: pointer;
+  }
+  #choices :global(strong) {
+    display: block;
+  }
+  #choices :global(article:last-child) {
+    padding-bottom: 0;
+  }
+  #choices :global(p),
+  #rows :global(p) {
+    margin: 4px 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  #choices :global(a),
+  #rows :global(a) {
+    font-size: 0.9rem;
+    display: inline-block;
+    min-height: 24px;
+  }
+  #rows :global(a) {
+    margin-inline-end: 18px;
+  }
+  #rows :global(label) {
+    font-weight: 620;
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+  }
+  #rows :global(input) {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    margin-block-start: 4px;
+    accent-color: var(--sea);
+  }
+  #libraryFilters {
+    margin: 18px 0 2px;
+  }
+  .paper-filter,
+  .paper-status {
+    display: flex;
+    align-items: center;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+  }
+  .paper-filter input {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 200px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+  .paper-filter select {
+    min-height: 46px;
+    flex: 0 1 auto;
+  }
+  .paper-status {
+    font-size: 14px;
+    color: var(--muted);
+    justify-content: space-between;
+    min-height: 42px;
+  }
+  #library #unfilter {
+    background: none;
+    border: 0;
+    padding: 6px 0 6px 10px;
+    min-height: 36px;
+    color: var(--sea);
+    font-size: 14px;
+  }
+  @media (max-width: 580px) {
+    .paper-state {
+      flex: 1 0 100%;
+    }
+    .paper-filter select {
+      font-size: 16px;
+    }
+    .paper-status {
+      padding-block: 5px;
+    }
+  }
+  #results {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  #results h2 {
+    font-size: 1.45rem;
   }
   #coverage {
     overflow-wrap: anywhere;
   }
-  @media (max-width: 640px) {
+  .book-tools {
+    gap: 8px 10px;
+    margin: 16px 0;
+  }
+  #library .subtle,
+  #choices :global(button) {
+    border: 1px solid var(--line);
+    background: var(--wash);
+    color: var(--ink);
+  }
+  #library #clear {
+    background: transparent;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding-inline: 8px;
+  }
+  #library button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  #library :is(textarea, input[type="file"]) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #library input[type="file"] {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  #library input::file-selector-button {
+    padding: 9px 12px;
+    font-weight: 550;
+    background: var(--wash);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    min-height: 44px;
+  }
+  #library textarea {
+    min-height: 9rem;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(30px, 5vw, 78px);
+    border-top: var(--stroke);
+    margin: 28px 0 0;
+    padding-top: 28px;
+  }
+  aside section {
+    min-width: 0;
+  }
+  aside h2 {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  aside p {
+    margin-block: 8px 14px;
+  }
+  #command {
+    color: var(--ink);
+  }
+  .authorSources {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  @media (hover: hover) {
+    #library .subtle:hover,
+    #choices :global(button:hover) {
+      background: var(--wash);
+    }
+  }
+  @media (max-width: 680px) {
+    #library {
+      margin-bottom: 20px;
+    }
+    .intro-line {
+      min-height: 70px;
+      margin: 0 0 16px;
+      padding-right: 76px;
+    }
+    .intro-line :global(.reading-stack) {
+      width: 70px;
+      height: 68px;
+      right: 0;
+    }
+    #library h1 {
+      font-size: 27px;
+    }
+    .intro {
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    #searchNote {
+      font-size: 13px;
+    }
     .searchAuthor {
-      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
     .searchAuthor input {
-      grid-column: 1/-1;
+      padding: 9px 10px;
+      min-height: 46px;
       font-size: 16px;
     }
-    .searchAuthor button {
-      min-height: 44px;
+    .searchAuthor input::placeholder {
+      font-size: 14px;
     }
+    #library :global(button) {
+      padding: 9px 13px;
+    }
+    #library .searchAuthor button {
+      padding-inline: 17px;
+    }
+    aside {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 18px;
+      gap: 24px;
+      padding-top: 20px;
+    }
+    aside section + section {
+      border-top: var(--stroke);
+      padding-top: 20px;
+    }
+    aside h2 {
+      font-size: 18px;
+    }
+    .book-tools {
+      gap: 6px;
+    }
+  }
+  @media (max-width: 360px) {
+    .intro-line {
+      padding-right: 61px;
+    }
+    .intro-line :global(.reading-stack) {
+      width: 55px;
+      height: 54px;
+    }
+    .intro {
+      font-size: 13px;
+    }
+  }
+  .paper-state {
+    position: relative;
+    min-width: 0;
+  }
+  .paper-state .chev {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    margin-top: -6px;
+    pointer-events: none;
+    color: var(--muted);
+  }
+  #paperState {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0 36px 0 12px;
+    line-height: 1.4;
+    width: 100%;
+    height: 46px;
   }
 </style>
 <script>
@@ -179,31 +545,38 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     candidates,
     gather,
   } from "../../skills/author-paper-review/scripts/all.mjs";
-  import { parseAuthorId } from "../../skills/author-paper-review/scripts/index.mjs";
+  import { identifiers, queryFor, normalize } from "../find.mjs";
   import { isValid } from "orcid-utils";
+  import { parseAuthorId } from "../../skills/author-paper-review/scripts/index.mjs";
   import {
     matchRegistryCases,
     mergeCoverage,
     mergeLibrary,
   } from "../library.mjs";
-  const $ = (q) => document.querySelector(q);
-  const lib = $("#library"),
-    base = lib.dataset.base,
-    registry = JSON.parse(lib.dataset.cases);
-  const input = $("form input"),
+  const lib = document.getElementById("library")!;
+  const $ = (q: string): any => lib.querySelector(q);
+  const base = lib.dataset.base!,
+    registry = JSON.parse(lib.dataset.cases!);
+  const form = $("#authorSearch") as HTMLFormElement,
+    input = $("input[name=q]") as HTMLInputElement,
     msg = $("#msg"),
     options = $("#choices"),
-    files = $("input[type=file]");
-  const items = [],
-    sources = [];
-  function add(parent, tag, text) {
+    files = $("input[type=file]") as HTMLInputElement,
+    importStatus = $("#importStatus");
+  const items: any[] = [],
+    sources: any[] = [];
+  const templateText = $("#command").textContent;
+  let confirmed = "";
+  const promptFor = (name: string) =>
+    templateText.replace("【作者姓名】", () => name);
+  function add(parent: HTMLElement, tag: string, text = ""): any {
     const el = document.createElement(tag);
     el.textContent = text;
     parent.append(el);
     return el;
   }
-  function link(parent, label, url) {
-    const el = add(parent, "a", label + " ↗　");
+  function link(parent: HTMLElement, label: string, url: string) {
+    const el = add(parent, "a", label + " ↗");
     el.href = url;
     el.target = "_blank";
     el.rel = "noopener noreferrer";
@@ -225,59 +598,140 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
         url + q + (name === "PubMed" && q ? "%5BAuthor%5D" : ""),
       );
   }
-  external();
-  const templateText = $("#command").textContent;
-  let confirmed = "";
-  const promptFor = (name) => templateText.replace("【作者姓名】", () => name);
-  input.oninput = () => {
-    external();
+  function updateCommand() {
     $("#direct").textContent = "复制作者指令";
     $("#command").textContent = promptFor(input.value.trim() || "【作者姓名】");
-    options.replaceChildren();
-    msg.textContent = "";
-  };
+  }
   $("#direct").onclick = async () => {
     if (!input.value.trim()) {
       input.focus();
-      msg.textContent = "先输入作者姓名或 ID";
+      msg.textContent = "请先输入作者姓名或编号。";
       return;
     }
     try {
       await navigator.clipboard.writeText($("#command").textContent);
-      $("#direct").textContent = "已复制 ✓";
+      $("#direct").textContent = "已复制";
     } catch {
       $("#previewCmd").open = true;
       window.getSelection()?.selectAllChildren($("#command"));
       $("#direct").textContent = "请手动复制";
     }
   };
-
   function counts() {
+    const count = items.filter((x) => x.selected).length;
     $("#summary").textContent =
       (confirmed ? confirmed + " · " : "") +
       "已选 " +
-      items.filter((x) => x.selected).length +
+      count +
       " / " +
       items.length +
       " 篇";
-    $("#save").disabled = !items.some((x) => x.selected);
+    $("#copyReview").disabled = $("#save").disabled = count === 0;
+    $("#copyReview").textContent = "复制审查指令";
+    resetInstructions();
+    $("#instructions").hidden = items.length === 0;
   }
-  function merge(r) {
-    mergeCoverage(sources, r);
-    mergeLibrary(items, r);
-    $("#results").hidden = false;
-    $("#coverage").textContent = sources
+  function resetInstructions() {
+    const ta = $("textarea");
+    ta.hidden = true;
+    ta.value = "";
+  }
+  function describeSources() {
+    return sources
       .map(
         (s) =>
           s.from +
-          " · " +
+          " " +
           s.count +
-          (s.error ? "（部分结果：" + s.error + "）" : ""),
+          " 条" +
+          (s.error ? "（" + s.error + "）" : ""),
       )
-      .join(" ｜ ");
+      .join(" · ");
+  }
+  // Match published identifiers first. A title is only a fallback and never
+  // merges an author's private bibliography with the public registry.
+  const linkedPapers = registry.map((c: any) => ({
+    ...c,
+    titleKey: normalize(c.title),
+    keys: new Set(identifiers({ ...c, evidence: [] }).split(" ")),
+  }));
+  function caseLinks(p: any) {
+    const ids = [p.doi, p.url, p.arxiv]
+      .filter(Boolean)
+      .map((x) => queryFor(String(x)).id)
+      .filter(Boolean);
+    const exact = matchRegistryCases(registry, p);
+    const linked = linkedPapers.filter(
+      (c: any) =>
+        ids.some((key) => c.keys.has(key)) ||
+        (exact.some((hit: any) => hit.id === c.id) &&
+          p.url &&
+          c.paperUrl === p.url),
+    );
+    const title = normalize(p.title || "");
+    const byTitle = linked.length
+      ? []
+      : exact.length
+        ? exact
+        : linkedPapers.filter((c: any) => title && c.titleKey === title);
+    return { linked, byTitle };
+  }
+  const searchPapers = $("#filterPapers") as HTMLInputElement;
+  const statusFilter = $("#paperState") as HTMLSelectElement;
+  let listRows: {
+    paper: any;
+    row: HTMLElement;
+    linked: boolean;
+    text: string;
+  }[] = [];
+  function refreshResults() {
+    const words = normalize(searchPapers.value).split(" ").filter(Boolean);
+    const filter = statusFilter.value;
+    let shown = 0,
+      linkedCount = 0;
+    for (const { paper, row, linked, text } of listRows) {
+      if (linked) linkedCount++;
+      const ok =
+        (!filter ||
+          (filter === "linked"
+            ? linked
+            : (filter === "selected") === paper.selected)) &&
+        words.every((w) => text.includes(w));
+      row.hidden = !ok;
+      if (ok) shown++;
+    }
+    $("#libraryFilters").hidden = items.length < 2;
+    $("#unfilter").hidden = !words.length && !filter;
+    $("#filteredCount").textContent = shown
+      ? "显示 " +
+        shown +
+        " / " +
+        items.length +
+        " 篇 · 库内关联 " +
+        linkedCount +
+        " 篇"
+      : "没有符合条件的论文";
+  }
+  function resetFilters() {
+    searchPapers.value = "";
+    statusFilter.value = "";
+    refreshResults();
+  }
+  searchPapers.oninput = refreshResults;
+  statusFilter.onchange = refreshResults;
+  $("#unfilter").onclick = () => {
+    resetFilters();
+    searchPapers.focus();
+  };
+  function merge(r: any) {
+    mergeLibrary(items, r);
+    mergeCoverage(sources, r);
+    $("#results").hidden = false;
+    $("#coverage").textContent = describeSources();
     counts();
     const rows = $("#rows");
     rows.replaceChildren();
+    listRows = [];
     for (const p of items) {
       const art = add(rows, "article", ""),
         label = add(art, "label", ""),
@@ -287,6 +741,8 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       box.onchange = () => {
         p.selected = box.checked;
         counts();
+        refreshResults();
+        if (art.hidden) statusFilter.focus({ preventScroll: true });
       };
       label.append((p.year || "—") + " · " + p.title);
       add(
@@ -301,9 +757,32 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       if (p.url) link(art, "原文", p.url);
       if (p.arxiv && p.doi)
         link(art, "arXiv", "https://arxiv.org/abs/" + p.arxiv);
-      const found = matchRegistryCases(registry, p);
-      for (const c of found)
-        link(art, "核对 " + c.id, base + "cases/" + c.id + "/");
+      const { linked, byTitle } = caseLinks(p);
+      const matches = linked.length ? linked : byTitle;
+      listRows.push({
+        paper: p,
+        row: art,
+        linked: !!matches.length,
+        text: normalize(
+          [
+            p.title,
+            p.year,
+            p.doi,
+            p.arxiv,
+            p.url,
+            ...(p.authors || []),
+            ...matches.map((c: any) => c.id),
+          ]
+            .filter(Boolean)
+            .join(" "),
+        ),
+      });
+      for (const c of matches)
+        link(
+          art,
+          (linked.length ? "核对 " : "同名论文 · ") + c.id,
+          base + "cases/" + c.id + "/",
+        );
       link(
         art,
         "查重",
@@ -315,113 +794,238 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
         base + "contribute/?paper=" + encodeURIComponent(p.url || p.title),
       );
     }
-    msg.textContent = r.error
-      ? "只取得部分结果，详见清单。"
-      : "本次取得 " + r.papers.length + " 条，请核对归属。";
+    refreshResults();
   }
-  async function run(task) {
-    lib.setAttribute("aria-busy", "true");
-    lib.inert = true;
-    msg.textContent = "正在查询…";
-    try {
-      await task();
-    } catch (e) {
-      msg.textContent = e.message + "。请稍后重试或使用作者指令。";
-    } finally {
-      lib.removeAttribute("aria-busy");
-      lib.inert = false;
-    }
+
+  // Ignore any later responses for a name the reader has already changed.
+  let generation = 0;
+  let lookingUp = false;
+  function busy(on: boolean) {
+    lookingUp = on;
+    form.setAttribute("aria-busy", String(on));
+    form.querySelector("button")!.disabled = on;
+    files.disabled = on;
+    $("#clear").disabled = on;
   }
-  $("form").onsubmit = (e) => {
-    e.preventDefault();
+  function showQuery(q: string) {
+    const url = new URL(location.href);
+    if (q) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    if (url.href !== location.href)
+      history.replaceState(history.state, "", url);
+  }
+  input.oninput = () => {
+    generation++;
+    if (lookingUp) busy(false);
+    external();
+    updateCommand();
     options.replaceChildren();
-    run(async () => {
-      const direct = parseAuthorId(input.value);
-      if (direct?.kind === "orcid" && !isValid(direct.id))
-        throw Error("ORCID 校验位错误");
-      const { people: found, errors } = await candidates(input.value);
-      const validPeople = found.filter(
-        (a) => !a.id.includes("-") || isValid(a.id),
-      );
-      msg.textContent = validPeople.length
-        ? "请核对机构和公开主页，再确认作者。"
-        : "没有匹配，请尝试其他拼写。";
-      if (errors.length) msg.textContent += " " + errors.join(" · ");
-      for (const a of validPeople) {
-        const o = a.id.includes("-");
-        const el = add(options, "article", "");
-        add(el, "strong", a.name + "　" + (a.info || ""));
-        add(el, "br", "");
-        link(
-          el,
-          a.id,
-          (o
-            ? "https://orcid.org/"
-            : "https://www.semanticscholar.org/author/") + a.id,
-        );
-        add(el, "button", "确认作者 · 一键检索").onclick = () =>
-          run(async () => {
-            if (items.length && !confirm("将替换当前书目，继续吗？")) {
-              msg.textContent = "已保留原清单";
-              return;
-            }
+    msg.textContent = "";
+    showQuery("");
+  };
+
+  // ORCID can match an institution. Rank by name without merging identities.
+  function rankPeople(people: any[], query: string) {
+    const words = (name: string) =>
+      name
+        .normalize("NFKD")
+        .replace(/\p{M}/gu, "")
+        .toLowerCase()
+        .match(/[\p{L}\p{N}]+/gu) ?? [];
+    const terms = words(query);
+    function rank(person: any) {
+      const parts = words(person.name || "");
+      if (parts.join("") === terms.join("")) return 0;
+      if (terms.length && terms.every((word) => parts.includes(word))) return 1;
+      if (terms.length && parts.join("").includes(terms.join(""))) return 2;
+      return 3;
+    }
+    return people.sort((a, b) => rank(a) - rank(b));
+  }
+  function candidate(a: any, parent: HTMLElement) {
+    const orcid = a.id.includes("-");
+    const el = add(parent, "article");
+    const info = add(el, "div");
+    add(info, "strong", a.name === a.id ? "请先核对作者主页" : a.name);
+    if (a.info) add(info, "p", a.info);
+    link(
+      info,
+      (orcid ? "ORCID " : "Semantic Scholar ") + a.id,
+      (orcid
+        ? "https://orcid.org/"
+        : "https://www.semanticscholar.org/author/") + a.id,
+    );
+    const button = add(el, "button", "确认并查论文");
+    button.setAttribute("aria-label", "确认并查论文 · " + a.name + " " + a.id);
+    button.onclick = async () => {
+      if (items.length && !confirm("查到论文后将替换当前书目。继续吗？"))
+        return;
+      const token = ++generation;
+      options.replaceChildren();
+      busy(true);
+      msg.textContent = "正在检索 " + a.name + " 的论文…";
+      msg.tabIndex = -1;
+      msg.focus({ preventScroll: true });
+      if (msg.getBoundingClientRect().top < 0)
+        msg.scrollIntoView({ block: "start" });
+      const done: string[] = [];
+      let received = false;
+      try {
+        const reports = await gather(a, (name, n, error, r) => {
+          if (generation !== token) return;
+          done.push(name + (error ? " 未完整取得" : " " + n + " 条"));
+          msg.textContent = "检索中 · " + done.join(" ｜ ");
+          if (!received && n) {
+            received = true;
             items.length = sources.length = 0;
-            $("#results").hidden = true;
-            $("#rows").replaceChildren();
-            const ta = $("textarea");
-            ta.hidden = true;
-            ta.value = "";
-            options.replaceChildren();
-            add(options, "strong", "当前作者 · " + a.name + " " + a.id);
+            resetFilters();
             confirmed = a.id === a.name ? a.id : a.name + " (" + a.id + ")";
             $("#command").textContent = promptFor(confirmed);
             $("#direct").textContent = "复制作者指令";
-            $("#copyReview").textContent = "复制审查指令";
-            const done = [];
-            $("#clear").disabled = true;
-            let reports = [];
-            try {
-              reports = await gather(a, (name, n, error, r) => {
-                merge(r);
-                done.push(name + (error ? " 暂不可用" : " " + n + " 条"));
-                msg.textContent = "检索中 · " + done.join(" ｜ ");
-              });
-            } finally {
-              $("#clear").disabled = false;
-            }
-            msg.textContent =
-              a.name +
-              " · 合并后 " +
-              items.length +
-              " 篇，" +
-              reports.filter((r) => r.error).length +
-              " 个来源未完整取得。";
-            $("#coverage").textContent +=
-              " ｜ Google Scholar、arXiv、DBLP 由作者指令补查。";
-          });
-      }
-    });
-  };
-  files.onchange = () =>
-    run(async () => {
-      try {
-        const { readFile } = await import("../bibliography.mjs");
-        for (const f of files.files) merge(readFile(await f.text(), f.name));
+            importStatus.textContent = "";
+          }
+          if (received) merge(r);
+        });
+        if (generation !== token) return;
+        if (!received) {
+          msg.textContent =
+            a.name +
+            " 暂未查到可用书目。" +
+            (items.length ? "保留了原清单。" : "") +
+            "请核对作者编号，或从其他来源导入书目。";
+          add(options, "p", done.join(" ｜ ")).className = "muted";
+          return;
+        }
+        for (const report of reports) mergeCoverage(sources, report);
+        const unavailable = reports.filter((r) => r.error).length;
+        msg.textContent =
+          "合并后共 " +
+          items.length +
+          " 篇。" +
+          (unavailable
+            ? unavailable + " 个来源未完整取得，可稍后重查或导入补充。"
+            : "");
+        $("#coverage").textContent =
+          describeSources() +
+          "。Google Scholar、arXiv 和 DBLP 可用作者指令补查。";
+      } catch {
+        if (generation === token)
+          msg.textContent = "暂时无法检索，请稍后重试或导入书目。";
       } finally {
-        files.value = "";
+        if (generation === token) busy(false);
       }
-    });
-  $("#clear").onclick = () => {
-    if (confirm("清空当前清单？")) {
-      items.length = sources.length = 0;
-      $("#results").hidden = true;
-      $("#rows").replaceChildren();
-      const ta = $("textarea");
-      ta.hidden = true;
-      ta.value = "";
-      confirmed = "";
-      input.dispatchEvent(new Event("input"));
+    };
+  }
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (lookingUp || !q) return;
+    showQuery(q);
+    const token = ++generation;
+    updateCommand();
+    options.replaceChildren();
+    msg.textContent = "正在查找作者…";
+    busy(true);
+    try {
+      const direct = parseAuthorId(q);
+      if (direct?.kind === "orcid" && !isValid(direct.id)) {
+        msg.textContent = "ORCID 校验位错误，请核对后重试。";
+        return;
+      }
+      const { people: found, errors } = await candidates(q);
+      if (generation !== token) return;
+      const people = found.filter(
+        (a) => a.id && (!a.id.includes("-") || isValid(a.id)),
+      );
+      if (!people.length && found.length) {
+        msg.textContent = "作者编号校验失败，请核对 ORCID 后重试。";
+        return;
+      }
+      if (people.length) {
+        msg.textContent =
+          "找到 " +
+          people.length +
+          " 份候选档案，请先核对机构和主页。" +
+          (errors.length ? "部分来源未能返回结果。" : "");
+        rankPeople(people, q);
+        const initial = 6;
+        people
+          .slice(0, initial)
+          .forEach((person) => candidate(person, options));
+        if (people.length > initial) {
+          const more = add(options, "details");
+          add(
+            more,
+            "summary",
+            "其他候选档案（" + (people.length - initial) + "）",
+          );
+          people.slice(initial).forEach((person) => candidate(person, more));
+        }
+      } else {
+        msg.textContent = errors.length
+          ? "未能完整查询，请稍后重试或从其他来源导入书目。"
+          : "没有匹配的作者。请试试英文署名或作者编号。";
+      }
+      if (errors.length)
+        add(options, "p", errors.join(" · ")).className = "muted";
+    } catch {
+      if (generation === token)
+        msg.textContent = "暂时无法查询，请稍后重试或导入书目。";
+    } finally {
+      if (generation === token) busy(false);
     }
+  };
+  async function readPapers(selected: File[]) {
+    try {
+      const { readFile } = await import("../bibliography.mjs");
+      return await Promise.all(
+        selected.map(async (file) => readFile(await file.text(), file.name)),
+      );
+    } finally {
+      files.value = "";
+    }
+  }
+  files.onchange = async () => {
+    const selected = Array.from(files.files || []);
+    if (!selected.length) return;
+    busy(true);
+    input.readOnly = true;
+    options.inert = true;
+    importStatus.textContent = "正在读取书目…";
+    try {
+      const reports = await readPapers(selected);
+      if (!reports.some((r) => r.papers.length)) {
+        importStatus.textContent = "没有找到论文，请检查书目内容后重试。";
+        return;
+      }
+      for (const report of reports) merge(report);
+      resetFilters();
+      msg.textContent = "";
+      options.replaceChildren();
+      importStatus.textContent = "已导入，合并后共 " + items.length + " 篇。";
+      const target = add(importStatus, "a", "查看清单");
+      target.href = "#results";
+    } catch {
+      importStatus.textContent =
+        "无法读取书目，请检查文件是否为有效的 BibTeX、RIS 或本站 JSON。";
+    } finally {
+      input.readOnly = false;
+      options.inert = false;
+      busy(false);
+    }
+  };
+  $("#clear").onclick = () => {
+    if (!confirm("清空当前清单？")) return;
+    items.length = sources.length = 0;
+    $("#results").hidden = true;
+    $("#rows").replaceChildren();
+    listRows = [];
+    resetInstructions();
+    resetFilters();
+    confirmed = "";
+    importStatus.textContent = "";
+    input.dispatchEvent(new Event("input"));
+    input.focus();
   };
   $("#save").onclick = () => {
     const a = document.createElement("a");
@@ -453,10 +1057,24 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     ta.value = prompt;
     try {
       await navigator.clipboard.writeText(prompt);
-      $("#copyReview").textContent = "已复制 ✓";
+      $("#copyReview").textContent = "已复制";
     } catch {
       ta.hidden = false;
       ta.select();
     }
   };
+  const requested = new URLSearchParams(location.search).get("q")?.trim() || "";
+  const fullHint = input.placeholder;
+  const setHint = () => {
+    input.placeholder =
+      input.clientWidth < 310 ? "英文姓名或作者编号" : fullHint;
+  };
+  new ResizeObserver(setHint).observe(input);
+  setHint();
+  input.value = requested;
+  external();
+  updateCommand();
+  if (requested.length > input.maxLength)
+    msg.textContent = "姓名或编号不能超过 140 个字符，请缩短后重新查找。";
+  else if (requested) form.requestSubmit();
 </script>
