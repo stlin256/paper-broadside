@@ -1,0 +1,80 @@
+{
+  "case": "PIR-2026-000155",
+  "examples": [
+    {
+      "theta": "0",
+      "m": "1",
+      "weight_safe": "4/5",
+      "reward_mix": "0",
+      "bonus": "4/5",
+      "lhs": "4/5",
+      "rhs": "0",
+      "slack": "4/5"
+    },
+    {
+      "theta": "1/4",
+      "m": "1",
+      "weight_safe": "4/5",
+      "reward_mix": "-3/20",
+      "bonus": "4/5",
+      "lhs": "13/20",
+      "rhs": "1/4",
+      "slack": "2/5"
+    },
+    {
+      "theta": "1/2",
+      "m": "1",
+      "weight_safe": "4/5",
+      "reward_mix": "-3/10",
+      "bonus": "4/5",
+      "lhs": "1/2",
+      "rhs": "1/2",
+      "slack": "0"
+    },
+    {
+      "theta": "3/4",
+      "m": "1",
+      "weight_safe": "4/5",
+      "reward_mix": "-9/20",
+      "bonus": "4/5",
+      "lhs": "7/20",
+      "rhs": "3/4",
+      "slack": "-2/5"
+    },
+    {
+      "theta": "1",
+      "m": "1",
+      "weight_safe": "4/5",
+      "reward_mix": "-3/5",
+      "bonus": "4/5",
+      "lhs": "1/5",
+      "rhs": "1",
+      "slack": "-4/5"
+    },
+    {
+      "theta": "1",
+      "m": "199/100",
+      "weight_safe": "4/5",
+      "reward_mix": "-3/5",
+      "bonus": "199/125",
+      "lhs": "124/125",
+      "rhs": "1",
+      "slack": "-1/125"
+    },
+    {
+      "theta": "1",
+      "m": "2",
+      "weight_safe": "4/5",
+      "reward_mix": "-3/5",
+      "bonus": "8/5",
+      "lhs": "1",
+      "rhs": "1",
+      "slack": "0"
+    }
+  ],
+  "algebra_grid": {
+    "tuples": 2385,
+    "zero_safe_weight": 225,
+    "failed_checks": 0
+  }
+}
