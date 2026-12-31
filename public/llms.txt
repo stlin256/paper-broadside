@@ -1,8 +1,10 @@
-# Paper Broadside · 岸舰导弹
+# Paper Broadside · 论文质检众包平台
 
-> Open evidence registry for AI paper claims, replication, counterevidence and publication updates. 中文为主。首批 PLOS ONE 档案为跨领域样本。项目不对研究者作不端认定。
+> Crowdsourced checks of research claims, replication, counterevidence and publication updates. 中文为主。首批 PLOS ONE 档案为跨领域样本。项目不对研究者作不端认定。
 
 ## Read
+- [Blog](https://stlin256.github.io/paper-broadside/blog/): Methods and case notes.
+- [Workbench](https://stlin256.github.io/paper-broadside/workbench/): Keep a local, exportable record of a check.
 - [Cases](https://stlin256.github.io/paper-broadside/cases/): Search by DOI, arXiv, title or PIR ID.
 - [Registry JSON](https://stlin256.github.io/paper-broadside/registry.json): Join evidence and events to cases by caseId. Use scope to distinguish AI from cross-domain records.
 - [Assessment rules](https://stlin256.github.io/paper-broadside/methodology/): Evidence maturity, claim assessment and publication status are distinct.

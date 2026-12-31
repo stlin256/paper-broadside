@@ -1,36 +1,118 @@
 ---
-import Icon from "../Icon.astro";
 import Submit from "../Submit.astro";
 import Agent from "../Agent.astro";
 import Layout from "../Layout.astro";
+import Document from "../Document.astro";
 import { Content } from "../../CONTRIBUTING.md";
 import { repo } from "../lib";
 ---
 
-<Layout title="参与">
+<Layout title="提交证据">
   <Submit />
-  <Agent />
-  <article class="doc">
-    <Content />
-    <h2 id="fix"><Icon name="settings" />申请纠错或申诉</h2>
-    <p>只需提供记录编号、具体位置与公开材料。请勿附上私人信息。</p>
-    <a
-      id="fixIssue"
-      class="btn"
-      href={repo + "/issues/new?template=correction.md"}
-      data-repo={repo}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      提交纠错请求 ↗
-    </a>
-  </article>
+  <div class="support">
+    <details id="ai-help">
+      <summary>用 AI 帮忙查证</summary>
+      <Agent />
+    </details>
+    <details id="guide">
+      <summary>完整投稿指南</summary>
+      <div class="doc">
+        <Document nested fold={false}>
+          <Content />
+        </Document>
+      </div>
+    </details>
+    <section id="fix">
+      <h2>纠错与申诉</h2>
+      <p>
+        如果记录中的信息有误，请提供编号、具体位置和公开依据。请勿附上私人信息。
+      </p>
+      <a
+        href={repo + "/issues/new?template=correction.md"}
+        data-repo={repo}
+        id="correction"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        在 GitHub 提交纠错请求 ↗
+      </a>
+    </section>
+  </div>
 </Layout>
+<style>
+  .support {
+    max-width: 1152px;
+    margin: 32px auto 0;
+  }
+  #guide,
+  #fix {
+    border-top: 1px solid var(--line);
+    padding-block: 16px;
+    margin: 0;
+  }
+  #guide {
+    border-top: none;
+    margin-top: 10px;
+  }
+  #ai-help summary,
+  #guide summary {
+    font-size: 1.1rem;
+    font-weight: 620;
+    cursor: pointer;
+    padding-block: 4px;
+  }
+  #guide .doc {
+    overflow-wrap: anywhere;
+    padding-top: 10px;
+    margin-top: 0;
+  }
+  #fix h2 {
+    font: 700 1.5rem/1.45 var(--serif);
+    margin: 10px 0 4px;
+  }
+  #fix p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-block: 8px;
+  }
+</style>
 <script>
   import { correctionIssueUrl } from "../cases.mjs";
-  const fix = document.querySelector<HTMLAnchorElement>("#fixIssue");
+  const ai = document.querySelector<HTMLDetailsElement>("#ai-help")!;
+  function revealAI() {
+    if (location.hash === "#agent") {
+      ai.open = true;
+      document.getElementById("agent")?.scrollIntoView();
+    }
+  }
+  addEventListener("hashchange", revealAI);
+  revealAI();
+  const guide = document.querySelector<HTMLDetailsElement>("#guide")!;
+  function revealGuide() {
+    if (!location.hash) return;
+    let target;
+    try {
+      target = document.getElementById(
+        decodeURIComponent(location.hash.slice(1)),
+      );
+    } catch {
+      return;
+    }
+    if (target && guide.contains(target)) {
+      guide.open = true;
+      target.scrollIntoView();
+    }
+  }
+  revealGuide();
+  addEventListener("hashchange", revealGuide);
+  document.querySelector('a[href="#guide"]')?.addEventListener("click", () => {
+    guide.open = true;
+  });
   const ref = new URLSearchParams(location.search).get("case");
-  if (fix?.dataset.repo && ref) {
-    fix.href = correctionIssueUrl(fix.dataset.repo, ref);
+  if (ref && /^PIR-\d{4}-\d{6}$/.test(ref)) {
+    const correction =
+      document.querySelector<HTMLAnchorElement>("#correction")!;
+    correction.href = correctionIssueUrl(correction.dataset.repo, ref);
+    correction.textContent = "为 " + ref + " 提交纠错请求 ↗";
   }
 </script>

@@ -1,31 +1,8 @@
 ---
 import Layout from "../Layout.astro";
-import { tasks, cases, base, repo } from "../lib";
+import Browse from "../Browse.astro";
 ---
 
-<Layout title="调查任务">
-  <code>02 / COMMUNITY REVIEW</code>
-  <h1 class="mascot">
-    <img src={base + "lookout.webp"} width="72" height="67" alt="" />
-    开放调查 · {tasks.length}
-  </h1>
-  <p>
-    先在 <a href={repo + "/issues"}>Issues</a>{" "}
-    搜索编号，已有认领请加入讨论。认领后通过 PR
-    提交材料，维护者合并解决记录后移出队列。
-    <a href={base + "tasks.json"}>下载任务 ↓</a>
-  </p>
-  <div class="taskGrid grid md:grid-cols-2 gap-4 mt-6">
-    {tasks.map((t) => (
-      <article>
-        <code>{t.caseId}</code>
-        <h2>{cases.find((c) => c.id === t.caseId).claim}</h2>
-        <p>{t.task}</p>
-        <div class="taskActions">
-          <a href={t.url}>查看案件</a>
-          <a href={t.claim}>认领任务 ↗</a>
-        </div>
-      </article>
-    ))}
-  </div>
+<Layout title="核查任务">
+  <Browse queue />
 </Layout>

@@ -1,3 +1,4 @@
+import { posts } from "../src/posts.mjs";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { data } from "./check.mjs";
@@ -6,7 +7,13 @@ const read = (p) => readFileSync("dist/" + p, "utf8");
 const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
 );
-assert.equal(pages.length, data.cases.length + 7);
+const newPages = [
+  "workbench/index.html",
+  "blog/index.html",
+  ...posts.map((post) => "blog/" + post.slug + "/index.html"),
+];
+for (const page of newPages) assert(pages.includes(page), page);
+assert.equal(pages.length, data.cases.length + 7 + newPages.length);
 const base = "/paper-broadside/";
 for (const p of pages) {
   const url = new URL(
@@ -68,8 +75,23 @@ for (const p of pages) {
 }
 
 const db = JSON.parse(read("registry.json"));
+const queue = read("queue/index.html");
+const destinations = new Set(
+  Array.from(queue.matchAll(/href="([^"]+workbench\/\?case=[^"]+)"/g), (m) =>
+    m[1].replaceAll("&amp;", "&"),
+  ),
+);
 for (const c of data.cases) {
   const html = read("cases/" + c.id + "/index.html");
+  for (const [i, q] of c.questions.entries()) {
+    if (q.resolved) continue;
+    const link = base + "workbench/?case=" + c.id + "&task=" + (i + 1);
+    assert(destinations.has(link), "Queue entry missing for " + link);
+    assert(
+      html.replaceAll("&amp;", "&").includes('href="' + link + '"'),
+      "Paper entry missing for " + link,
+    );
+  }
   const files = data.evidence
     .filter((e) => e.caseId === c.id)
     .flatMap(filesFor);
@@ -92,7 +114,11 @@ assert(readFileSync("README.md", "utf8").includes(prompt));
 for (const page of ["index.html", "contribute/index.html"])
   assert(read(page).includes(prompt));
 const guide = read("methodology/index.html");
-for (const marker of ["TS-Guessing", "深度学习论文核查 SOP", "哪些结果会推翻质疑"])
+for (const marker of [
+  "TS-Guessing",
+  "深度学习论文核查 SOP",
+  "哪些结果会推翻质疑",
+])
   assert(guide.includes(marker), marker);
 const sitemap = read("sitemap.xml");
 const urls = new Set();
@@ -122,7 +148,8 @@ for (const entry of [
   byname,
   readFileSync("AGENTS.md", "utf8"),
   readFileSync("skills/author-paper-review/SKILL.md", "utf8"),
-]) assert(entry.includes("docs/INVESTIGATE.md"), "Missing review SOP link");
+])
+  assert(entry.includes("docs/INVESTIGATE.md"), "Missing review SOP link");
 
 import { explain } from "../src/explain.mjs";
 for (const c of data.cases) {

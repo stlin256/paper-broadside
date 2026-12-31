@@ -1,0 +1,161 @@
+---
+import { base, cases, link } from "./lib";
+import Chart from "./Chart.astro";
+const picks = [
+  {
+    id: "EVID-000189",
+    name: "MT-Bench",
+    title: "给 AI 裁判的参考答案有错",
+    caption: "离线检查的 20 份数学题评分提示中，5 份含错解。",
+    kind: "papers",
+  },
+  {
+    id: "EVID-000186",
+    name: "word2vec",
+    title: "词频是门槛的 4 倍，会留下多少？",
+    caption: "词频为门槛四倍时，论文的保留概率是 50%，代码是 75%。",
+    kind: "words",
+  },
+  {
+    id: "EVID-000187",
+    name: "KernelBench",
+    title: "同一段代码，换个模式就通过了",
+    caption:
+      "在 CPU 小批量对照中，训练模式 5 次均未通过，推理模式 5 次均通过。",
+    kind: "tests",
+  },
+].flatMap((p) => {
+  const c = cases.find((c) => c.evidence.some((e) => e.id === p.id));
+  return c ? [{ ...p, href: link(c.id) }] : [];
+});
+---
+
+<section class="findings" aria-labelledby="picks" id="discoveries">
+  <div class="section-top">
+    <h2 id="picks">图解核查</h2>
+    <a href={base + "cases/?order=new"}>
+      最近收录 <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="spread">
+    {picks.map((p) => (
+      <a class={"sheet " + p.kind} href={p.href}>
+        <div class="thumbnail">
+          <Chart kind={p.kind} label={p.caption} />
+        </div>
+        <div class="identify">
+          <div class="byline">
+            {p.name}
+            <span aria-hidden="true">↗</span>
+          </div>
+          <h3>{p.title}</h3>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .spread {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.65vw, 40px);
+  }
+  .sheet {
+    display: block;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .sheet h3 {
+    font-size: clamp(18px, 1.53vw, 21px);
+    margin: 0 0 7px;
+    line-height: 1.47;
+    font-weight: 710;
+    letter-spacing: -0.015em;
+  }
+  .thumbnail {
+    margin: 0 -4px 15px;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sea);
+    font-size: 15px;
+    font-weight: 730;
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+  .byline span {
+    font-size: 15px;
+  }
+  @media (hover: hover) {
+    .sheet:hover h3 {
+      color: var(--sea);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .thumbnail {
+      transition: transform 0.2s ease-out;
+    }
+    .sheet:hover .thumbnail {
+      transform: translateY(-3px) rotate(-0.6deg);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .byline {
+      font-size: 14px;
+    }
+    .sheet h3 {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 800px) {
+    .spread {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .sheet {
+      display: grid;
+      grid-template-columns: 41% minmax(0, 1fr);
+      column-gap: 20px;
+      align-items: center;
+    }
+    .thumbnail {
+      margin: 0 -3px;
+    }
+    .sheet h3 {
+      font-size: 19px;
+      margin: 0;
+    }
+  }
+  @media (max-width: 585px) {
+    .spread {
+      gap: 22px;
+    }
+    .sheet {
+      column-gap: 16px;
+      grid-template-columns: 45% minmax(0, 1fr);
+    }
+    .byline {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .sheet h3 {
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 660;
+      text-wrap: balance;
+    }
+  }
+  @media (max-width: 355px) {
+    .sheet h3 {
+      font-size: 15px;
+    }
+    .sheet {
+      column-gap: 12px;
+    }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import Layout from "../Layout.astro";
+import Notebook from "../Notebook.jsx";
+import { cases, base, repo, tasks } from "../lib";
+import { brief } from "../briefs.mjs";
+import { primaryPaperUrl } from "../cases.mjs";
+import { jobKind } from "../jobs.mjs";
+const catalog = Object.fromEntries(
+  cases.map((c) => [
+    c.id,
+    {
+      name: brief(c)?.title.split(" · ")[0] || c.id,
+      paper: c.title,
+      link: primaryPaperUrl(c),
+      source: c.explanation.sources[0]?.url || primaryPaperUrl(c),
+      topic: jobKind(c),
+      questions: c.questions.map((q) => [
+        q.text,
+        q.resolved
+          ? null
+          : tasks.find((t) => t.caseId === c.id && t.task === q.text)?.claim,
+      ]),
+    },
+  ]),
+);
+---
+
+<Layout title="核查工作台">
+  <Notebook {catalog} {base} {repo} client:load />
+  <noscript>
+    <p>
+      浏览器需要启用 JavaScript 才能编辑和导入核查记录。
+      <a href={base + "queue/"}>浏览核查任务 →</a>
+    </p>
+  </noscript>
+</Layout>

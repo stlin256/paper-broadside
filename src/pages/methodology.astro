@@ -1,33 +1,41 @@
 ---
-import { Content as Ideas } from "../../docs/INVESTIGATE.md";
-import { base } from "../lib";
+import {
+  Content as Ideas,
+  getHeadings as ideasHeadings,
+} from "../../docs/INVESTIGATE.md";
 import Layout from "../Layout.astro";
-import { Content } from "../../METHODOLOGY.md";
+import Document from "../Document.astro";
+import Guide from "../Guide.astro";
+import { Content, getHeadings } from "../../METHODOLOGY.md";
+const sections = [
+  ...getHeadings(),
+  ...ideasHeadings().map((h) => (h.depth === 1 ? { ...h, slug: "ideas" } : h)),
+];
 ---
 
 <Layout title="方法">
-  <article class="doc">
-    <img
-      class="guideIcon"
-      src={base + "scientist.webp"}
-      alt=""
-      width="64"
-      height="64"
-    />
-    <p>
-      <a href="#ideas">从题目泄漏到具身评测，查看论文核查 SOP ↓</a>
-    </p>
-    <Content />
-    <section id="ideas">
-      <img
-        class="review"
-        width="270"
-        height="180"
-        loading="lazy"
-        src={base + "review.webp"}
-        alt="两只企鹅一起核查图表和原文"
-      />
-      <Ideas />
-    </section>
-  </article>
+  <Guide headings={sections}>
+    <article class="doc">
+      <Document
+        expand="证据成熟度"
+        intro="一条记录只核对一个问题。同一篇论文可以有多条记录。支持、反证和背景按内容区分，数量不计分。反证可能还需验证，作者只表达异议时归入背景。"
+      >
+        <Content />
+      </Document>
+      <p class="jump">
+        <a href="#ideas">我要核查论文 ↓</a>
+      </p>
+    </article>
+    <article class="doc" id="ideas">
+      <Document nested>
+        <Ideas />
+      </Document>
+    </article>
+  </Guide>
 </Layout>
+<style>
+  .jump {
+    margin: 24px 0 0;
+    padding-top: 16px;
+  }
+</style>

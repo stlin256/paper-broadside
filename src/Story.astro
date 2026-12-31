@@ -1,95 +1,86 @@
 ---
+import Share from "./Share.astro";
 import Experiment from "./Experiment.jsx";
+
+import EvidenceCard from "./Evidence.jsx";
+import { readers } from "../scripts/readers.mjs";
+import { evidenceLabel } from "./explain.mjs";
+import { base } from "./lib";
 import cards from "../data/genui.json";
-const { c } = Astro.props;
+const { c, checks, claim } = Astro.props;
 const { headline, summary, limit, sources, demo: kind } = c.explanation;
-const demo = cards[kind];
+const experiment = cards[kind];
 ---
 
-<section id="story" data-demo={kind}>
-  <div class="tag">
-    {demo ? "动手试试" : c.status === "撤稿" ? "期刊公告解读" : "一分钟读懂"}
-    　/　{c.category}
-  </div>
-  <h1>{headline}</h1>
-  <p>{summary}</p>
-  {demo && <Experiment spec={demo.spec} client:load />}
-  <aside>
-    <strong>{c.status === "撤稿" ? "公告的范围" : "这说明了什么？"}</strong>{" "}
-    {limit}
-  </aside>
-  <div class="flex flex-wrap gap-4 items-center">
-    <button id="share">复制{demo ? "当前演示" : "解读"}链接</button>
-    <button id="poster">保存解读图</button>
-  </div>
-  <ul class="mt-4 text-sm" aria-label="导读依据">
+<details class="technical-intro">
+  <summary>研究背景与核查条件</summary>
+  <p class="case-intro" data-intro>
+    {summary}
+  </p>
+  {claim && claim !== summary && (
+    <p class="registered-claim">
+      <b>登记主张</b>　{claim}
+    </p>
+  )}
+</details>
+
+{experiment && (
+  <section id="check" class="calculation">
+    <h2>动手复算</h2>
+    <Experiment spec={experiment.spec} client:load />
+  </section>
+)}
+
+{checks.length > 0 && (
+  <section id={experiment ? "steps" : "check"} class="walkthrough">
+    <h2>逐步核对</h2>
+    {checks.map((e) => {
+      const entry = readers[e.id];
+      const integrated =
+        entry.一句话标题 === headline &&
+        entry.一分钟读懂 === summary &&
+        entry.证据边界 === limit;
+      return (
+        <div data-evidence-card id={"reader-" + e.id}>
+          <EvidenceCard
+            integrated={integrated}
+            evidenceId={e.id}
+            attribution={evidenceLabel(e) + " · " + e.id}
+            entry={{
+              ...entry,
+              images: entry.images.map(({ stage, caption, name }) => ({
+                stage,
+                caption,
+                src: base + "figures/" + name,
+              })),
+            }}
+            client:load
+          />
+        </div>
+      );
+    })}
+  </section>
+)}
+
+<aside class="limit" data-limit>
+  <strong>{c.status === "撤稿" ? "公告的范围" : "核查范围"}</strong>
+  <p>{limit}</p>
+</aside>
+<details class="citations-fold">
+  <summary>查看引用来源</summary>
+  <ul class="citations" aria-label="导读依据">
     {sources.map((source, i) => (
-      <li class="flex flex-wrap gap-x-3" data-citation={source.id}>
+      <li data-citation={source.id}>
         <span>
           {i === 0 ? "主证据" : "补充材料"} · {source.label}
         </span>
-        <a href={"#" + source.id}>{source.id} 核对证据 ↓</a>
+        <a href={"#" + source.id}>{source.id} ↓</a>
         <a href={source.url}>
           {c.status === "撤稿" ? "查看公告" : "打开来源"} ↗
         </a>
       </li>
     ))}
   </ul>
-  <input id="manual" readonly hidden aria-label="手动复制链接" />
-  <small role="status" id="feedback"></small>
-</section>
-<style>
-  #story {
-    max-width: 860px;
-    margin: 18px auto 42px;
-    font-size: clamp(16px, 1.4vw, 18px);
-    line-height: 1.85;
-  }
-  h1 {
-    font-size: clamp(26px, 3.4vw, 42px);
-    line-height: 1.32;
-    text-wrap: balance;
-    margin: 12px 0 16px;
-  }
-  aside {
-    border-left: 3px solid var(--accent);
-    padding-left: 16px;
-    margin: 20px 0;
-  }
-</style>
-<script>
-  import { savePoster } from "./poster";
+</details>
 
-  const card = document.querySelector<HTMLElement>("#story");
-  if (card) {
-    const slider = card.querySelector<HTMLInputElement>("#control");
-    const manual = card.querySelector<HTMLInputElement>("#manual")!;
-    const feedback = card.querySelector("#feedback")!;
-    function clearFeedback() {
-      manual.hidden = true;
-      feedback.textContent = "";
-    }
-    card.addEventListener("input", clearFeedback);
-    card.querySelector(".lab")?.addEventListener("click", clearFeedback);
-    function shareURL() {
-      const url = new URL(location.pathname, location.origin);
-      if (slider) url.searchParams.set("v", slider.value);
-      url.hash = "story";
-      return url;
-    }
-    card.querySelector<HTMLButtonElement>("#poster")!.onclick = () =>
-      savePoster(card, shareURL());
-    card.querySelector<HTMLButtonElement>("#share")!.onclick = async () => {
-      const url = shareURL();
-      try {
-        await navigator.clipboard.writeText(url.href);
-        feedback.textContent = "已复制链接";
-      } catch {
-        manual.value = url.href;
-        manual.hidden = false;
-        manual.select();
-        feedback.textContent = "请手动复制选中的链接。";
-      }
-    };
-  }
-</script>
+<Share experiment={!!experiment} />

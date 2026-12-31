@@ -1,0 +1,795 @@
+---
+import { jobPath } from "./jobs.mjs";
+import { base, repo, tasks } from "./lib";
+import { paperLinks } from "./cases.mjs";
+import Share from "./Share.astro";
+const { c } = Astro.props;
+const [topic, ...question] = c.explanation.headline.split(" · ");
+const focus = c.claim.match(/^关于(.+?)的批次疑问/);
+const headline = focus
+  ? "关于" + focus[1] + "的疑问，有针对这篇论文的依据吗？"
+  : question.join(" · ") || topic;
+const note = c.events.find((evt) => evt.status === "撤稿");
+const response = c.evidence.find((e) => e.response);
+const [{ href: original }, doi] = paperLinks(c);
+const figures =
+  c.doi === "10.1371/journal.pone.0011241" && note.source.endsWith("0315282")
+    ? [
+        [
+          "1A、1B、1D",
+          "编辑指出 1B 和 1D 各自内部有相似的条带，也把 1A 与 1B、3C 作了比较。",
+        ],
+        ["2A", "编辑指出 2A 内有几条看起来相似的条带。"],
+        [
+          "3A、3C",
+          "编辑比较了 3A 内部、3A 与 3C、3A 与 4A，以及 3C 与 1A 的条带。",
+        ],
+        [
+          "4A、4B",
+          "编辑比较了 4A 与 3A 的条带，并指出 4B 有相似条带，其中 HIF-1α 图的第 2 道条带周围背景也有异常。",
+        ],
+        ["5A", "编辑指出 5A 内有几条看起来相似的条带。"],
+      ]
+    : null;
+const here = base + "contribute/?case=" + c.id;
+const choices = [
+  ["支持", "补充核查材料"],
+  ["反证", "提交反证"],
+  ["背景", "补充回应"],
+  ["评估挑战", "提出异议"],
+];
+const pretty = (d) => d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1 年 $2 月 $3 日");
+---
+
+<div
+  id="story"
+  data-case={c.id}
+  data-heading={c.explanation.headline}
+  class="casefile gazette"
+>
+  <div class="crumbs">
+    <a id="back-index" href={base + "cases/"}>
+      ← <span>核查库</span>
+    </a>
+    <i>／</i>
+    <a href={base + "cases/?f8=跨领域"}>撤稿档案</a>
+    <i>／</i>
+    <span>{topic}</span>
+    <code>{c.id}</code>
+  </div>
+  <header class="storyhead">
+    <div>
+      <div class="dateline">
+        <b>{c.journal}</b>撤稿公告
+        <time datetime={note.date}>{pretty(note.date)}</time>
+      </div>
+      <h1>{headline}</h1>
+      {figures ? (
+        <p class="standfirst">期刊没有收到原始图片，图像相似的疑问仍未解决。</p>
+      ) : (
+        <p class="standfirst">{c.explanation.summary.split("据公告，")[0]}</p>
+      )}
+      <div class="go">
+        <a href={note.source}>
+          读撤稿公告 <span aria-hidden="true">↗</span>
+        </a>
+        <a href={original}>
+          查看论文 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <img src={base + "coast/journal.webp"} width="240" height="220" alt="" />
+  </header>
+  <section id="sources" class="notice-reading">
+    {response ? (
+      <>
+        <div class="common-source">
+          以下两段均转述自同一份 <a href={note.source}>PLOS ONE 公告 ↗</a>
+        </div>
+        <div class="voices">
+          {c.evidence.map((e) => (
+            <section class="voice" id={e.id}>
+              <h2>
+                <span>{e.response ? "作者回应" : "编辑提出的疑问"}</span>
+                <svg
+                  viewBox="0 0 120 8"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M1 5 Q40 0 118 3L119 5 5 8Z" />
+                </svg>
+              </h2>
+              <p>
+                {figures && !e.response
+                  ? "编辑在图 1 至图 5 中发现多处看起来相似的条带。图 4B 有一处条带周围的背景也引起了疑问。"
+                  : e.description.replace(/^据公告，/, "")}
+              </p>
+            </section>
+          ))}
+        </div>
+      </>
+    ) : (
+      <div id={c.evidence[0].id} class="only-source">
+        <h2>
+          <span>公告涉及的范围</span>
+        </h2>
+        <p>{c.explanation.limit}</p>
+      </div>
+    )}
+    {figures && (
+      <section class="map" aria-label="按原论文图号查看编辑提出的疑问">
+        <div class="figure-switch">
+          <h2>公告提到了哪些图？</h2>
+          <div role="group" aria-label="按图号查看">
+            {figures.map((parts, i) => (
+              <button
+                type="button"
+                class="turn"
+                aria-pressed={String(i === 0)}
+                aria-controls={"panel-" + i}
+              >
+                图 {i + 1}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div aria-live="polite">
+          {figures.map(([label, body], i) => (
+            <div class="where" id={"panel-" + i} hidden={i !== 0}>
+              <p>
+                <strong>{label}</strong>　{body}
+              </p>
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href={
+                  "https://journals.plos.org/plosone/article?id=" +
+                  c.doi +
+                  "#pone-0011241-g00" +
+                  (i + 1)
+                }
+              >
+                打开原论文图 {i + 1} ↗
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {response && (
+      <aside class="boundary" data-limit>
+        <strong>核查范围</strong>
+        <p>本站核对了公告和论文的对应关系，尚未独立核实原始数据。</p>
+      </aside>
+    )}
+    {!response && (
+      <div hidden data-limit>
+        <strong>核查范围</strong>
+        <p>{c.explanation.limit}</p>
+      </div>
+    )}
+    <span hidden data-intro>
+      {c.explanation.summary}
+    </span>
+  </section>
+  <section id="record" class="references">
+    <h2>论文与公告</h2>
+    <div id="timeline">
+      <div class="citation-line">
+        <time datetime={c.published}>{c.published}</time>
+        <div>
+          <a class="paper-ref" href={original}>
+            {c.title} ↗
+          </a>
+          <p>
+            {c.journal} ·{" "}
+            {doi ? (
+              <a href={doi.href}>{doi.label} ↗</a>
+            ) : (
+              <span>DOI {c.doi}</span>
+            )}
+            {c.pmid && (
+              <>
+                {" "}
+                ·{" "}
+                <a href={"https://pubmed.ncbi.nlm.nih.gov/" + c.pmid + "/"}>
+                  PMID {c.pmid}
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+      <div class="citation-line" id={note.id}>
+        <time datetime={note.date}>{note.date}</time>
+        <div>
+          <a href={note.source}>{c.journal} 编辑部发布撤稿公告 ↗</a>
+          <p>
+            DOI {note.source.split("doi.org/")[1]}{" "}
+            {c.evidence[0].materials && (
+              <>
+                {" "}
+                · <a href={c.evidence[0].materials}>Europe PMC ↗</a>
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+    </div>
+    <details class="source-info">
+      <summary>来源核对、署名与授权</summary>
+      <div class="source-data">
+        <p>
+          {c.id} · {note.id} · 登记于 {c.created} · {c.level} · {c.assessment}
+        </p>
+        <p>
+          <strong>登记问题</strong> {c.claim}
+        </p>
+        <ul>
+          {c.explanation.sources.map((source) => {
+            const e = c.evidence.find((proof) => proof.id === source.id);
+            return (
+              <li data-citation={source.id}>
+                <span>{source.label}</span>　<a href={"#" + e.id}>{e.id} ↑</a>　
+                <a href={source.url}>查看公告 ↗</a>
+                <p>{e.description}</p>
+                <p>
+                  {e.limitations}　{e.independence}
+                </p>
+                <p>
+                  {e.credit} · {e.review} · {e.method}
+                </p>
+                <p>
+                  {e.contributor} · {e.rights}
+                </p>
+                {e.parents.length > 0 && (
+                  <p>
+                    关联材料　
+                    {e.parents.map((id) => (
+                      <a href={"#" + id}>{id}</a>
+                    ))}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <a href={repo + "/commits/main/data/"}>查看数据版本历史 ↗</a>
+      </div>
+    </details>
+    <Share experiment={false} />
+  </section>
+  <section id="questions" class="next-work">
+    <div>
+      <h2>{c.questions.length ? "还缺什么材料？" : "补充这条记录"}</h2>
+      {c.questions.map((q) => (
+        <p>
+          {q.text} <a href={base + jobPath(c, q.text)}>开始核查 →</a>
+        </p>
+      ))}
+    </div>
+    <div class="follow">
+      {c.open.length > 0 && (
+        <a href={tasks.find((t) => t.caseId === c.id)?.claim}>
+          在 GitHub 认领 ↗
+        </a>
+      )}
+      <details>
+        <summary>补充材料或提出异议</summary>
+        <div class="follow">
+          {choices.map(([type, label]) => (
+            <a href={here + "&type=" + encodeURIComponent(type)}>{label}</a>
+          ))}
+          <a href={here + "&type=纠错#fix"}>纠错与申诉</a>
+        </div>
+      </details>
+    </div>
+  </section>
+</div>
+<script>
+  const controls = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".figure-switch button"),
+  );
+  const panels = Array.from(
+    document.querySelectorAll<HTMLElement>(".map .where"),
+  );
+  function pick(i: number) {
+    controls.forEach((b, j) => {
+      b.setAttribute("aria-pressed", String(j === i));
+      panels[j].hidden = i !== j;
+    });
+    history.replaceState({ ...history.state, figure: i }, "");
+  }
+  controls.forEach((b, i) => {
+    b.onclick = () => pick(i);
+    b.onkeydown = (e) => {
+      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+      e.preventDefault();
+      const n =
+        (i + (e.key === "ArrowRight" ? 1 : -1) + controls.length) %
+        controls.length;
+      pick(n);
+      controls[n].focus();
+    };
+  });
+  const i = history.state?.figure;
+  if (Number.isInteger(i) && controls[i]) pick(i);
+</script>
+
+<style>
+  .gazette {
+    --rust: #a13f2b;
+    --muted-text: var(--muted);
+    max-width: 1072px;
+    margin: 0 auto;
+    letter-spacing: 0;
+    line-height: 1.75;
+    color: var(--navy);
+  }
+  :global([data-theme="dark"]) .gazette {
+    --rust: #ffaf93;
+    --muted-text: #b5c7d4;
+  }
+  .gazette :is(a, summary) {
+    color: var(--link);
+  }
+  .gazette :where([id]) {
+    scroll-margin-top: 24px;
+  }
+  .gazette :is(.voice, .only-source, #sources) {
+    scroll-margin-top: max(75vh, 650px);
+  }
+  h2 {
+    margin: 0;
+    font-size: 21px;
+  }
+  .crumbs,
+  .dateline,
+  .go,
+  .follow {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+  }
+  .crumbs {
+    font-size: 14px;
+    gap: 7px 11px;
+    color: var(--muted-text);
+  }
+  .crumbs i {
+    font-style: normal;
+    opacity: 0.65;
+  }
+  .crumbs code {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted-text);
+  }
+  .storyhead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22%;
+    gap: 6%;
+    align-items: center;
+    padding: 32px 0 29px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .storyhead img {
+    width: 96%;
+    height: auto;
+    max-height: 190px;
+    object-fit: contain;
+    transform: rotate(4deg);
+    filter: drop-shadow(0 8px 6px #49371d13);
+  }
+  .dateline {
+    color: var(--rust);
+    font-weight: 660;
+    font-size: 15px;
+    gap: 6px 12px;
+  }
+  .dateline b {
+    font:
+      750 17px/1.3 Georgia,
+      serif;
+    letter-spacing: 0.035em;
+  }
+  .dateline time {
+    color: var(--muted-text);
+    font-weight: 480;
+    font-size: 14px;
+    margin-left: 6px;
+  }
+  h1 {
+    font-size: clamp(27px, 3.12vw, 40px);
+    line-height: 1.37;
+    color: var(--navy);
+    font-weight: 750;
+    margin: 12px 0 12px;
+    text-wrap: balance;
+  }
+  .standfirst {
+    font-size: clamp(17px, 1.55vw, 21px);
+    line-height: 1.64;
+    color: var(--muted-text);
+    margin: 0 0 18px;
+    text-wrap: pretty;
+  }
+  .go {
+    gap: 8px 26px;
+  }
+  .go a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 41px;
+    font-size: 15px;
+    gap: 12px;
+    font-weight: 640;
+  }
+  .go a:first-child {
+    background: var(--navy);
+    color: var(--card);
+    padding: 8px 17px;
+    border-radius: 8px;
+  }
+  .notice-reading {
+    margin-bottom: 32px;
+  }
+  .common-source {
+    font-size: 14px;
+    color: var(--muted-text);
+    padding: 17px 0 0;
+  }
+  .voices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    position: relative;
+    padding: 21px 0 27px;
+  }
+  .voices:after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 24px;
+    bottom: 25px;
+    border-left: var(--stroke);
+  }
+  .voice {
+    min-width: 0;
+  }
+  .voice h2 {
+    position: relative;
+    width: max-content;
+    isolation: isolate;
+    font-size: clamp(19px, 1.75vw, 23px);
+  }
+  .voice h2 svg {
+    position: absolute;
+    z-index: -1;
+    bottom: -1px;
+    left: -1%;
+    width: 102%;
+    height: 9px;
+    fill: #d8e5cd;
+  }
+  .voice:target h2 svg {
+    fill: #ffd06a;
+    height: 12px;
+  }
+  :global([data-theme="dark"]) .voice h2 svg {
+    opacity: 0.45;
+  }
+  .voice p,
+  .only-source p {
+    margin: 12px 0 0;
+    font-size: 17px;
+    line-height: 1.78;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .only-source {
+    padding: 24px 0 4px;
+  }
+  .map {
+    background: var(--reading-wash);
+    padding: 20px 26px;
+    position: relative;
+  }
+  .map:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #97a889;
+  }
+  .figure-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .figure-switch h2 {
+    font-size: 19px;
+  }
+  .figure-switch > div {
+    display: flex;
+    gap: 8px;
+  }
+  .turn {
+    background: var(--card);
+    border: 1px solid var(--dark-line);
+    border-radius: 7px;
+    color: var(--navy);
+    min-height: 38px;
+    font-size: 14px;
+    font-weight: 620;
+    line-height: 1.3;
+    padding: 8px 17px;
+  }
+  .turn[aria-pressed="true"] {
+    background: var(--navy);
+    color: var(--card);
+    border-color: var(--navy);
+  }
+  .where {
+    display: flex;
+    gap: 12px 20px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 12px 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--navy) 15%, transparent);
+    padding-top: 14px;
+  }
+  .where p {
+    font-size: 16px;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .where a {
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .boundary {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    color: var(--muted-text);
+    font-size: 15px;
+    margin-top: 19px;
+  }
+  .boundary p {
+    margin: 0;
+  }
+  .references {
+    border-top: var(--stroke);
+    padding: 25px 0 22px;
+  }
+  #timeline {
+    margin: 18px 0;
+  }
+  .citation-line {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 10px;
+    position: relative;
+    padding-left: 25px;
+  }
+  .citation-line:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 10px;
+    height: 10px;
+    background: var(--paper);
+    border: 2.3px solid var(--link);
+    border-radius: 50%;
+  }
+  .citation-line:first-child {
+    padding-bottom: 24px;
+  }
+  .citation-line:first-child:after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 19px;
+    bottom: -9px;
+    border-left: 1px solid var(--dark-line);
+  }
+  .citation-line:nth-child(2):before {
+    border-color: var(--rust);
+    background: var(--rust);
+  }
+  .citation-line a {
+    color: var(--navy);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .citation-line p,
+  .citation-line p a,
+  .citation-line time {
+    margin: 2px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted-text);
+  }
+  .source-info {
+    margin: 0 0 16px;
+    font-size: 14px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 8px 0;
+  }
+  .source-data {
+    padding: 12px 20px;
+    background: var(--reading-wash);
+  }
+  .source-data li {
+    border-top: var(--stroke);
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .next-work {
+    border-top: var(--stroke);
+    padding-top: 24px;
+  }
+  .follow details[open] {
+    width: 100%;
+  }
+  .follow summary {
+    font-size: 14px;
+  }
+  .follow a {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    min-height: 35px;
+  }
+  @media (max-width: 770px) {
+    .storyhead {
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: 18px;
+      padding-block: 24px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    .voices {
+      padding: 14px 0 22px;
+    }
+    .voice p {
+      font-size: 16px;
+    }
+    .map {
+      padding: 18px;
+    }
+    .turn {
+      padding-inline: 12px;
+    }
+    .where {
+      display: block;
+    }
+    .where a {
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .citation-line {
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 6px;
+    }
+  }
+  @media (max-width: 610px) {
+    .storyhead {
+      display: block;
+      position: relative;
+      padding: 21px 0 18px;
+    }
+    .crumbs {
+      font-size: 13px;
+      gap: 2px 5px;
+    }
+    .crumbs code {
+      display: none;
+    }
+    .storyhead img {
+      position: absolute;
+      width: 64px;
+      top: 14px;
+      right: 2px;
+    }
+    .dateline {
+      font-size: 14px;
+      max-width: calc(100% - 77px);
+      gap: 3px 10px;
+    }
+    .dateline b {
+      font-size: 16px;
+    }
+    .dateline time {
+      width: 100%;
+      margin: 0;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(24px, 6.8vw, 30px);
+      margin: 17px 0 9px;
+    }
+    .standfirst {
+      font-size: 16px;
+      line-height: 1.65;
+      margin: 0 0 14px;
+    }
+    .go a {
+      font-size: 14px;
+    }
+    .common-source {
+      font-size: 13px;
+      padding-top: 13px;
+    }
+    .voices {
+      grid-template-columns: 1fr;
+      gap: 17px;
+      padding-top: 14px;
+    }
+    .voices:after {
+      display: none;
+    }
+    .voice h2,
+    .map h2,
+    .references h2,
+    .next-work h2,
+    .only-source h2 {
+      font-size: 18px;
+    }
+    .voice p,
+    .only-source p {
+      margin-top: 6px;
+      line-height: 1.72;
+    }
+    .figure-switch > div {
+      gap: 5px;
+      width: 100%;
+    }
+    .turn {
+      flex: 1;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+    .map {
+      padding: 16px 15px 12px 17px;
+    }
+    .where p {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .where {
+      padding-top: 10px;
+    }
+    .boundary {
+      font-size: 14px;
+      margin-top: 14px;
+    }
+    .citation-line {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .citation-line a {
+      font-size: 15px;
+    }
+    .citation-line p,
+    .citation-line p a {
+      font-size: 13px;
+    }
+    .gazette :is(.voice, .only-source, #sources) {
+      scroll-margin-top: max(87vh, 660px);
+    }
+  }
+</style>

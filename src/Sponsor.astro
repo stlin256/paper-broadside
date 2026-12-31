@@ -1,43 +1,32 @@
 ---
-import { base } from "./lib";
-const registration = "https://www.fastaitoken.com/register?promo=PAPER&utm=paper&utm_medium=paper&utm_campaign=paper";
+const registration =
+  "https://www.fastaitoken.com/register?promo=PAPER&utm=paper&utm_medium=paper&utm_campaign=paper";
 ---
 
 <aside id="sponsors" aria-label="赞助合作">
+  <span>项目赞助</span>
   <a href={registration} rel="sponsored">
-    <img src={base + "fastaitoken-wide.svg"} width="660" height="180" alt="赞助商 FastAIToken · 前往注册" />
+    FastAIToken ↗
   </a>
   <a href="https://pateway.ai/?ch=1isxpsr" rel="sponsored">
-    <img src={base + "pateway-wide.svg"} width="660" height="180" alt="赞助商 Pateway.AI · API 中继服务" />
+    Pateway.AI ↗
   </a>
 </aside>
-
 <style>
   aside {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    display: flex;
+    gap: 4px 18px;
+    align-items: center;
+    flex-wrap: wrap;
     margin-top: 24px;
+    font-size: 14px;
+    color: var(--muted);
     scroll-margin-top: 22vh;
   }
   a {
-    overflow: hidden;
-    border-radius: 16px;
-    outline-offset: 3px;
-  }
-  a:is(:hover, :focus-visible) {
-    outline: 2px solid #646939;
-  }
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 11 / 3;
-    object-fit: cover;
-  }
-  @media (max-width: 740px) {
-    aside {
-      grid-template-columns: 1fr;
-    }
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: inherit;
   }
 </style>

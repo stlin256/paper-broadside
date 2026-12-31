@@ -1,3 +1,4 @@
+import { posts } from "../posts.mjs";
 import { cases, base } from "../lib";
 export function GET({ site }) {
   const paths = [
@@ -8,6 +9,9 @@ export function GET({ site }) {
     "contribute/",
     "methodology/",
     "about/",
+    "workbench/",
+    "blog/",
+    ...posts.map((post) => "blog/" + post.slug + "/"),
     ...cases.map((c) => "cases/" + c.id + "/"),
   ];
   return new Response(

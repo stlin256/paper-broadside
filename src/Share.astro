@@ -1,0 +1,84 @@
+---
+const { experiment } = Astro.props;
+---
+
+<div class="share-strip">
+  <button type="button" id="share">
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="m10 14 4-4m-7 1-2 2a4.25 4.25 0 0 0 6 6l2-2m-2-10 2-2a4.25 4.25 0 0 1 6 6l-2 2" />
+    </svg>
+    复制{experiment ? "复算" : "解读"}链接
+  </button>
+  <button type="button" id="poster">
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+    </svg>
+    保存解读图
+  </button>
+  <span role="status" id="feedback"></span>
+  <input id="manual" readonly hidden aria-label="手动复制链接" />
+</div>
+
+<script>
+  import { savePoster } from "./poster";
+  const card = document.querySelector<HTMLElement>("#story")!;
+  const slider = card.querySelector<HTMLInputElement>("#control");
+  const manual = card.querySelector<HTMLInputElement>("#manual")!;
+  const feedback = card.querySelector<HTMLElement>("#feedback")!;
+  function clearFeedback() {
+    manual.hidden = true;
+    feedback.textContent = "";
+  }
+  card.addEventListener("input", clearFeedback);
+  card.querySelector(".lab")?.addEventListener("click", clearFeedback);
+  function shareURL() {
+    const url = new URL(location.pathname, location.origin);
+    if (slider) url.searchParams.set("v", slider.value);
+    url.hash =
+      /^#(EVID-|EVT-|answered-|reader-|check$|sources$|questions$|attachments$)/.test(
+        location.hash,
+      )
+        ? location.hash
+        : "story";
+    return url;
+  }
+  card.querySelector<HTMLButtonElement>("#poster")!.onclick = () => {
+    clearFeedback();
+    try {
+      savePoster(card, shareURL());
+    } catch {
+      feedback.textContent = "图片保存失败，请复制链接分享。";
+    }
+  };
+  card.querySelector<HTMLButtonElement>("#share")!.onclick = async () => {
+    const url = shareURL();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent = "链接已复制";
+    } catch {
+      manual.value = url.href;
+      manual.hidden = false;
+      manual.select();
+      feedback.textContent = "请手动复制选中的链接。";
+    }
+  };
+</script>

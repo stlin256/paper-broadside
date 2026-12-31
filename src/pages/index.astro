@@ -1,349 +1,683 @@
 ---
-import { Preview } from "../Experiment.jsx";
-import cards from "../../data/genui.json";
 import Sponsor from "../Sponsor.astro";
 import Star from "../Star.astro";
-import Icon from "../Icon.astro";
 import Agent from "../Agent.astro";
 import Layout from "../Layout.astro";
-import Row from "../Row.astro";
+import Harbor from "../Harbor.astro";
+import HeroMotion from "../HeroMotion.jsx";
+import Findings from "../Findings.astro";
 import { cases, base, data, tasks, link } from "../lib";
-const updates = cases
-  .flatMap((c) =>
-    c.evidence
-      .filter((e) => e.response || e.position === "反证")
-      .map((e) => ({ c, e })),
-  )
-  .sort((a, b) => b.e.date.localeCompare(a.e.date))
-  .slice(0, 3);
+import { editions } from "../revisions.mjs";
+
+const labLinks = Object.fromEntries(
+  cases
+    .filter((c) => c.explanation.demo)
+    .map((c) => [c.explanation.demo, link(c.id)]),
+);
+const revisions = data.events.filter((e) => e.status === "更正");
+const changed = revisions.find((e) => e.id === "EVT-000160");
+if (changed) labLinks.starvla = link(changed.caseId) + "#" + changed.id;
+const answers = cases.flatMap((c) =>
+  c.questions.flatMap((q, i) =>
+    q.resolved
+      ? [
+          {
+            title: q.text,
+            text: q.answer.replace(/（EVID-\d{6}）$/, ""),
+            href: link(c.id) + "#answered-" + i,
+          },
+        ]
+      : [],
+  ),
+);
+const updates = (match) =>
+  cases.flatMap((c) =>
+    c.evidence.filter(match).map((e) => ({
+      title: c.explanation.headline.split(" · ")[0],
+      text: e.description.replace(/^据公告，/, ""),
+      href: link(c.id) + "#" + e.id,
+    })),
+  );
+const tabs = [
+  {
+    name: "论文更正",
+    items: revisions,
+    query: "?f4=更正",
+    note: "版本对照只展示改动，原因仍待核实。",
+  },
+  {
+    name: "已解答",
+    items: answers,
+    query: "?view=answered",
+    note: "按问题计数，同一篇论文可以有多个解答。",
+  },
+  {
+    name: "作者回应",
+    items: updates((e) => e.response),
+    query: "?f3=有回应",
+    note: "来自 PLOS ONE 撤稿公告，部分回应也是反证。",
+  },
+  {
+    name: "反证",
+    items: updates((e) => e.position === "反证"),
+    query: "?view=counter",
+    note: "这些解释仍需核实。",
+  },
+];
 ---
 
-<Layout title="科研证据登记库">
-  <div class="hero">
-    <div class="art">
-      <img
-        width="1536"
-        height="1024"
-        src={base + "hero720.webp"}
-        srcset={
-          base +
-          "hero420.webp 420w, " +
-          base +
-          "hero720.webp 720w, " +
-          base +
-          "hero1200.webp 1200w"
-        }
-        sizes="(max-width: 720px) min(86vw, 420px), (max-width: 900px) 42vw, min(46vw, 570px)"
-        fetchpriority="high"
-        decoding="async"
-        alt="陆军企鹅在岸上向海军企鹅的战舰开炮"
-      />
-    </div>
-    <div class="relative">
-      <div class="tag">PIR　 /　 AI 论文证据库</div>
-      <h1>
-        岸舰导弹
-        <span class="block text-[.55em] font-medium mt-2">
-          向海军论文开炮！
-        </span>
-      </h1>
-      <p>大模型、智能体、具身智能。把论文里的结论，一条条拿出来核对。</p>
-      <form action={base + "cases/"} class="flex">
-        <input name="q" aria-label="搜索案件" placeholder="标题、DOI、arXiv" />
-        <button>搜索案件　→</button>
-      </form>
-      <div class="actions">
-        <a href={base + "authors/"}>按作者查论文 →</a>
-        <a href={base + "contribute/"}>＋ 提交发现</a>
-        <a href={base + "methodology/"}>怎么看证据？ ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="sectionHead">
-    <h2>本期精选 · 动手试试</h2>
-    <a href={base + "cases/"}>浏览全部 →</a>
-  </div>
-  <div class="grid md:grid-cols-3 gap-4">
-    {cases
-      .filter((c) =>
-        ["position", "order", "average"].includes(c.explanation?.demo),
-      )
-      .sort((a, b) => b.id.localeCompare(a.id))
-      .slice(0, 3)
-      .map((c) => (
-        <a class="pick" href={link(c.id) + "#story"}>
-          <Preview spec={cards[c.explanation.demo].spec} />
-          <small>{c.title.split(":")[0]}</small>
-          <h3>{c.explanation.headline}</h3>
-          <span>
-            {cards[c.explanation.demo].spec.elements.control.props.label} →
-          </span>
-        </a>
-      ))}
-  </div>
-  <div class="discovery" id="discoveries">
-    <section>
-      <div class="sectionHead">
-        <h2>
-          <Icon name="news" />
-          最新发现
-        </h2>
-
-        <div class="tabs">
-          <button id="latest">最近更新</button>
-          <button id="added">最近新增</button>
-        </div>
-        <a href={base + "cases/"}>全部案件 →</a>
-      </div>
-      {[
-        cases,
-        [...cases].sort(
-          (a, b) =>
-            b.created.localeCompare(a.created) || b.id.localeCompare(a.id),
-        ),
-      ].map((group, i) => (
-        <div class="feed" hidden={i === 1}>
-          {group.slice(0, 4).map((c) => (
-            <Row c={c} />
+<Layout title="论文质检众包平台">
+  <Harbor />
+  <HeroMotion base={base} links={labLinks} client:load />
+  <noscript>
+    <p>
+      <a href={base + "cases/"}>浏览全部核查记录与来源 →</a>
+    </p>
+  </noscript>
+  <div class="publication">
+    <Findings />
+    <section class="traces" aria-labelledby="outcomes">
+      <div class="section-top">
+        <h2 id="outcomes">核查进展</h2>
+        <div class="tabs" role="group" aria-label="按进展查看">
+          {tabs.map((tab, i) => (
+            <button
+              type="button"
+              aria-expanded="false"
+              aria-controls={"trace-" + i}
+            >
+              {tab.name}
+              <span>{tab.items.length}</span>
+              <i class="chev" aria-hidden="true"></i>
+            </button>
           ))}
+        </div>
+      </div>
+      {tabs.map((tab, i) => (
+        <div class="trace" id={"trace-" + i} hidden>
+          {i === 0 ? (
+            <div class="versions">
+              {revisions.map((event) => {
+                const entry = editions[event.id];
+                return (
+                  <a href={link(event.caseId) + "#" + event.id}>
+                    {entry ? (
+                      <>
+                        <div class="edition-name">
+                          <b>{entry.name}</b>
+                          <span>
+                            {event.id === "EVT-000167"
+                              ? "机器人动作预测公式"
+                              : "表 3 的平均成功率"}
+                          </span>
+                        </div>
+                        <div class="edit">
+                          <div>
+                            <small>{entry.left}</small>
+                            <strong>{entry.before}</strong>
+                          </div>
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 68 32"
+                            stroke="currentColor"
+                            fill="none"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M4 24Q23 9 60 14M48 4L63 14L47 23" />
+                          </svg>
+                          <div>
+                            <small>{entry.right}</small>
+                            <b>{entry.after}</b>
+                          </div>
+                        </div>
+                        <span class="compare">
+                          对照原文 <span aria-hidden="true">→</span>
+                        </span>
+                      </>
+                    ) : (
+                      <strong>{event.description} →</strong>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          ) : (
+            <div class="pairs">
+              {tab.items.slice(0, 4).map((item) => (
+                <a href={item.href}>
+                  <strong>{item.title}</strong>
+                  <span>{item.text}</span>
+                  <i aria-hidden="true">→</i>
+                </a>
+              ))}
+            </div>
+          )}
+          <div class="scope-note">
+            <p>{tab.note}</p>
+            <a href={base + "cases/" + tab.query}>查看全部{tab.name} →</a>
+          </div>
         </div>
       ))}
     </section>
-    <aside aria-label="调查动态">
-      <div class="sectionHead">
-        <h2>
-          <Icon name="microscope" />
-          待调查
-        </h2>
-        <a href={base + "queue/"}>全部 {tasks.length} 项 →</a>
+    <section class="participate" aria-labelledby="join-title">
+      <div class="ask">
+        <img
+          loading="lazy"
+          src={base + "coast/lookout.webp"}
+          width="94"
+          height="85"
+          alt=""
+        />
+        <div>
+          <h2 id="join-title">一起核查论文</h2>
+          <p>还有 {tasks.length} 个问题待查。</p>
+        </div>
+        <div class="jump">
+          <a href={base + "queue/"}>选个任务 →</a>
+          <a href={base + "contribute/"}>提交材料</a>
+        </div>
       </div>
-      {tasks.slice(0, 3).map((t) => (
-        <a class="sideItem" href={t.url}>
-          <small>{t.caseId}</small>
-          <span>{t.task}</span>
-        </a>
-      ))}
-      <div class="sectionHead">
-        <h2>回应与反证</h2>
-      </div>
-      {updates.map(({ c, e }) => (
-        <a class="sideItem" href={link(c.id) + "#" + e.id}>
-          <small>
-            {e.response ? "作者回应" : "反证"} · {e.date}
-          </small>
-          <span>{c.explanation?.headline ?? c.claim}</span>
-        </a>
-      ))}
-    </aside>
+      <details class="assist">
+        <summary>用 AI 帮忙查证</summary>
+        <Agent />
+      </details>
+    </section>
   </div>
-  <div class="sectionHead">
-    <h2>再算一遍</h2>
-  </div>
-  <div class="grid md:grid-cols-2 gap-4">
-    {cases
-      .filter((c) => ["mean", "vote"].includes(c.explanation?.demo))
-      .map((c) => (
-        <a class="pick" href={link(c.id) + "#story"}>
-          <h3>{c.explanation.headline}</h3>
-          <span>打开计算器 →</span>
-        </a>
-      ))}
-  </div>
-  <section class="belowFeed">
-    <div class="sectionHead">
-      <h2>后续进展 · 回应与反证</h2>
-    </div>
-    {updates.map(({ c, e }) => (
-      <article class="mb-3">
-        <small>
-          {e.date} · {e.response ? "回应" : "反证"} · {c.journal}
-        </small>
-        <h3>
-          <a href={link(c.id) + "#" + e.id}>
-            {c.explanation?.headline ?? c.claim} →
-          </a>
-        </h3>
-        <p>{e.description}</p>
-      </article>
-    ))}
-  </section>
-  <div class="sectionHead">
-    <h2>一起调查</h2>
-  </div>
-  <div class="overview">
-    <Agent />
-    <div>
-      <div class="stats grid grid-cols-3 gap-2 panel text-sm">
-        {[
-          ["泛 AI 案件", cases.filter((c) => c.scope === "泛 AI").length],
-          ["跨领域档案", cases.filter((c) => c.scope === "跨领域").length],
-          ["证据条目", data.evidence.length],
-          ["有独立复现", cases.filter((c) => c.independent).length],
-          [
-            "收到反证",
-            cases.filter((c) => c.evidence.some((e) => e.position === "反证"))
-              .length,
-          ],
-          ["出版事件", data.events.filter((e) => e.status).length],
-        ].map(([k, v]) => (
-          <div>
-            {k}
-            <b>{v}</b>
-          </div>
-        ))}
-      </div>
-      <p class="muted">
-        后四项为全库统计。跨领域档案来自 PLOS ONE 撤稿公告，不代表整体发生率。
-      </p>
-    </div>
-  </div>
-  <Sponsor />
-  <section class="belowFeed">
-    <div class="sectionHead">
-      <h2>
-        <Icon name="microscope" />
-        开放调查 · {tasks.length}
-      </h2>
-      <div class="actions">
-        <a href={base + "queue/"}>全部任务 →</a>
-        <a href={base + "contribute/"}>提交证据 ↗</a>
-      </div>
-    </div>
-    <div class="taskGrid grid md:grid-cols-3 gap-4">
-      {tasks.slice(0, 3).map((t) => (
-        <article>
-          <code>{t.caseId}</code>
-          <p>{t.task}</p>
-          <div class="taskActions">
-            <a href={link(t.caseId) + "#questions"}>查看材料 →</a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
   <Star placement="home" />
+  <Sponsor />
 </Layout>
 <script>
-  const feeds = document.querySelectorAll<HTMLElement>(".feed");
-  const tabs = document.querySelectorAll<HTMLButtonElement>("#latest,#added");
-  function show(i: number) {
-    tabs.forEach((b, j) => {
-      feeds[j].hidden = i !== j;
-
-      b.setAttribute("aria-pressed", String(i === j));
+  const tabs = [
+    ...document.querySelectorAll<HTMLButtonElement>(".tabs button"),
+  ];
+  const traces = document.querySelectorAll<HTMLElement>(".trace");
+  function selectTrace(i: number) {
+    tabs.forEach((other, j) => {
+      traces[j].hidden = i !== j;
+      other.setAttribute("aria-expanded", String(i === j));
     });
   }
-  tabs.forEach((b, i) => (b.onclick = () => show(i)));
-  show(0);
+  tabs.forEach(
+    (el, i) =>
+      (el.onclick = () => {
+        const next = traces[i].hidden ? i : -1;
+        selectTrace(next);
+        history.replaceState({ ...history.state, paperTrace: next }, "");
+      }),
+  );
+  function fromHistory() {
+    const prev = history.state?.paperTrace;
+    selectTrace(tabs[prev] ? prev : -1);
+  }
+  fromHistory();
+  window.addEventListener("pageshow", fromHistory);
+  const tools = document.querySelector<HTMLDetailsElement>(".assist")!;
+  function reveal() {
+    if (
+      [
+        "#agent",
+        "#byname",
+        "#authorCommand",
+        "#who",
+        "#prompt",
+        "#whoPrompt",
+      ].includes(location.hash)
+    ) {
+      tools.open = true;
+      document
+        .getElementById(location.hash.slice(1))
+        ?.scrollIntoView({ block: "center" });
+    }
+  }
+  reveal();
+  window.addEventListener("hashchange", reveal);
 </script>
-
 <style>
-  .pick {
+  .publication {
+    margin: 46px auto 42px;
+    display: grid;
+    gap: clamp(48px, 4.7vw, 76px);
+    min-width: 0;
+  }
+  .publication :global(.section-top) {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    padding: 16px;
-    border-radius: 16px;
-    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .publication :global(.section-top h2) {
+    font-size: clamp(23px, 2.1vw, 28px);
+    line-height: 1.35;
+    font-weight: 780;
+    color: var(--navy);
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+  }
+  .publication :global(.section-top h2):after {
+    content: "";
+    position: absolute;
+    inset: auto -5px 1px -2px;
+    height: 8px;
+    z-index: -1;
+    background: #ffc45499;
+    clip-path: polygon(
+      0 45%,
+      43% 7%,
+      99% 0,
+      96% 38%,
+      100% 70%,
+      40% 78%,
+      4% 100%
+    );
+  }
+  .publication :global(.section-top a),
+  .scope-note a {
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 620;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    gap: 6px;
+  }
+  .traces .section-top {
+    border-bottom: 2px solid var(--navy);
+    margin: 0;
+    padding-bottom: 12px;
+    align-items: center;
+  }
+  .tabs {
+    display: flex;
+    gap: clamp(12px, 2.6vw, 36px);
+    align-items: center;
+  }
+  .tabs button {
+    position: relative;
+    min-height: 42px;
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 560;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 0;
+  }
+  .tabs span {
+    font-size: 0.85em;
+    margin-left: 6px;
+    font-weight: 650;
+  }
+  .tabs [aria-expanded="true"] {
+    color: var(--navy);
+    font-weight: 720;
+  }
+  .tabs [aria-expanded="true"]:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -14px;
+    height: 5px;
+    background: #fcb832;
+    transform: rotate(-1deg);
+  }
+  .versions a,
+  .pairs a {
+    color: var(--navy);
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 4%;
+    border-bottom: var(--stroke);
+    padding: 21px 1.2%;
     text-decoration: none;
   }
-  .pick:hover {
-    border-color: var(--sea);
+  .edition-name,
+  .edit {
+    display: flex;
+    align-items: center;
   }
-  .pick h3 {
-    margin: 0;
-    font-size: 20px;
-    line-height: 1.5;
+  .edition-name {
+    gap: 18px;
   }
-  .pick span {
-    margin-top: auto;
-    color: var(--sea);
-    font-size: 14px;
-  }
-</style>
-
-<style>
-  .discovery :global(.paperTitle) {
+  .edition-name b {
     font:
-      400 12px/1.45 system-ui,
-      sans-serif;
+      bold 25px/1.2 Georgia,
+      serif;
+    min-width: 104px;
+  }
+  .edition-name span {
+    font-weight: 580;
+    font-size: 17px;
+  }
+  .edit {
+    gap: clamp(14px, 2.5vw, 40px);
+    line-height: 1.25;
+  }
+  .edit svg {
+    width: clamp(36px, 4.1vw, 64px);
+    margin-top: 18px;
     color: var(--muted);
-    display: inline-block;
-    vertical-align: top;
-    max-width: 100%;
   }
-  .discovery aside {
-    display: none;
+  .edit div {
+    display: grid;
+    min-width: 90px;
+    gap: 4px;
   }
-  @media (min-width: 1080px) {
-    .belowFeed {
-      display: none;
+  .edit strong,
+  .edit b {
+    font-weight: 740;
+    font-size: clamp(24px, 2vw, 29px);
+    width: fit-content;
+  }
+  .edit strong {
+    position: relative;
+  }
+  .edit strong:after {
+    content: "";
+    position: absolute;
+    top: 52%;
+    left: -4%;
+    width: 107%;
+    height: 2px;
+    background: #c94527;
+    transform: rotate(-7deg);
+  }
+  .edit b {
+    color: var(--valid);
+  }
+  .compare,
+  .pairs i {
+    color: var(--sea);
+    font-size: 15px;
+    font-weight: 630;
+    white-space: nowrap;
+  }
+  .pairs a {
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr) auto;
+    gap: 4%;
+    font-size: 16px;
+    align-items: start;
+  }
+  .pairs a span {
+    font-weight: 450;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .pairs i {
+    font-style: normal;
+    font-size: 19px;
+  }
+  .scope-note {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 15px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+  }
+  .scope-note p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (hover: hover) {
+    .tabs button:hover {
+      color: var(--navy);
     }
-    .discovery {
+    .versions a:hover,
+    .pairs a:hover {
+      background: var(--reading-wash);
+    }
+    .versions a:hover .compare,
+    .pairs a:hover strong {
+      text-decoration: underline;
+    }
+  }
+  @media (max-width: 920px) {
+    .edition-name {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 27%;
-      gap: 32px;
+      gap: 6px;
     }
-    .discovery aside .sectionHead > h2:only-child {
-      margin-right: auto;
-      margin-left: 0;
-      font-size: 22px;
+    .versions a {
+      grid-template-columns: 1fr auto auto;
+      gap: 6%;
     }
-    .discovery aside {
+  }
+  @media (max-width: 690px) {
+    .publication {
+      gap: 40px;
+      margin: 28px auto 25px;
+    }
+    .publication :global(.section-top) {
+      margin-bottom: 13px;
+    }
+    .publication :global(.section-top a),
+    .scope-note a {
+      font-size: 14px;
+    }
+    .traces .section-top {
       display: block;
-      min-width: 0;
+      margin-bottom: 0;
+      padding-bottom: 5px;
     }
-    .sideItem {
-      display: block;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
+    .traces .section-top h2 {
+      width: fit-content;
+    }
+    .tabs {
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 0;
+    }
+    .tabs button {
       font-size: 15px;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
     }
-    .sideItem small {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--sea);
-      font-size: 13px;
+    .tabs span {
+      margin-left: 3px;
     }
-    .sideItem:hover {
-      color: var(--sea);
+    .tabs [aria-expanded="true"]:after {
+      bottom: -8px;
+      height: 4px;
     }
-    .discovery :global(.row) {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 9px 14px;
-      align-items: start;
-      padding: 18px 20px;
+    .versions a,
+    .pairs a {
+      padding: 19px 0;
+      gap: 13px 5px;
+      grid-template-columns: 1fr auto;
     }
-    .discovery :global(.row > div:first-child),
-    .discovery :global(.row > div:nth-child(3)) {
+    .edition-name {
+      grid-column: span 2;
       display: flex;
-      align-items: center;
-      gap: 6px 14px;
-      flex-wrap: wrap;
+      gap: 11px;
+      align-items: baseline;
     }
-    .discovery :global(.row > div:nth-child(2)),
-    .discovery :global(.row > div:nth-child(3)) {
-      grid-column: 1/-1;
+    .edition-name b {
+      font-size: 21px;
+      min-width: auto;
     }
-    .discovery :global(.row > small:last-child) {
-      grid-area: 1/2;
+    .edition-name span {
+      font-size: 16px;
     }
-    .discovery :global(.row > div:first-child br),
-    .discovery :global(.row > div:nth-child(3) br),
-    .discovery :global(.row > small br) {
-      display: none;
+    .edit div {
+      min-width: 70px;
     }
-    .discovery :global(.row strong) {
-      font-size: 18px;
+    .edit svg {
+      width: 38px;
     }
-    .discovery :global(.row p) {
+    .edit small,
+    .compare {
+      font-size: 14px;
+    }
+    .compare {
+      align-self: end;
+    }
+    .pairs a {
+      gap: 6px 8px;
+      grid-template-columns: 1fr auto;
+    }
+    .pairs a span {
+      grid-row: 2;
+      grid-column: span 2;
       font-size: 15px;
-      line-height: 1.65;
+    }
+    .scope-note {
+      margin-top: 16px;
+    }
+  }
+  .publication {
+    margin-bottom: 36px;
+    gap: clamp(34px, 3.8vw, 55px);
+  }
+  .traces {
+    border-block: var(--stroke);
+    padding: 18px 0;
+  }
+  .traces .section-top {
+    padding: 0;
+    border: 0;
+  }
+  .tabs {
+    gap: clamp(20px, 3.65vw, 56px);
+  }
+  .tabs button {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    font-size: 16px;
+  }
+  .tabs button span {
+    color: var(--sea);
+    margin: 0 2px 0 8px;
+  }
+  .tabs button i {
+    width: 7px;
+    height: 7px;
+  }
+  .tabs button[aria-expanded="true"]:after {
+    bottom: 0;
+    height: 3px;
+  }
+  .trace {
+    margin-top: 14px;
+    border-top: var(--stroke);
+  }
+  .participate {
+    margin-top: -14px;
+  }
+  .ask,
+  .jump {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .ask img {
+    width: 83px;
+    height: auto;
+  }
+  .ask h2 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .ask p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 4px 0 0;
+    color: var(--muted);
+  }
+  .jump {
+    margin-left: auto;
+    gap: 28px;
+  }
+  .jump a {
+    font-size: 16px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .jump a:first-child {
+    background: var(--action);
+    color: var(--card);
+    padding: 9px 18px;
+    border-radius: 9px;
+  }
+  .assist {
+    margin: 10px 0 0;
+  }
+  .assist summary {
+    cursor: pointer;
+    color: var(--sea);
+    font-size: 15px;
+    font-weight: 540;
+    min-height: 39px;
+    line-height: 39px;
+    width: max-content;
+    margin-left: auto;
+  }
+  .assist :global(#agent) {
+    border-radius: 12px;
+    box-shadow: none;
+    margin: 10px 0 0;
+  }
+  @media (max-width: 760px) {
+    .tabs {
+      gap: 20px;
+    }
+    .tabs button {
+      font-size: 15px;
+    }
+    .ask img {
+      width: 70px;
+    }
+    .ask h2 {
+      font-size: 20px;
+    }
+    .ask p {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 690px) {
+    .traces {
+      padding: 24px 0 16px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 0 20px;
+      justify-content: stretch;
+    }
+    .tabs button {
+      padding: 6px 0;
+      line-height: 1.6;
+      font-size: 15px;
+      justify-content: space-between;
+    }
+    .tabs button span {
+      margin: 0 5px 0 auto;
+    }
+    .tabs button[aria-expanded="true"]:after {
+      bottom: 1px;
+    }
+    .ask {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px 16px;
+    }
+    .jump {
+      grid-column: 1/-1;
+      margin: 2px 0 0;
+      gap: 20px;
+    }
+    .jump a {
+      font-size: 15px;
+    }
+    .assist summary {
+      margin: 0;
+      min-height: 44px;
+    }
+    .assist {
+      margin: 2px 0 0;
     }
   }
 </style>

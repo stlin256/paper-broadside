@@ -1,37 +1,113 @@
 .proofCard {
   max-width: 820px;
-  margin: 24px auto;
+  margin: 18px auto;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: clamp(16px, 3vw, 32px);
+  padding: clamp(14px, 2vw, 22px);
   overflow-wrap: anywhere;
+  font-size: 16px;
+  box-shadow: 0 4px 15px var(--shade);
 }
-.proofCard h2 {
-  font-size: 1.35rem;
+.proofCard h3 {
+  font-size: 1.15rem;
   margin: 8px 0;
 }
 .proofCard .reading {
-  background: var(--wash);
-  padding: 18px;
-  border-radius: 10px;
-  margin: 12px 0;
+  margin: 14px 0;
   white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.85;
 }
-.proofCard small {
-  display: block;
-  margin-bottom: 12px;
-}
-.proofCard [aria-pressed="false"] {
+.proofCard .proofTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--wash);
-  color: var(--ink);
+  border-radius: 11px;
+  padding: 4px;
+  gap: 3px;
 }
-.proofCard button {
-  padding: 8px 12px;
+.proofTabs button {
+  padding: 8px 2px;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 42px;
+  border-radius: 8px;
+  font-weight: 550;
+  color: var(--muted);
+  background: none;
+}
+.proofTabs button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--card);
+  box-shadow: 0 1px 5px #23231b17;
+}
+@media (hover: hover) {
+  .proofTabs button:hover {
+    color: var(--ink);
+  }
+}
+.proofActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.proofActions details {
+  min-width: 0;
+  margin-bottom: 0;
+}
+.proofActions details[open] {
+  flex-basis: 100%;
+}
+.proofActions summary {
+  cursor: pointer;
+  color: var(--sea);
+  line-height: 2.5;
+  font-weight: 600;
+}
+.proofActions p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.proofActions a {
+  font-size: 14px;
+}
+.proofActions .copyProof {
+  margin-left: auto;
+  background: var(--wash);
+  border-radius: 8px;
+  color: var(--sea);
+  font-weight: 650;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.proofManual {
+  display: block;
+  font-size: 14px;
+  margin-top: 12px;
 }
 .proofCard textarea {
   width: 100%;
   min-height: 140px;
+  font-size: 16px;
+}
+@media (max-width: 520px) {
+  .proofTabs button {
+    font-size: 14px;
+  }
+  .proofActions {
+    gap: 6px 12px;
+  }
+  .proofActions > a {
+    display: block;
+    flex-basis: 100%;
+    order: 2;
+  }
 }
 .proofPictures {
   display: grid;
@@ -52,4 +128,8 @@
 .proofPictures figcaption {
   font-size: 14px;
   margin-top: 6px;
+}
+
+.proofPictures:not(:empty) {
+  margin-block: 14px;
 }

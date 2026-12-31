@@ -1,5 +1,5 @@
 <div align="center">
-<img src="public/hero720.webp" alt="岸舰导弹，陆军企鹅向海军战舰开炮" width="380">
+<img src="docs/artwork/hero720.webp" alt="岸舰导弹，陆军企鹅向海军战舰开炮" width="380">
 
 # 岸舰导弹 · Paper Broadside
 
@@ -38,7 +38,7 @@
 
 ## 一篇论文，一个值得追问的数字
 
-<img align="right" src="public/review.webp" width="27%" alt="两只企鹅一起核对论文图表">
+<img align="right" src="docs/artwork/review.webp" width="27%" alt="两只企鹅一起核对论文图表">
 
 **论文说机器人成功率是 90%。中途重置的 5 次，算进分母了吗？**
 
@@ -76,8 +76,8 @@ AI 可以帮你查资料、复算和整理附件。公开前请自己核对。�
 **第一次提 PR？** 先查[现有投稿](https://github.com/stlin256/paper-broadside/pulls)，再用[网页表单](https://stlin256.github.io/paper-broadside/contribute/)或[空白模板](submissions/TEMPLATE.md)写 Markdown。截图、日志、CSV 和复算脚本都可以随正文提交。网页能打包 ZIP，解压后把整个投稿目录提交到 Fork 的新分支，向 main 发起 PR。正式编号和结构化登记由维护者处理。[完整投稿说明 →](CONTRIBUTING.md)
 
 <p align="center">
-  <a href="https://www.fastaitoken.com/register?promo=PAPER&amp;utm=paper&amp;utm_medium=paper&amp;utm_campaign=paper"><img src="public/fastaitoken-wide.svg" width="400" alt="赞助商 FastAIToken · 前往注册"></a>
-  <a href="https://pateway.ai/?ch=1isxpsr"><img src="public/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
+  <a href="https://www.fastaitoken.com/register?promo=PAPER&amp;utm=paper&amp;utm_medium=paper&amp;utm_campaign=paper"><img src="docs/artwork/fastaitoken-wide.svg" width="400" alt="赞助商 FastAIToken · 前往注册"></a>
+  <a href="https://pateway.ai/?ch=1isxpsr"><img src="docs/artwork/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
 </p>
 
 ## 一起开发
@@ -207,5 +207,5 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 [用滑杆试试 GenEval 的左右判定](https://stlin256.github.io/paper-broadside/cases/PIR-2026-000079/#story) · [互动卡投稿说明](docs/GENUI.md) · [json-render 组件目录](src/catalog.mjs)
 
 <p align="center">
-  <a href="mailto:yjzlxljy@outlook.com"><img src="public/supply-footer.svg" width="850" alt="正在招募补给官 · 洽谈赞助。赞助不影响选题与评审。"></a>
+  <a href="mailto:yjzlxljy@outlook.com"><img src="docs/artwork/supply-footer.svg" width="850" alt="正在招募补给官 · 洽谈赞助。赞助不影响选题与评审。"></a>
 </p>

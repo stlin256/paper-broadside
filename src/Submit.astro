@@ -3,150 +3,263 @@ import { base, repo } from "./lib";
 import { fields } from "./submission.mjs";
 import { DraftPreview } from "./Evidence.jsx";
 import AttachmentReader from "./AttachmentReader.astro";
+
+const shortHints: Record<string, string> = {
+  一句话标题: "论文里哪一点需要核对？",
+  一分钟读懂: "用一个例子说明差异和影响。",
+  原说法: "写下原文的结论和成立条件。",
+  动手核对: "读者要看哪里、算哪一步？",
+  核对结果: "写出实测、复算或模拟的结果。",
+  证据边界: "还有哪些解释？什么无法确定？",
+  来源定位: "HTTPS 链接、版本和页码或代码行号。",
+  调查记录: "写明方法、材料、复核步骤、反例，以及 AI 参与和利益关系。",
+};
+const groups = [
+  ["topic", "论文与问题", 0, 2],
+  ["check", "核对过程", 2, 6],
+  ["sources", "来源与记录", 6, 8],
+] as const;
+const kinds = [
+  ["新主张", "新主张"],
+  ["支持", "支持或复现"],
+  ["反证", "反证"],
+  ["背景", "背景或作者回应"],
+  ["评估挑战", "评估挑战"],
+  ["纠错", "纠错"],
+];
 ---
 
-<section class="panel doc submit">
-  <img
-    class="guideIcon"
-    src={base + "captain.webp"}
-    width="110"
-    height="73"
-    alt=""
-  />
-  <div class="tag">投稿工作台</div>
-  <h1>提交一条可复查的记录</h1>
-  <p>本页生成草稿，预览后到 GitHub 创建 PR。请勿填写私人资料。</p>
-  <p>
-    新投稿的原创代码和文档采用
-    <a
-      href={repo + "/blob/main/LICENSE"}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      MITNC-1.0（No Claude）
-    </a>
-    ，原创数据采用
-    <a
-      href={repo + "/blob/main/DATA-LICENSE.md"}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      CC BY 4.0
-    </a>。请在 PR
-    中确认授权。
-  </p>
-  <form id="entry" class="grid md:grid-cols-2 gap-3">
-    <label>
-      投稿类型
-      <select name="kind">
-        {["新主张", "支持", "反证", "背景", "评估挑战", "纠错"].map((x) => (
-          <option>{x}</option>
+<section class="submit">
+  <div class="lead">
+    <img src={base + "checks/papers.webp"} width="110" height="95" alt="" />
+    <h1>提交证据</h1>
+    <p>先预览草稿，再去 GitHub 提交。</p>
+  </div>
+  <div class="editor">
+    <aside class="outline-pane">
+      <div>
+        <h2>
+          已填正文 <span id="progress">0 / {fields.length}</span>
+        </h2>
+        <progress
+          id="meter"
+          max={fields.length}
+          value="0"
+          aria-label="正文完成段数"
+        ></progress>
+        <div class="jump">
+          {groups.map(([id, title]) => (
+            <a href={"#" + id}>{title}</a>
+          ))}
+          <a href="#materials">配图与附件</a>
+        </div>
+        <div id="draft-option" hidden>
+          <label>
+            <input
+              type="checkbox"
+              autocomplete="off"
+              aria-describedby="draft-status"
+            />{" "}
+            在本页暂存正文
+          </label>
+          <span role="status" id="draft-status">
+            仅存正文，关闭标签页后清除。
+          </span>
+        </div>
+        <details id="writingHelp">
+          <summary>查重与投稿帮助</summary>
+          <p>提交前先查重。已有相同问题时，选择对应记录补充材料。</p>
+          <div class="help-links">
+            <a
+              href={base + "cases/"}
+              target="_blank"
+              rel="noopener"
+              id="checkPaper"
+            >
+              查已有记录 ↗
+            </a>
+            <a href={repo + "/pulls"} target="_blank" rel="noopener">
+              查待审投稿 ↗
+            </a>
+            <a href="#guide">完整投稿指南</a>
+            <a href="#fix">纠错与申诉</a>
+          </div>
+        </details>
+      </div>
+    </aside>
+    <div class="composer">
+      <form id="entry">
+        {groups.map(([id, title, start, end]) => (
+          <section id={id} aria-labelledby={id + "-title"}>
+            <h2 id={id + "-title"}>{title}</h2>
+            {id === "topic" && (
+              <div class="paper-fields">
+                <label>
+                  投稿类型
+                  <span class="choose-type">
+                    <select name="kind">
+                      {kinds.map(([value, label]) => (
+                        <option value={value}>{label}</option>
+                      ))}
+                    </select>
+                    <span aria-hidden="true" class="chev"></span>
+                  </span>
+                </label>
+                <label>
+                  论文链接或记录编号
+                  <input
+                    required
+                    name="ref"
+                    pattern=".*\S.*"
+                    placeholder="PIR、DOI、arXiv 或公开链接"
+                  />
+                </label>
+              </div>
+            )}
+            {id === "check" && <p>按读者能跟着做的顺序写。</p>}
+            {fields.slice(start, end).map(([key, max, hint]) => (
+              <div class="writing">
+                <div>
+                  <label for={"entry-" + key}>{key}</label>
+                  {max > 0 && <small id={"count-" + key}>0 / {max}</small>}
+                </div>
+                <textarea
+                  id={"entry-" + key}
+                  aria-describedby={
+                    "hint-" + key + (max ? " count-" + key : "")
+                  }
+                  required
+                  name={key}
+                  maxlength={max || undefined}
+                  rows={max === 50 ? 1 : max ? 3 : 5}
+                  placeholder={shortHints[key] || hint}
+                ></textarea>
+                <small id={"hint-" + key} class="hint">
+                  {hint}
+                </small>
+              </div>
+            ))}
+          </section>
         ))}
-      </select>
-    </label>
-    <label>
-      关联编号或论文链接
-      <input required name="ref" placeholder="PIR、DOI、arXiv 或公开链接" />
-    </label>
-    <p class="md:col-span-2">
-      每篇新稿都要让读者能亲手核对。填写以下必填项后，页面会生成可切换的 GenUI
-      互动证据卡。先试着核对，再检查分享文案是否保留了局限和来源。
-    </p>
-    {fields.map(([key, max, hint]) => (
-      <label class="md:col-span-2">
-        {key} {max ? "（最多 " + max + " 字）" : ""}
-        <textarea
-          required
-          name={key}
-          maxlength={max || undefined}
-          rows={max ? 2 : 5}
-          placeholder={hint}
-        ></textarea>
-      </label>
-    ))}
-    <section
-      id="pasteArea"
-      tabindex="0"
-      class="md:col-span-2"
-      aria-label="粘贴互动配图"
-    >
-      <strong>GenUI 互动配图</strong>
-      <p>
-        点击此处粘贴截图（⌘V /
-        Ctrl+V），也可拖入或选择多张图片。在步骤文本框中粘贴会自动关联该步。
-      </p>
-      <input
-        type="file"
-        multiple
-        accept="image/png,image/jpeg,image/webp"
-        aria-label="选择互动配图"
-      />
-      <small>原图随 ZIP 打包。请先去除隐私和敏感元数据，确认有权公开。</small>
-      <ul></ul>
-      <div role="status"></div>
-    </section>
-    <p class="md:col-span-2" role="alert" id="readerError"></p>
-    <label class="md:col-span-2">
-      证据附件（可选，可多选）
-      <input type="file" id="proof" multiple />
-      <small>仅在浏览器内打包，不会自动上传。请先脱敏。</small>
-    </label>
-    <AttachmentReader />
-    <button>生成 Markdown 草稿 →</button>
-    <a
-      class="self-center"
-      href={repo + "/blob/main/submissions/TEMPLATE.md"}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      直接使用空白模板 ↗
-    </a>
-  </form>
-  <div id="preview" hidden>
-    <h2>确认公开内容</h2>
-    <DraftPreview client:load />
-    <pre class="whitespace-pre-wrap"></pre>
-    <section id="privacy" hidden role="status">
-      <h3>公开前检查</h3>
-      <p id="privacySummary"></p>
-      <ul id="privacyList"></ul>
-      <p id="privacyNotes"></p>
-      <p>
-        有命中或未扫描的部分时，确认前不放行下载投稿包、复制草稿和 GitHub
-        链接。
-      </p>
-      <label id="privacyConfirm" hidden>
-        <input type="checkbox" id="privacyOk" />
-        我已逐项确认并去除上述内容
-      </label>
-    </section>
-    <div id="download" hidden>
-      <p>
-        下载并解压后，将 submissions 下的投稿目录放到自己 Fork
-        的同名目录，连同附件一起提交到新分支，再创建
-        PR。请先检查原始文件和元数据，压缩包不会自动脱敏。
-      </p>
-      <button type="button" id="zip">
-        下载投稿包 ZIP ↓
-      </button>{" "}
-      <a href={repo + "/fork"} target="_blank" rel="noopener noreferrer">
-        打开 Fork ↗
-      </a>
-      <p id="zipStatus" role="status"></p>
+        <section id="materials" aria-labelledby="materials-title">
+          <h2 id="materials-title">
+            配图与附件 <small>选填</small>
+          </h2>
+          <p>
+            文件只在浏览器内打包。请先确认公开授权，并移除隐私信息和敏感元数据。
+          </p>
+          <div
+            id="pasteArea"
+            tabindex="0"
+            role="group"
+            aria-label="粘贴互动配图"
+          >
+            <strong>互动配图</strong>
+            <p>
+              可粘贴、拖入或选择 PNG、JPEG、WebP
+              图片。在核对步骤中粘贴可直接关联该步。
+            </p>
+            <input
+              type="file"
+              multiple
+              accept="image/png,image/jpeg,image/webp"
+              aria-label="选择互动配图"
+            />
+            <ul></ul>
+            <div role="status"></div>
+          </div>
+          <label class="proof-label">
+            证据附件
+            <input type="file" id="proof" multiple />
+          </label>
+          <AttachmentReader />
+        </section>
+        <div class="generate">
+          <p>
+            新投稿的原创代码和文档采用{" "}
+            <a
+              href={repo + "/blob/main/LICENSE"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              MITNC-1.0（No Claude）
+            </a>
+            ，原创数据采用{" "}
+            <a
+              href={repo + "/blob/main/DATA-LICENSE.md"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CC BY 4.0
+            </a>
+            。请在 PR 中确认授权。
+          </p>
+          <p role="alert" id="readerError" tabindex="-1"></p>
+          <div class="entry-actions">
+            <button>生成草稿并预览</button>
+            <a
+              href={repo + "/blob/main/submissions/TEMPLATE.md"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              使用空白模板 ↗
+            </a>
+          </div>
+        </div>
+      </form>
+      <div id="preview" hidden>
+        <h2 tabindex="-1">核对投稿内容</h2>
+        <p>请逐步核对证据卡，确认复制后的文字保留了适用条件、来源与局限。</p>
+        <DraftPreview client:load />
+        <details id="manuscript">
+          <summary>查看 Markdown 原文</summary>
+          <pre tabindex="0" role="region" aria-label="投稿 Markdown 原文"></pre>
+        </details>
+        <section id="privacy" hidden role="status">
+          <h3>公开前检查</h3>
+          <p id="privacySummary"></p>
+          <ul id="privacyList"></ul>
+          <p id="privacyNotes"></p>
+          <p id="privacyHelp">
+            请检查标出的内容。修改后可重新预览，确认后可下载、复制或前往
+            GitHub。
+          </p>
+          <label id="privacyConfirm" hidden>
+            <input type="checkbox" id="privacyOk" />
+            我已逐项检查，确认内容可以公开
+          </label>
+        </section>
+        <div id="download" hidden>
+          <p>
+            下载并解压投稿包，将 submissions 下的投稿目录连同附件放入个人 Fork
+            的同名目录，提交到新分支后创建 PR。
+          </p>
+          <div class="entry-actions">
+            <button type="button" id="zip">
+              下载投稿包 ZIP
+            </button>
+            <a href={repo + "/fork"} target="_blank" rel="noopener noreferrer">
+              打开 Fork ↗
+            </a>
+          </div>
+          <p id="zipStatus" role="status"></p>
+        </div>
+        <p id="shortHelp"></p>
+        <div class="entry-actions">
+          <button type="button" id="copyDraft" aria-live="polite">
+            复制草稿
+          </button>
+          <a id="create" class="btn" target="_blank" rel="noreferrer">
+            前往 GitHub ↗
+          </a>
+        </div>
+      </div>
     </div>
-    <p id="shortHelp">
-      点击下方链接将把文件名和短稿正文传给
-      GitHub。长稿请先复制，在新文件页粘贴。保存到新分支后创建 PR。
-    </p>
-    <button type="button" id="copyDraft">
-      复制草稿
-    </button>{" "}
-    <a id="create" class="btn" target="_blank" rel="noreferrer">
-      打开 GitHub ↗
-    </a>
   </div>
 </section>
 <script>
+  import { parseTrace, handoff } from "./trace.mjs";
+  import { bindDraft } from "./draft";
   import { figureInput } from "./figure-input";
   import { figureSection } from "./figures.mjs";
   import { parseSubmission } from "./submission.mjs";
@@ -171,6 +284,63 @@ import AttachmentReader from "./AttachmentReader.astro";
     pre = view.querySelector("pre")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
     a = view.querySelector<HTMLAnchorElement>("#create")!;
+  const fields = [
+    ...f.querySelectorAll<HTMLTextAreaElement>(".writing textarea"),
+  ];
+  const checkPaper = document.querySelector<HTMLAnchorElement>("#checkPaper")!;
+  const registry = checkPaper.href;
+  const linked = f.querySelector<HTMLInputElement>("input[name=ref]")!;
+  const error = document.querySelector<HTMLElement>("#readerError")!;
+  function progress() {
+    const count = fields.filter((field) => field.value.trim()).length;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(
+      ".jump a",
+    )) {
+      const group = document.getElementById(link.hash.slice(1));
+      const body =
+        group?.querySelectorAll<HTMLTextAreaElement>(".writing textarea");
+      if (body?.length)
+        link.toggleAttribute(
+          "data-complete",
+          [...body].every((field) => !!field.value.trim()),
+        );
+    }
+    document.getElementById("progress")!.textContent =
+      count + " / " + fields.length;
+    document.querySelector<HTMLProgressElement>("#meter")!.value = count;
+    for (const field of fields) {
+      if (field.maxLength > 0)
+        document.getElementById("count-" + field.name)!.textContent =
+          field.value.length + " / " + field.maxLength;
+    }
+    checkPaper.href = linked.value.trim()
+      ? registry + "?q=" + encodeURIComponent(linked.value.trim())
+      : registry;
+  }
+  const handoffId = params.get("from");
+  const hasHandoff = handoffId && /^[0-9a-f-]{36}$/.test(handoffId);
+  if (hasHandoff) {
+    const message = document.querySelector<HTMLElement>(".lead p")!;
+    try {
+      const raw = sessionStorage.getItem("pb:handoff:" + handoffId);
+      if (!raw) throw new Error();
+      const trace = parseTrace(raw);
+      const draft = handoff(trace);
+      linked.value = draft.ref;
+      sel.value = trace.caseId ? "背景" : "新主张";
+      for (const field of fields) {
+        const text = draft.body[field.name];
+        if (text && !field.value) field.value = text;
+      }
+      message.textContent =
+        "已带入核查记录。请核对投稿类型，补全导读、署名和利益关系。";
+    } catch {
+      message.textContent =
+        "本页未找到对应的暂存记录。请回到原标签页继续，或重新导入 JSON。";
+    }
+  }
+  progress();
+  addEventListener("pageshow", progress);
   const privacy = view.querySelector<HTMLElement>("#privacy")!,
     privacySummary = view.querySelector<HTMLElement>("#privacySummary")!,
     privacyList = view.querySelector<HTMLUListElement>("#privacyList")!,
@@ -182,7 +352,7 @@ import AttachmentReader from "./AttachmentReader.astro";
     zip.disabled = locked;
     // 复制草稿同样会把原文带出去，不能绕过闸门。
     btn.disabled = locked;
-    if (locked) {
+    if (locked || !draftUrl) {
       a.removeAttribute("href");
       a.setAttribute("aria-disabled", "true");
     } else {
@@ -192,11 +362,12 @@ import AttachmentReader from "./AttachmentReader.astro";
   }
   function renderPrivacy(findings: any[], notes: string[]) {
     privacyList.textContent = "";
-    privacyNotes.textContent = notes.join("；");
+    privacyNotes.textContent = notes.join("。");
     privacy.hidden = false;
     privacyOk.checked = false;
     const gate = gateState(findings, notes);
     privacyConfirm.hidden = !gate.locked;
+    view.querySelector<HTMLElement>("#privacyHelp")!.hidden = !gate.locked;
     privacySummary.textContent = gate.summary;
     for (const finding of findings) {
       const item = document.createElement("li");
@@ -215,14 +386,31 @@ import AttachmentReader from "./AttachmentReader.astro";
     setGate(gate.locked);
   }
   privacyOk.onchange = () => setGate(!privacyOk.checked);
+  let revision = 0;
   const figures = figureInput(f, () => {
+    revision++;
     view.hidden = true;
   });
+  bindDraft(f, progress, hasHandoff ? handoffId! : "");
   f.oninput = (event) => {
-    if (!(event.target as Element).closest("#attachments")) view.hidden = true;
+    if ((event.target as Element).closest("#attachments")) return;
+    revision++;
+    view.hidden = true;
+    progress();
+    if (error.textContent) {
+      error.textContent = "";
+      document
+        .querySelectorAll<HTMLTextAreaElement>("#entry textarea[aria-invalid]")
+        .forEach((field) => {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-errormessage");
+        });
+    }
   };
   f.onsubmit = async (e) => {
     e.preventDefault();
+    const current = ++revision;
+    view.hidden = true;
     const values = new FormData(f);
     const body = [
       "# " + sel.value + " · " + values.get("ref"),
@@ -231,7 +419,6 @@ import AttachmentReader from "./AttachmentReader.astro";
         .filter(([, v]) => String(v).trim())
         .map(([k, v]) => "## " + k + "\n\n" + v),
     ].join("\n\n");
-    const error = document.querySelector<HTMLElement>("#readerError")!;
     let items: ReturnType<typeof manifest>;
     let md: string;
     let text = "";
@@ -256,9 +443,21 @@ import AttachmentReader from "./AttachmentReader.astro";
       );
       error.textContent = "";
     } catch (e) {
-      error.textContent = (e as Error).message;
+      const message = (e as Error).message;
+      const field = fields.find((field) => message.includes(field.name));
       view.hidden = true;
-      error.scrollIntoView({ block: "center" });
+      error.setAttribute("role", "alert");
+      error.textContent = message;
+      if (field) {
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-errormessage", "readerError");
+        field.after(error);
+        field.focus();
+        field.scrollIntoView({ block: "center" });
+      } else {
+        document.querySelector(".generate .entry-actions")!.before(error);
+        error.focus();
+      }
       return;
     }
 
@@ -272,6 +471,7 @@ import AttachmentReader from "./AttachmentReader.astro";
       };
     }
 
+    if (current !== revision) return;
     const folder = "review-" + Date.now();
     download.hidden = !items.length;
     a.hidden = !!items.length;
@@ -292,7 +492,8 @@ import AttachmentReader from "./AttachmentReader.astro";
       } catch {
         status.textContent = "未能打包，请复制草稿并手动添加附件。";
       } finally {
-        zip.disabled = false;
+        if (current === revision)
+          zip.disabled = !privacyConfirm.hidden && !privacyOk.checked;
       }
     };
     pre.textContent = md;
@@ -301,7 +502,10 @@ import AttachmentReader from "./AttachmentReader.astro";
     u.searchParams.set("value", md);
     const long = u.href.length > 7000;
     if (long) u.searchParams.delete("value");
-    draftUrl = u.href;
+    document.querySelector<HTMLElement>("#shortHelp")!.textContent = long
+      ? "稿件较长，请复制草稿，再打开 GitHub 新文件页粘贴并创建 PR。"
+      : "打开 GitHub 创建文件时，会将文件名和正文发送至 GitHub。保存到新分支后再创建 PR。";
+    draftUrl = items.length ? "" : u.href;
     a.textContent = long ? "打开空白文件并粘贴 ↗" : "前往 GitHub 创建文件 ↗";
     btn.textContent = "复制草稿";
     btn.onclick = async () => {
@@ -309,22 +513,296 @@ import AttachmentReader from "./AttachmentReader.astro";
         await navigator.clipboard.writeText(md);
         btn.textContent = "已复制 ✓";
       } catch {
+        document.querySelector<HTMLDetailsElement>("#manuscript")!.open = true;
         window.getSelection()?.selectAllChildren(pre);
         btn.textContent = "请手动复制";
       }
     };
     renderPrivacy(report.findings, report.notes);
     view.hidden = false;
+    view.querySelector("h2")!.focus({ preventScroll: true });
     view.scrollIntoView();
   };
 </script>
 
 <style>
+  .submit {
+    max-width: 1152px;
+    margin: 0 auto;
+  }
+  .lead {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 100px;
+    margin: 0 0 26px;
+    padding-right: 146px;
+  }
+  .lead h1 {
+    font-size: clamp(32px, 3vw, 41px);
+    line-height: 1.32;
+    margin: 0;
+    letter-spacing: -0.025em;
+  }
+  .lead img {
+    width: 131px;
+    height: auto;
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lead p {
+    color: var(--muted);
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .editor {
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: minmax(195px, 22%) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 52px);
+  }
+  @media (min-height: 570px) {
+    .outline-pane > div {
+      position: sticky;
+      top: 32px;
+    }
+  }
+  #draft-option {
+    margin: 8px 0 14px;
+  }
+  #draft-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 32px;
+    font-weight: 590;
+  }
+  #draft-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--sea);
+    flex: none;
+    margin: 0;
+  }
+  #draft-status {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  #writingHelp summary {
+    font-weight: 600;
+    color: var(--sea);
+    font-size: 0.9rem;
+    padding-block: 5px;
+  }
+  #writingHelp summary {
+    cursor: pointer;
+  }
+  .editor {
+    padding-top: 25px;
+    border-top: var(--stroke);
+  }
+  .outline-pane h2 {
+    align-items: baseline;
+  }
+  .outline-pane h2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 1rem;
+    margin: 0 0 10px;
+  }
+  #progress,
+  .writing small,
+  .outline-pane p {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  #meter {
+    display: block;
+    width: 100%;
+    height: 6px;
+    background: var(--line);
+    border: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    color: var(--sea);
+    accent-color: var(--sea);
+  }
+  #meter::-webkit-progress-bar {
+    background: var(--line);
+  }
+  #meter::-webkit-progress-value {
+    background: var(--sea);
+  }
+  #meter::-moz-progress-bar {
+    background: var(--sea);
+  }
+  .jump,
+  .help-links {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .jump {
+    margin-block: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+  .jump a[data-complete] {
+    color: var(--sea);
+  }
+  @media (min-width: 811px) {
+    .jump a[data-complete]::after {
+      content: " ✓";
+      font-weight: 720;
+    }
+    @media (max-height: 710px) {
+      .outline-pane > div {
+        position: static;
+      }
+    }
+  }
+  .jump a {
+    color: var(--ink);
+    padding-block: 7px;
+    font-weight: 600;
+  }
+  .help-links a {
+    font-size: 0.9rem;
+    padding-block: 5px;
+  }
+  .composer,
+  #entry,
+  #entry section,
+  .writing {
+    min-width: 0;
+  }
+  #entry {
+    margin: 0;
+    padding: 0;
+  }
+  #entry > section + section,
+  #entry .generate {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+  #entry h2,
+  #preview > h2 {
+    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    margin: 0 0 12px;
+  }
+  #entry h2 small {
+    margin-inline-start: 6px;
+    font-weight: 400;
+  }
+  #entry p,
+  #preview > p,
+  #download p {
+    margin: 6px 0 16px;
+    font-size: 0.925rem;
+    color: var(--muted);
+  }
+  .paper-fields {
+    display: grid;
+    grid-template-columns: minmax(155px, 31%) minmax(0, 1fr);
+    gap: 16px;
+  }
+  #entry label,
+  #pasteArea strong {
+    display: block;
+    min-width: 0;
+    font-size: 0.96rem;
+    font-weight: 620;
+  }
+  .writing {
+    margin-top: 18px;
+  }
+  .writing > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .paper-fields :is(input, select),
+  .writing textarea,
+  #pasteArea :global(:is(input, select)),
+  #proof {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 13px;
+    margin-top: 6px;
+    border: 1px solid var(--dark-line);
+    background: var(--paper);
+    font:
+      400 1rem/1.6 system-ui,
+      sans-serif;
+    border-radius: 9px;
+  }
+  .paper-fields :is(input, select) {
+    min-height: 48px;
+  }
+  .choose-type {
+    display: block;
+    position: relative;
+  }
+  .choose-type select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-inline-end: 38px;
+  }
+  .choose-type .chev {
+    position: absolute;
+    inset-inline-end: 14px;
+    top: 50%;
+    margin: -6px 0 0;
+    pointer-events: none;
+  }
+  @media (forced-colors: active) {
+    .choose-type select {
+      appearance: auto;
+    }
+    .choose-type .chev {
+      display: none;
+    }
+  }
+  .writing textarea {
+    resize: vertical;
+    min-height: 48px;
+  }
+  .writing textarea::placeholder,
+  .paper-fields input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .writing .hint {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .writing textarea[rows="1"] {
+    field-sizing: content;
+  }
+  .writing textarea[aria-invalid] {
+    border-color: var(--ink);
+  }
   #pasteArea {
-    border: 2px dashed var(--line);
     padding: 16px;
+    border: 2px dashed var(--line);
     border-radius: 12px;
-    background: var(--wash);
     min-width: 0;
   }
   #pasteArea:focus-within {
@@ -333,8 +811,8 @@ import AttachmentReader from "./AttachmentReader.astro";
   #pasteArea :global(li) {
     display: flex;
     align-items: center;
-    gap: 8px;
     flex-wrap: wrap;
+    gap: 8px;
     margin-top: 12px;
   }
   #pasteArea :global(img) {
@@ -342,17 +820,270 @@ import AttachmentReader from "./AttachmentReader.astro";
     height: 76px;
     object-fit: contain;
   }
-  #pasteArea :global(input) {
-    max-width: 100%;
-    min-width: 0;
-    flex-basis: 240px;
+  #pasteArea :global(li input) {
+    flex: 1 1 220px;
   }
-  #pasteArea small {
-    display: block;
+  #pasteArea :global(li select) {
+    width: auto;
+  }
+  #pasteArea :global(button) {
+    background: var(--wash);
+    color: var(--ink);
+  }
+  #pasteArea input,
+  #proof {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  input::file-selector-button {
+    border: 1px solid var(--line);
+    font-weight: 550;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 9px;
+  }
+  .proof-label {
+    margin-top: 18px;
+  }
+  #readerError:empty {
+    display: none;
+  }
+  #entry #readerError:not(:empty) {
+    background: var(--wash);
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    margin: 10px 0;
+  }
+  .entry-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  .entry-actions :is(button, a) {
+    font-size: 0.95rem;
+  }
+  #preview {
+    padding-block: 32px 0;
+    overflow-wrap: anywhere;
+  }
+  #manuscript {
+    margin: 20px 0;
+  }
+  #manuscript summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  #manuscript pre {
+    max-height: 28rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--wash);
+    padding: 16px;
+    border-radius: 12px;
+  }
+  #copyDraft {
+    border: 1px solid var(--line);
+    background: var(--wash);
+    color: var(--ink);
+  }
+  @media (max-width: 810px) {
+    .editor {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .lead {
+      margin-bottom: 18px;
+    }
+    #draft-option {
+      margin: 2px 0 6px;
+    }
+    .outline-pane > div {
+      position: static;
+    }
+    .jump,
+    .help-links {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0 16px;
+    }
+    .jump {
+      margin: 8px 0 0;
+      border: 0;
+      padding-bottom: 0;
+    }
+    .jump a,
+    .help-links a {
+      font-size: 0.875rem;
+      padding-block: 4px;
+    }
+    .jump {
+      justify-content: space-between;
+    }
+    .jump a {
+      padding-block: 6px;
+    }
+    #writingHelp {
+      margin-top: 0;
+    }
+    #draft-status {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #writingHelp summary {
+      width: max-content;
+    }
+    .outline-pane p {
+      margin: 4px 0;
+    }
+  }
+  @media (max-width: 380px) {
+    .jump {
+      gap: 0 8px;
+    }
+    .jump a {
+      font-size: 0.8125rem;
+    }
+  }
+  @media (max-width: 570px) {
+    .paper-fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    #entry {
+      padding: 0;
+    }
+    #entry > section + section,
+    #entry .generate {
+      margin-top: 24px;
+      padding-top: 20px;
+    }
+    .entry-actions :is(button, .btn) {
+      width: 100%;
+      text-align: center;
+    }
+    .entry-actions {
+      justify-content: center;
+    }
+    .writing textarea[rows="1"] {
+      min-height: 3rem;
+    }
+    .writing textarea:not([rows="1"]) {
+      min-height: 6.125rem;
+    }
+  }
+  @media (max-width: 810px) {
+    .lead {
+      min-height: 70px;
+      margin: 0 0 18px;
+      padding-right: 84px;
+    }
+    .lead h1 {
+      font-size: 27px;
+    }
+    .lead p {
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .lead img {
+      width: 78px;
+      right: 0;
+    }
+    .editor {
+      padding-top: 14px;
+      gap: 15px;
+    }
+    .outline-pane > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      column-gap: 8px;
+    }
+    .outline-pane h2,
+    #meter,
+    .jump {
+      grid-column: 1/-1;
+    }
+    .outline-pane h2 {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    #draft-option {
+      margin: 0;
+    }
+    #draft-option label {
+      font-size: 13px;
+      font-weight: 490;
+      min-height: 38px;
+    }
+    #draft-status {
+      font-size: 12px;
+      grid-column: 1/-1;
+      line-height: 1.5;
+    }
+    #draft-option:not(:has(:checked, [disabled])) #draft-status {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    #writingHelp summary {
+      font-size: 13px;
+      min-height: 38px;
+      padding-top: 8px;
+    }
+    #writingHelp[open] {
+      grid-column: 1/-1;
+    }
+    .jump {
+      margin: 5px 0 1px;
+      gap: 0 5px;
+    }
+    .jump a {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    #entry {
+      border-top: var(--stroke);
+      padding-top: 18px;
+    }
+    .writing {
+      margin-top: 14px;
+    }
+    .paper-fields {
+      gap: 12px;
+    }
+    .paper-fields :is(input, select) {
+      padding-block: 9px;
+    }
+    .writing textarea::placeholder,
+    .paper-fields input::placeholder {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 355px) {
+    .lead {
+      padding-right: 65px;
+    }
+    .lead img {
+      width: 60px;
+    }
+    .jump a {
+      font-size: 12px;
+    }
   }
   #privacy {
     border: 1px solid var(--line);
-    background: var(--wash);
+    background: var(--card);
     border-radius: 12px;
     padding: 12px 16px;
     margin: 12px 0;
@@ -364,5 +1095,22 @@ import AttachmentReader from "./AttachmentReader.astro";
   #create[aria-disabled="true"] {
     opacity: 0.5;
     pointer-events: none;
+  }
+  #privacy {
+    overflow-wrap: anywhere;
+  }
+  #privacyConfirm:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+  }
+  #privacyOk {
+    width: 18px;
+    height: 18px;
+  }
+  #privacy h3 {
+    font-size: 17px;
+    margin-block-end: 8px;
   }
 </style>

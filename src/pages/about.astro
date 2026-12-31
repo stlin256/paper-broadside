@@ -1,53 +1,75 @@
 ---
 import Icon from "../Icon.astro";
 import Layout from "../Layout.astro";
-import { Content as Governance } from "../../GOVERNANCE.md";
-import { Content as License } from "../../DATA-LICENSE.md";
-import { repo, base } from "../lib";
+import Document from "../Document.astro";
+import Guide from "../Guide.astro";
+import { Content as Governance, getHeadings } from "../../GOVERNANCE.md";
+import {
+  Content as License,
+  getHeadings as licenseHeadings,
+} from "../../DATA-LICENSE.md";
+import { repo } from "../lib";
+const sections = [
+  ...getHeadings(),
+  ...licenseHeadings(),
+  { depth: 2, text: "工作台与分享", slug: "workspace" },
+  { depth: 2, text: "浏览量统计", slug: "visits" },
+  { depth: 2, text: "GitHub 星数", slug: "stars" },
+];
 ---
 
 <Layout title="关于">
-  <article class="doc">
-    <img
-      class="review"
-      width="270"
-      height="180"
-      src={base + "review.webp"}
-      alt="两只企鹅一起核查图表和原文"
-    />
-    <Governance />
-    <License />
-    <a href={repo + "/blob/main/LICENSE"}>MITNC-1.0 全文 ↗</a>
-    <h2>
-      <Icon name="chart" />
-      浏览量统计
-    </h2>
-    <p>
-      仅在正式站点 <code>stlin256.github.io/paper-broadside/</code>{" "}
-      上启用基础访问统计（本地预览、Fork
-      与镜像站不上报），浏览器前进/后退的缓存恢复不重复计数：
-    </p>
-    <ul>
-      <li>
-        <a href="https://countapi.mileshilliard.com/">CountAPI</a>
-        ：每次打开或刷新页面发送一次计数请求，累计全站浏览量。请求不携带
-        Cookie、页面地址或搜索词，服务方可见访客的 IP 地址。
-      </li>
-      <li>
-        <a href="https://www.cloudflare.com/web-analytics/">
-          Cloudflare Web Analytics
-        </a>
-        ：用于无 Cookie 的基础访问与页面性能统计，Cloudflare
-        会接收所访问的页面地址与浏览器基础信息。
-      </li>
-    </ul>
-    <h2>GitHub 星数</h2>
-    <p>
-      页面打开或恢复可见时，优先复用当前浏览器会话内 5 分钟有效的{" "}
-      <code>sessionStorage</code> 缓存；缓存过期后再向 GitHub 查询 Star
-      数。若首次查询失败，会尝试读取 Shields.io
-      的缓存（兼容千星以上缩写格式）。两者都不可用时保留最近一次读数或构建时的星数。请求不带
-      Cookie 或来源页面地址，接收请求的服务可见访客的 IP 地址。
-    </p>
-  </article>
+  <Guide headings={sections}>
+    <article class="doc">
+      <Document intro="Paper Broadside 是社区共建的论文质检平台。任何人都可以补充材料、提交反证或回应。我们只核对论文里的具体说法，不给个人或机构排名。">
+        <Governance />
+      </Document>
+    </article>
+    <article class="doc">
+      <Document nested>
+        <License />
+        <a href={repo + "/blob/main/LICENSE"}>MITNC-1.0 全文 ↗</a>
+        <h2 id="workspace">工作台与分享</h2>
+        <p>
+          工作台把编辑中的记录暂存在当前标签页。关闭前请下载
+          JSON，之后可以在另一台设备上导入。复制 AI
+          指令只会生成一段文字，网站不会代你调用模型。
+        </p>
+        <p>
+          分享链接的井号后包含完整记录，拿到链接的人都能读到。请先去除私人信息和未公开材料。整理成投稿只会带入本地表单，公开提交仍需本人在
+          GitHub 上操作。
+        </p>
+        <h2 id="visits">
+          <Icon name="chart" />
+          浏览量统计
+        </h2>
+        <p>
+          仅在正式站点 <code>stlin256.github.io/paper-broadside/</code>{" "}
+          启用统计，工作台除外。本地预览、Fork
+          和镜像不发送访问统计。前进或后退恢复缓存页时不重复计数。
+        </p>
+        <ul>
+          <li>
+            <a href="https://countapi.mileshilliard.com/">CountAPI</a>
+            在打开或刷新页面时累计浏览量。请求不带
+            Cookie、页面地址或搜索词，服务方可见访客的 IP 地址。
+          </li>
+          <li>
+            <a href="https://www.cloudflare.com/web-analytics/">
+              Cloudflare Web Analytics
+            </a>
+            用于统计访问和页面性能。它不使用
+            Cookie，会收到页面地址和浏览器基本信息。
+          </li>
+        </ul>
+        <h2 id="stars">GitHub 星数</h2>
+        <p>
+          页面打开或恢复可见时，优先使用当前标签页 <code>sessionStorage</code>{" "}
+          中 5 分钟内的星数。缓存过期后，先查询 GitHub。首次查询失败时尝试
+          Shields.io 的缓存，两者都不可用时保留最近的读数或构建时的星数。
+        </p>
+        <p>请求不带 Cookie 或来源页面地址，服务方可见访客的 IP 地址。</p>
+      </Document>
+    </article>
+  </Guide>
 </Layout>
