@@ -114,6 +114,31 @@ def main():
     h9, t9, det9 = audit_table("Table 9 (all columns)", TABLE9,
                                ["Eigsh", "LOBPCG", "KS", "JD", "ChFSI", "SCSF(ours)"])
 
+    # ---- Null model (log-uniform) + binomial tail probability ----
+    all_vals = [v for vals in TABLE10.values() for v in vals if v is not None]
+    lo, hi = min(all_vals), max(all_vals)
+    # grid points: exponents x with exactly 2 decimals inside [log10(lo), log10(hi)]
+    n_grid = (math.floor(math.log10(hi) * 100)
+              - math.ceil(math.log10(lo) * 100) + 1)
+    # candidate values: all 2-decimal numbers inside [lo, hi]
+    n_cand = int(round((hi - lo) * 100)) + 1
+    p_cell = n_grid / n_cand
+    n_hits = sum(d["exact_hit"] for d in sus)
+    p_all = p_cell ** n_hits
+    # binomial tail: P(X >= k | n, p=0.1) for "hit exponents that are multiples of 0.10"
+    k_mult = multiples_010
+    n_exp = len(exps)
+    p_binom = sum(math.comb(n_exp, i) * (0.1 ** i) * (0.9 ** (n_exp - i))
+                  for i in range(k_mult, n_exp + 1))
+    print("\n==== NULL MODEL (log-uniform) & BINOMIAL TAIL ====")
+    print(f"  value range [{lo}, {hi}]")
+    print(f"  grid points (2-decimal exponents): {n_grid}")
+    print(f"  candidate 2-decimal values: {n_cand}")
+    print(f"  single-cell hit probability p = {p_cell:.6f}")
+    print(f"  {n_hits} consecutive hits: p^{n_hits} = {p_all:.3e}")
+    print(f"  exponents multiple of 0.10: {k_mult}/{n_exp}")
+    print(f"  binomial tail P(X>={k_mult} | n={n_exp}, p=0.1) = {p_binom:.4f}")
+
     out.update({
         "table10_all": {"hits": h_all, "total": t_all},
         "table10_excl_chfsi": {"hits": h_nc, "total": t_nc},
@@ -127,6 +152,17 @@ def main():
         "exponents_multiple_of_0.10": [multiples_010, len(exps)],
         "table2_L400_hits": [h2, len(t2)],
         "table9_hits": [h9, t9],
+        "null_model_log_uniform": {
+            "range": [lo, hi],
+            "grid_points": n_grid,
+            "candidate_values": n_cand,
+            "single_cell_hit_probability": p_cell,
+            "consecutive_hits": n_hits,
+            "probability_all_hits": p_all,
+        },
+        "binomial_tail_exponents_multiple_of_0.10": {
+            "k": k_mult, "n": n_exp, "p": 0.1, "tail_probability": p_binom,
+        },
         "detail_table10_excl_chfsi": det_nc,
     })
     with open("stats_table10.json", "w", encoding="utf-8") as f:

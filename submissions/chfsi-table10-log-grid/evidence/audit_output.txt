@@ -123,4 +123,13 @@
        dim=600    SCSF(ours)  131.4      log10=2.118595 x2=+2.12 -> 131.83
   --> 0/27 exact hits (skipping cols: none)
 
+==== NULL MODEL (log-uniform) & BINOMIAL TAIL ====
+  value range [33.91, 3886.0]
+  grid points (2-decimal exponents): 205
+  candidate 2-decimal values: 385210
+  single-cell hit probability p = 0.000532
+  17 consecutive hits: p^17 = 2.203e-56
+  exponents multiple of 0.10: 5/17
+  binomial tail P(X>=5 | n=17, p=0.1) = 0.0221
+
 written: stats_table10.json

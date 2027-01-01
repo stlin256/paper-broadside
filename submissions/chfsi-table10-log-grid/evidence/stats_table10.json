@@ -58,6 +58,23 @@
     0,
     27
   ],
+  "null_model_log_uniform": {
+    "range": [
+      33.91,
+      3886.0
+    ],
+    "grid_points": 205,
+    "candidate_values": 385210,
+    "single_cell_hit_probability": 0.0005321772539653696,
+    "consecutive_hits": 17,
+    "probability_all_hits": 2.202709576383566e-56
+  },
+  "binomial_tail_exponents_multiple_of_0.10": {
+    "k": 5,
+    "n": 17,
+    "p": 0.1,
+    "tail_probability": 0.022144215841833716
+  },
   "detail_table10_excl_chfsi": [
     {
       "row": 2500,
