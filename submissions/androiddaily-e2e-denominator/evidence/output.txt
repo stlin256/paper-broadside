@@ -1,0 +1,26 @@
+[1] One pass over 235 tasks: nearest attainable totals
+  UI-TARS-1.5: printed 56.64; 133/235=56.60, 134/235=57.02; match=[]
+  Step-GUI-4B: printed 49.06; 115/235=48.94, 116/235=49.36; match=[]
+  Step-GUI-8B: printed 52.50; 123/235=52.34, 124/235=52.77; match=[]
+[2] Equal number of complete passes R (R x 235 attempts): R<=10 that match
+  UI-TARS-1.5: [8, 9, 10]
+  Step-GUI-4B: [7, 10]
+  Step-GUI-8B: [8]
+[3] Figure 7, Step-GUI-8B rounds 1-6: matches k/235? [False, False, False, False, False, False]
+[4] Positive controls that should match their stated denominators
+  scenario shares 78,61,43,37,16 of 235: ['33.19', '25.96', '18.30', '15.74', '6.81']
+  AndroidWorld (116 tasks) Figure 7: 75.86 -> [88] ; 80.17 -> [93]
+[5] Excluding tasks from a single pass (N<=235, no label assumption)
+  UI-TARS-1.5: []
+  Step-GUI-4B: []
+  Step-GUI-8B: []
+[6] Pooled attempts, N<=705, no label assumption: every joint solution
+  UI-TARS-1.5: ['256/452=56.64']
+  Step-GUI-4B: ['235/479=49.06']
+  Step-GUI-8B: ['252/480=52.50']
+[7] False-positive control: 300 rows with every cell jittered by up to 1 point; rows with a solution: 0
+[8] Total recombined with the public label counts (differs by grouping)
+  UI-TARS-1.5: printed 56.64; type 57.73, complexity 55.18, ambiguity 56.71
+  Step-GUI-4B: printed 49.06; type 50.80, complexity 48.16, ambiguity 49.48
+  Step-GUI-8B: printed 52.50; type 53.98, complexity 51.19, ambiguity 52.94
+[9] Public CSV: 235 tasks; label counts [(106, 93, 36), (174, 30, 31), (164, 47, 24)] match
