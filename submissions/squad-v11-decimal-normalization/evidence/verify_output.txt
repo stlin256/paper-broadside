@@ -1,0 +1,68 @@
+
+======================================================================
+0. FILE HASH / SIZE
+======================================================================
+official script: C:\Dev\workbuddyworkspace\paper-broadside-squad-v11\data\evaluate-v1.1-official.py
+bytes=3419  sha256=f5a673dbbd173e29e9ea38f1b2091d883583b77b3a4c17144b223fb0f2f9bd09
+dev dataset:   C:\Dev\workbuddyworkspace\paper-broadside-squad-v11\data\dev-v1.1.json
+bytes=4854279  sha256=95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9
+
+======================================================================
+1. string.punctuation
+======================================================================
+repr(string.punctuation) = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
+len(string.punctuation)  = 32
+
+======================================================================
+2. normalize_answer probes (official)
+======================================================================
+normalize_answer('99.4') = '994'
+normalize_answer('3,837') = '3837'
+normalize_answer('99.4.') = '994'
+normalize_answer('St. Louis') = 'st louis'
+normalize_answer('67.9') = '679'
+
+======================================================================
+3. FOUR-CONTRAST evaluate() RUNS (1-question mini datasets)
+======================================================================
+decimal-case  qid=56bf6b303aeaaa14008c960c gold_answers=['99.4', '99.4', '99.4.']
+thousand-case qid=56d6f2960d65d21400198288 gold_answers=['3,837', '3,837', '3,837']
+[A equivalent-form thousand] qid=56d6f2960d65d21400198288 prediction='3837' -> exact_match=100.0 f1=100.0
+[B value-changed decimal] qid=56bf6b303aeaaa14008c960c prediction='994' -> exact_match=100.0 f1=100.0
+[C near-value control] qid=56bf6b303aeaaa14008c960c prediction='99.5' -> exact_match=0.0 f1=0.0
+[D original answer] qid=56bf6b303aeaaa14008c960c prediction='99.4' -> exact_match=100.0 f1=100.0
+
+======================================================================
+4. MAX LOGIC: metric_max_over_ground_truths
+======================================================================
+ground_truths=['100', '99.4', '95'] prediction='994'
+metric_max_over_ground_truths(exact_match_score, '994', ['100', '99.4', '95']) = True
+  exact_match_score('994', '100') = False   (normalized: '994' vs '100')
+  exact_match_score('994', '99.4') = True   (normalized: '994' vs '994')
+  exact_match_score('994', '95') = False   (normalized: '994' vs '95')
+metric_max_over_ground_truths(f1_score, '994', ['100', '99.4', '95']) = 1.0
+  f1_score('994', '100') = 0
+  f1_score('994', '99.4') = 1.0
+  f1_score('994', '95') = 0
+
+======================================================================
+5. INDEPENDENT STDLIB-ONLY REIMPLEMENTATION vs OFFICIAL
+======================================================================
+probe='The Quick, Brown Fox!'  official='quick brown fox'  independent='quick brown fox'  match=True
+probe='a an the'  official=''  independent=''  match=True
+probe='  spaced   out  '  official='spaced out'  independent='spaced out'  match=True
+probe='3,837'  official='3837'  independent='3837'  match=True
+probe='99.4'  official='994'  independent='994'  match=True
+probe='St. Louis, MO.'  official='st louis mo'  independent='st louis mo'  match=True
+probe=''  official=''  independent=''  match=True
+probe='HeLLo   THE  WORld,,,'  official='hello world'  independent='hello world'  match=True
+pair=('99.4', '99.4.') official_em=True indep_em=True official_f1=1.0 indep_f1=1.0 match=True
+pair=('3,837', '3837') official_em=True indep_em=True official_f1=1.0 indep_f1=1.0 match=True
+pair=('994', '99.4') official_em=True indep_em=True official_f1=1.0 indep_f1=1.0 match=True
+pair=('The answer', 'answer') official_em=True indep_em=True official_f1=1.0 indep_f1=1.0 match=True
+pair=('', '') official_em=True indep_em=True official_f1=0 indep_f1=0 match=True
+ALL PROBES MATCH OFFICIAL: True
+
+======================================================================
+DONE
+======================================================================

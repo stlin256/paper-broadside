@@ -1,0 +1,263 @@
+{
+  "file": "C:\\Dev\\workbuddyworkspace\\paper-broadside-squad-v11\\data\\dev-v1.1.json",
+  "file_size_bytes": 4854279,
+  "file_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "version": "1.1",
+  "top_level_keys": [
+    "data",
+    "version"
+  ],
+  "counts": {
+    "articles": 48,
+    "paragraphs": 2067,
+    "questions": 10570,
+    "answers": 34726
+  },
+  "punct_any": {
+    "answers_with_ascii_punct": 6119,
+    "questions_involved": 2666
+  },
+  "mutually_exclusive_split": {
+    "rules": {
+      "a_decimal": "strip(text) matches ^\\d+\\.\\d+$ (exactly one dot, digits both sides)",
+      "b_thousands": "strip(text) matches ^\\d{1,3}(,\\d{3})+$",
+      "c_other": "contains a string.punctuation char but matches neither a nor b",
+      "order": "a is tested first; b only if not a; c otherwise"
+    },
+    "a_decimal_answers": 62,
+    "a_decimal_questions": 28,
+    "b_thousands_answers": 304,
+    "b_thousands_questions": 121,
+    "c_other_answers": 5753,
+    "sum_a_b_c": 6119,
+    "equals_punct_any": true
+  },
+  "impact_upper_bound": {
+    "decimal_answers_pct_of_all_answers": 0.179,
+    "decimal_questions_pct_of_all_questions": 0.265,
+    "em_max_shift_percentage_points_if_all_flip_to_em1": 0.265
+  },
+  "decimal_gold_questions": [
+    {
+      "id": "56bf6b303aeaaa14008c960c",
+      "answers": [
+        "99.4",
+        "99.4"
+      ]
+    },
+    {
+      "id": "56d997cddc89441400fdb589",
+      "answers": [
+        "99.4"
+      ]
+    },
+    {
+      "id": "56beb57b3aeaaa14008c9279",
+      "answers": [
+        "67.9",
+        "67.9",
+        "67.9"
+      ]
+    },
+    {
+      "id": "56bf38383aeaaa14008c956b",
+      "answers": [
+        "67.9",
+        "67.9",
+        "67.9"
+      ]
+    },
+    {
+      "id": "56d6fe0b0d65d214001982a4",
+      "answers": [
+        "67.9",
+        "67.9",
+        "67.9"
+      ]
+    },
+    {
+      "id": "56d99c44dc89441400fdb5d6",
+      "answers": [
+        "67.9",
+        "67.9",
+        "67.9"
+      ]
+    },
+    {
+      "id": "56d99c44dc89441400fdb5da",
+      "answers": [
+        "4.7",
+        "4.7",
+        "4.7"
+      ]
+    },
+    {
+      "id": "57338007d058e614000b5bdc",
+      "answers": [
+        "35.7"
+      ]
+    },
+    {
+      "id": "57338007d058e614000b5bdd",
+      "answers": [
+        "2.8"
+      ]
+    },
+    {
+      "id": "5705fec152bb89140068977c",
+      "answers": [
+        "6.7",
+        "6.7",
+        "6.7"
+      ]
+    },
+    {
+      "id": "5705ffde52bb891400689785",
+      "answers": [
+        "6.7"
+      ]
+    },
+    {
+      "id": "57115bf350c2381900b54a96",
+      "answers": [
+        "8.8",
+        "8.8",
+        "8.8"
+      ]
+    },
+    {
+      "id": "5725d6cb38643c19005acde8",
+      "answers": [
+        "265.7",
+        "265.7"
+      ]
+    },
+    {
+      "id": "5725d6cb38643c19005acde9",
+      "answers": [
+        "617.1"
+      ]
+    },
+    {
+      "id": "5725c95f38643c19005accf4",
+      "answers": [
+        "0.52"
+      ]
+    },
+    {
+      "id": "572847dd4b864d19001648be",
+      "answers": [
+        "0.2",
+        "0.2",
+        "0.2"
+      ]
+    },
+    {
+      "id": "5725f8f5ec44d21400f3d7b4",
+      "answers": [
+        "3.62",
+        "3.62",
+        "3.62"
+      ]
+    },
+    {
+      "id": "5725f8f5ec44d21400f3d7b5",
+      "answers": [
+        "3.07",
+        "3.07",
+        "3.07"
+      ]
+    },
+    {
+      "id": "57267a94f1498d1400e8e122",
+      "answers": [
+        "37.8",
+        "37.8",
+        "37.8"
+      ]
+    },
+    {
+      "id": "57267ce7708984140094c7cb",
+      "answers": [
+        "80.4",
+        "80.4"
+      ]
+    },
+    {
+      "id": "57268294708984140094c877",
+      "answers": [
+        "12.5",
+        "12.5"
+      ]
+    },
+    {
+      "id": "57274a1edd62a815002e9a9c",
+      "answers": [
+        "7.8",
+        "7.8"
+      ]
+    },
+    {
+      "id": "57274a1edd62a815002e9a9d",
+      "answers": [
+        "11.1",
+        "11.1"
+      ]
+    },
+    {
+      "id": "57274a1edd62a815002e9a9e",
+      "answers": [
+        "0.5",
+        "6.1"
+      ]
+    },
+    {
+      "id": "57274eca5951b619008f8801",
+      "answers": [
+        "3.7",
+        "3.7"
+      ]
+    },
+    {
+      "id": "5727500f708984140094dbfd",
+      "answers": [
+        "7.5",
+        "7.5"
+      ]
+    },
+    {
+      "id": "572827fc3acd2414000df5be",
+      "answers": [
+        "91.3",
+        "91.3",
+        "91.3"
+      ]
+    },
+    {
+      "id": "572916f16aef051400154a56",
+      "answers": [
+        "0.519",
+        "0.519"
+      ]
+    }
+  ],
+  "decimal_gold_questions_total": 28,
+  "trailing_dot_probe": {
+    "pattern": "^\\d+\\.\\d+\\.$ e.g. '99.4.'",
+    "count": 3,
+    "examples": [
+      {
+        "id": "56bf6b303aeaaa14008c960c",
+        "text": "99.4."
+      },
+      {
+        "id": "56d997cddc89441400fdb589",
+        "text": "99.4."
+      },
+      {
+        "id": "56d997cddc89441400fdb589",
+        "text": "99.4."
+      }
+    ]
+  }
+}
