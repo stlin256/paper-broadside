@@ -1,0 +1,1399 @@
+{
+  "cells_compared": 864,
+  "variant_A_first_match_matches_published": 864,
+  "variant_B_last_match_matches_published": 740,
+  "discriminating_cells": [
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "pitch_comparison.jsonl",
+      "published": 38,
+      "first": 38,
+      "last": 41,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "brightness_comparison.jsonl",
+      "published": 42,
+      "first": 42,
+      "last": 41,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "loudness_comparison.jsonl",
+      "published": 38,
+      "first": 38,
+      "last": 37,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "velocity_comparison.jsonl",
+      "published": 45,
+      "first": 45,
+      "last": 47,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "duration_comparison.jsonl",
+      "published": 24,
+      "first": 24,
+      "last": 23,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "tempo_comparison.jsonl",
+      "published": 49,
+      "first": 49,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "direction_comparison.jsonl",
+      "published": 29,
+      "first": 29,
+      "last": 30,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "distance_comparison.jsonl",
+      "published": 36,
+      "first": 36,
+      "last": 39,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "distance_recog.jsonl",
+      "published": 19,
+      "first": 19,
+      "last": 22,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "reverberation_recog.jsonl",
+      "published": 39,
+      "first": 39,
+      "last": 42,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "texture_recog.jsonl",
+      "published": 76,
+      "first": 76,
+      "last": 62,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GAMA",
+      "printed_name": "GAMA",
+      "file": "counting_recog.jsonl",
+      "published": 30,
+      "first": 30,
+      "last": 19,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "pitch_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 46,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "brightness_comparison.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "brightness_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 53,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "loudness_comparison.jsonl",
+      "published": 47,
+      "first": 47,
+      "last": 48,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "loudness_recog.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "velocity_comparison.jsonl",
+      "published": 49,
+      "first": 49,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "velocity_recog.jsonl",
+      "published": 55,
+      "first": 55,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "duration_comparison.jsonl",
+      "published": 47,
+      "first": 47,
+      "last": 56,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "tempo_comparison.jsonl",
+      "published": 54,
+      "first": 54,
+      "last": 46,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "direction_comparison.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 43,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "direction_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 57,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "distance_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 59,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "distance_recog.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 43,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "reverberation_comparison.jsonl",
+      "published": 49,
+      "first": 49,
+      "last": 61,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "reverberation_recog.jsonl",
+      "published": 46,
+      "first": 46,
+      "last": 49,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "texture_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 45,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "timbre_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "timbre_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "counting_comparison.jsonl",
+      "published": 46,
+      "first": 46,
+      "last": 42,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "GLM-4-Voice",
+      "printed_name": "GLM-4-Voice",
+      "file": "counting_recog.jsonl",
+      "published": 38,
+      "first": 38,
+      "last": 39,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "pitch_comparison.jsonl",
+      "published": 77,
+      "first": 77,
+      "last": 78,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "pitch_recog.jsonl",
+      "published": 77,
+      "first": 77,
+      "last": 78,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "brightness_comparison.jsonl",
+      "published": 82,
+      "first": 82,
+      "last": 81,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "loudness_comparison.jsonl",
+      "published": 68,
+      "first": 68,
+      "last": 69,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "velocity_comparison.jsonl",
+      "published": 60,
+      "first": 60,
+      "last": 61,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "velocity_recog.jsonl",
+      "published": 54,
+      "first": 54,
+      "last": 53,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "tempo_comparison.jsonl",
+      "published": 64,
+      "first": 64,
+      "last": 63,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "tempo_recog.jsonl",
+      "published": 55,
+      "first": 55,
+      "last": 57,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "distance_comparison.jsonl",
+      "published": 54,
+      "first": 54,
+      "last": 53,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "reverberation_recog.jsonl",
+      "published": 68,
+      "first": 68,
+      "last": 69,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "texture_comparison.jsonl",
+      "published": 91,
+      "first": 91,
+      "last": 97,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "texture_recog.jsonl",
+      "published": 97,
+      "first": 97,
+      "last": 98,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "timbre_comparison.jsonl",
+      "published": 61,
+      "first": 61,
+      "last": 62,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Gemini",
+      "printed_name": "Gemini-2.5-Flash",
+      "file": "counting_comparison.jsonl",
+      "published": 78,
+      "first": 78,
+      "last": 80,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "LLaMA-Omni",
+      "printed_name": "LLaMA-Omni",
+      "file": "counting_recog.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 52,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MU-LLaMA",
+      "printed_name": "MU-LLaMA",
+      "file": "velocity_comparison.jsonl",
+      "published": 32,
+      "first": 32,
+      "last": 33,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MU-LLaMA",
+      "printed_name": "MU-LLaMA",
+      "file": "texture_recog.jsonl",
+      "published": 39,
+      "first": 39,
+      "last": 40,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MU-LLaMA",
+      "printed_name": "MU-LLaMA",
+      "file": "timbre_recog.jsonl",
+      "published": 48,
+      "first": 48,
+      "last": 47,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MU-LLaMA",
+      "printed_name": "MU-LLaMA",
+      "file": "counting_comparison.jsonl",
+      "published": 6,
+      "first": 6,
+      "last": 5,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MiMo-Audio_think_mode",
+      "printed_name": "MiMo-Audio (think mode)",
+      "file": "brightness_recog.jsonl",
+      "published": 76,
+      "first": 76,
+      "last": 77,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MiMo-Audio_think_mode",
+      "printed_name": "MiMo-Audio (think mode)",
+      "file": "loudness_recog.jsonl",
+      "published": 56,
+      "first": 56,
+      "last": 60,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MiMo-Audio_think_mode",
+      "printed_name": "MiMo-Audio (think mode)",
+      "file": "velocity_recog.jsonl",
+      "published": 49,
+      "first": 49,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MiMo-Audio_think_mode",
+      "printed_name": "MiMo-Audio (think mode)",
+      "file": "direction_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 52,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MiMo-Audio_think_mode",
+      "printed_name": "MiMo-Audio (think mode)",
+      "file": "distance_comparison.jsonl",
+      "published": 57,
+      "first": 57,
+      "last": 60,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MiMo-Audio_think_mode",
+      "printed_name": "MiMo-Audio (think mode)",
+      "file": "reverberation_comparison.jsonl",
+      "published": 61,
+      "first": 61,
+      "last": 62,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "MiMo-Audio_think_mode",
+      "printed_name": "MiMo-Audio (think mode)",
+      "file": "counting_recog.jsonl",
+      "published": 71,
+      "first": 71,
+      "last": 69,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "SALMONN",
+      "printed_name": "SALMONN",
+      "file": "reverberation_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "SALMONN",
+      "printed_name": "SALMONN",
+      "file": "timbre_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 49,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "pitch_comparison.jsonl",
+      "published": 48,
+      "first": 48,
+      "last": 52,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "pitch_recog.jsonl",
+      "published": 52,
+      "first": 52,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "brightness_comparison.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "brightness_recog.jsonl",
+      "published": 62,
+      "first": 62,
+      "last": 63,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "loudness_comparison.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 47,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "velocity_recog.jsonl",
+      "published": 41,
+      "first": 41,
+      "last": 47,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "duration_comparison.jsonl",
+      "published": 53,
+      "first": 53,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "duration_recog.jsonl",
+      "published": 53,
+      "first": 53,
+      "last": 58,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "tempo_comparison.jsonl",
+      "published": 49,
+      "first": 49,
+      "last": 48,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "tempo_recog.jsonl",
+      "published": 54,
+      "first": 54,
+      "last": 53,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "direction_comparison.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 48,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "direction_recog.jsonl",
+      "published": 49,
+      "first": 49,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "distance_comparison.jsonl",
+      "published": 46,
+      "first": 46,
+      "last": 49,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "distance_recog.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "reverberation_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "reverberation_recog.jsonl",
+      "published": 52,
+      "first": 52,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "texture_comparison.jsonl",
+      "published": 70,
+      "first": 70,
+      "last": 69,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "texture_recog.jsonl",
+      "published": 92,
+      "first": 92,
+      "last": 91,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "timbre_comparison.jsonl",
+      "published": 67,
+      "first": 67,
+      "last": 60,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "timbre_recog.jsonl",
+      "published": 46,
+      "first": 46,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "counting_comparison.jsonl",
+      "published": 46,
+      "first": 46,
+      "last": 39,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "Step-Audio2_think",
+      "printed_name": "Step-Audio 2 mini Think",
+      "file": "counting_recog.jsonl",
+      "published": 54,
+      "first": 54,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio-flamingo_2",
+      "printed_name": "Audio Flamingo 2",
+      "file": "timbre_recog.jsonl",
+      "published": 56,
+      "first": 56,
+      "last": 55,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio-flamingo_2_Sound-CoT",
+      "printed_name": "Audio Flamingo 2 Sound-CoT",
+      "file": "velocity_recog.jsonl",
+      "published": 22,
+      "first": 22,
+      "last": 23,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "pitch_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 48,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "brightness_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "brightness_recog.jsonl",
+      "published": 47,
+      "first": 47,
+      "last": 46,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "loudness_comparison.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 45,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "velocity_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "velocity_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 52,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "tempo_recog.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 46,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "direction_recog.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "distance_comparison.jsonl",
+      "published": 52,
+      "first": 52,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "distance_recog.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "texture_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 49,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "timbre_recog.jsonl",
+      "published": 51,
+      "first": 51,
+      "last": 50,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "counting_comparison.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 48,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "audio_flamingo_3_think_mode",
+      "printed_name": "Audio Flamingo 3 (think mode)",
+      "file": "counting_recog.jsonl",
+      "published": 45,
+      "first": 45,
+      "last": 47,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "mellow",
+      "printed_name": "Mellow",
+      "file": "pitch_recog.jsonl",
+      "published": 11,
+      "first": 11,
+      "last": 12,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "mellow",
+      "printed_name": "Mellow",
+      "file": "velocity_comparison.jsonl",
+      "published": 20,
+      "first": 20,
+      "last": 21,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "mellow",
+      "printed_name": "Mellow",
+      "file": "duration_recog.jsonl",
+      "published": 24,
+      "first": 24,
+      "last": 25,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "mellow",
+      "printed_name": "Mellow",
+      "file": "tempo_recog.jsonl",
+      "published": 20,
+      "first": 20,
+      "last": 21,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "mellow",
+      "printed_name": "Mellow",
+      "file": "distance_comparison.jsonl",
+      "published": 20,
+      "first": 20,
+      "last": 19,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "mellow",
+      "printed_name": "Mellow",
+      "file": "texture_recog.jsonl",
+      "published": 32,
+      "first": 32,
+      "last": 33,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "mellow",
+      "printed_name": "Mellow",
+      "file": "timbre_recog.jsonl",
+      "published": 39,
+      "first": 39,
+      "last": 33,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "pitch_comparison.jsonl",
+      "published": 70,
+      "first": 70,
+      "last": 72,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "pitch_recog.jsonl",
+      "published": 57,
+      "first": 57,
+      "last": 55,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "brightness_comparison.jsonl",
+      "published": 65,
+      "first": 65,
+      "last": 67,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "brightness_recog.jsonl",
+      "published": 68,
+      "first": 68,
+      "last": 67,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "loudness_recog.jsonl",
+      "published": 54,
+      "first": 54,
+      "last": 53,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "velocity_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 51,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "velocity_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 45,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "duration_comparison.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 52,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "duration_recog.jsonl",
+      "published": 50,
+      "first": 50,
+      "last": 47,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "tempo_comparison.jsonl",
+      "published": 55,
+      "first": 55,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "tempo_recog.jsonl",
+      "published": 58,
+      "first": 58,
+      "last": 59,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "direction_comparison.jsonl",
+      "published": 44,
+      "first": 44,
+      "last": 42,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "distance_recog.jsonl",
+      "published": 53,
+      "first": 53,
+      "last": 54,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "reverberation_comparison.jsonl",
+      "published": 57,
+      "first": 57,
+      "last": 58,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "texture_comparison.jsonl",
+      "published": 96,
+      "first": 96,
+      "last": 95,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "timbre_comparison.jsonl",
+      "published": 58,
+      "first": 58,
+      "last": 56,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "timbre_recog.jsonl",
+      "published": 62,
+      "first": 62,
+      "last": 61,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "counting_comparison.jsonl",
+      "published": 80,
+      "first": 80,
+      "last": 82,
+      "first_matches": true,
+      "last_matches": false
+    },
+    {
+      "system": "step_audio_r1",
+      "printed_name": "Step-Audio-R1",
+      "file": "counting_recog.jsonl",
+      "published": 73,
+      "first": 73,
+      "last": 70,
+      "first_matches": true,
+      "last_matches": false
+    }
+  ],
+  "winning_rule_distribution": {
+    "0": 67221,
+    "2": 5,
+    "3": 191,
+    "5": 11779,
+    "abstain": 7204
+  },
+  "table3_cross_check": {
+    "A": 432,
+    "B": 383,
+    "cells": 432,
+    "A_avg": 0,
+    "B_avg": 0,
+    "systems": 36
+  },
+  "derived_systems": [
+    "Audio-Reasoner",
+    "GAMA",
+    "MiMo-Audio_think_mode",
+    "Step-Audio2_think",
+    "audio-flamingo_2_Sound-CoT",
+    "mellow",
+    "r1-aqa",
+    "r1-aqa_think_mode",
+    "step_audio_r1"
+  ],
+  "derived_rows": {
+    "Audio-Reasoner": 2400,
+    "GAMA": 130,
+    "MiMo-Audio_think_mode": 2376,
+    "Step-Audio2_think": 2400,
+    "audio-flamingo_2_Sound-CoT": 2369,
+    "mellow": 2358,
+    "r1-aqa": 2393,
+    "r1-aqa_think_mode": 2088,
+    "step_audio_r1": 1734
+  },
+  "group_discriminating_power": {
+    "derived": {
+      "systems": 9,
+      "cells": 216,
+      "discriminating_cells": 68,
+      "A_hits": 68,
+      "B_hits": 0
+    },
+    "non_derived": {
+      "systems": 27,
+      "cells": 648,
+      "discriminating_cells": 56,
+      "A_hits": 56,
+      "B_hits": 0
+    }
+  },
+  "conflicts_total": 1379,
+  "conflict_rule_distribution": {
+    "2": 2,
+    "3": 36,
+    "5": 1341
+  },
+  "conflict_rows_flipping_correctness": 1379,
+  "conflicts_gemini_counting_comparison": [
+    {
+      "system": "Gemini",
+      "file": "counting_comparison.jsonl",
+      "row": 40,
+      "rule": 5,
+      "matches": 17,
+      "reference": "B",
+      "first_letter": "A",
+      "last_letter": "B",
+      "first_correct": false,
+      "last_correct": true,
+      "prediction_tail": "olds true. I am forced to choose either 'A' or 'B' when no such condition is met. I can't."
+    },
+    {
+      "system": "Gemini",
+      "file": "counting_comparison.jsonl",
+      "row": 77,
+      "rule": 5,
+      "matches": 4,
+      "reference": "B",
+      "first_letter": "A",
+      "last_letter": "B",
+      "first_correct": false,
+      "last_correct": true,
+      "prediction_tail": "ng series of squeaks.\n\nNow I just need to tabulate the sound events in each fragment...\n\nB"
+    },
+    {
+      "system": "Gemini",
+      "file": "counting_comparison.jsonl",
+      "row": 84,
+      "rule": 5,
+      "matches": 7,
+      "reference": "A",
+      "first_letter": "A",
+      "last_letter": "B",
+      "first_correct": true,
+      "last_correct": false,
+      "prediction_tail": "as twelve, and Clip 2 has thirteen.  Clearly, Clip 2 has more. The answer is 'B'. Done.\n\nB"
+    },
+    {
+      "system": "Gemini",
+      "file": "counting_comparison.jsonl",
+      "row": 91,
+      "rule": 5,
+      "matches": 7,
+      "reference": "B",
+      "first_letter": "A",
+      "last_letter": "B",
+      "first_correct": false,
+      "last_correct": true,
+      "prediction_tail": " tone in Clip 2 gives it a higher density than the constant, short bursts in Clip 1.\n\nB\n\nB"
+    }
+  ],
+  "directory_to_printed_name": {
+    "Audio-Reasoner": "Audio-Reasoner",
+    "BAT": "BAT",
+    "Baichuan-Audio": "Baichuan-Audio-Instruct",
+    "Baichuan-Omni-1.5": "Baichuan-Omni-1.5",
+    "GAMA": "GAMA",
+    "GLM-4-Voice": "GLM-4-Voice",
+    "GPT4o_audio": "GPT-4o-Audio",
+    "Gemini": "Gemini-2.5-Flash",
+    "HumanOmni": "HumanOmni",
+    "Kimi-Audio": "Kimi-Audio-Instruct",
+    "LLaMA-Omni": "LLaMA-Omni",
+    "LLaMA-Omni2": "LLaMA-Omni2",
+    "MU-LLaMA": "MU-LLaMA",
+    "MiMo-Audio": "MiMo-Audio-Instruct",
+    "MiMo-Audio_think_mode": "MiMo-Audio (think mode)",
+    "Ming": "Ming-Lite-Omni-1.5",
+    "Ola": "Ola",
+    "OpenOmni": "OpenOmni",
+    "Qwen2-Audio": "Qwen2-Audio-Instruct",
+    "Qwen2.5-Omni": "Qwen2.5-Omni",
+    "Qwen3-Omni": "Qwen3-Omni-Instruct",
+    "SALMONN": "SALMONN",
+    "Step-Audio2": "Step-Audio 2 mini",
+    "Step-Audio2_think": "Step-Audio 2 mini Think",
+    "VITA": "VITA-1.5",
+    "VITA-Audio": "VITA-Audio-Plus-Vanilla",
+    "Voxtral": "Voxtral-Mini",
+    "audio-flamingo_2": "Audio Flamingo 2",
+    "audio-flamingo_2_Sound-CoT": "Audio Flamingo 2 Sound-CoT",
+    "audio_flamingo_3": "Audio Flamingo 3",
+    "audio_flamingo_3_think_mode": "Audio Flamingo 3 (think mode)",
+    "dasheng-lm": "MiDashengLM",
+    "mellow": "Mellow",
+    "r1-aqa": "R1-AQA",
+    "r1-aqa_think_mode": "R1-AQA (think mode)",
+    "step_audio_r1": "Step-Audio-R1"
+  }
+}
