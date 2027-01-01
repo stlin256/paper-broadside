@@ -1,0 +1,5 @@
+source,metric,n,sum_original,sum_alternative,original_pct,alternative_pct,delta_pp
+qwen_initial,em,288,92.0,93.0,31.944444,32.291667,0.347222
+qwen_initial,f1,288,109.12,110.12,37.888889,38.236111,0.347222
+dev_example,em,1668,766.0,765.0,45.923261,45.863309,-0.059952
+dev_example,f1,1668,982.11,981.11,58.879496,58.819544,-0.059952

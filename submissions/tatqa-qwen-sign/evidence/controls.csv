@@ -1,0 +1,11 @@
+uid,answer,scale,em_original,f1_original,em_alternative,f1_alternative
+8672c940043ce90c4ab20460bcd7d856,"$(20,597)",thousand,1.0,1.0,1.0,1.0
+8672c940043ce90c4ab20460bcd7d856,"-20,597",thousand,0.0,0.0,1.0,1.0
+8672c940043ce90c4ab20460bcd7d856,$(20597),thousand,0.0,0.0,1.0,1.0
+8672c940043ce90c4ab20460bcd7d856,"20,597",thousand,1.0,1.0,0.0,0.0
+8672c940043ce90c4ab20460bcd7d856,"$20,597",thousand,1.0,1.0,0.0,0.0
+8672c940043ce90c4ab20460bcd7d856,-20597,thousand,0.0,0.0,1.0,1.0
+8672c940043ce90c4ab20460bcd7d856,"$(20,598)",thousand,0.0,0.0,0.0,0.0
+8672c940043ce90c4ab20460bcd7d856,"$(20,597)",million,0.0,0.0,0.0,0.0
+26feaea6d5580fed35f9b06439f05bb1,"150,051",thousand,1.0,1.0,1.0,1.0
+26feaea6d5580fed35f9b06439f05bb1,"-150,051",thousand,0.0,0.0,0.0,0.0

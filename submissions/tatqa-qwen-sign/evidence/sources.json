@@ -1,0 +1,338 @@
+[
+  {
+    "repo": "TAT-QA",
+    "path": "tatqa_utils.py",
+    "git_blob": "2c7c7246a73330af3bd290bf746ca9014ef73ebb",
+    "url": "https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/tatqa_utils.py"
+  },
+  {
+    "repo": "TAT-QA",
+    "path": "tatqa_metric.py",
+    "git_blob": "80f45360fd5303110b9e31ad1b54ad6dfd3f9d18",
+    "url": "https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/tatqa_metric.py"
+  },
+  {
+    "repo": "TAT-QA",
+    "path": "sample_prediction.json",
+    "git_blob": "5c8d1df4a62a5c6a5459713e7bb9c68b5b39467c",
+    "url": "https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/sample_prediction.json"
+  },
+  {
+    "repo": "TAT-QA",
+    "path": "dataset_raw/tatqa_dataset_dev.json",
+    "git_blob": "48075c812af3fe6698b1d5cb50d9dbf358d52784",
+    "url": "https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_dev.json"
+  },
+  {
+    "repo": "TAT-QA",
+    "path": "dataset_raw/tatqa_dataset_test_gold.json",
+    "git_blob": "3d5d3b691af572646ba9b1ac4d8f78c5dca09732",
+    "url": "https://github.com/NExTplusplus/TAT-QA/blob/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_test_gold.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/analysis/initial_answers.csv",
+    "git_blob": "b497876fca0bee024f6d78901296a67560d95950",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/analysis/initial_answers.csv"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/dc9d58a4e24a74d52f719372c1a16e7f_r0.json",
+    "git_blob": "4b7e19db767b23575f67f5f62162db9cec5e6df7",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/dc9d58a4e24a74d52f719372c1a16e7f_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/dc9d58a4e24a74d52f719372c1a16e7f_r1.json",
+    "git_blob": "c7c1721477f1a21de1dd7a972f4dbe81ade4d37b",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/dc9d58a4e24a74d52f719372c1a16e7f_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/33295076b558d53b86fd6e5537022af6_r0.json",
+    "git_blob": "aa0e6248e81f03bb28bd3343d51140b54e972f9f",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/33295076b558d53b86fd6e5537022af6_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/33295076b558d53b86fd6e5537022af6_r1.json",
+    "git_blob": "1137fd15457d5609b9da4cc3d855055ee01f480d",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/33295076b558d53b86fd6e5537022af6_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/b3d63fb06110ad7e91c9e765227c1d27_r0.json",
+    "git_blob": "e16824f1b59093573cb1eb2bb4c4fc386639b689",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/b3d63fb06110ad7e91c9e765227c1d27_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/b3d63fb06110ad7e91c9e765227c1d27_r1.json",
+    "git_blob": "30b93e1e4e3163fd8ab1767ebf4333c9d258098d",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/b3d63fb06110ad7e91c9e765227c1d27_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/1424e718ab72e7d0bc792bbed0f42df6_r0.json",
+    "git_blob": "bdd317947a47f512915fe35264cd92ed87275578",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/1424e718ab72e7d0bc792bbed0f42df6_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/1424e718ab72e7d0bc792bbed0f42df6_r1.json",
+    "git_blob": "4749df840df43d5266cab3028ef701ddd68ecad4",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/1424e718ab72e7d0bc792bbed0f42df6_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/9a43ac474979cb7ecf516b5a8e7849ee_r0.json",
+    "git_blob": "450abb3930b247d3b82fbbd422f91d65d10b9733",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/9a43ac474979cb7ecf516b5a8e7849ee_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/9a43ac474979cb7ecf516b5a8e7849ee_r1.json",
+    "git_blob": "571020c331af97e3fbd0034f907b0b9e37037ca0",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/9a43ac474979cb7ecf516b5a8e7849ee_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/5f0466453acb53d17eee77ec763d9a98_r0.json",
+    "git_blob": "f76ad4da09f356f354d36fab848c99052ece430c",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/5f0466453acb53d17eee77ec763d9a98_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/5f0466453acb53d17eee77ec763d9a98_r1.json",
+    "git_blob": "c8410c120c1ffde955fb427d04355bfc68634bf8",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/5f0466453acb53d17eee77ec763d9a98_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/5e5f8b76df669b1a32df3074c2c551be_r0.json",
+    "git_blob": "8d0db3ae7f03cdd3d91e4dea5e25929ae73007dd",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/5e5f8b76df669b1a32df3074c2c551be_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/5e5f8b76df669b1a32df3074c2c551be_r1.json",
+    "git_blob": "eb12e591dd59ada010a202aa2a0c6b9b168ca03e",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/5e5f8b76df669b1a32df3074c2c551be_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/eb68753385d270d4b17f5b370691851a_r0.json",
+    "git_blob": "7825589c82ffa0a6b5d79bd79fa6dadeba1ffce3",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/eb68753385d270d4b17f5b370691851a_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/eb68753385d270d4b17f5b370691851a_r1.json",
+    "git_blob": "7bd54ef466646663b785a84de1ec64bd4c45e803",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/eb68753385d270d4b17f5b370691851a_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/dbab56c6c9ced463d8eb498d67c8bc9c_r0.json",
+    "git_blob": "5a1a77703a9d62b9f0159abe333d0a9dd96c9d7b",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/dbab56c6c9ced463d8eb498d67c8bc9c_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/dbab56c6c9ced463d8eb498d67c8bc9c_r1.json",
+    "git_blob": "be15d7ce0db73b0360cb8f809f3d8759a42c69b5",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/dbab56c6c9ced463d8eb498d67c8bc9c_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/f4e5e687e6185cabde6d70a4d37f729f_r0.json",
+    "git_blob": "09f73ab803272e7c16cd5b2f596198a0c5cd8d9c",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/f4e5e687e6185cabde6d70a4d37f729f_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/f4e5e687e6185cabde6d70a4d37f729f_r1.json",
+    "git_blob": "0f266cd9bc8d78a1a186437ec24b4e78697fdaa3",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/f4e5e687e6185cabde6d70a4d37f729f_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/db8d48c3fd57f4b9d317ed95b3a5b496_r0.json",
+    "git_blob": "c2a738c3c7eae028bd54c28f9acdea4cd41b9db9",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/db8d48c3fd57f4b9d317ed95b3a5b496_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/db8d48c3fd57f4b9d317ed95b3a5b496_r1.json",
+    "git_blob": "f03f31c82f28f86d50fc46b0b4ad651f20abff7a",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/db8d48c3fd57f4b9d317ed95b3a5b496_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/5ce1713d9128f3759369b6274e111c33_r0.json",
+    "git_blob": "a119481390c17e2e226dcd7bedd0ffe0bd3d24b1",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/5ce1713d9128f3759369b6274e111c33_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/5ce1713d9128f3759369b6274e111c33_r1.json",
+    "git_blob": "60fff8068bdfa3e96f585c49df28a450f9bdf51f",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/5ce1713d9128f3759369b6274e111c33_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/13d7e83488f2ab1456d31bb9ac247990_r0.json",
+    "git_blob": "eb13f2706727e0bdc60a5d68f719585fd00325b4",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/13d7e83488f2ab1456d31bb9ac247990_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/13d7e83488f2ab1456d31bb9ac247990_r1.json",
+    "git_blob": "9e17e9f34e8c5f5f0faf422890383d45052f4501",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/13d7e83488f2ab1456d31bb9ac247990_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/2da56df966a1c15057d2661ce589be1c_r0.json",
+    "git_blob": "372c0fb169afd6bb06ad9cf5c500c3a253f61c78",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/2da56df966a1c15057d2661ce589be1c_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/2da56df966a1c15057d2661ce589be1c_r1.json",
+    "git_blob": "bc8b6015a28c978dff0849460b2e6f953f85de85",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/2da56df966a1c15057d2661ce589be1c_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/3bffffb2d174ab95cfdeb3eacc9c0afb_r0.json",
+    "git_blob": "a5c11a3c3fa1e1978d43004f9613b77c2abe032e",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/3bffffb2d174ab95cfdeb3eacc9c0afb_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/3bffffb2d174ab95cfdeb3eacc9c0afb_r1.json",
+    "git_blob": "315fe660643d4c71ce2393aab56b4d17069d2c5f",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/3bffffb2d174ab95cfdeb3eacc9c0afb_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/ea8b291b240fab467592f64e1d073957_r0.json",
+    "git_blob": "966339c8d49b56bb285a1dfb22c9cac231d4f69a",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/ea8b291b240fab467592f64e1d073957_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/ea8b291b240fab467592f64e1d073957_r1.json",
+    "git_blob": "4824df0bd83df7a3a2b2387e51f27803a80e081b",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/ea8b291b240fab467592f64e1d073957_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/4c831b52efd5a0200d3f85447d6437a3_r0.json",
+    "git_blob": "4f172bc7485d4ae041b523e8d3a2bebbddaff871",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/4c831b52efd5a0200d3f85447d6437a3_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/4c831b52efd5a0200d3f85447d6437a3_r1.json",
+    "git_blob": "c6cf531777685248106b151c13da81630672ed6d",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/4c831b52efd5a0200d3f85447d6437a3_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/bf3bb2fe848111c6f1370b66cdd8da3e_r0.json",
+    "git_blob": "356d433ddc78438949a05487c7c16db3fdb4567c",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/bf3bb2fe848111c6f1370b66cdd8da3e_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/bf3bb2fe848111c6f1370b66cdd8da3e_r1.json",
+    "git_blob": "54d63ba63364e1aef1c0b9c57c9030c669e9b8c4",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/bf3bb2fe848111c6f1370b66cdd8da3e_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/9246b58ea8656eecf7739094d072f0b8_r0.json",
+    "git_blob": "20738bdeea61e2e2e25adc24ebdcafe48ca269fa",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/9246b58ea8656eecf7739094d072f0b8_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/9246b58ea8656eecf7739094d072f0b8_r1.json",
+    "git_blob": "02881faf8e3347e3b83cd41fc11fc5455af464b6",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/9246b58ea8656eecf7739094d072f0b8_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/4bf6297fe4aaf51d58b160a778fadc6f_r0.json",
+    "git_blob": "b91c1871bbe26119475f8ae724eb41d066faa978",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/4bf6297fe4aaf51d58b160a778fadc6f_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/4bf6297fe4aaf51d58b160a778fadc6f_r1.json",
+    "git_blob": "8c6b99e5500db58c5c1d7d2732fe851fc13027fb",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/4bf6297fe4aaf51d58b160a778fadc6f_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/7e10b02ae31ffbb6fed72213553ebe50_r0.json",
+    "git_blob": "e749044be29cb72f7ea5c1fd97812b9a2f1d5df3",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/7e10b02ae31ffbb6fed72213553ebe50_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/7e10b02ae31ffbb6fed72213553ebe50_r1.json",
+    "git_blob": "876f16b45ac14b812c84bfd8a3678743e84bb6b2",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/7e10b02ae31ffbb6fed72213553ebe50_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/a06963067573666d15cc4484808dd226_r0.json",
+    "git_blob": "a76e72fbfbf880c92a1598aa40f1533e26ca5a55",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/a06963067573666d15cc4484808dd226_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/a06963067573666d15cc4484808dd226_r1.json",
+    "git_blob": "b2a4c5b2b7fa544f3ce06518b9852c0e5bbf84bc",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/a06963067573666d15cc4484808dd226_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/36d1468e2be20ccc765f76c712ed5e1e_r0.json",
+    "git_blob": "5adb9098941420cf6016fd7e8207a65008c0fd0e",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/36d1468e2be20ccc765f76c712ed5e1e_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/36d1468e2be20ccc765f76c712ed5e1e_r1.json",
+    "git_blob": "4a279d8acf95d0a55b744c65d1bd13a8e54ea1f4",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/36d1468e2be20ccc765f76c712ed5e1e_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/6c509acf4599f1a22272abbe9a37a1ec_r0.json",
+    "git_blob": "5ae027a949b923323eb35d6a3e92255639f4c630",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/6c509acf4599f1a22272abbe9a37a1ec_r0.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/evaluation/initial/6c509acf4599f1a22272abbe9a37a1ec_r1.json",
+    "git_blob": "d27dd25f9b862e7ae227a1698f47a31b26172f9a",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/evaluation/initial/6c509acf4599f1a22272abbe9a37a1ec_r1.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/raw/evaluation_c15_r0_q00_initial.json",
+    "git_blob": "556d2ad9d9786130c1a391abf92fec0bd7450ac7",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/raw/evaluation_c15_r0_q00_initial.json"
+  },
+  {
+    "repo": "OverseeingManyLLMs",
+    "path": "artifacts/adaptive_correction_transfer/raw/evaluation_c15_r1_q00_initial.json",
+    "git_blob": "874bd566867ce8a9853fdf5b176aed5bd61104b2",
+    "url": "https://github.com/mantzaris/OverseeingManyLLMs/blob/dab30024fc2ff3adc53055aac53c32884b5b436d/artifacts/adaptive_correction_transfer/raw/evaluation_c15_r1_q00_initial.json"
+  }
+]

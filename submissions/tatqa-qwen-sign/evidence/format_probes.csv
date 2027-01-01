@@ -1,0 +1,53 @@
+split,table_1based,uid,variant,answer,scale,em_original,f1_original,em_alternative,f1_alternative
+dev,107,016bb970-bbb3-43a1-a56b-898eb9e63ee5,original,"[""(5,062)"", ""(6,533)"", ""(18,494)""]",thousand,1.0,1.0,1.0,1.0
+dev,107,016bb970-bbb3-43a1-a56b-898eb9e63ee5,explicit_minus,"[""-5,062"", ""-6,533"", ""-18,494""]",thousand,0.0,0.0,1.0,1.0
+dev,107,016bb970-bbb3-43a1-a56b-898eb9e63ee5,no_comma,"[""(5062)"", ""(6533)"", ""(18494)""]",thousand,0.0,0.0,1.0,1.0
+dev,107,016bb970-bbb3-43a1-a56b-898eb9e63ee5,no_brackets,"[""5,062"", ""6,533"", ""18,494""]",thousand,1.0,1.0,0.0,0.0
+dev,122,1a91e6e8-80e5-4870-a106-90327a839e4a,original,"[""$(9,982)""]",million,1.0,1.0,1.0,1.0
+dev,122,1a91e6e8-80e5-4870-a106-90327a839e4a,explicit_minus,"[""$-9,982""]",million,0.0,0.0,1.0,1.0
+dev,122,1a91e6e8-80e5-4870-a106-90327a839e4a,no_comma,"[""$(9982)""]",million,0.0,0.0,1.0,1.0
+dev,122,1a91e6e8-80e5-4870-a106-90327a839e4a,no_brackets,"[""$9,982""]",million,1.0,1.0,0.0,0.0
+dev,189,3815da05-2eae-4248-b313-82dab2c3c6df,original,"[""(2,085)""]",thousand,1.0,1.0,1.0,1.0
+dev,189,3815da05-2eae-4248-b313-82dab2c3c6df,explicit_minus,"[""-2,085""]",thousand,0.0,0.0,1.0,1.0
+dev,189,3815da05-2eae-4248-b313-82dab2c3c6df,no_comma,"[""(2085)""]",thousand,0.0,0.0,1.0,1.0
+dev,189,3815da05-2eae-4248-b313-82dab2c3c6df,no_brackets,"[""2,085""]",thousand,1.0,1.0,0.0,0.0
+dev,218,82508820-be1a-4ecd-9697-08a19bf646fb,original,"[""(1,212)""]",million,1.0,1.0,1.0,1.0
+dev,218,82508820-be1a-4ecd-9697-08a19bf646fb,explicit_minus,"[""-1,212""]",million,0.0,0.0,1.0,1.0
+dev,218,82508820-be1a-4ecd-9697-08a19bf646fb,no_comma,"[""(1212)""]",million,0.0,0.0,1.0,1.0
+dev,218,82508820-be1a-4ecd-9697-08a19bf646fb,no_brackets,"[""1,212""]",million,1.0,1.0,0.0,0.0
+dev,250,485a7573-a3a1-49f9-8f46-40349d1e4777,original,"[""(2,088)""]",million,1.0,1.0,1.0,1.0
+dev,250,485a7573-a3a1-49f9-8f46-40349d1e4777,explicit_minus,"[""-2,088""]",million,0.0,0.0,1.0,1.0
+dev,250,485a7573-a3a1-49f9-8f46-40349d1e4777,no_comma,"[""(2088)""]",million,0.0,0.0,1.0,1.0
+dev,250,485a7573-a3a1-49f9-8f46-40349d1e4777,no_brackets,"[""2,088""]",million,1.0,1.0,0.0,0.0
+test,17,8672c940043ce90c4ab20460bcd7d856,original,"[""$(20,597)""]",thousand,1.0,1.0,1.0,1.0
+test,17,8672c940043ce90c4ab20460bcd7d856,explicit_minus,"[""$-20,597""]",thousand,0.0,0.0,1.0,1.0
+test,17,8672c940043ce90c4ab20460bcd7d856,no_comma,"[""$(20597)""]",thousand,0.0,0.0,1.0,1.0
+test,17,8672c940043ce90c4ab20460bcd7d856,no_brackets,"[""$20,597""]",thousand,1.0,1.0,0.0,0.0
+test,51,3a54775eea90e493ada7cc37b99b5062,original,"[""(16,086)""]",thousand,1.0,1.0,1.0,1.0
+test,51,3a54775eea90e493ada7cc37b99b5062,explicit_minus,"[""-16,086""]",thousand,0.0,0.0,1.0,1.0
+test,51,3a54775eea90e493ada7cc37b99b5062,no_comma,"[""(16086)""]",thousand,0.0,0.0,1.0,1.0
+test,51,3a54775eea90e493ada7cc37b99b5062,no_brackets,"[""16,086""]",thousand,1.0,1.0,0.0,0.0
+test,87,97c2ac4ead1faf14003a5a6bf13c2b8d,original,"[""(78,681)""]",thousand,1.0,1.0,1.0,1.0
+test,87,97c2ac4ead1faf14003a5a6bf13c2b8d,explicit_minus,"[""-78,681""]",thousand,0.0,0.0,1.0,1.0
+test,87,97c2ac4ead1faf14003a5a6bf13c2b8d,no_comma,"[""(78681)""]",thousand,0.0,0.0,1.0,1.0
+test,87,97c2ac4ead1faf14003a5a6bf13c2b8d,no_brackets,"[""78,681""]",thousand,1.0,1.0,0.0,0.0
+test,87,e44bc828db2b3f077d68970d67d46c46,original,"[""(85,743)""]",thousand,1.0,1.0,1.0,1.0
+test,87,e44bc828db2b3f077d68970d67d46c46,explicit_minus,"[""-85,743""]",thousand,0.0,0.0,1.0,1.0
+test,87,e44bc828db2b3f077d68970d67d46c46,no_comma,"[""(85743)""]",thousand,0.0,0.0,1.0,1.0
+test,87,e44bc828db2b3f077d68970d67d46c46,no_brackets,"[""85,743""]",thousand,1.0,1.0,0.0,0.0
+test,170,90cba257d8855b531c53a05257fe7e98,original,"[""$(52,982)""]",thousand,1.0,1.0,1.0,1.0
+test,170,90cba257d8855b531c53a05257fe7e98,explicit_minus,"[""$-52,982""]",thousand,0.0,0.0,1.0,1.0
+test,170,90cba257d8855b531c53a05257fe7e98,no_comma,"[""$(52982)""]",thousand,0.0,0.0,1.0,1.0
+test,170,90cba257d8855b531c53a05257fe7e98,no_brackets,"[""$52,982""]",thousand,1.0,1.0,0.0,0.0
+test,184,eaa072997ece2f2ead3b10656816135a,original,"[""(342,100)""]",,1.0,1.0,1.0,1.0
+test,184,eaa072997ece2f2ead3b10656816135a,explicit_minus,"[""-342,100""]",,0.0,0.0,1.0,1.0
+test,184,eaa072997ece2f2ead3b10656816135a,no_comma,"[""(342100)""]",,0.0,0.0,1.0,1.0
+test,184,eaa072997ece2f2ead3b10656816135a,no_brackets,"[""342,100""]",,1.0,1.0,0.0,0.0
+test,257,63ddd99846fa1bfbd9c4fdafafe784a5,original,"[""(1,512)""]",thousand,1.0,1.0,1.0,1.0
+test,257,63ddd99846fa1bfbd9c4fdafafe784a5,explicit_minus,"[""-1,512""]",thousand,0.0,0.0,1.0,1.0
+test,257,63ddd99846fa1bfbd9c4fdafafe784a5,no_comma,"[""(1512)""]",thousand,0.0,0.0,1.0,1.0
+test,257,63ddd99846fa1bfbd9c4fdafafe784a5,no_brackets,"[""1,512""]",thousand,1.0,1.0,0.0,0.0
+test,270,b7cb9deee91596540a0e61f6ef10b4d8,original,"[""(415,772)""]",thousand,1.0,1.0,1.0,1.0
+test,270,b7cb9deee91596540a0e61f6ef10b4d8,explicit_minus,"[""-415,772""]",thousand,0.0,0.0,1.0,1.0
+test,270,b7cb9deee91596540a0e61f6ef10b4d8,no_comma,"[""(415772)""]",thousand,0.0,0.0,1.0,1.0
+test,270,b7cb9deee91596540a0e61f6ef10b4d8,no_brackets,"[""415,772""]",thousand,1.0,1.0,0.0,0.0
