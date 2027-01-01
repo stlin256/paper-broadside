@@ -9,8 +9,10 @@ import {
   evaluateSubmissionPr,
   extractPaperIdentifiers,
   findDuplicates,
+  findExistingBotComment,
   inspectSubmissionMarkdown,
   loadConfig,
+  matchShaPrefix,
   renderTriageComment,
 } from "./pr-triage.mjs";
 
@@ -53,35 +55,69 @@ test("空正文与合法八段稿件校验区分清晰", () => {
   assert.equal(okRes.errors.length, 0);
 });
 
-test("本人确认声明检查要求同时具备声明语句与当前 head SHA 匹配", () => {
-  const sha = "a1b2c3d4e5f60708090a0b0c0d0e0f1011121314";
+test("本人确认声明按单条消息绑定、拒绝旧确认拼串、拒绝否定句与长 SHA 第 8 位不符", () => {
+  const headSha = "abcd123" + "0".repeat(33);
 
-  const missing = checkSelfConfirmation({
-    headSha: sha,
+  // 反例 1：旧版正文已确认 + 新评论说明更新到当前 SHA 但尚未核对 => 必须不返回 ok
+  const crossVersion = checkSelfConfirmation({
+    headSha,
     prAuthor: "alice",
-    prBody: "AI 自查完成，请合入。",
+    prBody: "本人已亲自核对 6666666 并同意公开。",
+    authorComments: ["更新到 abcd123 尚未核对"],
+  });
+  assert.equal(crossVersion.status, "pending");
+
+  // 反例 2：长 SHA 前 7 位相同但第 8 位不符（abcd123f vs abcd1230...）=> 必须不返回 ok
+  assert.equal(matchShaPrefix(headSha, "abcd123f"), false);
+  assert.equal(matchShaPrefix(headSha, "abcd1230"), true);
+  const wrong8th = checkSelfConfirmation({
+    headSha,
+    prAuthor: "alice",
+    prBody: "本人已亲自核对 abcd123f 并同意公开。",
     authorComments: [],
   });
-  assert.equal(missing.status, "missing");
+  assert.equal(wrong8th.status, "stale");
 
+  // 反例 3：完全不匹配的旧 SHA
   const stale = checkSelfConfirmation({
-    headSha: sha,
+    headSha,
     prAuthor: "alice",
     prBody: "",
-    authorComments: ["本人已亲自核对提交 9999999 的正文与附件并同意公开。"],
+    authorComments: ["本人已亲自核对提交 8888888 的正文与附件并同意公开。"],
   });
   assert.equal(stale.status, "stale");
 
-  const matched = checkSelfConfirmation({
-    headSha: sha,
+  // 正例 1：完整 SHA 确认
+  const exactFull = checkSelfConfirmation({
+    headSha,
     prAuthor: "alice",
     prBody: "> 本人已亲自核对模板引用行不应算作确认",
-    authorComments: ["操作者本人已亲自核对当前提交 `a1b2c3d` 的正文和全部附件，同意公开。"],
+    authorComments: [`操作者本人已亲自核对当前提交 \`${headSha}\` 的正文和全部附件，同意公开。`],
   });
-  assert.equal(matched.status, "ok");
+  assert.equal(exactFull.status, "ok");
+
+  // 正例 2：正常多稿批次确认清单
+  const batchOk = checkSelfConfirmation({
+    headSha,
+    prAuthor: "alice",
+    prBody: "",
+    authorComments: [
+      `本人已亲自核对以下 2 份稿件清单并同意公开：\n- #501 1111111\n- #503 abcd123000`,
+    ],
+  });
+  assert.equal(batchOk.status, "ok");
+
+  // 正例 3：无实质变化沿用原有确认
+  const carryOver = checkSelfConfirmation({
+    headSha,
+    prAuthor: "alice",
+    prBody: "本人已亲自核对 6666666 并同意公开。",
+    authorComments: ["仅修正标点无实质变化，沿用原有确认覆盖当前提交 abcd1230。"],
+  });
+  assert.equal(carryOver.status, "ok");
 });
 
-test("单人并发配额支持普通上限、白名单放宽与维护者豁免", () => {
+test("单人并发配额支持普通上限、白名单放宽、维护者豁免与工程 PR 混合剔除", () => {
   const config = {
     defaultMaxOpen: 5,
     allowlistMaxOpen: 10,
@@ -109,11 +145,8 @@ test("单人并发配额支持普通上限、白名单放宽与维护者豁免",
     checkQuota({ author: "maintainer", authorAssociation: "COLLABORATOR", openCountByAuthor: 30, config }).exceeded,
     false,
   );
-});
 
-test("混合工程 PR 与投稿 PR 计数时，工程 PR 不占用投稿并发配额", () => {
-  const config = loadConfig();
-  // 4 个未结投稿 + 1 个工程修复 + 新开第 5 个投稿 => 实际仅 5 稿，不应超限
+  // 4 投稿 + 1 工程 + 新开第 5 投稿 => 实际仅 5 稿，不超限
   const mixedAtLimit = [
     { number: 1, changedFiles: ["submissions/a/README.md"] },
     { number: 2, changedFiles: ["submissions/b/README.md"] },
@@ -122,46 +155,140 @@ test("混合工程 PR 与投稿 PR 计数时，工程 PR 不占用投稿并发�
     { number: 5, changedFiles: ["src/style.css", "scripts/verify.mjs"] },
     { number: 6, changedFiles: ["submissions/e/README.md"] },
   ];
-  const subCount5 = countAuthorSubmissionPrs(mixedAtLimit);
-  assert.equal(subCount5, 5);
+  assert.equal(countAuthorSubmissionPrs(mixedAtLimit), 5);
   assert.equal(
-    checkQuota({ author: "normaluser", authorAssociation: "NONE", openCountByAuthor: subCount5, config }).exceeded,
+    checkQuota({ author: "normaluser", authorAssociation: "NONE", openCountByAuthor: 5, config }).exceeded,
     false,
   );
 
-  // 再多开第 6 个投稿（含 1 个工程 PR，共 7 Open）=> 投稿为 6 稿，触发超限
-  const mixedOverLimit = [
-    ...mixedAtLimit,
-    { number: 7, changedFiles: ["submissions/f/README.md"] },
-  ];
-  const subCount6 = countAuthorSubmissionPrs(mixedOverLimit);
-  assert.equal(subCount6, 6);
+  // 再多开第 6 投稿 => 投稿为 6 稿，超限
+  const mixedOverLimit = [...mixedAtLimit, { number: 7, changedFiles: ["submissions/f/README.md"] }];
+  assert.equal(countAuthorSubmissionPrs(mixedOverLimit), 6);
   assert.equal(
-    checkQuota({ author: "normaluser", authorAssociation: "NONE", openCountByAuthor: subCount6, config }).exceeded,
+    checkQuota({ author: "normaluser", authorAssociation: "NONE", openCountByAuthor: 6, config }).exceeded,
     true,
   );
 });
 
-test("arXiv 与 DOI 标识符提取及库内/开放 PR 查重准确命中", () => {
+test("仅提交附件时区分新目录缺正文与旧稿仅改附件，绝不误判为通过 0 份正文", () => {
+  const config = loadConfig();
+  const baseArgs = {
+    prNumber: 601,
+    prTitle: "[新主张] 仅传附件测试",
+    prAuthor: "alice",
+    authorAssociation: "NONE",
+    headSha: "1234567abcdef0000000",
+    isDraft: true,
+    prBody: "本人已亲自核对 1234567abcdef 并同意公开。",
+    authorComments: [],
+    changedFiles: ["submissions/demo/evidence/results.csv"],
+    openCountByAuthor: 1,
+    registeredCases: [],
+    openPrSummaries: [],
+    config,
+  };
+
+  // 1) 新目录仅传附件、无主正文 => 必须报缺件并添加 triage:needs-fix
+  const missingMain = evaluateSubmissionPr({
+    ...baseArgs,
+    submissionContents: new Map(),
+    existingMainFiles: [],
+    unreadableMainFiles: [],
+  });
+  assert.equal(missingMain.formatStatus, "missing-main");
+  assert.equal(missingMain.formatOk, false);
+  const missingPlan = decideLabels(missingMain, config);
+  assert.ok(missingPlan.add.includes(config.labels.needsFix));
+  assert.doesNotMatch(renderTriageComment(missingMain), /通过（已核对 0 份正文）/);
+
+  // 2) 旧稿仅改附件且读取到同目录合规主正文 => 正常核对通过
+  const existingOk = evaluateSubmissionPr({
+    ...baseArgs,
+    submissionContents: new Map([["submissions/demo/README.md", VALID_SUBMISSION]]),
+    existingMainFiles: ["submissions/demo/README.md"],
+    unreadableMainFiles: [],
+  });
+  assert.equal(existingOk.formatStatus, "ok");
+  assert.equal(existingOk.formatOk, true);
+  assert.equal(existingOk.mainFiles.length, 1);
+
+  // 3) 旧稿仅改附件但未能读到主正文 => 标 unchecked 且不移除已有 triage:needs-fix
+  const unchecked = evaluateSubmissionPr({
+    ...baseArgs,
+    submissionContents: new Map(),
+    existingMainFiles: [],
+    unreadableMainFiles: ["submissions/demo/README.md"],
+  });
+  assert.equal(unchecked.formatStatus, "unchecked");
+  const uncheckedPlan = decideLabels(unchecked, config);
+  assert.ok(!uncheckedPlan.add.includes(config.labels.needsFix));
+  assert.ok(!uncheckedPlan.remove.includes(config.labels.needsFix));
+  assert.match(renderTriageComment(unchecked), /未做八段正文复核/);
+});
+
+test("专属标签不误删维护者手动 question 标签，且只更新机器人自身发布的评论", () => {
+  const config = loadConfig();
+  assert.notEqual(config.labels.needsConfirm, "question");
+
+  const okSub = evaluateSubmissionPr({
+    prNumber: 602,
+    prTitle: "[新主张] 正常稿件",
+    prAuthor: "alice",
+    authorAssociation: "NONE",
+    headSha: "abcdef1234567890",
+    isDraft: false,
+    prBody: "本人已亲自核对 abcdef1234567890 并同意公开。",
+    authorComments: [],
+    changedFiles: ["submissions/demo/README.md"],
+    submissionContents: new Map([["submissions/demo/README.md", VALID_SUBMISSION]]),
+    openCountByAuthor: 1,
+    registeredCases: [],
+    openPrSummaries: [],
+    config,
+  });
+  const plan = decideLabels(okSub, config);
+  assert.ok(!plan.managed.includes("question"));
+  assert.ok(!plan.remove.includes("question"));
+  assert.ok(plan.remove.includes("triage:needs-confirm"));
+
+  // 普通用户评论引用了 COMMENT_MARKER 不应被选中更新
+  const humanQuoted = {
+    id: 101,
+    body: `引用测试：${COMMENT_MARKER}\n正文`,
+    user: { login: "alice", type: "User" },
+  };
+  const botOwn = {
+    id: 202,
+    body: `${COMMENT_MARKER}\n### 自动体检摘要`,
+    user: { login: "github-actions[bot]", type: "Bot" },
+  };
+  assert.equal(findExistingBotComment([humanQuoted]), null);
+  assert.equal(findExistingBotComment([humanQuoted, botOwn])?.id, 202);
+});
+
+test("arXiv、DOI 与标题查重同时覆盖已登记库与开放 PR（含无标识符同标题 PR）", () => {
   const ids = extractPaperIdentifiers("见 https://arxiv.org/pdf/2501.12345v2 和 DOI 10.1234/test.2025.01.");
   assert.deepEqual(ids.arxiv, ["2501.12345"]);
   assert.deepEqual(ids.doi, ["10.1234/test.2025.01"]);
 
   const hits = findDuplicates({
     prNumber: 500,
-    prTitle: "[新主张] Demo",
+    prTitle: "[新主张] Demo Paper Benchmark Scoring Bug Analysis",
     identifiers: ids,
     registeredCases: [
       { id: "PIR-2026-000099", title: "Demo Paper", normTitle: "demopaper", arxiv: ["2501.12345"], doi: [] },
     ],
     openPrSummaries: [
-      { number: 500, title: "[新主张] Demo", arxiv: ["2501.12345"], doi: [] },
+      { number: 500, title: "[新主张] Demo Paper Benchmark Scoring Bug Analysis", arxiv: ["2501.12345"], doi: [] },
       { number: 488, title: "[新主张] Another", arxiv: [], doi: ["10.1234/test.2025.01"] },
+      { number: 499, title: "[新主张] Demo Paper Benchmark Scoring Bug Analysis", arxiv: [], doi: [] },
     ],
   });
-  assert.equal(hits.length, 2);
+  assert.equal(hits.length, 3);
   assert.equal(hits[0].ref, "PIR-2026-000099");
   assert.equal(hits[1].ref, "#488");
+  assert.equal(hits[2].ref, "#499");
+  assert.match(hits[2].reason, /开放 PR 标题/);
 });
 
 test("完整投稿评估生成预期标签和单条原地更新评论，非投稿 PR 跳过", () => {
