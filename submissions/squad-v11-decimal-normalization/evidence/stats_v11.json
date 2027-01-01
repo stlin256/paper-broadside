@@ -1,5 +1,5 @@
 {
-  "file": "C:\\Dev\\workbuddyworkspace\\paper-broadside-squad-v11\\data\\dev-v1.1.json",
+  "file": "dev-v1.1.json",
   "file_size_bytes": 4854279,
   "file_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
   "version": "1.1",
@@ -242,6 +242,12 @@
     }
   ],
   "decimal_gold_questions_total": 28,
+  "gold_normalization_collision": {
+    "definition": "per question: len(set(normalize_answer(g) for g in set(golds))) < len(set(golds))",
+    "questions": 1517,
+    "pct_of_all_questions": 14.352,
+    "questions_with_any_digit_gold": 188
+  },
   "trailing_dot_probe": {
     "pattern": "^\\d+\\.\\d+\\.$ e.g. '99.4.'",
     "count": 3,

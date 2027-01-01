@@ -9,6 +9,7 @@ One-shot rerun of steps 2-5 of the E4 audit:
 
 All numbers printed here are real run outputs.
 """
+import argparse
 import hashlib
 import importlib.util
 import io
@@ -21,8 +22,23 @@ from collections import Counter
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(BASE, os.pardir, os.pardir))
-OFFICIAL = os.path.join(ROOT, 'data', 'evaluate-v1.1-official.py')
-DEV = os.path.join(ROOT, 'data', 'dev-v1.1.json')
+# 可通过命令行参数或环境变量覆盖（默认相对布局，输出不含本机绝对路径）
+OFFICIAL = os.environ.get('SQUAD_EVAL_SCRIPT',
+                          os.path.join('data', 'evaluate-v1.1-official.py'))
+DEV = os.environ.get('SQUAD_DEV_JSON',
+                     os.path.join('data', 'dev-v1.1.json'))
+
+
+def parse_args():
+    ap = argparse.ArgumentParser(
+        description='Rerun E4 verification for SQuAD v1.1 official evaluate-v1.1.py')
+    ap.add_argument('--script', default=OFFICIAL,
+                    help='path to official evaluate-v1.1.py '
+                         '(env SQUAD_EVAL_SCRIPT, default: %(default)s)')
+    ap.add_argument('--dataset', default=DEV,
+                    help='path to dev-v1.1.json '
+                         '(env SQUAD_DEV_JSON, default: %(default)s)')
+    return ap.parse_args()
 
 DECIMAL_QID = '56bf6b303aeaaa14008c960c'   # gold answers: ['99.4', '99.4', '99.4.']
 THOUSAND_QID = '56d6f2960d65d21400198288'  # gold answers: ['3,837', '3,837', '3,837']
@@ -78,6 +94,10 @@ def run_eval(off, dataset, prediction_text, qid, label):
 
 
 def main():
+    args = parse_args()
+    global OFFICIAL, DEV
+    OFFICIAL, DEV = args.script, args.dataset
+
     banner('0. FILE HASH / SIZE')
     size, digest = sha256_and_size(OFFICIAL)
     print('official script: %s' % OFFICIAL)

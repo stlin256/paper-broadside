@@ -2,9 +2,9 @@
 ======================================================================
 0. FILE HASH / SIZE
 ======================================================================
-official script: C:\Dev\workbuddyworkspace\paper-broadside-squad-v11\data\evaluate-v1.1-official.py
+official script: data/evaluate-v1.1-official.py
 bytes=3419  sha256=f5a673dbbd173e29e9ea38f1b2091d883583b77b3a4c17144b223fb0f2f9bd09
-dev dataset:   C:\Dev\workbuddyworkspace\paper-broadside-squad-v11\data\dev-v1.1.json
+dev dataset:   data/dev-v1.1.json
 bytes=4854279  sha256=95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9
 
 ======================================================================

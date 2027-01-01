@@ -21,6 +21,15 @@ TRAILING_DOT_RE = re.compile(r"^\d+\.\d+\.$")          # e.g. "99.4." probe only
 PUNCT = set(string.punctuation)
 
 
+def normalize_answer(s):
+    """Stdlib reimplementation of official normalize_answer (validated identical
+    to allenai/bi-att-flow squad/evaluate-v1.1.py on probe inputs)."""
+    s = s.lower()
+    s = ''.join(ch for ch in s if ch not in PUNCT)
+    s = re.sub(r'\b(a|an|the)\b', ' ', s)
+    return ' '.join(s.split())
+
+
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else "dev-v1.1.json"
     out_path = "stats_v11.json"
@@ -33,7 +42,7 @@ def main():
     doc = json.loads(raw.decode("utf-8"))
 
     stats = {
-        "file": os.path.abspath(path),
+        "file": path,  # 记录传入路径（建议相对路径，避免本机绝对路径）
         "file_size_bytes": size_bytes,
         "file_sha256": sha256,
         "version": doc.get("version"),
@@ -59,6 +68,10 @@ def main():
 
     trailing_dot_examples = []
 
+    # gold 归一化碰撞统计（每题：去重 gold 集合 vs 归一化后去重集合）
+    n_collision = 0          # len(set(norm)) < len(set(raw)) 的题数
+    n_collision_numeric = 0  # 其中至少一条 gold 含数字的题数
+
     for article in doc["data"]:
         n_articles += 1
         for para in article["paragraphs"]:
@@ -66,6 +79,12 @@ def main():
             for qa in para["qas"]:
                 n_questions += 1
                 ans_texts = [a["text"] for a in qa["answers"]]
+                raw_set = set(ans_texts)
+                norm_set = set(normalize_answer(t) for t in raw_set)
+                if len(norm_set) < len(raw_set):
+                    n_collision += 1
+                    if any(re.search(r"\d", t) for t in raw_set):
+                        n_collision_numeric += 1
                 qa_has_punct = False
                 qa_decimal_texts = []
                 for a in qa["answers"]:
@@ -134,6 +153,12 @@ def main():
         },
         "decimal_gold_questions": decimal_qas,
         "decimal_gold_questions_total": len(decimal_qas),
+        "gold_normalization_collision": {
+            "definition": "per question: len(set(normalize_answer(g) for g in set(golds))) < len(set(golds))",
+            "questions": n_collision,
+            "pct_of_all_questions": round(100.0 * n_collision / n_questions, 3),
+            "questions_with_any_digit_gold": n_collision_numeric,
+        },
         "trailing_dot_probe": {
             "pattern": r"^\d+\.\d+\.$ e.g. '99.4.'",
             "count": len(trailing_dot_examples),
