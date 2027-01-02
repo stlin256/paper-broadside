@@ -1,0 +1,29 @@
+GR00T 默认训练把前 15 步历史帧读成片尾帧
+GR00T N1.7 官方仓库用于 DROID 微调。其视频配置用 [-15,0] 表示 15 步前历史帧加当前帧。固定提交核对发现：默认 allow_padding=False 时，每回合前 15 步负索引直接交给 pandas iloc，读到的是回合末尾最后 15 帧，不是首帧；fast 也用了同样回绕公式。用 266 帧合成回合实测，第 0 步历史帧是 251，第 15 步才变回 0。这是脚本实测，未重训模型；DROID 前 15/227 步受影响，成绩影响未测。
+原说法 · 论文 §2.3 说后训练在各单一体数据上微调；仓库 DROID README 指示以 OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT 微调，配置把视频设为 delta_indices=[-15,0]，即每个训练步取 15 帧前历史画面与当前画面，历史窗口应来自本回合已发生的帧。
+动手核对 · 打开固定提交的 embodiment_configs.py 第 28–32 行，看到视频窗口 [-15,0]；再看 sharded_single_step_dataset.py 第 40–45 行：不启用 allow_padding 时，负索引直接交给 iloc。构造 266 帧回合，在第 0、5、14、15 步各取一次视频帧，预测历史帧会落在哪些帧号？
+核对结果 · 实测默认 allow_padding=False：第 0、5、14 步的历史/当前帧是 251/0、256/5、265/14，第 15 步才回到 0/15；即前 15 步把片尾帧当历史。266 帧回合动作视野 40，有效步 227，受影响 15/227（6.6%）。开启 allow_padding=True 对照后，这 15 步历史帧均夹到 0，其余不变。
+证据边界 · 只读取并执行固定提交的数据提取函数，未加载视频或训练模型，也未重算论文指标，所以不能推断成绩下降多少。若维护者有意让负索引回绕，这属于设计选择；但参数文档写的是“填充到有效范围”，且推理端用重复首帧填历史，训练/推理不一致支持这是缺陷。
+来源定位 · https://arxiv.org/abs/2503.14734v2 第 2.3 节 Post-training；代码 https://github.com/NVIDIA/Isaac-GR00T/tree/83485ee431d67abd90f3d7032e917df368bef05f 下 gr00t/data/dataset/sharded_single_step_dataset.py 第 27–45 行、gr00t/configs/data/embodiment_configs.py 第 28–32 行、data_config.py 第 94 行、examples/DROID/README.md 第 82–92 行
+原文 · 文本
+Post-training ⟦In the post-training phase, we fine-tune our pre-trained model on datasets corresponding to each single embodiment.⟧ As in pretraining, we keep the language component of the VL backbone frozen and fine-tune the rest of the model.
+批注　论文说明后训练在各单一体数据集上微调，但未给出历史帧索引的实现细节
+v2 第 2.3 节 Post-training 第一段　https://arxiv.org/abs/2503.14734v2
+差异 · 代码
+"oxe_droid_relative_eef_relative_joint": {
+    "video": ModalityConfig(
+        ⟦delta_indices=[-15, 0],⟧
+        modality_keys=["exterior_image_1_left", "wrist_image_left"],
+    ),
+批注　视频取 15 步前历史帧和当前帧，历史窗口按语义应来自本回合已发生的画面
+提交 83485ee… 的 embodiment_configs.py 第 28–32 行，DROID 视频配置　https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/gr00t/configs/data/embodiment_configs.py#L28-L32
+差异 · 代码
+# Sample timesteps according to delta indices configuration
+indices_to_load = [step_index + delta_index for delta_index in config.delta_indices]
+if allow_padding:
+    indices_to_load = [max(0, min(idx, len(episode_data) - 1)) for idx in indices_to_load]
+for key in config.modality_keys:
+    if f"{modality}.{key}" in episode_data.columns:
+        modality_data = episode_data[f"{modality}.{key}"].⟦iloc[indices_to_load]⟧
+批注　默认 allow_padding=False 时负索引不夹取，直接交给 pandas iloc 从回合末尾回绕
+提交 83485ee… 的 sharded_single_step_dataset.py 第 39–45 行，extract_step_data　https://github.com/NVIDIA/Isaac-GR00T/blob/83485ee431d67abd90f3d7032e917df368bef05f/gr00t/data/dataset/sharded_single_step_dataset.py#L39-L45
