@@ -1,0 +1,22 @@
+# 四路查重（UTC 2026-12-31 08:22:56）
+候选短名: gaussian-splatting-centered-intrinsics
+查询词: 3D Gaussian Splatting, Gaussian Splatting, centered principal point, camera intrinsics, cx cy
+
+## 1. 本地 data/cases
+命令: P='3D Gaussian Splatting|Gaussian Splatting|centered principal point|camera intrinsics|cx cy'; rg -i -n "$P" data/cases
+结果: 零命中
+
+## 2. 本地 submissions
+命令: P='3D Gaussian Splatting|Gaussian Splatting|centered principal point|camera intrinsics|cx cy'; rg -i -n "$P" submissions
+结果: 零命中
+
+## 3. 在线 registry
+命令: P='3D Gaussian Splatting|Gaussian Splatting|centered principal point|camera intrinsics|cx cy'; curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | rg -i -n "$P"
+结果: 零命中
+
+## 4. GitHub PR 全量 title+body
+命令: gh api --paginate --slurp "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"（title+body 仅内存检索）
+PR 条数: 442
+结果: 零命中
+
+结论: 四路查重均为零命中，候选可继续核查。

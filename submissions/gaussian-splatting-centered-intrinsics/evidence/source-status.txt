@@ -1,0 +1,20 @@
+# 固定源码与上游状态
+论文: 3D Gaussian Splatting for Real-Time Radiance Field Rendering
+论文代码仓库: https://github.com/graphdeco-inria/gaussian-splatting
+基线固定 commit（当前 main HEAD）: 54c035f7834b564019656c3e3fcc3646292f727d
+基线文件 SHA-256:
+- utils/graphics_utils.py d6e75de8161e98b72c2691e8a944a842e1b6625d2306035d079c868ac632edfc
+- scene/dataset_readers.py b06f01648fee893c4785ed38eeb934f91b79817b9dcbb694291c9162b0b6ba94
+
+上游 Issue（状态：open）: https://github.com/graphdeco-inria/gaussian-splatting/issues/399
+逐字标题: question about camera intrinsic
+社区讨论要点: 社区用户指出当前投影矩阵默认假设主点始终在图像中心，并讨论以 2*(cx/W)-1、2*(cy/H)-1 修正 P[0,2]、P[1,2]。
+
+上游 PR（状态：open，未合并）: https://github.com/graphdeco-inria/gaussian-splatting/pull/568
+逐字标题: fix camera intrinsics
+维护者/共同作者（COLLABORATOR，grgkopanas）评论要点: “Indeed that is true, but we cannot accept this pull request. To be complete you need to make sure that you consider the cx and cy when computing the forward and backward pass in cuda when we compute the 2D covariance matrix of the Gaussians...”
+PR head commit: 7e3c8a77855d466ec33708d44eba11c7a4097786
+PR 文件 SHA-256:
+- utils/graphics_utils.py 6f64e0d52e8d99f60c64c2b1755118145c6668af3648786a99357c14fd31dbf9
+- scene/dataset_readers.py 5d850dbc5c86864985e02909928ead117a6be982f3bb13d09a0f323c848afd0d
+实时 API 状态核对：2026-12-31 UTC，Issue state=open；PR state=open、merged=false。

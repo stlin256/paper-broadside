@@ -1,0 +1,12 @@
+3D Gaussian Splatting 的对称视锥忽略了偏离中心的主点
+三维高斯投影到照片上时，需要知道镜头光轴落在图像哪里，这个点叫主点。固定版本读取针孔相机时只取焦距，投影默认主点居中。在宽 1000、高 800 的图像里，只把主点向右移 100 像素，横向归一化偏移应增加 0.2，基线却仍为零。这个对照不涉及纵轴方向。
+原说法 · 论文 v1 第 4 页 §3 说输入图像配有 SfM 校准相机，第 4 页式 (5) 用投影变换的雅可比得到二维协方差。官方固定 commit 的 `readColmapCameras` 对 PINHOLE 只读取 `params[0:2]`，再以对称视锥建立投影矩阵。这个实现隐含 `cx=W/2, cy=H/2`。
+动手核对 · 固定宽高 (1000,800)、焦距 (500,600)。把主点从 (500,400) 移到 (600,400)，再移到 (600,350)。按 (2cx/W−1,2cy/H−1) 算偏移，与矩阵的 P[0,2] 和 P[1,2] 比较。
+核对结果 · 矩阵替身上，基线三次都是 (0,0)。按公式预期依次为 (0,0)、(0.2,0)、(0.2,−0.125)。单改横坐标就能看到偏差。把算出的偏移传给 PR #568 的投影函数，三组输出均与预期一致。
+证据边界 · 只执行了视场角和投影函数，读取相机的分支做静态核对。主点已居中时两者一致。对照方案未验证 CUDA 协方差计算，不能推算渲染质量、训练或论文排名变化。
+来源定位 · 论文 https://arxiv.org/pdf/2308.04079v1 v1，第4页§3–§4式(5)。源码 https://github.com/graphdeco-inria/gaussian-splatting/tree/54c035f7834b564019656c3e3fcc3646292f727d，`dataset_readers.py:92-96`、`graphics_utils.py:51-70`。Issue https://github.com/graphdeco-inria/gaussian-splatting/issues/399（原核查时 open）。PR https://github.com/graphdeco-inria/gaussian-splatting/pull/568（原核查时 open）。
+原文 · 代码
+    P[0, 2] = (⟦right + left⟧) / (right - left)
+    P[1, 2] = (top + bottom) / (top - bottom)
+批注　左右边界互为相反数，横向偏移的分子为零。上下边界也对称。
+54c035f7，graphics_utils.py 第 66–67 行　https://github.com/graphdeco-inria/gaussian-splatting/blob/54c035f7834b564019656c3e3fcc3646292f727d/utils/graphics_utils.py#L66-L67

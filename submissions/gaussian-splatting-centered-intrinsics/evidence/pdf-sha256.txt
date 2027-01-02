@@ -1,0 +1,6 @@
+# 固定论文 PDF
+URL: https://arxiv.org/pdf/2308.04079v1
+版本: arXiv v1（2023-07-05）
+SHA-256: f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11
+核对: pdftotext -layout，原文第 4 页，§3 Overview 与 §4 Differentiable 3D Gaussian Splatting，式 (5)；第 7 页，§7.1 Implementation。
+说明: 临时 PDF 已在核对后删除，交付目录不含论文文件。
