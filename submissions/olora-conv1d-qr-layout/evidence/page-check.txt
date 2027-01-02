@@ -1,0 +1,11 @@
+Paper version and page check
+
+Downloaded exactly https://arxiv.org/pdf/2406.01775v1
+SHA-256 a376206f6439971d6b97439d5b28aea87b4eb46a66b7ae7017043ab05b279c92
+PDF metadata reports 10 pages and the first-page header reports arXiv:2406.01775v1 [cs.CL], 3 Jun 2024.
+
+Page 3, Section III.B, contains equations (3), (4), and (5). The checked locations define W=QR, take the first r columns of Q and first r rows of R, subtract the low-rank product during initialization, and add the same product in the adapted forward weight.
+
+Page 4, Algorithm 1, initialization lines 3-5. The checked pseudocode repeats QR of each W, extracts B=Q[:,1:r] and A=R[1:r,:], and updates W by subtracting the low-rank product.
+
+No PDF page is copied into this package. The page references above were verified with pdftotext -f 3 -l 3 and pdftotext -f 4 -l 4 on the downloaded v1 file.

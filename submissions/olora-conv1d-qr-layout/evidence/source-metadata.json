@@ -1,0 +1,49 @@
+{
+  "license": "CC BY 4.0",
+  "candidate": "PEFT OLoRA Conv1D QR layout",
+  "paper": {
+    "title": "OLoRA: Orthonormal Low-Rank Adaptation of Large Language Models",
+    "abstract_url": "https://arxiv.org/abs/2406.01775v1",
+    "pdf_url": "https://arxiv.org/pdf/2406.01775v1",
+    "version": "arXiv v1, 2024-06-03",
+    "pdf_sha256": "a376206f6439971d6b97439d5b28aea87b4eb46a66b7ae7017043ab05b279c92",
+    "checked_pages": [
+      3,
+      4
+    ],
+    "checked_locations": [
+      "Section III.B, equations (3)-(5)",
+      "Algorithm 1, initialization lines 3-5"
+    ]
+  },
+  "upstream": {
+    "repository": "https://github.com/huggingface/peft",
+    "bad_commit": "a055c371cb7d233dcff5cef0041c70e48abd156e",
+    "bad_commit_url": "https://github.com/huggingface/peft/commit/a055c371cb7d233dcff5cef0041c70e48abd156e",
+    "bad_file_url": "https://raw.githubusercontent.com/huggingface/peft/a055c371cb7d233dcff5cef0041c70e48abd156e/src/peft/tuners/lora/layer.py",
+    "bad_file_sha256": "8af2755a466182ba970e107fd0a18914a85d23c7dedfe9cdb36f5c89e2497b10",
+    "bad_function_lines": "387-430",
+    "fixed_commit": "99dfc7021c8c743780502713621d7666c4009a63",
+    "fixed_commit_url": "https://github.com/huggingface/peft/commit/99dfc7021c8c743780502713621d7666c4009a63",
+    "fixed_file_url": "https://raw.githubusercontent.com/huggingface/peft/99dfc7021c8c743780502713621d7666c4009a63/src/peft/tuners/lora/layer.py",
+    "fixed_file_sha256": "186a454c40467b964dc7e31a01dea447233469f22addd509a0160b2c38df75a1",
+    "fixed_function_lines": "387-432",
+    "fix_issue_url": "https://github.com/huggingface/peft/issues/3996",
+    "fix_pr_url": "https://github.com/huggingface/peft/pull/4012",
+    "upstream_license_url": "https://github.com/huggingface/peft/blob/main/LICENSE",
+    "current_main_checked": "2026-12-31",
+    "current_main_file_url": "https://raw.githubusercontent.com/huggingface/peft/main/src/peft/tuners/lora/layer.py",
+    "current_main_file_sha256": "a375c34851241608ae2d241810d312977aafa8649c47c66a48931fd8f82b4779",
+    "current_main_function_lines": "503-529"
+  },
+  "witness": {
+    "script": "evidence/witness.py",
+    "runtime": "Python 3 standard library only",
+    "command_requires": [
+      "--upstream",
+      "--fixed"
+    ],
+    "output": "evidence/witness-output.txt"
+  },
+  "ai_disclosure": "Codex GPT-6.3 Astra assisted with retrieval, AST witness construction, and prose. Claude was not used."
+}

@@ -1,0 +1,21 @@
+Fixed-source and paper hash check
+
+$ sha256sum layer_bad.py layer_fixed.py olora-v1.pdf
+8af2755a466182ba970e107fd0a18914a85d23c7dedfe9cdb36f5c89e2497b10  layer_bad.py
+186a454c40467b964dc7e31a01dea447233469f22addd509a0160b2c38df75a1  layer_fixed.py
+a376206f6439971d6b97439d5b28aea87b4eb46a66b7ae7017043ab05b279c92  olora-v1.pdf
+
+The two source hashes were checked against the fixed raw HTTPS URLs in source-metadata.json. No upstream source text is copied into this package.
+
+Bad PEFT commit a055c371cb7d233dcff5cef0041c70e48abd156e
+  src/peft/tuners/lora/layer.py, olora_init lines 387-430
+  direct QR on stored weight, residual subtraction without fan_in_fan_out transpose
+
+Fix PEFT commit 99dfc7021c8c743780502713621d7666c4009a63
+  src/peft/tuners/lora/layer.py, olora_init lines 387-432
+  transpose to Linear layout before QR and transpose residual back
+
+Current main spot-check captured 2026-12-31
+https://raw.githubusercontent.com/huggingface/peft/main/src/peft/tuners/lora/layer.py
+SHA-256 a375c34851241608ae2d241810d312977aafa8649c47c66a48931fd8f82b4779
+olora_init lines 503-529 still transpose before QR and transpose the residual back.
