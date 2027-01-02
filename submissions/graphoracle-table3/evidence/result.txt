@@ -1,0 +1,7 @@
+PDF SHA256 271410d2f399d981b64bb64989c7c40fd3f7f0691659e452fbf3b4367af3cc1e
+W/omulti-head WK-100 MRR/H1/H10 0.302 0.39 0.619 bound 0.4129 gap after rounding allowance 0.10585
+GraphINGRAM YAGO3-10 MRR/H1/H10 0.478 0.512 0.625 bound 0.5233 gap after rounding allowance 0.04430
+GraphULTRA YAGO3-10 MRR/H1/H10 0.587 0.583 0.725 bound 0.5972 gap after rounding allowance 0.00920
+MessageULTRA YAGO3-10 MRR/H1/H10 0.503 0.539 0.669 bound 0.5520 gap after rounding allowance 0.04800
+Below bound: 4 of 28
+WK-100 H1 change (pp) 19.800
