@@ -1,0 +1,644 @@
+{
+  "panorama_score_only": [
+    {
+      "orientation": "wide",
+      "shape": [
+        1024,
+        40000
+      ],
+      "input_size": [
+        26,
+        1024
+      ],
+      "intersection": 32480256,
+      "union": 33599488,
+      "reference_iou": 0.9666890162135804,
+      "official_stability": -0.9692885875701904,
+      "patched_stability": 0.9666889905929565,
+      "binary_mask_image_fraction": 0.7954
+    },
+    {
+      "orientation": "transposed",
+      "shape": [
+        40000,
+        1024
+      ],
+      "input_size": [
+        1024,
+        26
+      ],
+      "intersection": 32480256,
+      "union": 33599488,
+      "reference_iou": 0.9666890162135804,
+      "official_stability": 0.9666889905929565,
+      "patched_stability": 0.9666889905929565,
+      "binary_mask_image_fraction": 0.7954
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.8.0",
+    "numpy": "2.3.5",
+    "device": "cpu"
+  },
+  "sources": {
+    "amg": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/segment-anything/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/utils/amg.py",
+      "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+      "git_blob_sha1": "be064071ef399fea96c673ad173689656c23534a",
+      "sha256": "5c10f8dd63facb642ff090f61426b35b3c6c3a07e72839595cb04d74828b1d39"
+    },
+    "auto": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/segment-anything/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/automatic_mask_generator.py",
+      "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+      "git_blob_sha1": "d5a8c969207f119feff7087f94e044403acdff00",
+      "sha256": "71c698d2b6cbf5a62eafa5f12106fdf3bff676102adf1aed2287df3b3990b4e0"
+    },
+    "sam": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/segment-anything/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/modeling/sam.py",
+      "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+      "git_blob_sha1": "8074cff6b40addc6b66f7ab4962218eef20da13c",
+      "sha256": "2d501173b7345f6829f745a2ade240c98026f6b3237bf6cf8e9473405e86c54e"
+    },
+    "transforms": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/segment-anything/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/utils/transforms.py",
+      "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+      "git_blob_sha1": "c08ba1e3db751f3a5483a003be38c69c2cf2df85",
+      "sha256": "26a649f2bca8a4a24b4d56617487a9a54c4279e559b2b813c9de38f58a60107c"
+    },
+    "predictor": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/segment-anything/dca509fe793f601edb92606367a655c15ac00fdf/segment_anything/predictor.py",
+      "commit": "dca509fe793f601edb92606367a655c15ac00fdf",
+      "git_blob_sha1": "8a6e6d816955b4c6097e1de6ce6e4ed3bafe327c",
+      "sha256": "ab66c29ac0b5b204d23997ef49d8a2476f71b596ce97e35efbf116cfc2118fce"
+    },
+    "upstream_patch": {
+      "url": "https://raw.githubusercontent.com/Afloat16/segment-anything/eff3c1d1f1ac4ef073713db20057c0896d63696d/segment_anything/utils/amg.py",
+      "commit": "eff3c1d1f1ac4ef073713db20057c0896d63696d",
+      "git_blob_sha1": "50ec56a62c8b6537b48db385c7b9b02c3c0db48d",
+      "sha256": "b5c8ca7fe0ec730355ffda69cf402657998d1e920f96c867c33f1f4473e58e55"
+    }
+  },
+  "historical_check": {
+    "first_commit": "571794162e0887c15d12b809505b902c7bf8b4db",
+    "url": "https://raw.githubusercontent.com/facebookresearch/segment-anything/571794162e0887c15d12b809505b902c7bf8b4db/segment_anything/utils/amg.py",
+    "sha256": "ba333540bf125fe5fe06396e9f1bcc53f603caa21856db6223b1e89a1c56b2c2",
+    "same_function_ast_as_current": true
+  },
+  "scope": "Synthetic logit tensors only. No pretrained weights, model inference, image dataset or paper-table rescore.",
+  "independent_reference": "Count thresholded intersection and union in int64, then divide; all tested unions are positive.",
+  "prior_public_report": {
+    "url": "https://github.com/facebookresearch/segment-anything/pull/868",
+    "author": "Afloat16",
+    "created": "2026-10-13",
+    "state_at_check": "open, unmerged",
+    "checked": "2026-12-30"
+  },
+  "raw_logit_cases": [
+    {
+      "case": "normal",
+      "orientation": "wide",
+      "shape": [
+        40,
+        1024
+      ],
+      "intersection": 36840,
+      "union": 40960,
+      "reference_iou": 0.8994140625,
+      "official_stability": 0.8994140625,
+      "same_shape_contiguous_stability": 0.8994140625,
+      "same_shape_noncontiguous_stability": 0.8994140625,
+      "patched_stability": 0.8994140625,
+      "reference_keep_095": false,
+      "official_keep_095": false,
+      "patched_keep_095": false,
+      "resized_input_shape": [
+        40,
+        1024
+      ],
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    },
+    {
+      "case": "normal",
+      "orientation": "transposed",
+      "shape": [
+        1024,
+        40
+      ],
+      "intersection": 36840,
+      "union": 40960,
+      "reference_iou": 0.8994140625,
+      "official_stability": 0.8994140625,
+      "same_shape_contiguous_stability": 0.8994140625,
+      "same_shape_noncontiguous_stability": 0.8994140625,
+      "patched_stability": 0.8994140625,
+      "reference_keep_095": false,
+      "official_keep_095": false,
+      "patched_keep_095": false,
+      "resized_input_shape": [
+        1024,
+        40
+      ],
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    },
+    {
+      "case": "largest_safe_row",
+      "orientation": "wide",
+      "shape": [
+        40,
+        32767
+      ],
+      "intersection": 1271360,
+      "union": 1310680,
+      "reference_iou": 0.9700003051850947,
+      "official_stability": 0.9700003266334534,
+      "same_shape_contiguous_stability": 0.9700003266334534,
+      "same_shape_noncontiguous_stability": 0.9700003266334534,
+      "patched_stability": 0.9700003266334534,
+      "reference_keep_095": true,
+      "official_keep_095": true,
+      "patched_keep_095": true,
+      "resized_input_shape": [
+        1,
+        1024
+      ]
+    },
+    {
+      "case": "largest_safe_row",
+      "orientation": "transposed",
+      "shape": [
+        32767,
+        40
+      ],
+      "intersection": 1271360,
+      "union": 1310680,
+      "reference_iou": 0.9700003051850947,
+      "official_stability": 0.9700003266334534,
+      "same_shape_contiguous_stability": 0.9700003266334534,
+      "same_shape_noncontiguous_stability": 0.9700003266334534,
+      "patched_stability": 0.9700003266334534,
+      "reference_keep_095": true,
+      "official_keep_095": true,
+      "patched_keep_095": true,
+      "resized_input_shape": [
+        1024,
+        1
+      ]
+    },
+    {
+      "case": "negative",
+      "orientation": "wide",
+      "shape": [
+        40,
+        32768
+      ],
+      "intersection": 1271400,
+      "union": 1310720,
+      "reference_iou": 0.970001220703125,
+      "official_stability": -0.970001220703125,
+      "same_shape_contiguous_stability": -0.970001220703125,
+      "same_shape_noncontiguous_stability": -0.970001220703125,
+      "patched_stability": 0.970001220703125,
+      "reference_keep_095": true,
+      "official_keep_095": false,
+      "patched_keep_095": true,
+      "resized_input_shape": [
+        1,
+        1024
+      ],
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.970001220703125,
+          0.970001220703125,
+          0.970001220703125
+        ]
+      }
+    },
+    {
+      "case": "negative",
+      "orientation": "transposed",
+      "shape": [
+        32768,
+        40
+      ],
+      "intersection": 1271400,
+      "union": 1310720,
+      "reference_iou": 0.970001220703125,
+      "official_stability": 0.970001220703125,
+      "same_shape_contiguous_stability": 0.970001220703125,
+      "same_shape_noncontiguous_stability": 0.970001220703125,
+      "patched_stability": 0.970001220703125,
+      "reference_keep_095": true,
+      "official_keep_095": true,
+      "patched_keep_095": true,
+      "resized_input_shape": [
+        1024,
+        1
+      ],
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.970001220703125,
+          0.970001220703125,
+          0.970001220703125
+        ]
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.970001220703125,
+          0.970001220703125,
+          0.970001220703125
+        ]
+      }
+    },
+    {
+      "case": "above_one",
+      "orientation": "wide",
+      "shape": [
+        40,
+        40000
+      ],
+      "intersection": 1440000,
+      "union": 1600000,
+      "reference_iou": 0.9,
+      "official_stability": 1.1566416025161743,
+      "same_shape_contiguous_stability": 1.1566416025161743,
+      "same_shape_noncontiguous_stability": 1.1566416025161743,
+      "patched_stability": 0.8999999761581421,
+      "reference_keep_095": false,
+      "official_keep_095": true,
+      "patched_keep_095": false,
+      "resized_input_shape": [
+        1,
+        1024
+      ],
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          1.1566416025161743,
+          1.1566416025161743,
+          1.1566416025161743
+        ]
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    },
+    {
+      "case": "above_one",
+      "orientation": "transposed",
+      "shape": [
+        40000,
+        40
+      ],
+      "intersection": 1440000,
+      "union": 1600000,
+      "reference_iou": 0.9,
+      "official_stability": 0.8999999761581421,
+      "same_shape_contiguous_stability": 0.8999999761581421,
+      "same_shape_noncontiguous_stability": 0.8999999761581421,
+      "patched_stability": 0.8999999761581421,
+      "reference_keep_095": false,
+      "official_keep_095": false,
+      "patched_keep_095": false,
+      "resized_input_shape": [
+        1024,
+        1
+      ],
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    },
+    {
+      "case": "zero_wrapped_union",
+      "orientation": "wide",
+      "shape": [
+        40,
+        65536
+      ],
+      "intersection": 2621440,
+      "union": 2621440,
+      "reference_iou": 1.0,
+      "official_stability": "nan",
+      "same_shape_contiguous_stability": "nan",
+      "same_shape_noncontiguous_stability": "nan",
+      "patched_stability": 1.0,
+      "reference_keep_095": true,
+      "official_keep_095": false,
+      "patched_keep_095": true,
+      "resized_input_shape": [
+        1,
+        1024
+      ]
+    },
+    {
+      "case": "zero_wrapped_union",
+      "orientation": "transposed",
+      "shape": [
+        65536,
+        40
+      ],
+      "intersection": 2621440,
+      "union": 2621440,
+      "reference_iou": 1.0,
+      "official_stability": 1.0,
+      "same_shape_contiguous_stability": 1.0,
+      "same_shape_noncontiguous_stability": 1.0,
+      "patched_stability": 1.0,
+      "reference_keep_095": true,
+      "official_keep_095": true,
+      "patched_keep_095": true,
+      "resized_input_shape": [
+        1024,
+        1
+      ]
+    }
+  ],
+  "native_resize_then_batch_cases": [
+    {
+      "orientation": "wide",
+      "low_res_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "input_size": [
+        1,
+        1024
+      ],
+      "original_size": [
+        40,
+        40000
+      ],
+      "intersection": 1437480,
+      "union": 1600000,
+      "reference_iou": 0.898425,
+      "official_stability": 1.1591087579727173,
+      "patched_stability": 0.8984249830245972,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          1.1591087579727173,
+          1.1591087579727173,
+          1.1591087579727173
+        ]
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    },
+    {
+      "orientation": "transposed",
+      "low_res_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "input_size": [
+        1024,
+        1
+      ],
+      "original_size": [
+        40000,
+        40
+      ],
+      "intersection": 1437480,
+      "union": 1600000,
+      "reference_iou": 0.898425,
+      "official_stability": 0.8984249830245972,
+      "patched_stability": 0.8984249830245972,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    }
+  ],
+  "same_shape_pixel_permutation": [
+    {
+      "arrangement": "column_band",
+      "shape": [
+        40,
+        40000
+      ],
+      "intersection": 1440000,
+      "union": 1600000,
+      "reference_iou": 0.9,
+      "official_stability": 1.1566416025161743,
+      "patched_stability": 0.8999999761581421,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          1.1566416025161743,
+          1.1566416025161743,
+          1.1566416025161743
+        ]
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    },
+    {
+      "arrangement": "row_band",
+      "shape": [
+        40,
+        40000
+      ],
+      "intersection": 1440000,
+      "union": 1600000,
+      "reference_iou": 0.9,
+      "official_stability": 0.8999999761581421,
+      "patched_stability": 0.8999999761581421,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      }
+    }
+  ],
+  "area_controlled_negative_cases": [
+    {
+      "orientation": "wide",
+      "shape": [
+        40,
+        40000
+      ],
+      "intersection": 1271400,
+      "union": 1310720,
+      "reference_iou": 0.970001220703125,
+      "binary_mask_image_fraction": 0.794625,
+      "official_stability": -0.970001220703125,
+      "patched_stability": 0.970001220703125,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.970001220703125,
+          0.970001220703125,
+          0.970001220703125
+        ]
+      }
+    },
+    {
+      "orientation": "transposed",
+      "shape": [
+        40000,
+        40
+      ],
+      "intersection": 1271400,
+      "union": 1310720,
+      "reference_iou": 0.970001220703125,
+      "binary_mask_image_fraction": 0.794625,
+      "official_stability": 0.970001220703125,
+      "patched_stability": 0.970001220703125,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.970001220703125,
+          0.970001220703125,
+          0.970001220703125
+        ]
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.970001220703125,
+          0.970001220703125,
+          0.970001220703125
+        ]
+      }
+    }
+  ],
+  "native_negative_cases": [
+    {
+      "orientation": "wide",
+      "original_size": [
+        40,
+        40000
+      ],
+      "input_size": [
+        1,
+        1024
+      ],
+      "intersection": 1268760,
+      "union": 1312480,
+      "reference_iou": 0.9666890162135804,
+      "binary_mask_image_fraction": 0.7954,
+      "official_stability": -0.9692885875701904,
+      "patched_stability": 0.9666889905929565,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 0,
+        "reported_stability": []
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.9666889905929565,
+          0.9666889905929565,
+          0.9666889905929565
+        ]
+      }
+    },
+    {
+      "orientation": "transposed",
+      "original_size": [
+        40000,
+        40
+      ],
+      "input_size": [
+        1024,
+        1
+      ],
+      "intersection": 1268760,
+      "union": 1312480,
+      "reference_iou": 0.9666890162135804,
+      "binary_mask_image_fraction": 0.7954,
+      "official_stability": 0.9666889905929565,
+      "patched_stability": 0.9666889905929565,
+      "official_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.9666889905929565,
+          0.9666889905929565,
+          0.9666889905929565
+        ]
+      },
+      "patched_batch": {
+        "supplied_candidates": 3,
+        "retained_after_native_batch": 3,
+        "reported_stability": [
+          0.9666889905929565,
+          0.9666889905929565,
+          0.9666889905929565
+        ]
+      }
+    }
+  ],
+  "checks_passed": true
+}
