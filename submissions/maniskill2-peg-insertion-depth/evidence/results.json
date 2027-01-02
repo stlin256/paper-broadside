@@ -1,0 +1,151 @@
+{
+  "scope": "Recorded demonstrations only, sampled poses, no policy rollout. Positive gap is sufficient to show less than half inserted; a nonpositive gap is inconclusive.",
+  "versions": {
+    "python": "3.12.12",
+    "numpy": "1.26.4",
+    "h5py": "3.14.0",
+    "scipy": "1.15.3"
+  },
+  "revisions": {
+    "dataset": "a1988e0918a9a1f2a9cb46ad7984efc3d422ac63",
+    "demo_code": "475c3725c7f3fc4f2266b5de583313bba0a37fdf",
+    "conference_code": "38d9fdcb71d6803beafb64c8f656ecc2fb8c8c11",
+    "v0.5.3": "493be36121a9dd06071a57172274babe617b789f"
+  },
+  "sha256": {
+    "trajectory.json": "052dde4791d78c6277fb83ada28797576b92175c583ada1b64bedc10bd9fada9",
+    "trajectory.h5": "596a5ab7032364c26af54cd8f71ed5add9bbdee512ecd8a2e81330a7afe74a9d",
+    "peg-demo.py": "5d13c9441488ddfa572dd331531c63cca5fc4de171c441e29edecdf501ac8ac3",
+    "peg-paper.py": "0b370a2254ef5a69b2130dd01850887cb700f340c3df09d5deef67ec1a55cfd7",
+    "peg-v053.py": "a0818c66a6061f7b549bfcfd8c0df9c170d68910401b1704ca9fa7b6467c5d16"
+  },
+  "equal_selected_method_AST": true,
+  "axis_aligned_controls": [
+    {
+      "head_mm": -16.0,
+      "inserted_mm": 84.0,
+      "half_or_more": false,
+      "software": false
+    },
+    {
+      "head_mm": -14.0,
+      "inserted_mm": 86.0,
+      "half_or_more": false,
+      "software": true
+    },
+    {
+      "head_mm": 0.0,
+      "inserted_mm": 100.0,
+      "half_or_more": true,
+      "software": true
+    },
+    {
+      "head_mm": 5.0,
+      "inserted_mm": 105.0,
+      "half_or_more": true,
+      "software": true
+    }
+  ],
+  "counts": {
+    "every_recorded_positive_gap": 995,
+    "every_recorded_rear_gap_above_5mm": 972,
+    "episodes": 1000,
+    "post_action_states": 154419,
+    "software_flag_mismatches": 0,
+    "terminal_success": 1000,
+    "terminal_logged_head_x_below_zero": 995,
+    "terminal_head_x_below_minus_5mm": 972,
+    "terminal_forward": 1000,
+    "terminal_center_before_entrance": 995,
+    "terminal_full_rear_half_before_entrance": 995,
+    "terminal_rear_gap_above_1mm": 985,
+    "terminal_rear_gap_above_5mm": 972,
+    "every_recorded_rear_gap_above_1mm": 985,
+    "every_recorded_center_before_entrance": 995,
+    "ever_reached_center": 5,
+    "ever_success": 1000,
+    "any_success_with_rear_gap_above_1mm": 1000
+  },
+  "threshold_sensitivity_mm": {
+    "-15": {
+      "last": 1000,
+      "ever": 1000
+    },
+    "-10": {
+      "last": 992,
+      "ever": 993
+    },
+    "-5": {
+      "last": 28,
+      "ever": 28
+    },
+    "-1": {
+      "last": 15,
+      "ever": 15
+    },
+    "0": {
+      "last": 5,
+      "ever": 5
+    }
+  },
+  "max_gap_difference_from_8_vertex_check_m": 2.220446049250313e-16,
+  "max_abs_differences": {
+    "reset_error_m": 1.4893139776983588e-08,
+    "logged_head_error_m": 7.67732590001291e-08
+  },
+  "terminal_rear_gap_mm_min_median_max": [
+    -1.5937302973818013,
+    8.422447163173135,
+    13.336758177082187
+  ],
+  "examples": [
+    {
+      "episode": 0,
+      "half_length_mm": 102.44067519636624,
+      "half_width_mm": 22.151893663724195,
+      "final_head_x_mm": -8.832821281502715,
+      "final_peg_center_x_mm": -111.26916563689805,
+      "midplane_positive_extent_mm": 0.2722610927682889,
+      "final_rear_gap_mm": 8.556229347763525,
+      "min_recorded_rear_gap_mm": 8.330075379484548,
+      "axial_direction_cosine": 0.9999577234241906,
+      "recorded_success": true
+    },
+    {
+      "episode": 244,
+      "half_length_mm": 89.9777497430503,
+      "half_width_mm": 19.214825762222112,
+      "final_head_x_mm": 1.5603305263423435,
+      "final_peg_center_x_mm": -88.41729269293099,
+      "midplane_positive_extent_mm": 0.03327324726248859,
+      "final_rear_gap_mm": -1.5937302973818013,
+      "min_recorded_rear_gap_mm": -1.6324103081210573,
+      "axial_direction_cosine": 0.999998593832616,
+      "recorded_success": true
+    },
+    {
+      "episode": 569,
+      "half_length_mm": 81.77136904183862,
+      "half_width_mm": 20.175045672749626,
+      "final_head_x_mm": 1.2259831983516682,
+      "final_peg_center_x_mm": -80.54537934439333,
+      "midplane_positive_extent_mm": 0.01052383385859168,
+      "final_rear_gap_mm": -1.2365135313038982,
+      "min_recorded_rear_gap_mm": -3.076971346695129,
+      "axial_direction_cosine": 0.9999999205211589,
+      "recorded_success": true
+    },
+    {
+      "episode": 574,
+      "half_length_mm": 76.84262537580574,
+      "half_width_mm": 17.67301208875067,
+      "final_head_x_mm": 0.42921935606790584,
+      "final_peg_center_x_mm": -76.41330930040502,
+      "midplane_positive_extent_mm": 0.029433669257367123,
+      "final_rear_gap_mm": -0.4587497446580935,
+      "min_recorded_rear_gap_mm": -0.4587497446580935,
+      "axial_direction_cosine": 0.9999987413322703,
+      "recorded_success": true
+    }
+  ]
+}
