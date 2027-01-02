@@ -1,0 +1,16 @@
+$ rg -n -i -e "IFEval-Audio|AudioBench|audio-based instruction-following|capitalization requirement|is_word_uppercase|is_word_lowercase" data/cases/
+[exit=1]
+$ rg -n -i -e "IFEval-Audio|AudioBench|audio-based instruction-following|capitalization requirement|is_word_uppercase|is_word_lowercase" submissions/
+[exit=1]
+$ curl -sS -o /dev/null -w 'HTTP %{http_code}\n' https://stlin256.github.io/paper-broadside/data/registry.json
+HTTP 404
+curl: (56) The requested URL returned error: 404
+[exit=56]
+$ curl -fsSL https://stlin256.github.io/paper-broadside/data/registry.json | rg -n -i -e "IFEval-Audio|AudioBench|audio-based instruction-following|capitalization requirement|is_word_uppercase|is_word_lowercase"
+curl: (56) The requested URL returned error: 404
+[pipeline_exit=1]
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | rg -n -i -e "IFEval-Audio|AudioBench|audio-based instruction-following|capitalization requirement|is_word_uppercase|is_word_lowercase"
+[pipeline_exit=1]
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | rg -n -i -e "IFEval-Audio|AudioBench|audio-based instruction-following|capitalization requirement|is_word_uppercase|is_word_lowercase"
+[pipeline_exit=1]
+

@@ -1,0 +1,13 @@
+IFEval-Audio 指定词缺失时，两条大小写规则都通过
+IFEval-Audio 检查音频模型是否按要求写词。假设指定词是 apple，回答 banana 时，大写和小写两条规则都给通过。回答 APPLE apple 也两条都过，每条都能找到一个合格的词。是否算误判，取决于题目有没有要求必须写出该词、每次都要符合。
+原说法 · 论文 v2 第 3.5 节称规则化评分给出格式遵循率 IFR，表 1 报告六个维度的 IFR。附录 C 说明格式分由独立规则函数计算。
+动手核对 · 分别检查 banana、APPLE 和 APPLE apple。先圈出所有 apple，忽略大小写。再问三件事，词出现了吗？至少一次全大写吗？出现且每次都全大写吗？换成全小写再算一次。
+核对结果 · 固定程序允许缺词，有词时只要求一次合格。banana 缺词，两条都过。APPLE 只过大写。APPLE apple 两条都过。若必须出现，第一例两条都应失败。若还要求每次合格，混写例两条也都应失败。
+证据边界 · 未取得受限题面与逐题输出。若题目只约束出现时的写法，缺词通过可以成立。只有题目明确要求出现时，才能把缺词通过判为误计。未重算 280 条样本的格式遵循率或排名。
+来源定位 · https://arxiv.org/pdf/2505.16774v2 PDF p.2 §3.1、p.3 §3.5、p.4 Table 1、pp.7–8 Appendix C。 https://github.com/AudioLLMs/AudioBench/blob/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py 固定提交，L79–91 与 L332–334。数据元数据 https://huggingface.co/api/datasets/YichenG170/AudioLLMInstructionFollowing revision e3934b30。第三方材料不重新授权，详见 `evidence/sources.json`。
+原文 · 代码
+    if not matches:
+        ⟦return True⟧
+    return any(match.isupper() for match in matches)
+批注　大写规则没有匹配时直接通过，有匹配时只需一次大写。小写规则见第 89–91 行。
+5bfe783，eval_llama_3_70b_combined.py 第 82–84 行　https://github.com/AudioLLMs/AudioBench/blob/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py#L82-L84

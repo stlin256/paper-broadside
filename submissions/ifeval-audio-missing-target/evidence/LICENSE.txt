@@ -1,0 +1,7 @@
+Original files in this staging directory are split as follows.
+
+- README.md, evidence/*.py, evidence/*.txt, evidence/*.md are original code or documentation. They are offered under MITNC-1.0 (No Claude), consistent with the repository LICENSE.
+- evidence/sources.json, evidence/word-counts.json and any other original structured metadata JSON are offered under CC BY 4.0 as described by DATA-LICENSE.md.
+- The IFEval-Audio paper, AudioBench source file, and AudioLLMInstructionFollowing metadata remain third-party material. They are represented by fixed links, version identifiers, hashes and a short source excerpt under original terms. No third-party material is relicensed here.
+
+正文与分享卡中的上游短摘抄保留原许可与语境，不重新授权。

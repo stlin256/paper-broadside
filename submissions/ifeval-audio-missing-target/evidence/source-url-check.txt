@@ -1,0 +1,8 @@
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://arxiv.org/pdf/2505.16774v2
+200 https://arxiv.org/pdf/2505.16774v2
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/AudioLLMs/AudioBench/blob/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py
+200 https://github.com/AudioLLMs/AudioBench/blob/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://raw.githubusercontent.com/AudioLLMs/AudioBench/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py
+200 https://raw.githubusercontent.com/AudioLLMs/AudioBench/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://huggingface.co/api/datasets/YichenG170/AudioLLMInstructionFollowing
+200 https://huggingface.co/api/datasets/YichenG170/AudioLLMInstructionFollowing

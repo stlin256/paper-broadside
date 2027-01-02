@@ -1,0 +1,37 @@
+{
+  "license_notice": {
+    "original_code_and_documentation": "MITNC-1.0 (No Claude)",
+    "original_structured_metadata": "CC BY 4.0 (DATA-LICENSE.md)",
+    "third_party_materials": "Fixed links, hashes and brief attributed code excerpt under original terms. No relicensing."
+  },
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "IFEval-Audio: Benchmarking Instruction-Following Capability in Audio-based Large Language Models",
+      "url": "https://arxiv.org/pdf/2505.16774v2",
+      "version": "v2, 2025-11-12",
+      "locations": ["PDF p.2 §3.1", "PDF p.3 §3.5", "PDF p.4 Table 1", "PDF pp.7-8 Appendix C"],
+      "sha256": "0697a2e6d5825afa8d4ed60749fda1cf64931b6a8b6cb518b5af31ffcc210781",
+      "rights": "Third-party paper, original terms apply"
+    },
+    {
+      "kind": "upstream_code",
+      "title": "AudioLLMs/AudioBench",
+      "url": "https://github.com/AudioLLMs/AudioBench/blob/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py",
+      "raw_url": "https://raw.githubusercontent.com/AudioLLMs/AudioBench/5bfe783da3dba8ee2732aedadbf9725ca22b6e87/src/dataset_src/eval_methods/eval_llama_3_70b_combined.py",
+      "commit": "5bfe783da3dba8ee2732aedadbf9725ca22b6e87",
+      "locations": ["format_test L29-L61", "is_word_uppercase L79-L84", "is_word_lowercase L86-L91", "judge path L332-L334"],
+      "sha256": "4757e39c0c4cffb75d25664e68f510fd05a3f37f5558451224b9c80c48e14d29",
+      "rights": "Third-party code, upstream license applies"
+    },
+    {
+      "kind": "dataset_metadata",
+      "title": "AudioLLMInstructionFollowing",
+      "url": "https://huggingface.co/datasets/YichenG170/AudioLLMInstructionFollowing",
+      "api_url": "https://huggingface.co/api/datasets/YichenG170/AudioLLMInstructionFollowing",
+      "revision": "e3934b30e54d47707b7f3ce6f578c0e0c5a57fd8",
+      "use": "Metadata only. No gated audio or dataset rows copied into this staging directory.",
+      "rights": "Third-party dataset, upstream terms apply"
+    }
+  ]
+}

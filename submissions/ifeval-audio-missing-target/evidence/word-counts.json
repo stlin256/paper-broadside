@@ -1,0 +1,55 @@
+{
+  "headings": [
+    "一句话标题",
+    "一分钟读懂",
+    "原说法",
+    "动手核对",
+    "核对结果",
+    "证据边界",
+    "来源定位",
+    "调查记录"
+  ],
+  "sections": {
+    "一句话标题": {
+      "characters": 30,
+      "limit": 50,
+      "pass": true
+    },
+    "一分钟读懂": {
+      "characters": 130,
+      "limit": 240,
+      "pass": true
+    },
+    "原说法": {
+      "characters": 67,
+      "limit": 180,
+      "pass": true
+    },
+    "动手核对": {
+      "characters": 92,
+      "limit": 200,
+      "pass": true
+    },
+    "核对结果": {
+      "characters": 99,
+      "limit": 180,
+      "pass": true
+    },
+    "证据边界": {
+      "characters": 80,
+      "limit": 180,
+      "pass": true
+    },
+    "来源定位": {
+      "characters": 393,
+      "limit": 400,
+      "pass": true
+    },
+    "调查记录": {
+      "characters": 2682,
+      "limit": 0,
+      "pass": true
+    }
+  },
+  "all_limits_passed": true
+}
