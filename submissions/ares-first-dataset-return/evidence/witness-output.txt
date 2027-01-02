@@ -1,0 +1,331 @@
+{
+  "assertions": {
+    "no_ground_truth_keeps_keys_with_None": true,
+    "order_AB_round1_both_match_A": true,
+    "order_AB_round2_fixed_returns_B": true,
+    "order_AB_round2_old_returns_A": true,
+    "order_BA_round2_fixed_returns_A": true,
+    "order_BA_round2_old_returns_B": true
+  },
+  "ground_truth_false_control": {
+    "fixed": {
+      "called_dataset": "unlabeled_only.tsv",
+      "expected_current": {
+        "ARES_Confidence_Interval": [
+          0.4,
+          0.6
+        ],
+        "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": null,
+        "ARES_Prediction": 0.5,
+        "Ground_Truth_Performance": null,
+        "Number_of_Examples_in_Evaluation_Set": 3
+      },
+      "returned": {
+        "ARES_Confidence_Interval": [
+          0.4,
+          0.6
+        ],
+        "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": null,
+        "ARES_Prediction": 0.5,
+        "Evaluation_Set": "unlabeled_only.tsv",
+        "Ground_Truth_Performance": null,
+        "Number_of_Examples_in_Evaluation_Set": 3,
+        "has_ground_truth_keys": true
+      }
+    },
+    "old": {
+      "called_dataset": "unlabeled_only.tsv",
+      "expected_current": {
+        "ARES_Confidence_Interval": [
+          0.4,
+          0.6
+        ],
+        "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": null,
+        "ARES_Prediction": 0.5,
+        "Ground_Truth_Performance": null,
+        "Number_of_Examples_in_Evaluation_Set": 3
+      },
+      "returned": {
+        "ARES_Confidence_Interval": [
+          0.4,
+          0.6
+        ],
+        "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": null,
+        "ARES_Prediction": 0.5,
+        "Evaluation_Set": null,
+        "Ground_Truth_Performance": null,
+        "Number_of_Examples_in_Evaluation_Set": 3,
+        "has_ground_truth_keys": true
+      }
+    }
+  },
+  "inner_sources": {
+    "fixed": {
+      "function_lines": [
+        1071,
+        1281
+      ],
+      "sha256": "7e8d9a772a9a756fb675bd5575238e9b6212d3c12cfd75a2a30e616125e4d36e",
+      "url": "https://raw.githubusercontent.com/stanford-futuredata/ARES/8396a800cd67d193e32c1c5241bc37dab6cc800d/ares/RAG_Automatic_Evaluation/LLMJudge_RAG_Compared_Scoring.py"
+    },
+    "old": {
+      "function_lines": [
+        1071,
+        1277
+      ],
+      "sha256": "b7df474283468d3d2234b46f7c9349ac02d189a7429dd6172486daedeea1d756",
+      "url": "https://raw.githubusercontent.com/stanford-futuredata/ARES/86f1c3d7d022de8fcaddb623bac758fb0c592507/ares/RAG_Automatic_Evaluation/LLMJudge_RAG_Compared_Scoring.py"
+    }
+  },
+  "outer_call_chain": {
+    "fixed": {
+      "all_return_lines": [
+        181
+      ],
+      "evaluation_datasets_loop_lines": [
+        82,
+        177
+      ],
+      "function": "rag_scoring_config",
+      "function_lines": [
+        19,
+        181
+      ],
+      "returns_inside_evaluation_datasets_loop": [],
+      "sha256": "6a41881e65b67f7bb18a8cc4afdfb43956176035f8ba513d6a0f7af10f4a904b",
+      "url": "https://raw.githubusercontent.com/stanford-futuredata/ARES/8396a800cd67d193e32c1c5241bc37dab6cc800d/ares/rag_scoring.py"
+    },
+    "interpretation": "The pinned old outer function returns at line 165 inside the evaluation_datasets loop, so it cannot naturally reach a second dataset. The inner [0] witness is conditional on a caller reusing the five accumulator lists across multiple datasets.",
+    "old": {
+      "all_return_lines": [
+        165
+      ],
+      "evaluation_datasets_loop_lines": [
+        76,
+        165
+      ],
+      "function": "rag_scoring_config",
+      "function_lines": [
+        18,
+        165
+      ],
+      "returns_inside_evaluation_datasets_loop": [
+        165
+      ],
+      "sha256": "ce55791a756afaba06d340ae61efc02f01c46b3b067ed9ac4012ae0e4682033d",
+      "url": "https://raw.githubusercontent.com/stanford-futuredata/ARES/86f1c3d7d022de8fcaddb623bac758fb0c592507/ares/rag_scoring.py"
+    }
+  },
+  "two_round_order_AB": {
+    "fixed": [
+      {
+        "called_dataset": "first.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Evaluation_Set": "first.tsv",
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4,
+          "has_ground_truth_keys": true
+        }
+      },
+      {
+        "called_dataset": "second.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Evaluation_Set": "second.tsv",
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5,
+          "has_ground_truth_keys": true
+        }
+      }
+    ],
+    "old": [
+      {
+        "called_dataset": "first.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Evaluation_Set": null,
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4,
+          "has_ground_truth_keys": true
+        }
+      },
+      {
+        "called_dataset": "second.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Evaluation_Set": null,
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4,
+          "has_ground_truth_keys": true
+        }
+      }
+    ]
+  },
+  "two_round_order_BA": {
+    "fixed": [
+      {
+        "called_dataset": "second.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Evaluation_Set": "second.tsv",
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5,
+          "has_ground_truth_keys": true
+        }
+      },
+      {
+        "called_dataset": "first.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Evaluation_Set": "first.tsv",
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4,
+          "has_ground_truth_keys": true
+        }
+      }
+    ],
+    "old": [
+      {
+        "called_dataset": "second.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Evaluation_Set": null,
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5,
+          "has_ground_truth_keys": true
+        }
+      },
+      {
+        "called_dataset": "first.tsv",
+        "expected_current": {
+          "ARES_Confidence_Interval": [
+            0.1,
+            0.3
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.25,
+          "ARES_Prediction": 0.2,
+          "Ground_Truth_Performance": 0.25,
+          "Number_of_Examples_in_Evaluation_Set": 4
+        },
+        "returned": {
+          "ARES_Confidence_Interval": [
+            0.7,
+            0.9
+          ],
+          "ARES_LLM_Judge_Accuracy_on_Ground_Truth_Labels": 0.8,
+          "ARES_Prediction": 0.8,
+          "Evaluation_Set": null,
+          "Ground_Truth_Performance": 0.8,
+          "Number_of_Examples_in_Evaluation_Set": 5,
+          "has_ground_truth_keys": true
+        }
+      }
+    ]
+  }
+}

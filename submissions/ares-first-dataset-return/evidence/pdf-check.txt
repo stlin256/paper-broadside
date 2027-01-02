@@ -1,0 +1,10 @@
+原件：ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems
+固定版本：https://arxiv.org/pdf/2311.09476v2
+PDF SHA-256：16f092b08cce88da551a15a978b51721199e93dc95df406089813411fa51ebec
+核对方式：仅在临时目录下载，用 pdftotext -f P -l P -layout 逐页核对，核对后已删除 PDF。
+
+页 1：摘要与引言把 ARES 定义为 RAG 评测系统，报告 context relevance、answer faithfulness、answer relevance 三类评分。
+页 4：§3.3 说明 PPI 用非标注数据预测每个 RAG 系统的分数，生成置信区间，并用区间中点排序系统。
+页 7：Table 1 按 NQ、HotpotQA、WoW、FEVER、MultiRC、ReCoRD 等评测集分别列出排名结果，说明不同评测集的结果必须保持分开。
+
+本附件只保留版本、页码、行号和原创摘要，不含 PDF、整页文本或第三方源码副本。

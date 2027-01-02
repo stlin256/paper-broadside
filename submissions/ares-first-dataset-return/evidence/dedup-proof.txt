@@ -1,0 +1,24 @@
+查重时间（UTC）：2026-12-31T08:00:04Z
+候选短 slug：ares-first-dataset-return
+精确查重词：独立词 ARES；LLMJudge_RAG_Compared_Scoring；Automated Evaluation Framework for Retrieval-Augmented Generation；ARES 与 multi-dataset 的组合
+
+1. 本地参考仓库 data/cases 与 submissions
+命令：rg -i -l '\bARES\b|LLMJudge_RAG_Compared_Scoring|Automated Evaluation Framework for Retrieval-Augmented Generation' data/cases submissions
+命中文件数：0
+结论：零命中
+
+2. 在线登记库根路径
+地址：https://stlin256.github.io/paper-broadside/registry.json
+同一组精确词在登记 JSON 中的命中次数：0
+结论：零命中
+
+3. GitHub 全量 PR 标题与正文
+命令：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+同一组精确词在全部标题与正文中的命中次数：0
+ARES 与 multi-dataset 的组合命中次数：0
+结论：零命中
+
+4. 排除清单核对
+ARES、ARES multi-dataset、RAG scoring 均不在用户给出的 66 篇排除名单中。
+
+查重只判断同一对象与同一缺陷是否已有记录，不把泛化的“evaluation set”或其他 RAG 主题算作命中。原始 API 响应未随稿件保存。

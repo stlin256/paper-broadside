@@ -1,0 +1,27 @@
+对象：ARES 官方评分函数 ares/RAG_Automatic_Evaluation/LLMJudge_RAG_Compared_Scoring.py
+
+缺陷版本
+提交：86f1c3d7d022de8fcaddb623bac758fb0c592507
+来源：https://raw.githubusercontent.com/stanford-futuredata/ARES/86f1c3d7d022de8fcaddb623bac758fb0c592507/ares/RAG_Automatic_Evaluation/LLMJudge_RAG_Compared_Scoring.py
+函数：evaluate_and_scoring_data，L1071–L1277
+关键位置：L1240–L1246，五个汇总字段都取列表下标 0
+SHA-256：b7df474283468d3d2234b46f7c9349ac02d189a7429dd6172486daedeea1d756
+
+修复版本
+提交：8396a800cd67d193e32c1c5241bc37dab6cc800d（已由官方仓库合入主干）
+来源：https://raw.githubusercontent.com/stanford-futuredata/ARES/8396a800cd67d193e32c1c5241bc37dab6cc800d/ares/RAG_Automatic_Evaluation/LLMJudge_RAG_Compared_Scoring.py
+函数：evaluate_and_scoring_data，L1071–L1281
+关键位置：L1240–L1248，使用列表下标 -1 并加入 Evaluation_Set
+SHA-256：7e8d9a772a9a756fb675bd5575238e9b6212d3c12cfd75a2a30e616125e4d36e
+当前官方主干核对：c7c9018a755faf8347c4da415632bae1593ef104 包含该修复提交。
+
+上游修复记录
+https://github.com/stanford-futuredata/ARES/issues/50
+https://github.com/stanford-futuredata/ARES/commit/8396a800cd67d193e32c1c5241bc37dab6cc800d
+
+外层调用链核对
+- 缺陷版本 `ares/rag_scoring.py`：https://raw.githubusercontent.com/stanford-futuredata/ARES/86f1c3d7d022de8fcaddb623bac758fb0c592507/ares/rag_scoring.py
+  SHA-256：ce55791a756afaba06d340ae61efc02f01c46b3b067ed9ac4012ae0e4682033d；`rag_scoring_config` L18–165，`evaluation_datasets` 循环 L76–165，L165 在循环内直接返回。
+- 修复版本 `ares/rag_scoring.py`：https://raw.githubusercontent.com/stanford-futuredata/ARES/8396a800cd67d193e32c1c5241bc37dab6cc800d/ares/rag_scoring.py
+  SHA-256：6a41881e65b67f7bb18a8cc4afdfb43956176035f8ba513d6a0f7af10f4a904b；结果收集后在循环外返回。
+- Issue #50 记录 `ares-ai` PyPI 0.6.1 的双数据集最终回顾重复首组结果；本包将其作为现象背景，与固定源码的外层提前返回和内层条件性 `[0]` 分开核对。

@@ -1,0 +1,14 @@
+ARES 汇总函数可能把后一个数据集结果取成第一个
+ARES 按评测集生成 RAG 分数。固定旧版外层在首轮 L165 直接返回，不能自然进入第二轮；内层连续两轮复用列表时仍取 `[0]`。见证按 A→B 与 B→A 连续调用真实内层，旧版第二轮恒返回首轮；仅 `ground_truth_available` 为真时才追加并返回真值数值，修复改为 `[-1]`。
+原说法 · 论文第 3.3 节说明 ARES 为每个 RAG 系统生成分数和置信区间，并据此比较系统；Table 1 按 NQ、HotpotQA、WoW、FEVER、MultiRC、ReCoRD 等评测集分别列出结果。多数据集结果应保持对应关系。
+动手核对 · 先静态检查固定旧版 `rag_scoring.py` 的循环与 L165 返回位置，以及内层五个列表的取值表达式。随后从空列表起步，按 A→B 与 B→A 顺序连续两轮调用真实内层函数，并增设无标签对照，核对返回值与真值键。
+核对结果 · AST 确认旧版外层 L165 在循环内返回，修复版移至循环外。连续两轮内层见证中，A→B 旧版误返 A(0.2/4)，B→A 误返 B(0.8/5)，修复版均返当轮并带 `Evaluation_Set`；无标签时真值键为 `None`。
+证据边界 · 主结论收窄为内层复用多轮列表时的条件性 `[0]` 缺陷；固定旧版外层不能自然进入第二轮。Issue #50 反映 PyPI 0.6.1 现象，不替代本次固定源码核对。无标签时仍返回两个真值键但值为 `None`。未重跑模型或论文表格。
+来源定位 · [论文](https://arxiv.org/abs/2311.09476v2)；[缺陷提交](https://github.com/stanford-futuredata/ARES/commit/86f1c3d7d022de8fcaddb623bac758fb0c592507) 内层 L1240–1246、外层 `rag_scoring.py` L70–165；[修复提交](https://github.com/stanford-futuredata/ARES/commit/8396a800cd67d193e32c1c5241bc37dab6cc800d)；[Issue #50](https://github.com/stanford-futuredata/ARES/issues/50)（PyPI 0.6.1 双数据集错误）。
+原文 · 代码
+        "ARES_Prediction": LLM_judge_ratio_predictions⟦[0]⟧ if LLM_judge_ratio_predictions else None,
+        "ARES_Confidence_Interval": ppi_confidence_intervals[0] if ppi_confidence_intervals else None,
+        "Number_of_Examples_in_Evaluation_Set": validation_set_lengths[0] if validation_set_lengths else None,
+        "Ground_Truth_Performance": validation_set_ratios[0] if ground_truth_available and validation_set_ratios else None,
+批注　旧版从共享列表固定取首项，且真值指标只有在标签可用时才取数值；交换数据集顺序可检验首项是否随顺序移动。
+86f1c3d7，LLMJudge_RAG_Compared_Scoring.py 第 1241–1244 行　https://github.com/stanford-futuredata/ARES/blob/86f1c3d7d022de8fcaddb623bac758fb0c592507/ares/RAG_Automatic_Evaluation/LLMJudge_RAG_Compared_Scoring.py#L1241-L1244
