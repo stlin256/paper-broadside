@@ -1,0 +1,4 @@
+tensorflow 2.17.1
+default shapes [[7, 7, 1024], [7, 7, 1024], [7, 7, 1024], [1000]] conv_count 28 MAC 568740352
+table1_s2 shapes [[7, 7, 1024], [4, 4, 1024], [4, 4, 1024], [1000]] conv_count 28 MAC 533833216
+base_only_s2_cap32 shapes [[7, 7, 1024], [7, 7, 1024], [7, 7, 1024], [7, 7, 1024]] conv_count 27 MAC 567716352
