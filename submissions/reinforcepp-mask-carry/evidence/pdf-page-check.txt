@@ -1,0 +1,14 @@
+论文版本核对记录
+
+固定地址：https://arxiv.org/pdf/2501.03262v9
+版本：v9
+PDF SHA-256：b868a07e9d068dd4bc13eca28e7ce4afc380e26380b05c741d5dd2cc6821a59f
+页数：16（pdfinfo）
+
+逐页命令：pdftotext -f P -l P -layout paper-v9.pdf -
+
+P=3：核对 §3.1 的式 (4)，确认优势项从当前位置累加至序列末端，并包含 KL 惩罚项。
+P=4：核对 Algorithm 1 与 §3.3，确认 REINFORCE++ 等价说明取 λ=1、γ=1。
+P=15：核对附录 B.2 Token-level Advantage，确认 token 级优势只对有效响应位置计入。
+
+未把 PDF 或其正文复制进交付目录，以上只保留固定链接、版本、页码、短摘要和哈希。

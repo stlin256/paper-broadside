@@ -1,0 +1,13 @@
+verl 旧版 REINFORCE++ 让最后的奖励传不到工具观察段之前
+语言模型调用工具时，工具返回的内容会夹在两段回答之间。假设只在最后一步给 1 分，旧版 verl 倒推回报时会在工具内容处清零，前两个动作就都拿不到这 1 分。修复版跳过工具内容并保留累计值。这里比较的是白化前回报。
+原说法 · 论文 v9 第 3 页式 (4) 将 token 的优势写成从当前位置累加到序列末端的回报与 KL 项，第 4 页 Algorithm 1 的等价说明取 γ=1。同仓库的多轮 GAE 测试把内部 response_mask=0 当作观察段并跨段携带状态。
+动手核对 · 把奖励设为 [0,0,0,0,0,1]，掩码为 [1,1,0,0,1,1]，折扣 γ=1。倒序累加，旧版先写回报，遇到零再清空累计值。另试跳过零位并保留累计值。只取从零编号的有效位置 0、1、4、5。
+核对结果 · 白化前 returns 六项依次为旧版 [0,0,0,1,1,1]、修复版 [1,1,0,0,1,1]。有效位置 0、1、4、5 上分别为 [0,0,1,1] 和 [1,1,1,1]。位置 3 暂存的 1 不代表参与优化的优势。
+证据边界 · 见证只检查回报递推。实际函数还对白化后的优势乘掩码，观察位不会直接参与优化。见证用恒等替身跳过白化，无法推断最终优势数值、训练表现或空序列在真实白化时的行为。
+来源定位 · 论文 https://arxiv.org/pdf/2501.03262v9 v9 第 3 页式 (4)、第 4 页 Algorithm 1。旧实现 https://github.com/verl-project/verl/blob/2781c1e405fa80871a838bfdf9495b412df19c35/verl/trainer/ppo/core_algos.py#L694-L729，修复实现 https://github.com/verl-project/verl/blob/8a1bf6d5b080173e29834aca55ee8d47549b2ea6/verl/trainer/ppo/core_algos.py#L694-L731。GAE 对照和多轮测试行号见 `evidence/source-metadata.json`。
+原文 · 代码
+            returns[:, t] = running_return
+            # Reset after EOS
+            running_return = ⟦running_return * response_mask[:, t]⟧
+批注　先写入当前位置的回报，再按掩码清零传给前一位置的累计值。第 726–727 行另行白化并屏蔽优势。
+2781c1e4，core_algos.py 第 722–724 行　https://github.com/verl-project/verl/blob/2781c1e405fa80871a838bfdf9495b412df19c35/verl/trainer/ppo/core_algos.py#L722-L724

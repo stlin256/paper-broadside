@@ -1,0 +1,201 @@
+{
+  "cases": [
+    {
+      "expected": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "got": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "name": "normal_all_valid",
+      "status": "pass",
+      "valid_positions_zero_based": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "valid_returns_before_whitening": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "got": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "name": "internal_observation_span",
+      "status": "mismatch",
+      "valid_positions_zero_based": [
+        [
+          0,
+          1,
+          4,
+          5
+        ]
+      ],
+      "valid_returns_before_whitening": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          0.125,
+          0.25,
+          0.0,
+          0.0,
+          0.5,
+          1.0
+        ]
+      ],
+      "got": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "name": "internal_observation_discounted",
+      "status": "mismatch",
+      "valid_positions_zero_based": [
+        [
+          0,
+          1,
+          4,
+          5
+        ]
+      ],
+      "valid_returns_before_whitening": [
+        [
+          0.0,
+          0.0,
+          0.5,
+          1.0
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "got": [
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "name": "trailing_padding",
+      "status": "pass",
+      "valid_positions_zero_based": [
+        [
+          0,
+          1
+        ]
+      ],
+      "valid_returns_before_whitening": [
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "expected": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "got": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "name": "all_zero_mask",
+      "status": "pass",
+      "valid_positions_zero_based": [
+        []
+      ],
+      "valid_returns_before_whitening": [
+        []
+      ]
+    },
+    {
+      "expected": [
+        []
+      ],
+      "got": [
+        []
+      ],
+      "name": "empty_sequence",
+      "status": "pass",
+      "valid_positions_zero_based": [
+        []
+      ],
+      "valid_returns_before_whitening": [
+        []
+      ]
+    },
+    {
+      "expected_error": "AssertionError",
+      "name": "missing_config",
+      "status": "pass"
+    }
+  ],
+  "error_count": 0,
+  "label": "old-2781c1e4",
+  "mismatch_count": 2,
+  "quantity": "raw returns before whitening, no advantage values measured",
+  "target": "compute_reinforce_plus_plus_outcome_advantage",
+  "upstream_sha256": "e5576259f2873db1ef61b04bb6f48ed1639e8d62d68d5742788ca107ed952723"
+}

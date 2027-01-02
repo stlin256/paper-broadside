@@ -1,0 +1,25 @@
+四重实时查重记录
+检索时间：2026-12-31 UTC
+
+(a) 本地仓库
+范围：paper-broadside/data/cases 与 paper-broadside/data/submissions
+检索词：REINFORCE++、reinforce plus plus、verl-project/verl、2501.03262、running_return、observation spans
+结果：零命中。
+
+(b) 线上 registry
+地址：https://stlin256.github.io/paper-broadside/registry.json
+按同一组检索词检查 cases、evidence 与全文 JSON 字符串。
+结果：零命中。
+
+(c) 上游全部 PR
+命令：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title'
+对返回的 385 个标题逐一检查同一组检索词。
+结果：零命中。
+
+(d) 题名与来源交叉检查
+论文：REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization
+固定版本：https://arxiv.org/abs/2501.03262v9
+官方仓库：https://github.com/verl-project/verl
+结果：没有找到同题名、同仓库或同一缺陷的既有登记。
+
+说明：本文件只使用相对路径与公开 HTTPS 地址，不含本机路径、用户名、密钥或第三方源码。

@@ -1,0 +1,74 @@
+{
+  "title": "REINFORCE++ 多轮观察段返回值核查",
+  "scope": "强化学习与训练优化器",
+  "paper": {
+    "title": "REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization",
+    "version": "v9",
+    "url": "https://arxiv.org/pdf/2501.03262v9",
+    "abs_url": "https://arxiv.org/abs/2501.03262v9",
+    "pdf_sha256": "b868a07e9d068dd4bc13eca28e7ce4afc380e26380b05c741d5dd2cc6821a59f",
+    "pages": 16,
+    "checked_locations": [
+      {
+        "page": 3,
+        "location": "式 (4)",
+        "summary": "token 优势保留从当前 token 到序列末端的回报与 KL 项"
+      },
+      {
+        "page": 4,
+        "location": "Algorithm 1 与第 3.3 节",
+        "summary": "REINFORCE++ 的等价说明把 gamma 设为 1"
+      },
+      {
+        "page": 15,
+        "location": "附录 B.2 Token-level Advantage",
+        "summary": "说明 token 级优势只在有效响应 token 上计入"
+      }
+    ],
+    "accessed": "2026-12-31"
+  },
+  "upstream": {
+    "repository": "https://github.com/verl-project/verl",
+    "file": "verl/trainer/ppo/core_algos.py",
+    "old": {
+      "commit": "2781c1e405fa80871a838bfdf9495b412df19c35",
+      "url": "https://github.com/verl-project/verl/blob/2781c1e405fa80871a838bfdf9495b412df19c35/verl/trainer/ppo/core_algos.py#L694-L729",
+      "lines": "694-729",
+      "sha256": "e5576259f2873db1ef61b04bb6f48ed1639e8d62d68d5742788ca107ed952723",
+      "summary": "旧循环先写 return，再以 response_mask 清零 running_return"
+    },
+    "fixed": {
+      "commit": "8a1bf6d5b080173e29834aca55ee8d47549b2ea6",
+      "url": "https://github.com/verl-project/verl/blob/8a1bf6d5b080173e29834aca55ee8d47549b2ea6/verl/trainer/ppo/core_algos.py#L694-L731",
+      "lines": "694-731",
+      "sha256": "0ec87b90cba24fa0aa959adff573efb2cc49434d705621cf546be231e56a8932",
+      "summary": "修复循环在 mask=0 时携带 running_return，并把观察位置的 return 置零"
+    },
+    "internal_cross_check": {
+      "url": "https://github.com/verl-project/verl/blob/2781c1e405fa80871a838bfdf9495b412df19c35/verl/trainer/ppo/core_algos.py#L219-L262",
+      "lines": "219-262",
+      "summary": "同一文件的 GAE 已在观察 token 上跨 mask 携带状态"
+    },
+    "test_context": {
+      "url": "https://github.com/verl-project/verl/blob/2781c1e405fa80871a838bfdf9495b412df19c35/tests/trainer/ppo/test_core_algos_on_cpu.py#L145-L198",
+      "lines": "145-198",
+      "summary": "官方 CPU 测试显式构造内部 mask=0 的多轮观察段"
+    },
+    "fix_record": {
+      "issue": "https://github.com/verl-project/verl/issues/7278",
+      "pull_request": "https://github.com/verl-project/verl/pull/7300",
+      "summary": "官方修复说明旧实现会在多轮观察段前丢失 outcome reward，并用 carry-through 递推修复"
+    }
+  },
+  "verification": {
+    "witness": "evidence/witness.py",
+    "runtime": "PYTHONDONTWRITEBYTECODE=1 python3",
+    "method": "标准库 ast 提取并执行真实上游函数，外部文件先做 SHA-256 校验，Tensor 与 masked_whiten 仅为无第三方依赖的最小执行桩",
+    "pdf_page_check": "evidence/pdf-page-check.txt"
+  },
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_structured_metadata": "CC BY 4.0",
+    "third_party": "短摘抄及卡片引用保留原许可与语境，不附源码全文或论文 PDF"
+  }
+}
