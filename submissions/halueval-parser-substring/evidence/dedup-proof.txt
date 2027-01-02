@@ -1,0 +1,7 @@
+四路实时查重（2026-12-31 UTC）
+候选关键词：HaluEval；HELMA；arXiv:2305.11747；RUCAIBox/HaluEval；evaluate.py Yes/No parser。
+1. 本地 data/cases：0 命中。
+2. 本地 submissions：0 命中。
+3. 在线 registry.json：0 命中（HTTP 200，按全部字符串字段检索）。
+4. GitHub 全量 PR API：469 个 PR，5 页；title+body 0 命中。
+未转储 registry.json 或 PR JSON。关键词按大小写不敏感匹配，结果只保留计数。

@@ -1,0 +1,5 @@
+固定 PDF：arXiv:2305.11747v1，SHA-256 见 source-manifest.txt。
+第 6 页：§3.2.1 “Hallucination Recognition” 说明用评测模型判断样本是否含幻觉，Table 6 报告 QA、Dialogue、Summa. 与 General 的 Accuracy (%)。
+第 7 页：Table 8 的 QA 识别指令要求模型的判断必须是 “Yes” 或 “No”。同页 Table 9 把 ChatGPT 的 QA 识别准确率列为 62.59，并把外部知识作为单独的 “w/ Knowledge” 变体。
+第 1 页：摘要将 HELMA 定义为 35,000 个幻觉/正常样本的评测基准，并说可评估模型识别幻觉的能力。
+本主张是评分器分支失配，不依赖论文公式，公式编号不适用。

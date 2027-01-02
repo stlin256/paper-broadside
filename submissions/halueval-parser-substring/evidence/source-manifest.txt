@@ -1,0 +1,8 @@
+论文：HaluEval / HELMA，arXiv:2305.11747v1。
+固定代码提交：b7253db3cdaa0ab2c382f92b26b390109174f77e（2024-02-12）。
+代码文件：evaluation/evaluate.py（AST witness 目标函数 evaluation_qa_dataset）。
+代码 URL：https://raw.githubusercontent.com/RUCAIBox/HaluEval/b7253db3cdaa0ab2c382f92b26b390109174f77e/evaluation/evaluate.py
+代码 SHA-256：47b16c99eafe336ee1ab3f0d8649c5183498fcf6ebaffcaa60fa12398cadf2f1
+PDF URL：https://arxiv.org/pdf/2305.11747v1
+PDF SHA-256：68030edea63948e61f2fe609bb2a832f88322aa4317ca413c6a6b002cab88c84
+固定 PDF：14 页；调查后已删除临时副本，交付目录不含 PDF 或上游源码。

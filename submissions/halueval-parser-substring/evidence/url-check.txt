@@ -1,0 +1,7 @@
+提交前 curl -fsSI 实测（HTTP 200）
+200 https://arxiv.org/pdf/2305.11747v1
+200 https://arxiv.org/abs/2305.11747v1
+200 https://raw.githubusercontent.com/RUCAIBox/HaluEval/b7253db3cdaa0ab2c382f92b26b390109174f77e/evaluation/evaluate.py
+200 https://github.com/RUCAIBox/HaluEval/blob/b7253db3cdaa0ab2c382f92b26b390109174f77e/evaluation/evaluate.py#L190-L203
+200 https://github.com/RUCAIBox/HaluEval/tree/b7253db3cdaa0ab2c382f92b26b390109174f77e
+200 https://github.com/RUCAIBox/HaluEval/issues/28

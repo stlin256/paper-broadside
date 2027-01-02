@@ -1,0 +1,7 @@
+上游讨论核对（2026-12-31 UTC）
+Issue URL：https://github.com/RUCAIBox/HaluEval/issues/28
+逐字标题：evaluate.py: Yes/No judge parsing uses case-sensitive substring checks, so words like "Not"/"None"/"Notably" count as a "No" verdict and "Norway"/"November" knock out a real "Yes"
+状态：open
+issue author_association：NONE
+评论数：0
+该 Issue 只作为独立的上游讨论证据；本次结论来自固定提交源码的 AST 实跑。上游全量 PR 共 10 个，唯一修改 evaluate.py 的已合并 PR #16 标题为 “Update evaluate.py”，只改一处拼写，不修复此解析分支。未发现针对该缺陷的上游开放修复 PR，故没有可做 AST 修复版本对照。
