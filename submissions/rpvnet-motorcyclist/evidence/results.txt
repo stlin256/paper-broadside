@@ -1,0 +1,10 @@
+paper nearest: sum=1366.5, n=19, mean=71.92105263, report=70.3
+mean range=[71.87105263,71.97105263], report range=[70.25,70.35], gap=1.52105263
+paper truncate: sum=1366.5, n=19, mean=71.92105263, report=70.3
+mean range=[71.92105263,72.02105263], report range=[70.3,70.4], gap=1.52105263
+perfect control nearest: sum=1900.0, n=19, mean=100.00000000, report=100.0
+mean range=[99.95000000,100.00000000], report range=[99.95,100], gap=0.00000000
+changed class, paper, board: [('motorcyclist', '73.4', '43.4')]
+other 18 sum: 1293.1
+board nearest: sum=1336.5, n=19, mean=70.34210526, report=70.3
+mean range=[70.29210526,70.39210526], report range=[70.25,70.35], gap=0.00000000
