@@ -1,0 +1,22 @@
+AdaLoRA source lock
+
+Paper
+- Fixed PDF URL: https://arxiv.org/pdf/2303.10512v1
+- Version marker checked on PDF page 1: arXiv:2303.10512v1 [cs.CL] 18 Mar 2023
+- PDF SHA-256: 7146cbc49562bc7a777f40bf6b5a56a25029d4232594bc46c88e7b6531d1bb4e
+
+Code
+- Repository: https://github.com/QingruZhang/AdaLoRA
+- Fixed commit: d10f5ebee16c478fa2f41a44a237b38e8c9b0338
+- File: loralib/loralib/adalora.py
+- File SHA-256: 8a2f94ec9be49c231f9283311b38ef9abeb4c9b9cdf819245f4442efe7012f95
+- Relevant lines: 244-307, especially 284 (kthvalue threshold), 292 (<= mask), 293 (retained mask positions), 316-319 (conditional call)
+- Fixed raw source URL: https://raw.githubusercontent.com/QingruZhang/AdaLoRA/d10f5ebee16c478fa2f41a44a237b38e8c9b0338/loralib/loralib/adalora.py
+
+The full upstream source is not copied into this package. evidence/witness.py accepts it through --upstream and rejects any file whose SHA-256 differs from the lock above.
+
+Witness execution command (bytecode disabled):
+PYTHONDONTWRITEBYTECODE=1 python3 -S evidence/witness.py --upstream <external-fixed-file> --output evidence/witness-output.json
+No full upstream file or bytecode cache is part of this package.
+
+Raw fixed-commit URL fetched independently and hashed to the same file SHA-256.

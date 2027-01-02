@@ -1,0 +1,13 @@
+{
+  "license": "CC BY 4.0",
+  "slug": "adalora-tie-budget",
+  "title": "AdaLoRA 阈值处并列，预算为 2 时掩码只保留 1 项",
+  "direction": [
+    "PEFT",
+    "量化剪枝",
+    "优化器"
+  ],
+  "paper": "arXiv:2303.10512v1",
+  "code_commit": "d10f5ebee16c478fa2f41a44a237b38e8c9b0338",
+  "finding": "A threshold tie can leave fewer than b mask positions. Matrix rank was not measured."
+}

@@ -1,0 +1,194 @@
+{
+  "license": "CC BY 4.0",
+  "upstream_sha256": "8a2f94ec9be49c231f9283311b38ef9abeb4c9b9cdf819245f4442efe7012f95",
+  "extracted_nodes": {
+    "threshold_lineno": 284,
+    "mask_lineno": 292,
+    "ranknum_lineno": 293,
+    "schedule_lineno": 185
+  },
+  "cases": [
+    {
+      "case": "normal-distinct",
+      "scores": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "target_rank": 2,
+      "threshold": 2,
+      "masked_unit_parameters": [
+        0.0,
+        0.0,
+        1,
+        1
+      ],
+      "retained_count": 2,
+      "requested_count": 2,
+      "passes_exact_budget": true
+    },
+    {
+      "case": "tie-at-cut",
+      "scores": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "target_rank": 2,
+      "threshold": 2,
+      "masked_unit_parameters": [
+        0.0,
+        0.0,
+        0.0,
+        1
+      ],
+      "retained_count": 1,
+      "requested_count": 2,
+      "passes_exact_budget": false
+    },
+    {
+      "case": "all-tie",
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "target_rank": 2,
+      "threshold": 0,
+      "masked_unit_parameters": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retained_count": 0,
+      "requested_count": 2,
+      "passes_exact_budget": false
+    },
+    {
+      "case": "keep-one",
+      "scores": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "target_rank": 1,
+      "threshold": 3,
+      "masked_unit_parameters": [
+        0.0,
+        0.0,
+        0.0,
+        1
+      ],
+      "retained_count": 1,
+      "requested_count": 1,
+      "passes_exact_budget": true
+    },
+    {
+      "case": "keep-none",
+      "scores": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "target_rank": 0,
+      "threshold": 4,
+      "masked_unit_parameters": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retained_count": 0,
+      "requested_count": 0,
+      "passes_exact_budget": true
+    },
+    {
+      "case": "invalid-keep-all-expression",
+      "target_rank": 4,
+      "expected_exception": "direct k=0 probe rejected by FakeTorch; no scheduler call",
+      "observed_exception": "ValueError: kthvalue k=0 out of range for N=4"
+    }
+  ],
+  "schedule_config": {
+    "total_rank": 4,
+    "initial_warmup": 2,
+    "final_warmup": 2,
+    "total_step": 10,
+    "target_rank": 2,
+    "mask_interval": 2
+  },
+  "schedule_boundary_cases": [
+    {
+      "step": 0,
+      "budget": 4,
+      "mask_enabled": false,
+      "k_if_called": null
+    },
+    {
+      "step": 1,
+      "budget": 4,
+      "mask_enabled": false,
+      "k_if_called": null
+    },
+    {
+      "step": 2,
+      "budget": 4,
+      "mask_enabled": false,
+      "k_if_called": null
+    },
+    {
+      "step": 3,
+      "budget": 3,
+      "mask_enabled": false,
+      "k_if_called": null
+    },
+    {
+      "step": 4,
+      "budget": 2,
+      "mask_enabled": true,
+      "k_if_called": 2
+    },
+    {
+      "step": 5,
+      "budget": 2,
+      "mask_enabled": false,
+      "k_if_called": null
+    },
+    {
+      "step": 6,
+      "budget": 2,
+      "mask_enabled": true,
+      "k_if_called": 2
+    },
+    {
+      "step": 7,
+      "budget": 2,
+      "mask_enabled": false,
+      "k_if_called": null
+    },
+    {
+      "step": 8,
+      "budget": 2,
+      "mask_enabled": true,
+      "k_if_called": 2
+    },
+    {
+      "step": 9,
+      "budget": 2,
+      "mask_enabled": true,
+      "k_if_called": 2
+    },
+    {
+      "step": 10,
+      "budget": 2,
+      "mask_enabled": true,
+      "k_if_called": 2
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+PDF page verification performed with pdftotext -f P -l P.
+
+Command: pdftotext -f 1 -l 1 paper-v1.pdf -
+Observed: arXiv:2303.10512v1 [cs.CL] 18 Mar 2023
+
+Command: pdftotext -layout -f 5 -l 5 paper-v1.pdf -
+Observed page 5, equation (6):
+  Lambda^(t+1)_k = T(Lambda-tilde^(t)_k, S^(t)_k), with T(...)_ii = Lambda-tilde^(t)_k,ii when S^(t)_k,i is in the top-b^(t) of S^(t), and 0 otherwise.
+Observed immediately below equation (6): b^(t) is the budget of remaining singular values at the t-th step.
+
+Command: pdftotext -layout -f 6 -l 6 paper-v1.pdf -
+Observed page 6, Algorithm 1 line 8: update Lambda given the budget b^(t).
+Observed page 6, section 3.3: b^(t) is the total rank of all incremental matrices and the schedule reaches the target budget.
+
+The witness uses the fixed upstream expressions, not a reimplementation of the threshold or mask condition.

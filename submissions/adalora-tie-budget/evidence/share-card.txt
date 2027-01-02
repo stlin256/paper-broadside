@@ -1,0 +1,11 @@
+AdaLoRA 阈值处并列，预算为 2 时掩码只保留 1 项
+AdaLoRA 按分数决定保留哪些参数。假设四项分数为 [1,2,2,3]，计划保留两项。程序取第 2 小的分数 2 作阈值，连等于阈值的两项也一起清零，只有分数 3 对应的那一项留下。这里数的是掩码保留项，矩阵的数值秩还取决于参数本身。
+原说法 · AdaLoRA 论文 arXiv:2303.10512v1 第 5 页式(6)把 `b(t)` 定义为保留奇异值的预算，并写明只保留分数集合中的 top-`b(t)`。第 6 页 §3.3 又把它称为所有增量矩阵的总秩。
+动手核对 · 预算固定为 2。分别对 [1,2,3,4]、[1,2,2,3] 和 [0,0,0,0] 找到第 2 小的分数，划掉所有小于或等于它的项。每组还剩几项？
+核对结果 · 掩码分别保留 2、1、0 项。若要恰好保留两项，第二组需从两个同分项中再选一项，第三组需在四个同分项中选两项。
+证据边界 · 论文没有指定同分时如何取舍。若预算只是上限，少留也可符合约定。这里比较恰好保留两项的口径，未测矩阵数值秩，也未统计真实训练中的并列频率。
+来源定位 · https://arxiv.org/pdf/2303.10512v1 第 1 页版本标记、第 5 页式(6)、第 6 页 Algorithm 1 与 §3.3。 https://github.com/QingruZhang/AdaLoRA/blob/d10f5ebee16c478fa2f41a44a237b38e8c9b0338/loralib/loralib/adalora.py#L284-L293 固定提交中的阈值、清零和计数；文件与 PDF 哈希见 `evidence/source-lock.txt`。
+原文 · 代码
+                    p.data.masked_fill_(⟦is_dict[n]<=mask_threshold⟧, 0.0)
+批注　分数等于阈值的项也被清零。第 293 行只统计分数严格高于阈值的项。
+d10f5eb，adalora.py 第 292 行　https://github.com/QingruZhang/AdaLoRA/blob/d10f5ebee16c478fa2f41a44a237b38e8c9b0338/loralib/loralib/adalora.py#L292
