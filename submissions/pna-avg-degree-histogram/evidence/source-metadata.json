@@ -1,0 +1,43 @@
+{
+  "license": "CC BY 4.0",
+  "paper": {
+    "title": "Principal Neighbourhood Aggregation for Graph Nets",
+    "version": "arXiv v5",
+    "url": "https://arxiv.org/abs/2004.05718v5",
+    "pdf_url": "https://arxiv.org/pdf/2004.05718v5",
+    "pdf_sha256": "92c6697d7068366c1546cf8c88721dd4b67514c9a6eef0816579c454f871757b",
+    "verified_locations": [
+      "PDF page 4, Equation 5: delta is the training-set average of log(d_i + 1)",
+      "PDF page 5, Equation 7: scalers and aggregators form the tensor-product PNA message"
+    ]
+  },
+  "upstream": {
+    "repository": "https://github.com/lukecavabarrett/pna",
+    "buggy_commit": "0eb37d5802ffbc0ed933bab0b075473da5d78ecc",
+    "buggy_commit_url": "https://github.com/lukecavabarrett/pna/tree/0eb37d5802ffbc0ed933bab0b075473da5d78ecc",
+    "files": [
+      {
+        "path": "models/pytorch_geometric/pna.py",
+        "raw_url": "https://raw.githubusercontent.com/lukecavabarrett/pna/0eb37d5802ffbc0ed933bab0b075473da5d78ecc/models/pytorch_geometric/pna.py",
+        "sha256": "abe4c33cbc35c05585831a22e081569d9a53e4668e1d6adde4c1c8f50bffc26b",
+        "lines": "79-84 and 210-215",
+        "finding": "avg_deg uses an unweighted mean over histogram counts"
+      },
+      {
+        "path": "models/pytorch_geometric/example.py",
+        "raw_url": "https://raw.githubusercontent.com/lukecavabarrett/pna/0eb37d5802ffbc0ed933bab0b075473da5d78ecc/models/pytorch_geometric/example.py",
+        "sha256": "45b2999e57c1a53545db6779dd1ed426b30f3432aedee6ac1bac445132f03cc3",
+        "lines": "21-25",
+        "finding": "deg is built as an in-degree histogram with torch.bincount"
+      }
+    ],
+    "fix_commit": "b97c08a24e6f30de20ca1481f6c513fbee28cf68",
+    "fix_commit_url": "https://github.com/lukecavabarrett/pna/commit/b97c08a24e6f30de20ca1481f6c513fbee28cf68",
+    "fix_summary": "replaced bin-count means with degree-bin weighted averages"
+  },
+  "research": {
+    "scope": "static AST extraction plus standard-library execution of the original expression",
+    "ai_disclosure": "Codex GPT-6.3 Astra assisted the investigation and drafting; Claude was not used",
+    "external_submission": false
+  }
+}

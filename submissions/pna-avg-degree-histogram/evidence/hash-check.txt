@@ -1,0 +1,14 @@
+固定材料哈希核对
+
+论文 PDF
+- URL: https://arxiv.org/pdf/2004.05718v5
+- SHA-256: 92c6697d7068366c1546cf8c88721dd4b67514c9a6eef0816579c454f871757b
+- 核对方式: 下载后对整个 PDF 执行 sha256sum
+
+上游固定提交 0eb37d5802ffbc0ed933bab0b075473da5d78ecc
+- models/pytorch_geometric/pna.py SHA-256 abe4c33cbc35c05585831a22e081569d9a53e4668e1d6adde4c1c8f50bffc26b
+- models/pytorch_geometric/example.py SHA-256 45b2999e57c1a53545db6779dd1ed426b30f3432aedee6ac1bac445132f03cc3
+- 两个 raw.githubusercontent.com 下载字节与同一提交的 git 导出逐字节相同
+
+修复对照
+- b97c08a24e6f30de20ca1481f6c513fbee28cf68 的 pna.py SHA-256 7748fab0b0e8d1050eedb4416cbd6b3c2b184ce97b1bc3cbf7c3062cf42f28a4

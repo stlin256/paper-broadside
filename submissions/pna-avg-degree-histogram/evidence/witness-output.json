@@ -1,0 +1,157 @@
+{
+  "license": "CC BY 4.0",
+  "witness": "PNA avg_deg AST execution",
+  "upstream_sha256": "abe4c33cbc35c05585831a22e081569d9a53e4668e1d6adde4c1c8f50bffc26b",
+  "source": "models/pytorch_geometric/pna.py",
+  "location": {
+    "class": "PNAConv",
+    "deg_conversion_line": 79,
+    "avg_deg_assignment_line": 80
+  },
+  "cases": [
+    {
+      "case": "mixed_histogram",
+      "histogram": [
+        0,
+        2,
+        1
+      ],
+      "input_kind": "histogram",
+      "actual": {
+        "lin": 1.0,
+        "log": 0.5972531564093516,
+        "exp": 3.702445975796565
+      },
+      "expected": {
+        "lin": 1.3333333333333333,
+        "log": 0.8283022165960001,
+        "exp": 4.2752065852829135
+      },
+      "matches": {
+        "lin": false,
+        "log": false,
+        "exp": false
+      },
+      "verdict": "differs"
+    },
+    {
+      "case": "trailing_zero_bucket",
+      "histogram": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "input_kind": "histogram",
+      "actual": {
+        "lin": 0.75,
+        "log": 0.44793986730701374,
+        "exp": 3.0268344818474238
+      },
+      "expected": {
+        "lin": 1.3333333333333333,
+        "log": 0.8283022165960001,
+        "exp": 4.2752065852829135
+      },
+      "matches": {
+        "lin": false,
+        "log": false,
+        "exp": false
+      },
+      "verdict": "differs"
+    },
+    {
+      "case": "single_degree_histogram",
+      "histogram": [
+        0,
+        3
+      ],
+      "input_kind": "histogram",
+      "actual": {
+        "lin": 1.5,
+        "log": 0.6931471805599453,
+        "exp": 10.542768461593834
+      },
+      "expected": {
+        "lin": 1.0,
+        "log": 0.6931471805599453,
+        "exp": 2.718281828459045
+      },
+      "matches": {
+        "lin": false,
+        "log": true,
+        "exp": false
+      },
+      "verdict": "differs"
+    },
+    {
+      "case": "zero_degree_only",
+      "histogram": [
+        5
+      ],
+      "input_kind": "histogram",
+      "actual": {
+        "lin": 5.0,
+        "log": 1.791759469228055,
+        "exp": 148.4131591025766
+      },
+      "expected": {
+        "lin": 0.0,
+        "log": 0.0,
+        "exp": 1.0
+      },
+      "matches": {
+        "lin": false,
+        "log": false,
+        "exp": false
+      },
+      "verdict": "differs"
+    },
+    {
+      "case": "empty_histogram",
+      "histogram": [
+        0,
+        0
+      ],
+      "input_kind": "histogram",
+      "actual": {
+        "lin": 0.0,
+        "log": 0.0,
+        "exp": 1.0
+      },
+      "expected": "undefined because total training vertices is zero",
+      "verdict": "boundary_only"
+    },
+    {
+      "case": "raw_degree_control",
+      "histogram": [
+        1,
+        2,
+        2
+      ],
+      "input_kind": "raw_degrees",
+      "actual": {
+        "lin": 1.6666666666666667,
+        "log": 0.963457252632055,
+        "exp": 5.8321313421067815
+      },
+      "expected": {
+        "lin": 1.6666666666666667,
+        "log": 0.963457252632055,
+        "exp": 5.8321313421067815
+      },
+      "matches": {
+        "lin": true,
+        "log": true,
+        "exp": true
+      },
+      "verdict": "matches"
+    }
+  ],
+  "log_scaler_example": {
+    "node_degree": 2,
+    "actual_log_scaler": 1.8394415782963756,
+    "paper_log_scaler": 1.326342326093221
+  },
+  "conclusion": "histogram counts are interpreted as raw degrees by the upstream expression"
+}

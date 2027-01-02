@@ -1,0 +1,42 @@
+四重查重记录
+候选标题：PNA 的平均度计算把直方图计数当作度数
+候选论文：Principal Neighbourhood Aggregation for Graph Nets
+候选 arXiv：2004.05718
+候选代码：lukecavabarrett/pna
+
+[A] 本地 paper-broadside/data/cases 与 paper-broadside/submissions
+QUERY=Principal Neighbourhood Aggregation
+ZERO_HIT
+QUERY=2004.05718
+ZERO_HIT
+QUERY=lukecavabarrett/pna
+ZERO_HIT
+QUERY=平均度计算把直方图计数
+ZERO_HIT
+
+[B] 线上 registry.json
+QUERY=Principal Neighbourhood Aggregation
+ZERO_HIT
+QUERY=2004.05718
+ZERO_HIT
+QUERY=lukecavabarrett/pna
+ZERO_HIT
+QUERY=平均度计算把直方图计数当作度数
+ZERO_HIT
+REGISTRY_URL=https://stlin256.github.io/paper-broadside/registry.json
+REGISTRY_CASES=207
+
+[C] 上游全部 PR 标题
+COMMAND: gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title'
+QUERY=Principal Neighbourhood Aggregation
+ZERO_HIT
+QUERY=2004.05718
+ZERO_HIT
+QUERY=lukecavabarrett/pna
+ZERO_HIT
+QUERY=平均度计算把直方图计数当作度数
+ZERO_HIT
+
+[D] PR 标题总行数与命中汇总
+     382 pr-titles.txt
+ALL_QUERIES_ZERO_HIT=YES

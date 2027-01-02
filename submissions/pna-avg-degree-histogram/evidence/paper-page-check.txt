@@ -1,0 +1,13 @@
+论文固定版本核对记录
+
+PDF: https://arxiv.org/pdf/2004.05718v5
+SHA-256: 92c6697d7068366c1546cf8c88721dd4b67514c9a6eef0816579c454f871757b
+访问版本: arXiv v5, 2020-12-31 更新，NeurIPS 2020
+
+实际命令: pdftotext -f 4 -l 4 -layout pna-v5.pdf -
+页 4（pdftotext 输出行 39–42）: 文字说明 δ 是在训练集上计算的归一化参数，紧接着是 Equation 5。公式把 log(d_i+1) 在训练节点集合上的总和除以 |train|。
+
+实际命令: pdftotext -f 5 -l 5 -layout pna-v5.pdf -
+页 5（pdftotext 输出行 1–14）: Equation 7 的图示把 identity、S(D, α=1)、S(D, α=-1) 与 μ、σ、max、min 做 tensor product，说明每个缩放器应独立作用于同一组聚合结果后再拼接。
+
+页码以固定 v5 PDF 的实际页脚为准。未把 PDF 或整页文字复制进投稿包。
