@@ -1,0 +1,18 @@
+四重实时查重结果（2026-12-31 UTC）
+
+1. 本地 cases 与 submissions
+查询词 ToolSandbox、apple-aiml-research、milestone matcher、same snapshot
+结果 0 命中
+
+2. 在线登记库
+URL https://stlin256.github.io/paper-broadside/registry.json
+HTTP 200，下载内容 SHA-256 70b2f7e1f35bbe76762fda241500fa72d35c719542ec50612647e1e6059a8a9c
+同组查询词结果 0 命中
+
+3. GitHub 全量 PR
+接口 https://api.github.com/repos/stlin256/paper-broadside/pulls?state=all&per_page=100
+命令 gh api --paginate，返回 396 个 PR 对象
+标题与正文查询同组词结果 0 命中
+
+4. 排除清单复核
+ToolSandbox 不在用户给出的 49 篇排除论文中

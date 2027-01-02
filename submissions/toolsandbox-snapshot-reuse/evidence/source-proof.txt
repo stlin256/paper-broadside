@@ -1,0 +1,15 @@
+固定上游提交
+- 仓库 https://github.com/apple-aiml-research/ToolSandbox
+- commit c8571d7854316d2e1c5f288e59fe1e34e53f6dd1
+- 文件 tool_sandbox/common/evaluation.py
+- 固定文件 URL https://raw.githubusercontent.com/apple-aiml-research/ToolSandbox/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/common/evaluation.py
+- SHA-256 0425cff032bd1ca2ebe8cc1c875cdf2ea86463af24b2940734007d938e516ab3
+- AST 定位 MilestoneMatcher._dfs，1056-1163 行
+- 关键调用定位 1106 行，下一候选快照的 range 起点使用上一个已分配索引本身
+
+核对方法
+- 固定 URL 返回 HTTP 200
+- witness.py 用 Python 标准库 urllib、hashlib、ast 下载并校验文件，然后只执行 AST 提取出的真实 _dfs 方法
+- 见证没有复制第三方源码，仅保留 URL、提交、哈希和行号
+
+- 契约注释定位：L1086（_dfs 注释下一索引须严格更大）与 L1173（compute_mapping_and_similarity 文档声明 1:1 映射）

@@ -1,0 +1,137 @@
+{
+  "critical_range_call_line": 1106,
+  "expected_under_one_to_one": "no complete mapping exists with one snapshot for two milestones",
+  "input": {
+    "available_snapshot_indices": [
+      0
+    ],
+    "milestone_nodes": [
+      0,
+      1
+    ],
+    "similarity_for_each_candidate": 1.0,
+    "temporal_edges": [
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "lower_bound_controls": {
+    "always_increment": [
+      {
+        "assigned_indices": [],
+        "available": [
+          5
+        ],
+        "complete": false,
+        "nodes": 1
+      },
+      {
+        "assigned_indices": [],
+        "available": [
+          0
+        ],
+        "complete": false,
+        "nodes": 2
+      },
+      {
+        "assigned_indices": [],
+        "available": [
+          5,
+          6
+        ],
+        "complete": false,
+        "nodes": 2
+      }
+    ],
+    "original": [
+      {
+        "assigned_indices": [
+          5
+        ],
+        "available": [
+          5
+        ],
+        "complete": true,
+        "nodes": 1
+      },
+      {
+        "assigned_indices": [
+          0,
+          0
+        ],
+        "available": [
+          0
+        ],
+        "complete": true,
+        "nodes": 2
+      },
+      {
+        "assigned_indices": [
+          5,
+          5
+        ],
+        "available": [
+          5,
+          6
+        ],
+        "complete": true,
+        "nodes": 2
+      }
+    ],
+    "strict": [
+      {
+        "assigned_indices": [
+          5
+        ],
+        "available": [
+          5
+        ],
+        "complete": true,
+        "nodes": 1
+      },
+      {
+        "assigned_indices": [],
+        "available": [
+          0
+        ],
+        "complete": false,
+        "nodes": 2
+      },
+      {
+        "assigned_indices": [
+          5,
+          6
+        ],
+        "available": [
+          5,
+          6
+        ],
+        "complete": true,
+        "nodes": 2
+      }
+    ]
+  },
+  "method_lines": [
+    1056,
+    1163
+  ],
+  "observed_mapping": {
+    "0": [
+      0,
+      1.0
+    ],
+    "1": [
+      0,
+      1.0
+    ]
+  },
+  "observed_score_sum": 2.0,
+  "source_sha256": "0425cff032bd1ca2ebe8cc1c875cdf2ea86463af24b2940734007d938e516ab3",
+  "source_url": "https://raw.githubusercontent.com/apple-aiml-research/ToolSandbox/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/common/evaluation.py",
+  "strict_one_to_one_satisfied": false,
+  "unique_snapshot_indices": [
+    0
+  ]
+}

@@ -1,0 +1,13 @@
+ToolSandbox 允许两个有先后关系的里程碑共用同一快照
+ToolSandbox 通过对话快照判断任务进行到了哪一步。假设第二步依赖第一步，只有一张快照，两步对它的相似度都是 1。搜索器仍能把这张快照分给两步，因为它下次搜索时还会考虑刚用过的位置。
+原说法 · 论文正文第 5 页说里程碑按时间依赖形成 DAG，并在所有轨迹映射中取最高平均相似度。附录 A.6 第 14 页给出同一形式化口径。官方 `compute_mapping_and_similarity` 文档（L1173）写明 1:1 映射，`_dfs`（L1086）注释下一索引须更大。
+动手核对 · 给节点 0 和 1 连一条 0→1 的边，只提供快照 0，两项相似度都设为 1。先尝试重复使用上一次的位置，再要求后续位置严格增大。若可用位置换成 5 和 6，首次分配应从哪里开始？
+核对结果 · 原函数两次都选 0，相似度之和为 2，平均为 1。严格递增对照在单快照时无法配全，两张快照时依次选 5 和 6。如果第一次也把下界加一，连可用的 5 都会被跳过。
+证据边界 · 同一轮对话可能同时满足多项要求。若允许并存，非严格顺序就有合理解释，但与第 1086、1173 行的严格递增和一一映射说明不符。对照仅改搜索下界，未重算公开场景成绩。
+来源定位 · 论文 https://arxiv.org/abs/2408.04682v1，正文 p.5 与附录 A.6 p.14，PDF SHA-256 见 `evidence/pdf-proof.txt`。代码 https://github.com/apple-aiml-research/ToolSandbox/tree/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1，固定文件与行号见 `evidence/source-proof.txt`。
+原文 · 代码
+            for current_snapshot_index in reversed(
+                range(⟦last_assigned_snapshot_index⟧, max_snapshot_index + 1)
+            ):
+批注　倒序枚举仍包括区间下界。已有映射时，下界等于上次分配的索引。
+c8571d78，evaluation.py 第 1105–1107 行　https://github.com/apple-aiml-research/ToolSandbox/blob/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1/tool_sandbox/common/evaluation.py#L1105-L1107
