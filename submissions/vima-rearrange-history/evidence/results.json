@@ -1,0 +1,5938 @@
+{
+  "claim": "Frozen rearrange scorer can return success after a previously completed object is displaced, while the full target configuration never occurs.",
+  "scope": "Original synthetic three-cube states; frozen original scoring method bodies; no learned policy, official reset, robot controller, or historical score reproduction.",
+  "upstream": {
+    "repository": "https://github.com/vimalabs/VIMABench",
+    "commit": "97e0af11e126fd477c9d81eeabfb6c739021c680",
+    "source_sha256": {
+      "vima_bench/tasks/task_suite/base.py": "c63062b9352efd87d4a7747d528c65f3b2e819277817183c68dee9769be34eca",
+      "vima_bench/tasks/task_suite/rearrangement/rearrange_base.py": "d231f6ac2cd2448161f0a90475fd65ffd96dc10c6d7aad2830fdc7ada3478517",
+      "vima_bench/tasks/task_suite/rearrangement/rearrange.py": "be04e25308f0d530d133664d8516893800ad2e7becc2b8e2727ea40386e5a2ec",
+      "vima_bench/env/base.py": "ed1d8a00dd78811b451eff2030c069d683bd8bd1e987ac85e5fdea37aa56ef1b"
+    },
+    "method_locations": {
+      "BaseTask.is_match": {
+        "path": "vima_bench/tasks/task_suite/base.py",
+        "lines": [
+          476,
+          498
+        ]
+      },
+      "BaseTask.check_distractors": {
+        "path": "vima_bench/tasks/task_suite/base.py",
+        "lines": [
+          396,
+          429
+        ]
+      },
+      "RearrangeIntoSceneBase.check_success": {
+        "path": "vima_bench/tasks/task_suite/rearrangement/rearrange_base.py",
+        "lines": [
+          478,
+          532
+        ]
+      },
+      "Rearrange.update_goals": {
+        "path": "vima_bench/tasks/task_suite/rearrangement/rearrange.py",
+        "lines": [
+          64,
+          110
+        ]
+      }
+    },
+    "environment_call_order_verified_by_ast": [
+      "update_goals",
+      "check_success"
+    ]
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "1.26.4",
+    "machine": "arm64",
+    "pybullet_package": "3.2.7"
+  },
+  "controls": {
+    "goal_xy_m": [
+      [
+        0.35,
+        -0.25
+      ],
+      [
+        0.65,
+        0.25
+      ],
+      [
+        0.5,
+        0.0
+      ]
+    ],
+    "original_position_tolerance_m": 0.1,
+    "cube_side_m": 0.04,
+    "direct_pose_placements": true,
+    "robot_actions_executed": false,
+    "physics_gravity_m_s2": -9.81,
+    "physics_settle_steps_per_placement": 240
+  },
+  "summary": {
+    "geometry_cases": 45,
+    "geometry_regressions": 9,
+    "physics_cases": 5,
+    "physics_regressions": 1,
+    "same_final_state_max_coordinate_difference_m": 0.0,
+    "all_assertions_passed": true
+  },
+  "geometry": [
+    {
+      "case": "normal",
+      "offset_m": [
+        -0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        -0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        -0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        -0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.63,
+              -0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.63,
+              -0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        -0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.2,
+              0.025
+            ],
+            [
+              0.48,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        -0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        -0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        -0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        -0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.63,
+              -0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.63,
+              -0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        -0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.25,
+              0.025
+            ],
+            [
+              0.63,
+              0.25,
+              0.025
+            ],
+            [
+              0.48,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        -0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        -0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        -0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        -0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.63,
+              -0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.63,
+              -0.2,
+              0.025
+            ],
+            [
+              0.48,
+              0.35,
+              0.025
+            ],
+            [
+              0.48,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.63,
+              -0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.32999999999999996,
+              -0.2,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        -0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.32999999999999996,
+              0.3,
+              0.025
+            ],
+            [
+              0.63,
+              0.3,
+              0.025
+            ],
+            [
+              0.48,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        0.0,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              -0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              -0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        0.0,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        0.0,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        0.0,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.65,
+              -0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.65,
+              -0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        0.0,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.35,
+              0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.2,
+              0.025
+            ],
+            [
+              0.5,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              -0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              -0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.65,
+              -0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.65,
+              -0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.35,
+              0.25,
+              0.025
+            ],
+            [
+              0.65,
+              0.25,
+              0.025
+            ],
+            [
+              0.5,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        0.0,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              -0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              -0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        0.0,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        0.0,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35,
+              0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.35,
+              0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        0.0,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.65,
+              -0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.65,
+              -0.2,
+              0.025
+            ],
+            [
+              0.5,
+              0.35,
+              0.025
+            ],
+            [
+              0.5,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.65,
+              -0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35,
+              -0.2,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        0.0,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.35,
+              0.3,
+              0.025
+            ],
+            [
+              0.65,
+              0.3,
+              0.025
+            ],
+            [
+              0.5,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              -0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              -0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.35,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.67,
+              -0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.67,
+              -0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        0.02,
+        -0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.37,
+              0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.2,
+              0.025
+            ],
+            [
+              0.52,
+              -0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              -0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              -0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.3,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.67,
+              -0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.67,
+              -0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        0.02,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.37,
+              0.25,
+              0.025
+            ],
+            [
+              0.67,
+              0.25,
+              0.025
+            ],
+            [
+              0.52,
+              0.0,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "normal",
+      "offset_m": [
+        0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              -0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              -0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.37,
+              0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.3
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.37,
+              0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.67,
+              -0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              -0.25,
+              0.025
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.3
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.67,
+              -0.2,
+              0.025
+            ],
+            [
+              0.52,
+              0.35,
+              0.025
+            ],
+            [
+              0.52,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.15811388300841897,
+            0.0
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.67,
+              -0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30000000000000004,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.37,
+              -0.2,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        0.02,
+        0.05
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.37,
+              0.3,
+              0.025
+            ],
+            [
+              0.67,
+              0.3,
+              0.025
+            ],
+            [
+              0.52,
+              0.05,
+              0.025
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    }
+  ],
+  "physics": [
+    {
+      "case": "normal",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.6503810778272913,
+              -0.24962093241010866,
+              0.01998956068685947
+            ],
+            [
+              0.5003909193656276,
+              0.30039068555004683,
+              0.019989560889228385
+            ],
+            [
+              0.5003730030121333,
+              -0.299626996999077,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30038131701043413,
+            0.1578673436733064,
+            0.29962722917307094
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35037300290948864,
+              -0.2496269968964314,
+              0.01998884149585637
+            ],
+            [
+              0.5003845050006508,
+              0.30038620865110954,
+              0.01998956068885005
+            ],
+            [
+              0.5003909193656276,
+              -0.29960931444995315,
+              0.019989560889228385
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0005275059106387542,
+            0.15787199360916881,
+            0.2996095694785488
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.35038528495304994,
+              -0.24961480413902168,
+              0.019989560705923958
+            ],
+            [
+              0.6503730029503828,
+              0.2503730030626741,
+              0.01998884149585637
+            ],
+            [
+              0.5003845050006508,
+              -0.29961379134889043,
+              0.01998956068885005
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0005448122120157904,
+            0.0005275059106384873,
+            0.29961403807323844
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.3503808079603519,
+              -0.24962121846458993,
+              0.019989560686754563
+            ],
+            [
+              0.6503863647762367,
+              0.25038634037881097,
+              0.019989560713836355
+            ],
+            [
+              0.5003730029241416,
+              0.0003730030889152538,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0005371127947042616,
+            0.0005463850552643301,
+            0.0005275059106384205
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "regression",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.6503810778272913,
+              -0.24962093241010866,
+              0.01998956068685947
+            ],
+            [
+              0.5003909193656276,
+              0.30039068555004683,
+              0.019989560889228385
+            ],
+            [
+              0.5003730030121333,
+              -0.299626996999077,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30038131701043413,
+            0.1578673436733064,
+            0.29962722917307094
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35037300290948864,
+              -0.2496269968964314,
+              0.01998884149585637
+            ],
+            [
+              0.5003845050006508,
+              0.30038620865110954,
+              0.01998956068885005
+            ],
+            [
+              0.5003909193656276,
+              -0.29960931444995315,
+              0.019989560889228385
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.0005275059106387542,
+            0.15787199360916881,
+            0.2996095694785488
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35037300294756446,
+              0.25037300306549337,
+              0.01998884149585637
+            ],
+            [
+              0.5003780917714118,
+              0.3003817311897571,
+              0.019989560676302153
+            ],
+            [
+              0.5003845050006508,
+              -0.29961379134889043,
+              0.01998956068885005
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5003731420929576,
+            0.1578766425398039,
+            0.29961403807323844
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.3503863335449444,
+              0.2503863384469155,
+              0.01998963887038999
+            ],
+            [
+              0.6503730029503828,
+              0.2503730030626741,
+              0.01998884149585637
+            ],
+            [
+              0.5003780917714118,
+              -0.2996182688102429,
+              0.019989560676302153
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5003864875852655,
+            0.0005275059106384873,
+            0.29961850736934553
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.3503818565990428,
+              0.25037992407030096,
+              0.019989638847719367
+            ],
+            [
+              0.6503863647762367,
+              0.25038634037881097,
+              0.019989560713836355
+            ],
+            [
+              0.5003730029241416,
+              0.0003730030889152538,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.5003800697740293,
+            0.0005463850552643301,
+            0.0005275059106384205
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "never_reached",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.6503810778272913,
+              -0.24962093241010866,
+              0.01998956068685947
+            ],
+            [
+              0.5003909193656276,
+              0.30039068555004683,
+              0.019989560889228385
+            ],
+            [
+              0.5003730030121333,
+              -0.299626996999077,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30038131701043413,
+            0.1578673436733064,
+            0.29962722917307094
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35037300294756446,
+              0.25037300306549337,
+              0.01998884149585637
+            ],
+            [
+              0.5003845050006508,
+              0.30038620865110954,
+              0.01998956068885005
+            ],
+            [
+              0.5003909193656276,
+              -0.29960931444995315,
+              0.019989560889228385
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5003731420929576,
+            0.15787199360916881,
+            0.2996095694785488
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.3503863335449444,
+              0.2503863384469155,
+              0.01998963887038999
+            ],
+            [
+              0.6503730029503828,
+              0.2503730030626741,
+              0.01998884149585637
+            ],
+            [
+              0.5003845050006508,
+              -0.29961379134889043,
+              0.01998956068885005
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5003864875852655,
+            0.0005275059106384873,
+            0.29961403807323844
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.3503818565990428,
+              0.25037992407030096,
+              0.019989638847719367
+            ],
+            [
+              0.6503863647762367,
+              0.25038634037881097,
+              0.019989560713836355
+            ],
+            [
+              0.5003730029241416,
+              0.0003730030889152538,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5003800697740293,
+            0.0005463850552643301,
+            0.0005275059106384205
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    },
+    {
+      "case": "reverse_normal",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.6503810778272913,
+              -0.24962093241010866,
+              0.01998956068685947
+            ],
+            [
+              0.5003909193656276,
+              0.30039068555004683,
+              0.019989560889228385
+            ],
+            [
+              0.5003730030121333,
+              -0.299626996999077,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 3,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.30038131701043413,
+            0.1578673436733064,
+            0.29962722917307094
+          ],
+          "currently_within_original_tolerance": 0,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_C",
+          "xyz": [
+            [
+              0.6503766002768949,
+              -0.24962734542981216,
+              0.019989560674320974
+            ],
+            [
+              0.5003845050006508,
+              0.30038620865110954,
+              0.01998956068885005
+            ],
+            [
+              0.5003730029241416,
+              0.0003730030889152538,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 2,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.3003768314390013,
+            0.15787199360916881,
+            0.0005275059106384205
+          ],
+          "currently_within_original_tolerance": 1,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_B",
+          "xyz": [
+            [
+              0.6503721221640592,
+              -0.24963375712609123,
+              0.01998956066184203
+            ],
+            [
+              0.6503730029503828,
+              0.2503730030626741,
+              0.01998884149585637
+            ],
+            [
+              0.5003855552508734,
+              0.00038548223130133706,
+              0.01998956070657041
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.3003723454434232,
+            0.0005275059106384873,
+            0.0005452058346396127
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        },
+        {
+          "placement": "place_A",
+          "xyz": [
+            [
+              0.35037300290948864,
+              -0.2496269968964314,
+              0.01998884149585637
+            ],
+            [
+              0.6503863647762367,
+              0.25038634037881097,
+              0.019989560713836355
+            ],
+            [
+              0.5003810782628486,
+              0.0003790678952744058,
+              0.019989560686859014
+            ]
+          ],
+          "remaining_goals": 0,
+          "success": true,
+          "failure": false,
+          "xy_errors_m": [
+            0.0005275059106387542,
+            0.0005463850552643301,
+            0.0005375063828862713
+          ],
+          "currently_within_original_tolerance": 3,
+          "fresh_all_goals_success": true
+        }
+      ]
+    },
+    {
+      "case": "fresh_same_final",
+      "offset_m": [
+        0.0,
+        0.0
+      ],
+      "trace": [
+        {
+          "placement": "initial",
+          "xyz": [
+            [
+              0.3503818565990428,
+              0.25037992407030096,
+              0.019989638847719367
+            ],
+            [
+              0.6503863647762367,
+              0.25038634037881097,
+              0.019989560713836355
+            ],
+            [
+              0.5003730029241416,
+              0.0003730030889152538,
+              0.01998884149585637
+            ]
+          ],
+          "remaining_goals": 1,
+          "success": false,
+          "failure": false,
+          "xy_errors_m": [
+            0.5003800697740293,
+            0.0005463850552643301,
+            0.0005275059106384205
+          ],
+          "currently_within_original_tolerance": 2,
+          "fresh_all_goals_success": false
+        }
+      ]
+    }
+  ]
+}
