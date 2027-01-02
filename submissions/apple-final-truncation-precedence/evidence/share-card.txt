@@ -1,0 +1,13 @@
+APPLE 旧版在第 63、64 步超时都漏转终止
+APPLE 可把机器人探索到最后一步的超时记为终止。开启该选项后，旧代码先把超时标志与步数做按位与，再同上限比较。假设最后一步为 63 或 64，两次都漏转。上游已加括号修复。这里核对判断式，未重跑机器人实验。
+原说法 · 论文 v3 第 4 页 Eq. (1) 把 APPLE 写成按时间步累计的 POMDP 回报，第 7 页称 CircleSquare 最多 16 步，第 9 页称 Toolbox 最多 64 步。代码配置注释的意图是把最后一次超时截断标为终止。
+动手核对 · 令超时标志为真，分别让步数和上限同为 63、同为 64。把真当作 1，按位与只留下步数的最低位。再把结果与上限比较。若先判断步数是否到限，答案会怎样？
+核对结果 · 旧式先得到 1 和 0，分别不等于 63 和 64。正步数上限 1 至 64 中，仅 1 步符合预期，2 至 64 共 63 例漏转。修复版 64 例均通过。
+证据边界 · 配置默认关闭。这里只对布尔标志和整数步数验算，63 步是合成对照。零步仅作表达式边界，未确认环境能否到达。未据此推算论文成绩。
+来源定位 · [论文 v3 PDF](https://arxiv.org/pdf/2505.06182v3) 第 4 页 Eq. (1)、第 5 页 §3.3、第 7 页（16 步）、第 9 页（64 步）。[缺陷代码](https://github.com/TimSchneider42/apple/blob/50657e5ba4071bc2d8e8671740ac1661c83f9cc3/python/algorithm/base_algorithm.py#L496-L516) 第 496–516 行；[修复](https://github.com/TimSchneider42/apple/commit/37e5d70abb3759e8bd9eba7381a733f89c5b4c97)。哈希见 [锁定记录](evidence/source-lock.json)。
+原文 · 代码
+            converted_truncation = (
+                ⟦ret.truncated & new_step_count⟧ == self.max_episode_steps
+            )
+批注　旧版先执行按位与，才把结果同最大步数比较。
+50657e5，base_algorithm.py 第 509–511 行　https://github.com/TimSchneider42/apple/blob/50657e5ba4071bc2d8e8671740ac1661c83f9cc3/python/algorithm/base_algorithm.py#L509-L511

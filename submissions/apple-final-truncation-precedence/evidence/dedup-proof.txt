@@ -1,0 +1,13 @@
+=== four-way dedup, unique paper/repo identifiers ===
+=== (a) local ./paper-broadside/data/cases + submissions ===
+$ rg -n -e "APPLE: Toward General Active Perception" -e "2505\.06182" -e "TimSchneider42/apple" -e "interpret_final_truncation_as_termination" ./paper-broadside/data/cases ./paper-broadside/submissions || true
+RESULT (a): zero exact identifier hits expected above.
+=== (b) online registry root ===
+$ curl -L --fail --silent --show-error https://stlin256.github.io/paper-broadside/registry.json | jq -r ".. | strings" | rg -n -e "APPLE: Toward General Active Perception" -e "2505\.06182" -e "TimSchneider42/apple" -e "interpret_final_truncation_as_termination" || true
+RESULT (b): zero exact identifier hits expected above.
+=== (c) all upstream PR titles ===
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title' | rg -n -e "APPLE: Toward General Active Perception" -e "2505\.06182" -e "TimSchneider42/apple" -e "interpret_final_truncation_as_termination" || true
+RESULT (c): zero exact identifier hits expected above.
+=== (d) staging slug ===
+$ rg -n -e "apple-final-truncation-precedence" . --glob "!**/dedup-proof.txt" || true
+RESULT (d): zero prior staging hits expected above.

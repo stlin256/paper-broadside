@@ -1,0 +1,31 @@
+固定论文版本核对
+
+论文：Apple: Toward General Active Perception via Reinforcement Learning
+版本：arXiv:2505.06182v3，2025-09-30 修订版
+PDF：<https://arxiv.org/pdf/2505.06182v3>
+下载文件 SHA-256：8ffe0ebf2e5a459c7e8cffcb3fc75ffce3551a0fb655184227d34ea8d6f719b0
+PDF 页数：20（pdfinfo 核对）
+
+逐页命令（实际执行）
+
+    pdftotext -f 4 -l 4 -layout 2505.06182v3.pdf -
+
+第 4 页保留第 3.1 节 “PROBLEM STATEMENT”，并给出期望折扣回报 Eq. (1)。这里的任务模型是 POMDP，回报按时间步累计。
+
+    pdftotext -f 5 -l 5 -layout 2505.06182v3.pdf -
+
+第 5 页保留第 3.3 节 “DERIVING APPLE-SAC AND APPLE-CROSSQ”。正文写明 APPLE-SAC 使用 SAC 的 Q 网络 Bellman residual，并给出 L_critic。该页也是代码中环境终止语义会影响训练目标的公式定位。
+
+    pdftotext -f 7 -l 7 -layout 2505.06182v3.pdf -
+
+第 7 页第 4.2 节 CircleSquare 写明每个 episode 最多 16 steps。
+
+    pdftotext -f 9 -l 9 -layout 2505.06182v3.pdf -
+
+第 9 页第 4.5 节 Toolbox 写明允许 64 steps 后终止。这个公开实验条件直接提供了 max_episode_steps=64 的边界反例。
+
+    pdftotext -f 19 -l 20 -layout 2505.06182v3.pdf -
+
+第 19 页第 E 节说明实现使用 JAX/Flax，并说明训练配置和 replay buffer。第 20 页第 F 节给出 Eq. (3) 的详细推导。
+
+页码口径：以上页码是 PDF 物理页码，使用 pdftotext -f P -l P 实测。没有把网页查看器页码或 arXiv HTML 锚点当作 PDF 页码。

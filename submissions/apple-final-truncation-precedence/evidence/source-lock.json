@@ -1,0 +1,38 @@
+{
+  "paper": {
+    "title": "Apple: Toward General Active Perception via Reinforcement Learning",
+    "arxiv_version": "2505.06182v3",
+    "version_date": "2025-09-30",
+    "pdf_url": "https://arxiv.org/pdf/2505.06182v3",
+    "pdf_sha256": "8ffe0ebf2e5a459c7e8cffcb3fc75ffce3551a0fb655184227d34ea8d6f719b0",
+    "pdf_pages": 20
+  },
+  "upstream": {
+    "repository": "https://github.com/TimSchneider42/apple",
+    "defect_commit": "50657e5ba4071bc2d8e8671740ac1661c83f9cc3",
+    "defect_file": "python/algorithm/base_algorithm.py",
+    "defect_blob": "https://github.com/TimSchneider42/apple/blob/50657e5ba4071bc2d8e8671740ac1661c83f9cc3/python/algorithm/base_algorithm.py#L496-L516",
+    "defect_file_sha256": "3fc0e300e84c66b1906632614fef96ec8491b65894a049146d14d6fbf2a0d749",
+    "config_file": "config/algorithm/base.yaml",
+    "config_locator": "https://github.com/TimSchneider42/apple/blob/50657e5ba4071bc2d8e8671740ac1661c83f9cc3/config/algorithm/base.yaml#L91-L92",
+    "config_file_sha256": "c9942a7c6389e2f853c716e1ff94290a4af267a300c7d2bd3419cab589b5f5a9",
+    "fix_commit": "37e5d70abb3759e8bd9eba7381a733f89c5b4c97",
+    "fix_diff": "https://github.com/TimSchneider42/apple/commit/37e5d70abb3759e8bd9eba7381a733f89c5b4c97",
+    "fixed_file_sha256": "f7a5b425dd0711f3ac87f50e1e7e4606009b877600a4661e3aa85d5f2e3291f8",
+    "fixed_file": "python/algorithm/base_algorithm.py"
+  },
+  "reproduction": {
+    "runtime": "Python 3.12.16",
+    "dependencies": "Python standard library only",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -S evidence/witness.py --upstream <downloaded-defect-commit>/python/algorithm/base_algorithm.py --fixed-upstream <downloaded-fix-commit>/python/algorithm/base_algorithm.py --output evidence/witness-output.json",
+    "upstream_fetch": "https://raw.githubusercontent.com/TimSchneider42/apple/50657e5ba4071bc2d8e8671740ac1661c83f9cc3/python/algorithm/base_algorithm.py",
+    "fixed_fetch": "https://raw.githubusercontent.com/TimSchneider42/apple/37e5d70abb3759e8bd9eba7381a733f89c5b4c97/python/algorithm/base_algorithm.py"
+  },
+  "package_policy": {
+    "full_upstream_file_included": false,
+    "third_party_material": "Fixed links, hashes and brief attributed code excerpt under original terms. No relicensing.",
+    "original_code_and_docs_license": "MITNC-1.0 (No Claude)",
+    "original_structured_metadata_license": "CC BY 4.0",
+    "ai_disclosure": "Codex GPT-6.3 Astra; Claude not used"
+  }
+}

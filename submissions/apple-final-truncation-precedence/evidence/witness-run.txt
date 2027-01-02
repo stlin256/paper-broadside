@@ -1,0 +1,884 @@
+{
+  "upstream": "base_algorithm.py",
+  "upstream_sha256": "3fc0e300e84c66b1906632614fef96ec8491b65894a049146d14d6fbf2a0d749",
+  "function": "_process_env_step",
+  "assignment_target": "converted_truncation",
+  "assignment_line": 509,
+  "extracted_expression": "Compare(left=BinOp(left=Attribute(value=Name(id='ret', ctx=Load()), attr='truncated', ctx=Load()), op=BitAnd(), right=Name(id='new_step_count', ctx=Load())), ops=[Eq()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='max_episode_steps', ctx=Load())])",
+  "cases": [
+    {
+      "name": "final_timeout_max64",
+      "truncated": true,
+      "new_step_count": 64,
+      "max_steps": 64,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "name": "final_timeout_max63",
+      "truncated": true,
+      "new_step_count": 63,
+      "max_steps": 63,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "name": "nonfinal_truncation_max64",
+      "truncated": true,
+      "new_step_count": 63,
+      "max_steps": 64,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "name": "terminated_or_no_truncation",
+      "truncated": false,
+      "new_step_count": 64,
+      "max_steps": 64,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "name": "prior_done_zeroed_count",
+      "truncated": true,
+      "new_step_count": 0,
+      "max_steps": 64,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "name": "one_step_boundary",
+      "truncated": true,
+      "new_step_count": 1,
+      "max_steps": 1,
+      "upstream_value": true,
+      "intended_value": true,
+      "mismatch": false
+    }
+  ],
+  "exception_cases": [
+    {
+      "name": "invalid_truncated_operand",
+      "truncated": "yes",
+      "new_step_count": 64,
+      "max_steps": 64,
+      "exception_type": "TypeError",
+      "exception": "unsupported operand type(s) for &: 'str' and 'int'"
+    },
+    {
+      "name": "invalid_count_operand",
+      "truncated": true,
+      "new_step_count": "64",
+      "max_steps": 64,
+      "exception_type": "TypeError",
+      "exception": "unsupported operand type(s) for &: 'bool' and 'str'"
+    }
+  ],
+  "zero_limit_expression_only": {
+    "new_step_count": 0,
+    "max_steps": 0,
+    "truncated": true,
+    "observed": true,
+    "reachability": "not tested"
+  },
+  "final_bitwise_intermediates": {
+    "63": 1,
+    "64": 0
+  },
+  "exhaustive_final_timeout_max_1_to_64": [
+    {
+      "max_steps": 1,
+      "upstream_value": true,
+      "intended_value": true,
+      "mismatch": false
+    },
+    {
+      "max_steps": 2,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 3,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 4,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 5,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 6,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 7,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 8,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 9,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 10,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 11,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 12,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 13,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 14,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 15,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 16,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 17,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 18,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 19,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 20,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 21,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 22,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 23,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 24,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 25,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 26,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 27,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 28,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 29,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 30,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 31,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 32,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 33,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 34,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 35,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 36,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 37,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 38,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 39,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 40,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 41,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 42,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 43,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 44,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 45,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 46,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 47,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 48,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 49,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 50,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 51,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 52,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 53,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 54,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 55,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 56,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 57,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 58,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 59,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 60,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 61,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 62,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 63,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    },
+    {
+      "max_steps": 64,
+      "upstream_value": false,
+      "intended_value": true,
+      "mismatch": true
+    }
+  ],
+  "exhaustive_mismatch_count": 63,
+  "nontruncated_count_0_to_64_limit_64": [
+    {
+      "new_step_count": 0,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 1,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 2,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 3,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 4,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 5,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 6,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 7,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 8,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 9,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 10,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 11,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 12,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 13,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 14,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 15,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 16,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 17,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 18,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 19,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 20,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 21,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 22,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 23,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 24,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 25,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 26,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 27,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 28,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 29,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 30,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 31,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 32,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 33,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 34,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 35,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 36,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 37,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 38,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 39,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 40,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 41,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 42,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 43,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 44,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 45,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 46,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 47,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 48,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 49,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 50,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 51,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 52,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 53,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 54,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 55,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 56,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 57,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 58,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 59,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 60,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 61,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 62,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 63,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    },
+    {
+      "new_step_count": 64,
+      "upstream_value": false,
+      "intended_value": false,
+      "mismatch": false
+    }
+  ],
+  "exhaustive_nontruncated_mismatch_count": 0,
+  "fixed_upstream": {
+    "final_timeout_max63": true,
+    "positive_final_matches": 64,
+    "path": "base_algorithm.py",
+    "sha256": "f7a5b425dd0711f3ac87f50e1e7e4606009b877600a4661e3aa85d5f2e3291f8",
+    "assignment_line": 509,
+    "extracted_expression": "BinOp(left=Attribute(value=Name(id='ret', ctx=Load()), attr='truncated', ctx=Load()), op=BitAnd(), right=Compare(left=Name(id='new_step_count', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='self', ctx=Load()), attr='max_episode_steps', ctx=Load())]))",
+    "final_timeout_max64": true
+  },
+  "mismatch_count": 2,
+  "all_nonmismatch_cases_match": true
+}
