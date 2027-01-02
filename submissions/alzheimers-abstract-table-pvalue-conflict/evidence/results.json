@@ -1,0 +1,55 @@
+{
+  "source": "Alzheimers Res Ther 2025;17:17, DOI 10.1186/s13195-024-01638-x",
+  "stated_threshold": 0.0056,
+  "abstract_values": {
+    "age_GP": 0.018,
+    "diabetes_Put": 0.011,
+    "smoke_CN": 0.019
+  },
+  "table3_values": {
+    "age_GP": {
+      "p": "<0.001",
+      "upper_bound": 0.001,
+      "region": "GP"
+    },
+    "diabetes_Put": {
+      "p": "0.003",
+      "numeric": 0.003,
+      "region": "Put"
+    },
+    "smoke_Put": {
+      "p": "0.003",
+      "numeric": 0.003,
+      "region": "Put"
+    },
+    "smoke_CN": null
+  },
+  "checks": {
+    "age_GP": {
+      "abstract_p": 0.018,
+      "below_bonferroni": false,
+      "table3": {
+        "p": "<0.001",
+        "upper_bound": 0.001,
+        "region": "GP"
+      }
+    },
+    "diabetes_Put": {
+      "abstract_p": 0.011,
+      "below_bonferroni": false,
+      "table3": {
+        "p": "0.003",
+        "numeric": 0.003,
+        "region": "Put"
+      }
+    },
+    "smoke_CN": {
+      "abstract_p": 0.019,
+      "below_bonferroni": false,
+      "table3": null
+    }
+  },
+  "all_abstract_below_threshold": false,
+  "smoke_region_abstract": "CN",
+  "smoke_region_table3": "Put"
+}
