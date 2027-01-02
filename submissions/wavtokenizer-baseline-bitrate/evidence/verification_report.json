@@ -1,0 +1,1588 @@
+{
+  "schema_version": "1.0",
+  "license": "CC-BY-4.0",
+  "target_paper": {
+    "title": "WavTokenizer: an Efficient Acoustic Discrete Codec Tokenizer for Audio Language Modeling",
+    "venue": "ICLR 2025 Poster",
+    "arxiv_id": "2408.16532v3",
+    "arxiv_v3_date": "2025-02-25",
+    "openreview_forum": "https://openreview.net/forum?id=yBlVlS2Fd9"
+  },
+  "scope_disclaimer": "This verification audits only reported baseline frame rates, token rates, bitrates, and comparative bitrate claims. WavTokenizer's own acoustic quality scores (UTMOS, PESQ, STOI, V/UV F1, MUSHRA, ARCH, TTS CMOS/WER/SPK) are not disputed.",
+  "upstream_configs": {
+    "dac": {
+      "repository": "descriptinc/descript-audio-codec",
+      "git": {
+        "commit": "c7cfc5d2647e26471dc394f95846a0830e7bec34",
+        "commit_date": "2023-07-20 14:05:10 -0400"
+      },
+      "hop_length_definition_line": 174,
+      "default_download_44khz_line": 44,
+      "default_load_model_44khz_line": 113,
+      "any_official_config_at_100hz": false,
+      "configs": {
+        "44khz.yml": {
+          "config_relpath": "conf/final/44khz.yml",
+          "sample_rate_hz": 44100,
+          "encoder_rates": [
+            2,
+            4,
+            8,
+            8
+          ],
+          "hop_length": 512,
+          "frame_rate_hz": 86.132812,
+          "max_n_codebooks": 9,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "source_lines": {
+            "DAC.sample_rate": 2,
+            "DAC.encoder_rates": 4,
+            "DAC.n_codebooks": 9,
+            "DAC.codebook_size": 10
+          },
+          "operating_points": {
+            "1": {
+              "n_quantizers": 1,
+              "tokens_per_sec": 86.132812,
+              "bitrate_kbps": 0.861328
+            },
+            "4": {
+              "n_quantizers": 4,
+              "tokens_per_sec": 344.53125,
+              "bitrate_kbps": 3.445312
+            },
+            "9": {
+              "n_quantizers": 9,
+              "tokens_per_sec": 775.195312,
+              "bitrate_kbps": 7.751953
+            }
+          }
+        },
+        "44khz-16kbps.yml": {
+          "config_relpath": "conf/final/44khz-16kbps.yml",
+          "sample_rate_hz": 44100,
+          "encoder_rates": [
+            2,
+            4,
+            8,
+            8
+          ],
+          "hop_length": 512,
+          "frame_rate_hz": 86.132812,
+          "max_n_codebooks": 18,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "source_lines": {
+            "DAC.sample_rate": 2,
+            "DAC.encoder_rates": 4,
+            "DAC.n_codebooks": 10,
+            "DAC.codebook_size": 11
+          },
+          "operating_points": {
+            "1": {
+              "n_quantizers": 1,
+              "tokens_per_sec": 86.132812,
+              "bitrate_kbps": 0.861328
+            },
+            "4": {
+              "n_quantizers": 4,
+              "tokens_per_sec": 344.53125,
+              "bitrate_kbps": 3.445312
+            },
+            "9": {
+              "n_quantizers": 9,
+              "tokens_per_sec": 775.195312,
+              "bitrate_kbps": 7.751953
+            },
+            "18": {
+              "n_quantizers": 18,
+              "tokens_per_sec": 1550.390625,
+              "bitrate_kbps": 15.503906
+            }
+          }
+        },
+        "24khz.yml": {
+          "config_relpath": "conf/final/24khz.yml",
+          "sample_rate_hz": 24000,
+          "encoder_rates": [
+            2,
+            4,
+            5,
+            8
+          ],
+          "hop_length": 320,
+          "frame_rate_hz": 75.0,
+          "max_n_codebooks": 32,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "source_lines": {
+            "DAC.sample_rate": 2,
+            "DAC.encoder_rates": 4,
+            "DAC.n_codebooks": 9,
+            "DAC.codebook_size": 10
+          },
+          "operating_points": {
+            "1": {
+              "n_quantizers": 1,
+              "tokens_per_sec": 75.0,
+              "bitrate_kbps": 0.75
+            },
+            "4": {
+              "n_quantizers": 4,
+              "tokens_per_sec": 300.0,
+              "bitrate_kbps": 3.0
+            },
+            "9": {
+              "n_quantizers": 9,
+              "tokens_per_sec": 675.0,
+              "bitrate_kbps": 6.75
+            },
+            "32": {
+              "n_quantizers": 32,
+              "tokens_per_sec": 2400.0,
+              "bitrate_kbps": 24.0
+            }
+          }
+        },
+        "16khz.yml": {
+          "config_relpath": "conf/final/16khz.yml",
+          "sample_rate_hz": 16000,
+          "encoder_rates": [
+            2,
+            4,
+            5,
+            8
+          ],
+          "hop_length": 320,
+          "frame_rate_hz": 50.0,
+          "max_n_codebooks": 12,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "source_lines": {
+            "DAC.sample_rate": 2,
+            "DAC.encoder_rates": 4,
+            "DAC.n_codebooks": 9,
+            "DAC.codebook_size": 10
+          },
+          "operating_points": {
+            "1": {
+              "n_quantizers": 1,
+              "tokens_per_sec": 50.0,
+              "bitrate_kbps": 0.5
+            },
+            "4": {
+              "n_quantizers": 4,
+              "tokens_per_sec": 200.0,
+              "bitrate_kbps": 2.0
+            },
+            "9": {
+              "n_quantizers": 9,
+              "tokens_per_sec": 450.0,
+              "bitrate_kbps": 4.5
+            },
+            "12": {
+              "n_quantizers": 12,
+              "tokens_per_sec": 600.0,
+              "bitrate_kbps": 6.0
+            }
+          }
+        }
+      }
+    },
+    "speechtokenizer": {
+      "repository": "ZhangXInFD/SpeechTokenizer",
+      "git": {
+        "commit": "30c96fb32a9fc06a2258c98119e237def051e46c",
+        "commit_date": "2024-06-09 21:44:00 +0800"
+      },
+      "downsample_rate_definition_line": 36,
+      "all_verified_configs_at_50hz": true,
+      "configs": [
+        {
+          "source": "ZhangXInFD/SpeechTokenizer:config/spt_base_cfg.json",
+          "sample_rate_hz": 16000,
+          "strides": [
+            8,
+            5,
+            4,
+            2
+          ],
+          "hop_length": 320,
+          "frame_rate_hz": 50.0,
+          "max_n_q": 8,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "activation": "ELU",
+          "source_lines": {
+            "strides": 3,
+            "sample_rate": 36,
+            "codebook_size": 12,
+            "n_q": 13
+          },
+          "operating_points": {
+            "1": {
+              "n_quantizers": 1,
+              "tokens_per_sec": 50.0,
+              "bitrate_kbps": 0.5
+            },
+            "4": {
+              "n_quantizers": 4,
+              "tokens_per_sec": 200.0,
+              "bitrate_kbps": 2.0
+            },
+            "8": {
+              "n_quantizers": 8,
+              "tokens_per_sec": 400.0,
+              "bitrate_kbps": 4.0
+            }
+          }
+        },
+        {
+          "source": "HF:fnlp/SpeechTokenizer/speechtokenizer_hubert_avg/config.json",
+          "sample_rate_hz": 16000,
+          "strides": [
+            8,
+            5,
+            4,
+            2
+          ],
+          "hop_length": 320,
+          "frame_rate_hz": 50.0,
+          "max_n_q": 8,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "activation": "ELU",
+          "source_lines": {
+            "strides": 13,
+            "sample_rate": 32,
+            "codebook_size": 34,
+            "n_q": 35
+          },
+          "operating_points": {
+            "1": {
+              "n_quantizers": 1,
+              "tokens_per_sec": 50.0,
+              "bitrate_kbps": 0.5
+            },
+            "4": {
+              "n_quantizers": 4,
+              "tokens_per_sec": 200.0,
+              "bitrate_kbps": 2.0
+            },
+            "8": {
+              "n_quantizers": 8,
+              "tokens_per_sec": 400.0,
+              "bitrate_kbps": 4.0
+            }
+          }
+        },
+        {
+          "source": "HF:fnlp/AnyGPT-speech-modules/speechtokenizer/config.json",
+          "sample_rate_hz": 16000,
+          "strides": [
+            8,
+            5,
+            4,
+            2
+          ],
+          "hop_length": 320,
+          "frame_rate_hz": 50.0,
+          "max_n_q": 8,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "activation": "Snake",
+          "source_lines": {
+            "strides": 13,
+            "sample_rate": 32,
+            "codebook_size": 34,
+            "n_q": 35
+          },
+          "operating_points": {
+            "1": {
+              "n_quantizers": 1,
+              "tokens_per_sec": 50.0,
+              "bitrate_kbps": 0.5
+            },
+            "4": {
+              "n_quantizers": 4,
+              "tokens_per_sec": 200.0,
+              "bitrate_kbps": 2.0
+            },
+            "8": {
+              "n_quantizers": 8,
+              "tokens_per_sec": 400.0,
+              "bitrate_kbps": 4.0
+            }
+          }
+        }
+      ]
+    },
+    "hificodec": {
+      "repository": "yangdongchao/AcademiCodec",
+      "git": {
+        "commit": "b6ac134735f6079543db959a60eb77a7bab4277b",
+        "commit_date": "2023-12-27 16:22:56 +0800"
+      },
+      "residual_layer_definition_line": 460,
+      "configs": {
+        "24k_320d": {
+          "config_relpath": "egs/HiFi-Codec-24k-320d/config_24k_320d.json",
+          "sample_rate_hz": 24000,
+          "upsample_rates": [
+            8,
+            5,
+            4,
+            2
+          ],
+          "hop_length": 320,
+          "frame_rate_hz": 75.0,
+          "n_code_groups": 2,
+          "residual_layers": 2,
+          "n_quantizers": 4,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "tokens_per_sec": 300.0,
+          "bitrate_kbps": 3.0
+        },
+        "24k_240d": {
+          "config_relpath": "egs/HiFi-Codec-24k-240d/config_24k_240d.json",
+          "sample_rate_hz": 24000,
+          "upsample_rates": [
+            8,
+            5,
+            3,
+            2
+          ],
+          "hop_length": 240,
+          "frame_rate_hz": 100.0,
+          "n_code_groups": 2,
+          "residual_layers": 2,
+          "n_quantizers": 4,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "tokens_per_sec": 400.0,
+          "bitrate_kbps": 4.0
+        },
+        "16k_320d": {
+          "config_relpath": "egs/HiFi-Codec-16k-320d/config_16k_320d.json",
+          "sample_rate_hz": 16000,
+          "upsample_rates": [
+            8,
+            5,
+            4,
+            2
+          ],
+          "hop_length": 320,
+          "frame_rate_hz": 50.0,
+          "n_code_groups": 2,
+          "residual_layers": 2,
+          "n_quantizers": 4,
+          "codebook_size": 1024,
+          "bits_per_token": 10.0,
+          "tokens_per_sec": 200.0,
+          "bitrate_kbps": 2.0
+        }
+      }
+    },
+    "wavtokenizer": {
+      "repository": "jishengpeng/WavTokenizer",
+      "git": {
+        "commit": "5cf440d91ac420ca338f117b7003a77450d64730",
+        "commit_date": "2025-03-02 11:53:58 +0800"
+      },
+      "frame40": {
+        "config_relpath": "configs/wavtokenizer_smalldata_frame40_3s_nq1_code4096_dim512_kmeans200_attn.yaml",
+        "sample_rate_hz": 24000,
+        "downsamples": [
+          6,
+          5,
+          5,
+          4
+        ],
+        "hop_length": 600,
+        "frame_rate_hz": 40.0,
+        "n_quantizers": 1,
+        "codebook_size": 4096,
+        "bits_per_token": 12.0,
+        "tokens_per_sec": 40.0,
+        "bitrate_kbps": 0.48,
+        "source_lines": {
+          "sample_rate": 23,
+          "num_quantizers": 45,
+          "dowmsamples": 46,
+          "vq_bins": 47
+        }
+      },
+      "frame75": {
+        "config_relpath": "configs/wavtokenizer_smalldata_frame75_3s_nq1_code4096_dim512_kmeans200_attn.yaml",
+        "sample_rate_hz": 24000,
+        "downsamples": [
+          8,
+          5,
+          4,
+          2
+        ],
+        "hop_length": 320,
+        "frame_rate_hz": 75.0,
+        "n_quantizers": 1,
+        "codebook_size": 4096,
+        "bits_per_token": 12.0,
+        "tokens_per_sec": 75.0,
+        "bitrate_kbps": 0.9,
+        "source_lines": {
+          "sample_rate": 23,
+          "num_quantizers": 45,
+          "dowmsamples": 46,
+          "vq_bins": 47
+        }
+      }
+    }
+  },
+  "paper_tex_audit": {
+    "total_lines": 1077,
+    "total_rendered_tables": 12,
+    "target_tables": [
+      {
+        "rendered_table_number": 1,
+        "label": "table1",
+        "start_line": 314,
+        "end_line": 389,
+        "rows": [
+          {
+            "line": 324,
+            "dataset": "LibriTTS test-clean",
+            "model": "DAC",
+            "reported_bandwidth_raw": "9.0kpbs",
+            "reported_bandwidth_kbps": 9.0,
+            "reported_nq": 9,
+            "reported_tokens_per_sec": 900,
+            "utmos": 3.9097,
+            "pesq": 3.9082,
+            "stoi": 0.9699,
+            "vuv_f1": 0.9781
+          },
+          {
+            "line": 325,
+            "dataset": "LibriTTS test-clean",
+            "model": "Encodec",
+            "reported_bandwidth_raw": "6.0kbps",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 3.0399,
+            "pesq": 2.7202,
+            "stoi": 0.9391,
+            "vuv_f1": 0.9527
+          },
+          {
+            "line": 326,
+            "dataset": "LibriTTS test-clean",
+            "model": "Vocos",
+            "reported_bandwidth_raw": "6.0kbps",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 3.6954,
+            "pesq": 2.8069,
+            "stoi": 0.9426,
+            "vuv_f1": 0.9437
+          },
+          {
+            "line": 327,
+            "dataset": "LibriTTS test-clean",
+            "model": "SpeechTokenizer",
+            "reported_bandwidth_raw": "6.0kpbs",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 3.8794,
+            "pesq": 2.6121,
+            "stoi": 0.9165,
+            "vuv_f1": 0.9495
+          },
+          {
+            "line": 329,
+            "dataset": "LibriTTS test-clean",
+            "model": "DAC",
+            "reported_bandwidth_raw": "4.0kbps",
+            "reported_bandwidth_kbps": 4.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 400,
+            "utmos": 3.4329,
+            "pesq": 2.7378,
+            "stoi": 0.928,
+            "vuv_f1": 0.9572
+          },
+          {
+            "line": 330,
+            "dataset": "LibriTTS test-clean",
+            "model": "HiFi-Codec",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 400,
+            "utmos": 3.7529,
+            "pesq": 2.9611,
+            "stoi": 0.9405,
+            "vuv_f1": 0.9617
+          },
+          {
+            "line": 331,
+            "dataset": "LibriTTS test-clean",
+            "model": "HiFi-Codec",
+            "reported_bandwidth_raw": "4.0kbps",
+            "reported_bandwidth_kbps": 4.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.9035,
+            "pesq": 3.0116,
+            "stoi": 0.9446,
+            "vuv_f1": 0.9576
+          },
+          {
+            "line": 333,
+            "dataset": "LibriTTS test-clean",
+            "model": "Encodec",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 2.307,
+            "pesq": 2.0517,
+            "stoi": 0.9007,
+            "vuv_f1": 0.9198
+          },
+          {
+            "line": 334,
+            "dataset": "LibriTTS test-clean",
+            "model": "Vocos",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.539,
+            "pesq": 2.4026,
+            "stoi": 0.9231,
+            "vuv_f1": 0.9358
+          },
+          {
+            "line": 335,
+            "dataset": "LibriTTS test-clean",
+            "model": "SpeechTokenizer",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.5632,
+            "pesq": 1.9311,
+            "stoi": 0.8778,
+            "vuv_f1": 0.9273
+          },
+          {
+            "line": 337,
+            "dataset": "LibriTTS test-clean",
+            "model": "DAC",
+            "reported_bandwidth_raw": "1.0kbps",
+            "reported_bandwidth_kbps": 1.0,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 100,
+            "utmos": 1.494,
+            "pesq": 1.2464,
+            "stoi": 0.7706,
+            "vuv_f1": 0.7941
+          },
+          {
+            "line": 338,
+            "dataset": "LibriTTS test-clean",
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.5kbps",
+            "reported_bandwidth_kbps": 0.5,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 40,
+            "utmos": 3.6016,
+            "pesq": 1.7027,
+            "stoi": 0.8615,
+            "vuv_f1": 0.9173
+          },
+          {
+            "line": 341,
+            "dataset": "LibriTTS test-clean",
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.9kbps",
+            "reported_bandwidth_kbps": 0.9,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 75,
+            "utmos": 4.0486,
+            "pesq": 2.373,
+            "stoi": 0.9139,
+            "vuv_f1": 0.9382
+          },
+          {
+            "line": 347,
+            "dataset": "LibriTTS test-other",
+            "model": "DAC",
+            "reported_bandwidth_raw": "9.0kpbs",
+            "reported_bandwidth_kbps": 9.0,
+            "reported_nq": 9,
+            "reported_tokens_per_sec": 900,
+            "utmos": 3.3566,
+            "pesq": 3.7595,
+            "stoi": 0.9576,
+            "vuv_f1": 0.9696
+          },
+          {
+            "line": 348,
+            "dataset": "LibriTTS test-other",
+            "model": "Encodec",
+            "reported_bandwidth_raw": "6.0kbps",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 2.6568,
+            "pesq": 2.6818,
+            "stoi": 0.9241,
+            "vuv_f1": 0.9338
+          },
+          {
+            "line": 349,
+            "dataset": "LibriTTS test-other",
+            "model": "Vocos",
+            "reported_bandwidth_raw": "6.0kbps",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 3.1956,
+            "pesq": 2.559,
+            "stoi": 0.9209,
+            "vuv_f1": 0.9202
+          },
+          {
+            "line": 350,
+            "dataset": "LibriTTS test-other",
+            "model": "SpeechTokenizer",
+            "reported_bandwidth_raw": "6.0kpbs",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 3.2851,
+            "pesq": 2.3269,
+            "stoi": 0.8811,
+            "vuv_f1": 0.9205
+          },
+          {
+            "line": 352,
+            "dataset": "LibriTTS test-other",
+            "model": "DAC",
+            "reported_bandwidth_raw": "4.0kbps",
+            "reported_bandwidth_kbps": 4.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 400,
+            "utmos": 2.9448,
+            "pesq": 2.5948,
+            "stoi": 0.9083,
+            "vuv_f1": 0.9404
+          },
+          {
+            "line": 353,
+            "dataset": "LibriTTS test-other",
+            "model": "HiFi-Codec",
+            "reported_bandwidth_raw": "4.0kbps",
+            "reported_bandwidth_kbps": 4.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 400,
+            "utmos": 3.075,
+            "pesq": 2.5536,
+            "stoi": 0.9126,
+            "vuv_f1": 0.9387
+          },
+          {
+            "line": 354,
+            "dataset": "LibriTTS test-other",
+            "model": "HiFi-Codec",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.3034,
+            "pesq": 2.6083,
+            "stoi": 0.9166,
+            "vuv_f1": 0.9318
+          },
+          {
+            "line": 355,
+            "dataset": "LibriTTS test-other",
+            "model": "Encodec",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 2.0883,
+            "pesq": 2.052,
+            "stoi": 0.8835,
+            "vuv_f1": 0.8926
+          },
+          {
+            "line": 356,
+            "dataset": "LibriTTS test-other",
+            "model": "Vocos",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.0558,
+            "pesq": 2.1933,
+            "stoi": 0.8967,
+            "vuv_f1": 0.9051
+          },
+          {
+            "line": 357,
+            "dataset": "LibriTTS test-other",
+            "model": "SpeechTokenizer",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.0183,
+            "pesq": 1.7373,
+            "stoi": 0.8371,
+            "vuv_f1": 0.8907
+          },
+          {
+            "line": 359,
+            "dataset": "LibriTTS test-other",
+            "model": "DAC",
+            "reported_bandwidth_raw": "1.0kbps",
+            "reported_bandwidth_kbps": 1.0,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 100,
+            "utmos": 1.4986,
+            "pesq": 1.2454,
+            "stoi": 0.7505,
+            "vuv_f1": 0.7775
+          },
+          {
+            "line": 360,
+            "dataset": "LibriTTS test-other",
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.5kbps",
+            "reported_bandwidth_kbps": 0.5,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 40,
+            "utmos": 3.0545,
+            "pesq": 1.6622,
+            "stoi": 0.8336,
+            "vuv_f1": 0.8953
+          },
+          {
+            "line": 361,
+            "dataset": "LibriTTS test-other",
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.9kbps",
+            "reported_bandwidth_kbps": 0.9,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 75,
+            "utmos": 3.4312,
+            "pesq": 2.2614,
+            "stoi": 0.8907,
+            "vuv_f1": 0.9172
+          },
+          {
+            "line": 367,
+            "dataset": "LJSpeech",
+            "model": "DAC",
+            "reported_bandwidth_raw": "9.0kpbs",
+            "reported_bandwidth_kbps": 9.0,
+            "reported_nq": 9,
+            "reported_tokens_per_sec": 900,
+            "utmos": 4.3007,
+            "pesq": 3.9022,
+            "stoi": 0.9733,
+            "vuv_f1": 0.9757
+          },
+          {
+            "line": 368,
+            "dataset": "LJSpeech",
+            "model": "Encodec",
+            "reported_bandwidth_raw": "6.0kbps",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 3.2286,
+            "pesq": 2.6633,
+            "stoi": 0.9441,
+            "vuv_f1": 0.9555
+          },
+          {
+            "line": 369,
+            "dataset": "LJSpeech",
+            "model": "Vocos",
+            "reported_bandwidth_raw": "6.0kbps",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 4.0332,
+            "pesq": 2.9258,
+            "stoi": 0.9497,
+            "vuv_f1": 0.9459
+          },
+          {
+            "line": 370,
+            "dataset": "LJSpeech",
+            "model": "SpeechTokenizer",
+            "reported_bandwidth_raw": "6.0kpbs",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600,
+            "utmos": 4.2373,
+            "pesq": 2.6413,
+            "stoi": 0.9316,
+            "vuv_f1": 0.9452
+          },
+          {
+            "line": 373,
+            "dataset": "LJSpeech",
+            "model": "DAC",
+            "reported_bandwidth_raw": "4.0kbps",
+            "reported_bandwidth_kbps": 4.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 400,
+            "utmos": 3.8109,
+            "pesq": 2.7616,
+            "stoi": 0.9338,
+            "vuv_f1": 0.9524
+          },
+          {
+            "line": 374,
+            "dataset": "LJSpeech",
+            "model": "HiFi-Codec",
+            "reported_bandwidth_raw": "4.0kbps",
+            "reported_bandwidth_kbps": 4.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 400,
+            "utmos": 4.1656,
+            "pesq": 2.7629,
+            "stoi": 0.9446,
+            "vuv_f1": 0.9497
+          },
+          {
+            "line": 375,
+            "dataset": "LJSpeech",
+            "model": "HiFi-Codec",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 4.2692,
+            "pesq": 2.9091,
+            "stoi": 0.9485,
+            "vuv_f1": 0.9469
+          },
+          {
+            "line": 376,
+            "dataset": "LJSpeech",
+            "model": "Encodec",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 2.3905,
+            "pesq": 2.0194,
+            "stoi": 0.9058,
+            "vuv_f1": 0.9326
+          },
+          {
+            "line": 377,
+            "dataset": "LJSpeech",
+            "model": "Vocos",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.788,
+            "pesq": 2.5006,
+            "stoi": 0.931,
+            "vuv_f1": 0.9388
+          },
+          {
+            "line": 378,
+            "dataset": "LJSpeech",
+            "model": "SpeechTokenizer",
+            "reported_bandwidth_raw": "3.0kbps",
+            "reported_bandwidth_kbps": 3.0,
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300,
+            "utmos": 3.9908,
+            "pesq": 2.0458,
+            "stoi": 0.9021,
+            "vuv_f1": 0.9299
+          },
+          {
+            "line": 380,
+            "dataset": "LJSpeech",
+            "model": "DAC",
+            "reported_bandwidth_raw": "1.0kbps",
+            "reported_bandwidth_kbps": 1.0,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 100,
+            "utmos": 1.4438,
+            "pesq": 1.2084,
+            "stoi": 0.7822,
+            "vuv_f1": 0.8095
+          },
+          {
+            "line": 382,
+            "dataset": "LJSpeech",
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.5kbps",
+            "reported_bandwidth_kbps": 0.5,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 40,
+            "utmos": 4.0186,
+            "pesq": 2.1142,
+            "stoi": 0.9093,
+            "vuv_f1": 0.9406
+          },
+          {
+            "line": 384,
+            "dataset": "LJSpeech",
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.9kbps",
+            "reported_bandwidth_kbps": 0.9,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 75,
+            "utmos": 4.258,
+            "pesq": 2.4923,
+            "stoi": 0.9312,
+            "vuv_f1": 0.9397
+          }
+        ]
+      },
+      {
+        "rendered_table_number": 2,
+        "label": "table_mushra",
+        "start_line": 418,
+        "end_line": 436,
+        "rows": [
+          {
+            "line": 427,
+            "dataset": null,
+            "model": "DAC",
+            "reported_bandwidth_raw": "9.0kpbs",
+            "reported_bandwidth_kbps": 9.0,
+            "reported_nq": 9,
+            "reported_tokens_per_sec": 900
+          },
+          {
+            "line": 428,
+            "dataset": null,
+            "model": "Encodec",
+            "reported_bandwidth_raw": "6.0kbps",
+            "reported_bandwidth_kbps": 6.0,
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600
+          },
+          {
+            "line": 430,
+            "dataset": null,
+            "model": "DAC",
+            "reported_bandwidth_raw": "1.0kbps",
+            "reported_bandwidth_kbps": 1.0,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 100
+          },
+          {
+            "line": 431,
+            "dataset": null,
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.9kbps",
+            "reported_bandwidth_kbps": 0.9,
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 75
+          }
+        ]
+      },
+      {
+        "rendered_table_number": 3,
+        "label": "table_semantic",
+        "start_line": 533,
+        "end_line": 556,
+        "rows": [
+          {
+            "line": 543,
+            "dataset": null,
+            "model": "DAC",
+            "reported_nq": 9,
+            "reported_tokens_per_sec": 900
+          },
+          {
+            "line": 544,
+            "dataset": null,
+            "model": "Encodec",
+            "reported_nq": 8,
+            "reported_tokens_per_sec": 600
+          },
+          {
+            "line": 545,
+            "dataset": null,
+            "model": "DAC",
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 400
+          },
+          {
+            "line": 546,
+            "dataset": null,
+            "model": "Encodec",
+            "reported_nq": 4,
+            "reported_tokens_per_sec": 300
+          },
+          {
+            "line": 549,
+            "dataset": null,
+            "model": "Encodec",
+            "reported_nq": 2,
+            "reported_tokens_per_sec": 150
+          },
+          {
+            "line": 550,
+            "dataset": null,
+            "model": "DAC",
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 100
+          },
+          {
+            "line": 551,
+            "dataset": null,
+            "model": "WavTokenizer",
+            "reported_nq": 1,
+            "reported_tokens_per_sec": 75
+          }
+        ]
+      },
+      {
+        "rendered_table_number": 4,
+        "label": "table_tts",
+        "start_line": 619,
+        "end_line": 634,
+        "rows": [
+          {
+            "line": 628,
+            "dataset": null,
+            "model": "DAC",
+            "reported_bandwidth_raw": "9.0kbps",
+            "reported_bandwidth_kbps": 9.0,
+            "reported_nq": 9
+          },
+          {
+            "line": 629,
+            "dataset": null,
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.9kbps",
+            "reported_bandwidth_kbps": 0.9,
+            "reported_nq": 1
+          }
+        ]
+      },
+      {
+        "rendered_table_number": 12,
+        "label": "table_tts2",
+        "start_line": 1010,
+        "end_line": 1025,
+        "rows": [
+          {
+            "line": 1019,
+            "dataset": null,
+            "model": "DAC",
+            "reported_bandwidth_raw": "9.0kbps",
+            "reported_bandwidth_kbps": 9.0,
+            "reported_nq": 9
+          },
+          {
+            "line": 1020,
+            "dataset": null,
+            "model": "WavTokenizer",
+            "reported_bandwidth_raw": "0.9kbps",
+            "reported_bandwidth_kbps": 0.9,
+            "reported_nq": 1
+          }
+        ]
+      }
+    ],
+    "prose_mentions": [
+      {
+        "line": 152,
+        "snippet": "\\textbf{Higher Bitrate Compression.} The compression level of current codec models still warrants exploration to achieve higher compression. Two aspects merit optimization: the number of quantizers and the temporal dimension of the codec. W"
+      },
+      {
+        "line": 199,
+        "snippet": "\\textbf{Compared to the aforementioned approaches, WavTokenizer achieves impressive reconstruction results with only one quantizer and through 40 or 75 tokens}. In contrast, for one second of speech, DAC~\\citep{dac} requires 900 tokens, wit"
+      },
+      {
+        "line": 205,
+        "snippet": "Considering that WavTokenizer is designed as a discrete token representation for large audio language models, the focus should be on the subjective reconstruction quality of the codec (audio fidelity) and semantic content information. In Fi"
+      },
+      {
+        "line": 393,
+        "snippet": "\\textbf{Evaluation on Reconstruction.} We compare the \\textit{speech} reconstruction performance of WavTokenizer with a broad selection of SOTA and competitive codec models as baselines on LibriTTS \\textbf{\\textit{test-clean}} (4837 samples"
+      },
+      {
+        "line": 395,
+        "snippet": "We further evaluate the reconstruction performance of the codec models on the broader range of \\textit{music} and \\textit{audio} domains. Following Encodec, we used MUSHRA as the metric for subjective evaluation. As shown in Table~\\ref{tabl"
+      },
+      {
+        "line": 1008,
+        "snippet": "Note that in Section~\\ref{subsec:main_results}, we present the subjective evaluation results of TTS models in the acoustic codec and LLM architecture in Table~\\ref{table_tts}. We further supplement these results with synthesis accuracy and "
+      }
+    ],
+    "commented_source_confirmations": [
+      {
+        "line": 332,
+        "text": "% HiFi-Codec\t&3.0kbps\t&4\t& 300 &3.7529 &\t2.9611&\t0.9405&\t0.9617\t\\\\"
+      },
+      {
+        "line": 931,
+        "text": "%  DAC     &  8   &  3.18       &  3.59       & 0.26 &         69.18    &  32.04     \\\\"
+      },
+      {
+        "line": 1031,
+        "text": "% In Section~\\ref{subsec:main_results}, we primarily compare WavTokenizer against a 9-layer 44.1kHz DAC, which we consider to be one of the most widely adopted and effective acoustic codec models that are publicly available. In this section, we extend the comparisons to other three recent codec models, namely, SemanticCodec, Single-Codec, and Mimi (used in Moshi), as follows."
+      }
+    ]
+  },
+  "discrepancies": {
+    "dac_44khz_discrepancies": [
+      {
+        "model": "DAC (44.1 kHz, 9-codebook default)",
+        "n_quantizers": 1,
+        "reported_frame_rate_hz": 100.0,
+        "true_frame_rate_hz": 86.132812,
+        "reported_tokens_per_sec": 100,
+        "true_tokens_per_sec": 86.132812,
+        "tokens_inflation_abs": 13.867188,
+        "tokens_inflation_pct": 16.0998,
+        "reported_bitrate_kbps": 1.0,
+        "true_bitrate_kbps": 0.861328,
+        "bitrate_inflation_abs_kbps": 0.138672,
+        "bitrate_inflation_pct": 16.0998
+      },
+      {
+        "model": "DAC (44.1 kHz, 9-codebook default)",
+        "n_quantizers": 4,
+        "reported_frame_rate_hz": 100.0,
+        "true_frame_rate_hz": 86.132812,
+        "reported_tokens_per_sec": 400,
+        "true_tokens_per_sec": 344.53125,
+        "tokens_inflation_abs": 55.46875,
+        "tokens_inflation_pct": 16.0998,
+        "reported_bitrate_kbps": 4.0,
+        "true_bitrate_kbps": 3.445312,
+        "bitrate_inflation_abs_kbps": 0.554688,
+        "bitrate_inflation_pct": 16.0998
+      },
+      {
+        "model": "DAC (44.1 kHz, 9-codebook default)",
+        "n_quantizers": 9,
+        "reported_frame_rate_hz": 100.0,
+        "true_frame_rate_hz": 86.132812,
+        "reported_tokens_per_sec": 900,
+        "true_tokens_per_sec": 775.195312,
+        "tokens_inflation_abs": 124.804688,
+        "tokens_inflation_pct": 16.0998,
+        "reported_bitrate_kbps": 9.0,
+        "true_bitrate_kbps": 7.751953,
+        "bitrate_inflation_abs_kbps": 1.248047,
+        "bitrate_inflation_pct": 16.0998
+      }
+    ],
+    "speechtokenizer_discrepancies": [
+      {
+        "model": "SpeechTokenizer (16 kHz)",
+        "n_quantizers": 4,
+        "reported_frame_rate_hz": 75.0,
+        "true_frame_rate_hz": 50.0,
+        "reported_tokens_per_sec": 300,
+        "true_tokens_per_sec": 200.0,
+        "tokens_inflation_abs": 100.0,
+        "tokens_inflation_pct": 50.0,
+        "reported_bitrate_kbps": 3.0,
+        "true_bitrate_kbps": 2.0,
+        "bitrate_inflation_abs_kbps": 1.0,
+        "bitrate_inflation_pct": 50.0
+      },
+      {
+        "model": "SpeechTokenizer (16 kHz)",
+        "n_quantizers": 8,
+        "reported_frame_rate_hz": 75.0,
+        "true_frame_rate_hz": 50.0,
+        "reported_tokens_per_sec": 600,
+        "true_tokens_per_sec": 400.0,
+        "tokens_inflation_abs": 200.0,
+        "tokens_inflation_pct": 50.0,
+        "reported_bitrate_kbps": 6.0,
+        "true_bitrate_kbps": 4.0,
+        "bitrate_inflation_abs_kbps": 2.0,
+        "bitrate_inflation_pct": 50.0
+      }
+    ],
+    "single_quantizer_bitrate_reversal": {
+      "wavtokenizer_75_tokens_per_sec": 75.0,
+      "wavtokenizer_75_bits_per_token": 12.0,
+      "wavtokenizer_75_bitrate_kbps": 0.9,
+      "wavtokenizer_40_tokens_per_sec": 40.0,
+      "wavtokenizer_40_bits_per_token": 12.0,
+      "wavtokenizer_40_bitrate_kbps": 0.48,
+      "dac_nq1_reported_bitrate_kbps": 1.0,
+      "dac_nq1_true_bitrate_kbps": 0.861328,
+      "dac_nq1_reported_tokens_per_sec": 100.0,
+      "dac_nq1_true_tokens_per_sec": 86.132812,
+      "reported_ordering_dac_higher_than_wt75": true,
+      "true_ordering_dac_lower_than_wt75": true,
+      "bitrate_ordering_reversed": true,
+      "dac_nq1_vs_wt75_true_bitrate_diff_kbps": -0.038672,
+      "dac_nq1_vs_wt75_true_bitrate_diff_pct": -4.2969,
+      "wt75_vs_dac_nq1_token_reduction_reported_pct": 25.0,
+      "wt75_vs_dac_nq1_token_reduction_true_pct": 12.9252
+    },
+    "hificodec_table1_consistency": [
+      {
+        "line": 330,
+        "dataset": "LibriTTS test-clean",
+        "reported_bandwidth_kbps": 3.0,
+        "reported_tokens_per_sec": 400,
+        "expected_bandwidth_from_tokens_kbps": 4.0,
+        "consistent_with_10bit_codebook": false,
+        "utmos": 3.7529,
+        "pesq": 2.9611,
+        "stoi": 0.9405,
+        "vuv_f1": 0.9617
+      },
+      {
+        "line": 331,
+        "dataset": "LibriTTS test-clean",
+        "reported_bandwidth_kbps": 4.0,
+        "reported_tokens_per_sec": 300,
+        "expected_bandwidth_from_tokens_kbps": 3.0,
+        "consistent_with_10bit_codebook": false,
+        "utmos": 3.9035,
+        "pesq": 3.0116,
+        "stoi": 0.9446,
+        "vuv_f1": 0.9576
+      },
+      {
+        "line": 353,
+        "dataset": "LibriTTS test-other",
+        "reported_bandwidth_kbps": 4.0,
+        "reported_tokens_per_sec": 400,
+        "expected_bandwidth_from_tokens_kbps": 4.0,
+        "consistent_with_10bit_codebook": true,
+        "utmos": 3.075,
+        "pesq": 2.5536,
+        "stoi": 0.9126,
+        "vuv_f1": 0.9387
+      },
+      {
+        "line": 354,
+        "dataset": "LibriTTS test-other",
+        "reported_bandwidth_kbps": 3.0,
+        "reported_tokens_per_sec": 300,
+        "expected_bandwidth_from_tokens_kbps": 3.0,
+        "consistent_with_10bit_codebook": true,
+        "utmos": 3.3034,
+        "pesq": 2.6083,
+        "stoi": 0.9166,
+        "vuv_f1": 0.9318
+      },
+      {
+        "line": 374,
+        "dataset": "LJSpeech",
+        "reported_bandwidth_kbps": 4.0,
+        "reported_tokens_per_sec": 400,
+        "expected_bandwidth_from_tokens_kbps": 4.0,
+        "consistent_with_10bit_codebook": true,
+        "utmos": 4.1656,
+        "pesq": 2.7629,
+        "stoi": 0.9446,
+        "vuv_f1": 0.9497
+      },
+      {
+        "line": 375,
+        "dataset": "LJSpeech",
+        "reported_bandwidth_kbps": 3.0,
+        "reported_tokens_per_sec": 300,
+        "expected_bandwidth_from_tokens_kbps": 3.0,
+        "consistent_with_10bit_codebook": true,
+        "utmos": 4.2692,
+        "pesq": 2.9091,
+        "stoi": 0.9485,
+        "vuv_f1": 0.9469
+      }
+    ],
+    "affected_table_rows_count": 24,
+    "affected_table_rows": [
+      {
+        "table": 1,
+        "line": 324,
+        "dataset": "LibriTTS test-clean",
+        "model": "DAC",
+        "nq": 9,
+        "reported_bandwidth_kbps": 9.0,
+        "true_bandwidth_kbps": 7.751953,
+        "reported_tokens_per_sec": 900,
+        "true_tokens_per_sec": 775.195312
+      },
+      {
+        "table": 1,
+        "line": 327,
+        "dataset": "LibriTTS test-clean",
+        "model": "SpeechTokenizer",
+        "nq": 8,
+        "reported_bandwidth_kbps": 6.0,
+        "true_bandwidth_kbps": 4.0,
+        "reported_tokens_per_sec": 600,
+        "true_tokens_per_sec": 400.0
+      },
+      {
+        "table": 1,
+        "line": 329,
+        "dataset": "LibriTTS test-clean",
+        "model": "DAC",
+        "nq": 4,
+        "reported_bandwidth_kbps": 4.0,
+        "true_bandwidth_kbps": 3.445312,
+        "reported_tokens_per_sec": 400,
+        "true_tokens_per_sec": 344.53125
+      },
+      {
+        "table": 1,
+        "line": 330,
+        "dataset": "LibriTTS test-clean",
+        "model": "HiFi-Codec",
+        "nq": 4,
+        "reported_bandwidth_kbps": 3.0,
+        "true_bandwidth_kbps": 4.0,
+        "reported_tokens_per_sec": 400,
+        "note": "Bandwidth and token/s labels swapped relative to 10-bit codebook (300 tok/s=3.0 kbps, 400 tok/s=4.0 kbps)"
+      },
+      {
+        "table": 1,
+        "line": 331,
+        "dataset": "LibriTTS test-clean",
+        "model": "HiFi-Codec",
+        "nq": 4,
+        "reported_bandwidth_kbps": 4.0,
+        "true_bandwidth_kbps": 3.0,
+        "reported_tokens_per_sec": 300,
+        "note": "Bandwidth and token/s labels swapped relative to 10-bit codebook (300 tok/s=3.0 kbps, 400 tok/s=4.0 kbps)"
+      },
+      {
+        "table": 1,
+        "line": 335,
+        "dataset": "LibriTTS test-clean",
+        "model": "SpeechTokenizer",
+        "nq": 4,
+        "reported_bandwidth_kbps": 3.0,
+        "true_bandwidth_kbps": 2.0,
+        "reported_tokens_per_sec": 300,
+        "true_tokens_per_sec": 200.0
+      },
+      {
+        "table": 1,
+        "line": 337,
+        "dataset": "LibriTTS test-clean",
+        "model": "DAC",
+        "nq": 1,
+        "reported_bandwidth_kbps": 1.0,
+        "true_bandwidth_kbps": 0.861328,
+        "reported_tokens_per_sec": 100,
+        "true_tokens_per_sec": 86.132812
+      },
+      {
+        "table": 1,
+        "line": 347,
+        "dataset": "LibriTTS test-other",
+        "model": "DAC",
+        "nq": 9,
+        "reported_bandwidth_kbps": 9.0,
+        "true_bandwidth_kbps": 7.751953,
+        "reported_tokens_per_sec": 900,
+        "true_tokens_per_sec": 775.195312
+      },
+      {
+        "table": 1,
+        "line": 350,
+        "dataset": "LibriTTS test-other",
+        "model": "SpeechTokenizer",
+        "nq": 8,
+        "reported_bandwidth_kbps": 6.0,
+        "true_bandwidth_kbps": 4.0,
+        "reported_tokens_per_sec": 600,
+        "true_tokens_per_sec": 400.0
+      },
+      {
+        "table": 1,
+        "line": 352,
+        "dataset": "LibriTTS test-other",
+        "model": "DAC",
+        "nq": 4,
+        "reported_bandwidth_kbps": 4.0,
+        "true_bandwidth_kbps": 3.445312,
+        "reported_tokens_per_sec": 400,
+        "true_tokens_per_sec": 344.53125
+      },
+      {
+        "table": 1,
+        "line": 357,
+        "dataset": "LibriTTS test-other",
+        "model": "SpeechTokenizer",
+        "nq": 4,
+        "reported_bandwidth_kbps": 3.0,
+        "true_bandwidth_kbps": 2.0,
+        "reported_tokens_per_sec": 300,
+        "true_tokens_per_sec": 200.0
+      },
+      {
+        "table": 1,
+        "line": 359,
+        "dataset": "LibriTTS test-other",
+        "model": "DAC",
+        "nq": 1,
+        "reported_bandwidth_kbps": 1.0,
+        "true_bandwidth_kbps": 0.861328,
+        "reported_tokens_per_sec": 100,
+        "true_tokens_per_sec": 86.132812
+      },
+      {
+        "table": 1,
+        "line": 367,
+        "dataset": "LJSpeech",
+        "model": "DAC",
+        "nq": 9,
+        "reported_bandwidth_kbps": 9.0,
+        "true_bandwidth_kbps": 7.751953,
+        "reported_tokens_per_sec": 900,
+        "true_tokens_per_sec": 775.195312
+      },
+      {
+        "table": 1,
+        "line": 370,
+        "dataset": "LJSpeech",
+        "model": "SpeechTokenizer",
+        "nq": 8,
+        "reported_bandwidth_kbps": 6.0,
+        "true_bandwidth_kbps": 4.0,
+        "reported_tokens_per_sec": 600,
+        "true_tokens_per_sec": 400.0
+      },
+      {
+        "table": 1,
+        "line": 373,
+        "dataset": "LJSpeech",
+        "model": "DAC",
+        "nq": 4,
+        "reported_bandwidth_kbps": 4.0,
+        "true_bandwidth_kbps": 3.445312,
+        "reported_tokens_per_sec": 400,
+        "true_tokens_per_sec": 344.53125
+      },
+      {
+        "table": 1,
+        "line": 378,
+        "dataset": "LJSpeech",
+        "model": "SpeechTokenizer",
+        "nq": 4,
+        "reported_bandwidth_kbps": 3.0,
+        "true_bandwidth_kbps": 2.0,
+        "reported_tokens_per_sec": 300,
+        "true_tokens_per_sec": 200.0
+      },
+      {
+        "table": 1,
+        "line": 380,
+        "dataset": "LJSpeech",
+        "model": "DAC",
+        "nq": 1,
+        "reported_bandwidth_kbps": 1.0,
+        "true_bandwidth_kbps": 0.861328,
+        "reported_tokens_per_sec": 100,
+        "true_tokens_per_sec": 86.132812
+      },
+      {
+        "table": 2,
+        "line": 427,
+        "dataset": null,
+        "model": "DAC",
+        "nq": 9,
+        "reported_bandwidth_kbps": 9.0,
+        "true_bandwidth_kbps": 7.751953,
+        "reported_tokens_per_sec": 900,
+        "true_tokens_per_sec": 775.195312
+      },
+      {
+        "table": 2,
+        "line": 430,
+        "dataset": null,
+        "model": "DAC",
+        "nq": 1,
+        "reported_bandwidth_kbps": 1.0,
+        "true_bandwidth_kbps": 0.861328,
+        "reported_tokens_per_sec": 100,
+        "true_tokens_per_sec": 86.132812
+      },
+      {
+        "table": 3,
+        "line": 543,
+        "dataset": null,
+        "model": "DAC",
+        "nq": 9,
+        "reported_bandwidth_kbps": null,
+        "true_bandwidth_kbps": 7.751953,
+        "reported_tokens_per_sec": 900,
+        "true_tokens_per_sec": 775.195312
+      },
+      {
+        "table": 3,
+        "line": 545,
+        "dataset": null,
+        "model": "DAC",
+        "nq": 4,
+        "reported_bandwidth_kbps": null,
+        "true_bandwidth_kbps": 3.445312,
+        "reported_tokens_per_sec": 400,
+        "true_tokens_per_sec": 344.53125
+      },
+      {
+        "table": 3,
+        "line": 550,
+        "dataset": null,
+        "model": "DAC",
+        "nq": 1,
+        "reported_bandwidth_kbps": null,
+        "true_bandwidth_kbps": 0.861328,
+        "reported_tokens_per_sec": 100,
+        "true_tokens_per_sec": 86.132812
+      },
+      {
+        "table": 4,
+        "line": 628,
+        "dataset": null,
+        "model": "DAC",
+        "nq": 9,
+        "reported_bandwidth_kbps": 9.0,
+        "true_bandwidth_kbps": 7.751953,
+        "reported_tokens_per_sec": null,
+        "true_tokens_per_sec": 775.195312
+      },
+      {
+        "table": 12,
+        "line": 1019,
+        "dataset": null,
+        "model": "DAC",
+        "nq": 9,
+        "reported_bandwidth_kbps": 9.0,
+        "true_bandwidth_kbps": 7.751953,
+        "reported_tokens_per_sec": null,
+        "true_tokens_per_sec": 775.195312
+      }
+    ]
+  }
+}
