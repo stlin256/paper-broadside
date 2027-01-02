@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000279",
+    "caseId": "PIR-2027-000033",
+    "date": "2027-01-02",
+    "description": "登记 PR #505（b933f8ea）的 EVID-000282。锁定固定评分函数 computation.py 第 115 行在两类块重叠时的互斥归类与附录公式的失配；未重跑完整基准。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/505"
+  }
+]

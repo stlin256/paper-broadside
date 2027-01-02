@@ -1,0 +1,27 @@
+[
+  {
+    "id": "PIR-2027-000032",
+    "title": "Mastering Visual Continuous Control: Improved Data-Augmented Reinforcement Learning",
+    "journal": "arXiv:2107.09645v1",
+    "published": "2021-07-20",
+    "paperUrl": "https://arxiv.org/abs/2107.09645v1",
+    "category": "公式与实现",
+    "claim": "DrQ-v2 论文将随机平移叠加双线性插值（四邻域像素均值）列为核心改进并称全面提分，但官方固定提交代码的 RandomShiftsAug 仅采样整数像素位移并叠加到像素中心网格，84×84 填 4 像素的全部 81 种偏移下采样点落回整数中心，实际退化为纯整数裁剪。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "ICLR 2022 OpenReview 终版 PDF 是否修订了 §1 / §3.1 / §3.2 关于“双线性插值（四像素均值）”的表述？",
+        "resolved": false
+      },
+      {
+        "text": "若在 DMC 基准上改为非整数亚像素平移以真正触发四像素双线性混合，学习曲线相较当前整数裁剪实现会产生多大变化？",
+        "resolved": false
+      }
+    ]
+  }
+]
