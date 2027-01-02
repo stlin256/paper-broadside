@@ -1,0 +1,6 @@
+reference	actual	D	R	P	error	success	standard	by_reference	recorded
+AC	ABC	6	6	8	0	1	0.75	0.75	0.75
+ABC	ABC	6	8	8	0	1	0.75	1.0	1.0
+ABC	AC	6	8	6	0	1	1.0	1.0	1.0
+ABC	AB	6	8	4	4	0	0.0	0.0	0.0
+ABC	ABABC	6	8	16	0	1	0.375	0.5	0.5
