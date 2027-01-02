@@ -1,0 +1,380 @@
+{
+  "data_decide": {
+    "source_model": "DCLM-baseline-750M-5xC-14",
+    "revision": "step25000-unsharded-hf",
+    "num_shots": 5,
+    "split": "validation",
+    "primary_metric": "acc_per_char",
+    "matched_items": 1954,
+    "matched_conditional_requests": 5862,
+    "recomputed_correct": 966,
+    "published_and_recomputed_accuracy": 0.49437052200614123,
+    "pairs_with_one_correct_one_incorrect": 4,
+    "pairs_with_both_incorrect": 1,
+    "same_key_control_pairs": 19,
+    "same_key_same_prediction_pairs": 19,
+    "same_key_control_different_credit_pairs": 0,
+    "sensitivity_if_each_pair_reuses_either_existing_key_for_both_copies": {
+      "min_correct": 962,
+      "max_correct": 970,
+      "interpretation": "Counterfactual only. No claim about the better label."
+    }
+  },
+  "claim": "In four of five conflicting pairs the same archived model outputs receive opposite credit. Five exact duplicate pairs in the official 1,954-row Social IQa development set have contradictory gold labels. A deterministic pointwise predictor that always answers identical visible inputs identically cannot score above 1,949/1,954 on this pinned release.",
+  "scope": "Exact context, question, all three answers, and answer order. No normalization. Development split only. Published DataDecide outputs re-scored. No model was run.",
+  "sources": {
+    "socialiqa-train-dev.zip": {
+      "url": "https://storage.googleapis.com/ai2-mosaic/public/socialiqa/socialiqa-train-dev.zip",
+      "sha256": "ee073914a0fc33265cfbcfc50ec20df9b2e07809c3f420f599138d1f394ef5c3"
+    },
+    "socialIQa_v1.4.tgz": {
+      "url": "https://maartensap.com/social-iqa/data/socialIQa_v1.4.tgz",
+      "sha256": "99a399d50f1a996388e94ab435ba0ceadc6b8ad9d90e6420358c962a4850d217"
+    },
+    "socialIQa_v1.4_withDims.tgz": {
+      "url": "https://maartensap.com/social-iqa/data/socialIQa_v1.4_withDims.tgz",
+      "sha256": "5efd8c27d4edfd3b3aba807b0c157b1cc84a6a415c5537d9abec1342261f7224"
+    },
+    "accuracy.py": {
+      "url": "https://raw.githubusercontent.com/isi-nlp/ai2/3532cd8ef64d20c2fcce0e22ac8404bb514485f6/accuracy.py",
+      "sha256": "2ec384fe7ee93d062a1be2e176f344e471b3f984e1368def2bea517d4ad6cb00"
+    },
+    "socialiqa-requests.jsonl.gz": {
+      "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/requests/socialiqa-requests.jsonl.gz",
+      "sha256": "a89dc1d7bdbbb5743c5203d900c06be984f7d277d79341cff7e38334782d0eb4"
+    },
+    "socialiqa-predictions.jsonl": {
+      "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/sample-evals/dclm-baseline/750M/seed-14/step-25000/socialiqa-predictions.jsonl",
+      "sha256": "fe3be526454ec1b9a52e3ba1aeade07bd8965cc67cccf3d417e517c93b1f8598"
+    },
+    "socialiqa-metrics.json": {
+      "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/sample-evals/dclm-baseline/750M/seed-14/step-25000/socialiqa-metrics.json",
+      "sha256": "3b6c2f95bfdf1a4c71f7720acf0806a08ca20406fc055b3f879d36fbe4a397a4"
+    }
+  },
+  "paper": {
+    "url": "https://aclanthology.org/D19-1454/",
+    "pdf_sha256": "eae47cc637bb47730e3b3310a5da164d26910c8dcdda576fc6227f4a7c5502dc",
+    "locations": [
+      "p4466 section3.4",
+      "p4467 section4 and Table2"
+    ]
+  },
+  "prior_report": {
+    "url": "https://openwitness.net/p/9735",
+    "date": "2026-10-22",
+    "role": "Prior public automated report used as a lead. The source archives were independently downloaded and recounted for this audit. No first-discovery claim."
+  },
+  "archive_members": {
+    "author_plain": {
+      "socialIQa_v1.4_dev.jsonl": {
+        "rows": 1954,
+        "sha256": "cba3ebde73c53f12cbdf5e05788ea95e6e6e3918466f7184e3afc324a07cc692"
+      },
+      "socialIQa_v1.4_trn.jsonl": {
+        "rows": 33410,
+        "sha256": "92c0edef5476d0d1038ba0df4318ab1a4ed20ba45936fe8275b9c4fc242254a3"
+      },
+      "socialIQa_v1.4_tst.jsonl": {
+        "rows": 2224,
+        "sha256": "5d6df7ddccee7f3049380cbdfe7af7dcd25e43d7781de9c4378f83ce50c44161"
+      }
+    },
+    "author_with_dimensions": {
+      "socialIQa_v1.4_withDims/socialIWa_v1.4_dev_wDims.jsonl": {
+        "rows": 1954,
+        "sha256": "e68d167e6643e38aec6132b89e23bebb32f64b03176479e067e627509bd5eb9a"
+      },
+      "socialIQa_v1.4_withDims/socialIWa_v1.4_trn_wDims.jsonl": {
+        "rows": 33410,
+        "sha256": "73334ac195909d112107a993fd7e6505d5a864c7e21f27f30fde2138e49dbdce"
+      },
+      "socialIQa_v1.4_withDims/socialIWa_v1.4_tst_wDims.jsonl": {
+        "rows": 2224,
+        "sha256": "b1bcddb5ae6f2deeaa4477df8c030b0625c62bdbec674c5176dfe8c7a64befb1"
+      }
+    },
+    "ai2_mirror_dev": {
+      "rows": 1954,
+      "data_sha256": "d8128dfe60783a9971b954ca82dd57b87b05d5d40468876d51a8e1ad2c557465",
+      "labels_sha256": "2d882ff71969d3980d37dd07aecdf9093c6e63e27c670f3a203bcf3b9b74bc05"
+    }
+  },
+  "development": {
+    "rows": 1954,
+    "unique_exact_ordered_inputs": 1930,
+    "duplicate_groups": 24,
+    "same_gold_duplicate_groups": 19,
+    "same_gold_duplicate_rows": 38,
+    "conflicting_groups": 5,
+    "conflicting_rows": 10,
+    "unavoidable_errors_if_same_input_same_answer": 5,
+    "consistent_oracle_correct": 1949,
+    "consistent_oracle_accuracy": 0.9974411463664279,
+    "consistent_oracle_accuracy_percent": 99.74411463664278,
+    "conflicts": [
+      {
+        "lines_1based": [
+          12,
+          942
+        ],
+        "gold_letters": [
+          "A",
+          "B"
+        ],
+        "input_sha256": "34b8b6f5063b7ce485bbd0c0ccbf1e53fd41b1a1a0765a03057b69aa40a0b655",
+        "best_consistent_correct": 1,
+        "unavoidable_errors_if_same_input_same_answer": 1,
+        "metadata_fields_different": [
+          "answerSourcesWithCor",
+          "label_ix",
+          "label_letter"
+        ],
+        "all_nonlabel_metadata_equal": true,
+        "ai2_raw_input_line_sha256": "5b79bf73d9285147b9e620f5fdff9a4e89859d493f289522ee932870ceb16d9b",
+        "ai2_raw_input_lines_byte_identical": true,
+        "scores_if_both_copies_answered_same_letter": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "DataDecide": {
+          "all_three_conditional_prompts_and_completions_equal": true,
+          "all_three_model_output_objects_equal": true,
+          "primary_answer_both": "B",
+          "primary_credit_in_row_order": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "lines_1based": [
+          763,
+          1316
+        ],
+        "gold_letters": [
+          "C",
+          "A"
+        ],
+        "input_sha256": "62fb39699f4676b8462497be376b96f2c92ba7a9e8b2afc9c51ef3119f6a2eb9",
+        "best_consistent_correct": 1,
+        "unavoidable_errors_if_same_input_same_answer": 1,
+        "metadata_fields_different": [
+          "answerSourcesWithCor",
+          "label_ix",
+          "label_letter"
+        ],
+        "all_nonlabel_metadata_equal": true,
+        "ai2_raw_input_line_sha256": "e8cf45c3d489b2d7a66732d8d9786bd1e65ae0e0b0e7d51a7fe196e874b35efa",
+        "ai2_raw_input_lines_byte_identical": true,
+        "scores_if_both_copies_answered_same_letter": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "DataDecide": {
+          "all_three_conditional_prompts_and_completions_equal": true,
+          "all_three_model_output_objects_equal": true,
+          "primary_answer_both": "B",
+          "primary_credit_in_row_order": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "lines_1based": [
+          935,
+          1147
+        ],
+        "gold_letters": [
+          "B",
+          "A"
+        ],
+        "input_sha256": "dfa9d16493c8998deb6d9ead1136c17d03c2f5b7c7844002c4b6a4aca33d36ed",
+        "best_consistent_correct": 1,
+        "unavoidable_errors_if_same_input_same_answer": 1,
+        "metadata_fields_different": [
+          "answerSourcesWithCor",
+          "label_ix",
+          "label_letter"
+        ],
+        "all_nonlabel_metadata_equal": true,
+        "ai2_raw_input_line_sha256": "aef4e30b8f81c0eca9ba6e69e706de41f5c0b53e6e114ea18787ea60a82f4fe2",
+        "ai2_raw_input_lines_byte_identical": true,
+        "scores_if_both_copies_answered_same_letter": {
+          "A": 1,
+          "B": 1,
+          "C": 0
+        },
+        "DataDecide": {
+          "all_three_conditional_prompts_and_completions_equal": true,
+          "all_three_model_output_objects_equal": true,
+          "primary_answer_both": "B",
+          "primary_credit_in_row_order": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "lines_1based": [
+          1013,
+          1832
+        ],
+        "gold_letters": [
+          "C",
+          "A"
+        ],
+        "input_sha256": "5622ed0c2bd4751b6b15045b6537609253e1ab290e4ab4e3ec84949e3f81975a",
+        "best_consistent_correct": 1,
+        "unavoidable_errors_if_same_input_same_answer": 1,
+        "metadata_fields_different": [
+          "answerSourcesWithCor",
+          "label_ix",
+          "label_letter"
+        ],
+        "all_nonlabel_metadata_equal": true,
+        "ai2_raw_input_line_sha256": "31aff348ea43d4f55ff3140cfed75a5e5329d0f981142167f44077244a8a862e",
+        "ai2_raw_input_lines_byte_identical": true,
+        "scores_if_both_copies_answered_same_letter": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "DataDecide": {
+          "all_three_conditional_prompts_and_completions_equal": true,
+          "all_three_model_output_objects_equal": true,
+          "primary_answer_both": "A",
+          "primary_credit_in_row_order": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "lines_1based": [
+          1169,
+          1226
+        ],
+        "gold_letters": [
+          "C",
+          "B"
+        ],
+        "input_sha256": "5d3ae9d22f7c6317f4b8ccfb1257de1b3f51ee42bca994092f402fa537b70ee6",
+        "best_consistent_correct": 1,
+        "unavoidable_errors_if_same_input_same_answer": 1,
+        "metadata_fields_different": [
+          "answerSourcesWithCor",
+          "label_ix",
+          "label_letter"
+        ],
+        "all_nonlabel_metadata_equal": true,
+        "ai2_raw_input_line_sha256": "8fab8eaa39498738fdfe2dfce740ac6aa7d170d3962f1b40a19b75f6636ecd8c",
+        "ai2_raw_input_lines_byte_identical": true,
+        "scores_if_both_copies_answered_same_letter": {
+          "A": 0,
+          "B": 1,
+          "C": 1
+        },
+        "DataDecide": {
+          "all_three_conditional_prompts_and_completions_equal": true,
+          "all_three_model_output_objects_equal": true,
+          "primary_answer_both": "C",
+          "primary_credit_in_row_order": [
+            1,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "controls": {
+    "test_split": {
+      "rows": 2224,
+      "unique_exact_ordered_inputs": 2203,
+      "duplicate_groups": 21,
+      "same_gold_duplicate_groups": 21,
+      "same_gold_duplicate_rows": 42,
+      "conflicting_groups": 0,
+      "conflicting_rows": 0,
+      "unavoidable_errors_if_same_input_same_answer": 0,
+      "consistent_oracle_correct": 2224,
+      "consistent_oracle_accuracy": 1.0,
+      "consistent_oracle_accuracy_percent": 100.0,
+      "conflicts": []
+    },
+    "independent_raw_byte_conflict_lines_1based": [
+      [
+        12,
+        942
+      ],
+      [
+        763,
+        1316
+      ],
+      [
+        935,
+        1147
+      ],
+      [
+        1013,
+        1832
+      ],
+      [
+        1169,
+        1226
+      ]
+    ],
+    "option_multiset_with_answer_text_mapping_conflicting_groups": 5,
+    "author_release_correspondence": {
+      "train": {
+        "input_differences": 0,
+        "label_differences": 5
+      },
+      "dev": {
+        "input_differences": 0,
+        "label_differences": 0
+      },
+      "test": {
+        "input_differences": 0,
+        "label_differences": 0
+      }
+    },
+    "normal_duplicate_groups_with_same_label": 19,
+    "normal_duplicate_rows_scoreable_without_conflict": 38,
+    "rowwise_gold_copy_correct": 1954,
+    "rowwise_gold_copy_condition_violations": 5
+  },
+  "scoring": {
+    "definition": "One point iff predicted label equals the row gold, then average over rows.",
+    "public_baseline_accuracy_score_call_line": 15,
+    "source_inspection": "The baseline script was hash checked and its accuracy_score call statically located. This audit independently counts equality and optionally invokes sklearn itself; it does not run the baseline model or its whole CLI.",
+    "sklearn_check": {
+      "requested": true,
+      "version": "1.10.0",
+      "accuracy": 0.9974411463664279,
+      "agrees_with_independent_count": true
+    }
+  },
+  "limitations": [
+    "Does not adjudicate which social answer should be accepted.",
+    "Does not establish the annotation mechanism that produced the duplicate labels.",
+    "The 99.744% bound requires identical visible inputs to receive the same answer. A randomized or row-index-aware procedure can violate that condition.",
+    "No recalculation of the paper models, leaderboard scores, or ranks. The test split is a negative control, not evidence of contradictory test labels.",
+    "Three archives share an upstream dataset and are not independent annotations."
+  ],
+  "validation": {
+    "all_assertions_passed": true,
+    "accuracy_tolerance": 1e-15
+  },
+  "environment": {
+    "python": "3.12.12"
+  },
+  "licenses": {
+    "original_script_and_prose": "MITNC-1.0",
+    "original_derived_counts_and_hash_manifest": "CC BY 4.0",
+    "third_party_data": "Not included; follow original source terms."
+  }
+}
