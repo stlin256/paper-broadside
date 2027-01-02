@@ -1,0 +1,12 @@
+PDE-Net 已有梯度时，首次约束投影对整数求和报错
+PDE-Net 训练时要把部分梯度清零。假设已有可读梯度，至少有一组阶数要处理。固定程序读取第一份梯度后，尝试对整数 0 求和，随即报错，尚未进入清零函数。若还没有梯度，会更早在读取数据时失败。
+原说法 · 论文第 7 页的 PDE-Net 约束段要求目标矩为 1、指定低阶矩为 0。第 8 页说明训练时从冻结滤波器切换到这些可学习约束。按这一口径，梯度投影应能运行并保持约束。
+动手核对 · 比较第 133 和 145 行。令第一组阶数为 [0,0]，先对列表求和，再对整数 0 求和。把梯度改成空值，按从左到右的顺序检查函数参数，看这次能否执行到求和。
+核对结果 · 有可读梯度且进入循环时，普通与整数约束都在 sum(0) 抛出 TypeError。梯度为 None 时，读取其数据先抛出 AttributeError。阶数列表为空或选用 free 时，均未执行这次求和。
+证据边界 · 实跑的是固定投影函数，张量由列表替代。训练入口和优化器调用关系按源码核对。没有重跑完整训练，也不能从这条路径推出论文分数变化。
+来源定位 · 论文固定版 [arXiv:1710.09668v2](https://arxiv.org/pdf/1710.09668v2)，第 4–5、7–8 页。代码固定提交 [FD.py](https://github.com/ZichaoLong/PDE-Net/blob/88516cf56c53e1b3f48e5c2fedf5c2f6e4b584da/FD.py#L125-L146) 与 [aTEAM/NFI.py](https://github.com/ZichaoLong/aTEAM/blob/ca16c5a8cf6f2c9b77797a78b5ef3604b0ef15e3/optim/NFI.py#L167-L197)。调用入口、哈希和逐页记录见 evidence/code-check.txt、evidence/paper-check.txt。
+原文 · 代码
+        for i,o in enumerate(self.flat_order_bank()):
+            self._proj_(self.moment.grad.data[i],⟦sum(0)⟧+acc,0)
+批注　进入循环后先读取梯度，再对整数求和。第 133 行参数投影求和的对象是阶数序列。
+88516cf，FD.py 第 144–145 行　https://github.com/ZichaoLong/PDE-Net/blob/88516cf56c53e1b3f48e5c2fedf5c2f6e4b584da/FD.py#L144-L145

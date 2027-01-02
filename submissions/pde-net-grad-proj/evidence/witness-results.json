@@ -1,0 +1,82 @@
+{
+  "upstream_sha256": "baea2479216bb489313f6843e2f5a01dd6d6259eb138662c95d4c532415f4136",
+  "python": "stdlib-ast",
+  "moment_constraint": {
+    "status": "raised",
+    "exception": "TypeError",
+    "message": "'int' object is not iterable"
+  },
+  "argument_evaluation": {
+    "available": {
+      "status": "TypeError",
+      "gradient_reads": [
+        0
+      ],
+      "sum_arguments": [
+        0
+      ],
+      "projection_calls": 0
+    },
+    "grad_is_none": {
+      "status": "AttributeError",
+      "gradient_reads": [],
+      "sum_arguments": [],
+      "projection_calls": 0
+    },
+    "empty_orders": {
+      "status": "returned",
+      "gradient_reads": [],
+      "sum_arguments": [],
+      "projection_calls": 0
+    }
+  },
+  "free_constraint": {
+    "return": null,
+    "unchanged": true
+  },
+  "integer_constraint": {
+    "status": "raised",
+    "exception": "TypeError",
+    "message": "'int' object is not iterable"
+  },
+  "x_proj_control": {
+    "status": "returned",
+    "orders": {
+      "[0, 0]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[1, 0]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[0, 1]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[2, 0]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[1, 1]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[0, 2]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[3, 0]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[2, 1]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[1, 2]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      },
+      "[0, 3]": {
+        "remaining_lower_moment_entries_excluding_target": 0
+      }
+    }
+  },
+  "comparison": {
+    "upstream_status": "TypeError",
+    "reference_status": "returned",
+    "reference_has_zeroed_lower_moments": true
+  }
+}

@@ -1,0 +1,27 @@
+对象：PDE-Net: Learning PDEs from Data
+官方代码固定提交：88516cf56c53e1b3f48e5c2fedf5c2f6e4b584da（PDE-Net 分支，2019-09-29）
+官方文件：FD.py，行 125–146
+固定链接：https://github.com/ZichaoLong/PDE-Net/blob/88516cf56c53e1b3f48e5c2fedf5c2f6e4b584da/FD.py#L125-L146
+文件 SHA-256：baea2479216bb489313f6843e2f5a01dd6d6259eb138662c95d4c532415f4136
+
+论文对照：arXiv:1710.09668v2，PDF SHA-256 见 paper-sha256.txt。
+第 4 页 Definition 2.1 和式 (2) 说明低阶矩必须归零。
+第 5 页式 (5) 定义矩阵元素与矩。
+第 7 页第 2 节约束段说明 i+j>0 的滤波器要把目标矩设为 1、指定低阶矩设为 0。
+第 8 页第 2.3 节说明训练时释放滤波器并采用第 2 节约束。
+固定 PDF：https://arxiv.org/pdf/1710.09668v2
+
+调用链核对：
+1. PDE-Net 的 learn_variantcoelinear2d.py 行 68–74 和 learn_singlenonlinear2d.py 行 70–76 把 MomentBank.grad_proj 注册到 NumpyFunctionInterface。
+2. aTEAM 固定提交 ca16c5a8cf6f2c9b77797a78b5ef3604b0ef15e3，optim/NFI.py 行 167–177、192–197 在反向梯度展平前调用全部 grad_proj。
+3. 因此 moment 或整数约束进入真实优化反向路径时，会执行 FD.py 的 grad_proj。
+4. 若阶数非空且第一份梯度可读，grad_proj 的实际表达式把 sum 作用于整数常量 0。Python 标准库对此抛出 TypeError，尚未进入任何矩阵清零操作。
+
+实跑：
+PYTHONDONTWRITEBYTECODE=1 python3 -S evidence/witness.py --upstream upstream/FD.py --output evidence/witness-results.json
+脚本只用 Python 标准库，通过 AST 提取上游函数并先校验 SHA-256。若梯度为 None 且阶数非空，先触发 AttributeError。若阶数为空则不执行求和。有可读梯度时，moment 和整数约束均为 TypeError，free 约束返回且数据不变，x_proj 对照分支正常返回，按论文约束写出的参考梯度投影正常返回并清除低阶矩。
+
+附加调用文件哈希：
+- learn_variantcoelinear2d.py SHA-256 b8bdb0b4457ec7976918f25e3d28e62422a2e59001aeaddaafd34b69c27a22fc，固定链接：https://github.com/ZichaoLong/PDE-Net/blob/88516cf56c53e1b3f48e5c2fedf5c2f6e4b584da/learn_variantcoelinear2d.py#L64-L74
+- learn_singlenonlinear2d.py SHA-256 8d945251cc5cafc668f8cd3a5023dcfff2f6ecbd00a9aa00d0b6a78ffddba96c，固定链接：https://github.com/ZichaoLong/PDE-Net/blob/88516cf56c53e1b3f48e5c2fedf5c2f6e4b584da/learn_singlenonlinear2d.py#L67-L76
+- aTEAM/optim/NFI.py SHA-256 fa8780b35eccd003528fc03e98f2cb07d60edfe66c385f0c2daf8f6334c9b33f，固定链接：https://github.com/ZichaoLong/aTEAM/blob/ca16c5a8cf6f2c9b77797a78b5ef3604b0ef15e3/optim/NFI.py#L167-L197
