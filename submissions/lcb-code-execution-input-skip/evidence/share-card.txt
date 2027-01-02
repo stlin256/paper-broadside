@@ -1,0 +1,12 @@
+LiveCodeBench 部分答案回显输入时，计分分母变小
+LiveCodeBench 让模型预测程序输出。假设输入是 1，正确输出是 2。两次回答 2 和 1 时，评分器跳过回显输入的 1，只剩一次正确，得 1/1。若两次都回答 1，程序反而按原次数补两个失败，得 0/2。
+原说法 · 论文第 6 页称，Code Execution 给出函数和测试输入，模型预测输出；只有 `assert f(input) == generated output` 通过才算正确。第 9 页把 Pass@1 说明为每题候选答案中正确结果的比例。
+动手核对 · 分别给出两组回答 [2,1] 和 [1,1]。先去掉包含输入文本 1 的回答，若没有剩余，就按原回答数补失败。再试另一种算法，每次跳过都记一次失败。两组各有几次正确，分母是多少？
+核对结果 · 部分回显时，公开程序得到 1/1，即 100%。每个跳过项都计失败的对照得到 1/2，即 50%。全部回显时两种口径都得到 0/2。
+证据边界 · 把跳过项计失败是一种对照。输出也可能碰巧包含输入，逐条执行与直接记失败并不总相同。只运行了固定评分函数和合成样例，未重算 479 条样本或榜单。
+来源定位 · 论文固定版 [arXiv:2403.07974v2](https://arxiv.org/pdf/2403.07974v2) 第 3、6、9 页。代码固定提交 [28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24](https://github.com/LiveCodeBench/LiveCodeBench/tree/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24) 的 `lcb_runner/evaluation/compute_code_execution_metrics.py` 第 7–19、43–48 行。
+原文 · 代码
+    if ⟦len(execution_results) == 0⟧:
+        execution_results = [False] * len(gs)
+批注　只有结果列表为空才按原候选数补失败。第 46 行用补齐或过滤后的长度作分母。
+28fef95，compute_code_execution_metrics.py 第 17–18 行　https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/evaluation/compute_code_execution_metrics.py#L17-L18

@@ -1,0 +1,25 @@
+LiveCodeBench fixed-version source verification (links, locators, and hashes only)
+
+Paper: LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code
+Version: arXiv:2403.07974v2 (https://arxiv.org/pdf/2403.07974v2)
+PDF SHA-256: a9bd3f7b96ac846ac53506e7b58197d9213919f18f402a27910dcf9fc948b427
+Verified PDF pages (pdftotext -f P -l P):
+- PDF p.3: Code Execution scenario bullet definition
+- PDF p.6: Section 2 states model generation is considered correct if `assert f(input) == generated output` passes
+- PDF p.9: Section 3 reports 479 samples from 85 problems and Evaluation Metrics specifies Pass@1 (Chen et al., 2021)
+- PDF p.26: Appendix A.3 reiterates 479 samples from 85 distinct problems
+
+Repository: https://github.com/LiveCodeBench/LiveCodeBench
+Fixed commit: 28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24
+File 1: lcb_runner/evaluation/compute_code_execution_metrics.py
+URL: https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/evaluation/compute_code_execution_metrics.py#L7-L48
+SHA-256: e63b6d29f12cc5206fd146b616312f305b8903b6459014d7bc6d51dfd6335980
+Verified line locators:
+- L7-L19: evaluate_score loops over gs; L12-L13 skips a candidate that contains the input without appending False; L17-L18 only backfills one failure per candidate when execution_results is completely empty
+- L43-L48: code_execution_metrics counts successes and the returned list length and feeds shrunk `n` into pass_at_k(n, c, 1)
+
+File 2: lcb_runner/runner/scenario_router.py
+URL: https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/runner/scenario_router.py#L206-L217
+SHA-256: b3f05927fa58d83847b2ffaac34b9f722af5b47e8b930ba15830507dc76a6649
+Verified line locators:
+- L206-L215: dispatches Scenario.codeexecution directly to code_execution_metrics and prints metrics[0]["pass@1"] with no downstream denominator repair

@@ -1,0 +1,25 @@
+四重查重记录（写稿前，实时执行）
+时间（UTC）：2026-12-31T05:43:45Z
+候选论文：LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code（arXiv:2403.07974v2）
+候选主张：Code Execution 评分器在输入字符串是模型输出子串时跳过执行且不补失败结果，混合候选会缩小 Pass@1 分母。
+精确关键词：LiveCodeBench；2403.07974；github.com/LiveCodeBench/LiveCodeBench；compute_code_execution_metrics.py；code-execution-metrics。
+
+1. 本地 data/cases
+命令：rg -il -e 'LiveCodeBench|2403\.07974|github\.com/LiveCodeBench/LiveCodeBench|compute_code_execution_metrics\.py|code-execution-metrics' data/cases
+结果：0 命中。
+
+2. 本地 submissions
+命令：rg -il -e 'LiveCodeBench|2403\.07974|github\.com/LiveCodeBench/LiveCodeBench|compute_code_execution_metrics\.py|code-execution-metrics' submissions
+结果：0 命中。
+
+3. 线上 registry.json（根路径）
+地址：https://stlin256.github.io/paper-broadside/registry.json
+结果：0 命中。
+
+4. 上游全部 PR 标题
+命令：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title'
+读取标题：371 条。
+精确关键词检索结果：0 命中。
+
+5. 结论
+精确四重查重均零命中，可进入深度核查。上一轮宽泛检索曾命中其他投稿中的通用短语“code execution”，已排除并在此记录更正，不属于同题、同论文或同仓库重复。

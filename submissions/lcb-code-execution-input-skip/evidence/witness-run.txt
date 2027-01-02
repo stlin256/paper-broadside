@@ -1,0 +1,171 @@
+{
+  "upstream_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "upstream_sha256": "e63b6d29f12cc5206fd146b616312f305b8903b6459014d7bc6d51dfd6335980",
+  "function": "evaluate_score",
+  "cases": [
+    {
+      "observed_correct_total": [
+        1,
+        1
+      ],
+      "skip_as_failure": [
+        true
+      ],
+      "skip_as_failure_pass_at_1": 1.0,
+      "case": "normal_pass",
+      "generations": [
+        "2"
+      ],
+      "input": "1",
+      "expected_output": "2",
+      "observed": [
+        true
+      ],
+      "grade_all_control": [
+        true
+      ],
+      "observed_pass_at_1": 1.0,
+      "grade_all_pass_at_1": 1.0,
+      "same": true
+    },
+    {
+      "observed_correct_total": [
+        0,
+        1
+      ],
+      "skip_as_failure": [
+        false
+      ],
+      "skip_as_failure_pass_at_1": 0.0,
+      "case": "normal_fail",
+      "generations": [
+        "oops"
+      ],
+      "input": "1",
+      "expected_output": "2",
+      "observed": [
+        false
+      ],
+      "grade_all_control": [
+        false
+      ],
+      "observed_pass_at_1": 0.0,
+      "grade_all_pass_at_1": 0.0,
+      "same": true
+    },
+    {
+      "observed_correct_total": [
+        1,
+        1
+      ],
+      "skip_as_failure": [
+        true,
+        false
+      ],
+      "skip_as_failure_pass_at_1": 0.5,
+      "case": "mixed_counterexample",
+      "generations": [
+        "2",
+        "1"
+      ],
+      "input": "1",
+      "expected_output": "2",
+      "observed": [
+        true
+      ],
+      "grade_all_control": [
+        true,
+        false
+      ],
+      "observed_pass_at_1": 1.0,
+      "grade_all_pass_at_1": 0.5,
+      "same": false
+    },
+    {
+      "observed_correct_total": [
+        0,
+        2
+      ],
+      "skip_as_failure": [
+        false,
+        false
+      ],
+      "skip_as_failure_pass_at_1": 0.0,
+      "case": "all_skipped_fallback",
+      "generations": [
+        "1",
+        "1"
+      ],
+      "input": "1",
+      "expected_output": "2",
+      "observed": [
+        false,
+        false
+      ],
+      "grade_all_control": [
+        false,
+        false
+      ],
+      "observed_pass_at_1": 0.0,
+      "grade_all_pass_at_1": 0.0,
+      "same": true
+    },
+    {
+      "observed_correct_total": [
+        0,
+        0
+      ],
+      "skip_as_failure": [],
+      "skip_as_failure_pass_at_1": null,
+      "case": "empty_generation_list",
+      "generations": [],
+      "input": "1",
+      "expected_output": "2",
+      "observed": [],
+      "grade_all_control": [],
+      "observed_pass_at_1": null,
+      "grade_all_pass_at_1": null,
+      "same": true
+    },
+    {
+      "observed_correct_total": [
+        0,
+        1
+      ],
+      "skip_as_failure": [
+        false
+      ],
+      "skip_as_failure_pass_at_1": 0.0,
+      "case": "empty_input_boundary",
+      "generations": [
+        "2"
+      ],
+      "input": "",
+      "expected_output": "2",
+      "observed": [
+        false
+      ],
+      "grade_all_control": [
+        true
+      ],
+      "observed_pass_at_1": 0.0,
+      "grade_all_pass_at_1": 1.0,
+      "same": false
+    }
+  ],
+  "finding": {
+    "mixed_observed": [
+      true
+    ],
+    "mixed_grade_all": [
+      true,
+      false
+    ],
+    "empty_input_observed": [
+      false
+    ],
+    "empty_input_grade_all": [
+      true
+    ]
+  }
+}
