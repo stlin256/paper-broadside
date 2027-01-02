@@ -1,0 +1,606 @@
+{
+  "runtime": {
+    "robosuite": "1.5.2",
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "python": "3.12.12"
+  },
+  "historical_predicates_commit": "d9baa17d5328d7b0ec15ecda54c76c61bb983124",
+  "sha256": {
+    "two_arm_transport.py": "8eb3d8b65a5f7c4ba9aab7b3620bed8c283096fb6eb0f38f3304bf36c3a51197",
+    "transport.py": "a6869ce28541592a29aec37d3f771d66f986e3219e43cc489c565172c0b76146",
+    "sim_utils.py": "f19b7c281ad4550a3206d0281a1841f846fb4972fc2e8ab57d7ec7e67bc7d2e9"
+  },
+  "setup": "Staged poses, unchanged contact physics. The old predicates read the same new simulation.",
+  "columns": [
+    "payload_touches_base",
+    "trash_touches_base",
+    "v152_success",
+    "original_success",
+    "v152_reward"
+  ],
+  "seeds": [
+    {
+      "seed": 7,
+      "bins": {
+        "target_bin": {
+          "mass_kg": 26.41,
+          "base_half_thickness_mm": 5.0,
+          "item_shapes": 5
+        },
+        "trash_bin": {
+          "mass_kg": 26.41,
+          "base_half_thickness_mm": 5.0,
+          "item_shapes": 1
+        }
+      },
+      "control_dim": 14,
+      "initial_success": false,
+      "dt": 0.002,
+      "trials": [
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.7768,
+                36.7856
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.784,
+                44.784
+              ],
+              "peak_translation_mm_s": 0.00096
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -36.7856,
+                -4.7768
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.784,
+                44.784
+              ],
+              "peak_translation_mm_s": 0.00096
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.7768,
+                36.7856
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -36.7856,
+                -4.7768
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": "payload",
+          "first_success_step": null,
+          "last_40_totals": [
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                103.202,
+                135.2122
+              ],
+              "peak_translation_mm_s": 0.05665
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": "trash",
+          "first_success_step": null,
+          "last_40_totals": [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -36.7856,
+                -4.7768
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                105.1609,
+                145.1611
+              ],
+              "peak_translation_mm_s": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "bins": {
+        "target_bin": {
+          "mass_kg": 26.41,
+          "base_half_thickness_mm": 5.0,
+          "item_shapes": 5
+        },
+        "trash_bin": {
+          "mass_kg": 26.41,
+          "base_half_thickness_mm": 5.0,
+          "item_shapes": 1
+        }
+      },
+      "control_dim": 14,
+      "initial_success": false,
+      "dt": 0.002,
+      "trials": [
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.7983,
+                36.2565
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.784,
+                44.784
+              ],
+              "peak_translation_mm_s": 0.00096
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -36.2565,
+                -4.7983
+              ],
+              "peak_translation_mm_s": 0.23791
+            },
+            "trash": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.784,
+                44.784
+              ],
+              "peak_translation_mm_s": 0.00096
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.7983,
+                36.2565
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -36.2565,
+                -4.7983
+              ],
+              "peak_translation_mm_s": 0.23791
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": "payload",
+          "first_success_step": null,
+          "last_40_totals": [
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                103.7321,
+                135.1912
+              ],
+              "peak_translation_mm_s": 0.06354
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": "trash",
+          "first_success_step": null,
+          "last_40_totals": [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -36.2565,
+                -4.7983
+              ],
+              "peak_translation_mm_s": 0.23791
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                105.1609,
+                145.1611
+              ],
+              "peak_translation_mm_s": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "bins": {
+        "target_bin": {
+          "mass_kg": 26.41,
+          "base_half_thickness_mm": 5.0,
+          "item_shapes": 5
+        },
+        "trash_bin": {
+          "mass_kg": 26.41,
+          "base_half_thickness_mm": 5.0,
+          "item_shapes": 1
+        }
+      },
+      "control_dim": 14,
+      "initial_success": false,
+      "dt": 0.002,
+      "trials": [
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.6659,
+                40.7714
+              ],
+              "peak_translation_mm_s": 0.06178
+            },
+            "trash": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.784,
+                44.784
+              ],
+              "peak_translation_mm_s": 0.00096
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -40.7711,
+                -4.6659
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.784,
+                44.784
+              ],
+              "peak_translation_mm_s": 0.00096
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": false,
+              "all_collision_shapes_union_envelope_mm": [
+                4.6659,
+                40.7714
+              ],
+              "peak_translation_mm_s": 0.06178
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": null,
+          "first_success_step": 2,
+          "last_40_totals": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -40.7711,
+                -4.6659
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": "payload",
+          "first_success_step": null,
+          "last_40_totals": [
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                99.2094,
+                135.3172
+              ],
+              "peak_translation_mm_s": 0.12011
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -44.784,
+                -4.784
+              ],
+              "peak_translation_mm_s": 0.01735
+            }
+          }
+        },
+        {
+          "displaced": "trash",
+          "first_success_step": null,
+          "last_40_totals": [
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last_40_geometry": {
+            "payload": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                -40.7711,
+                -4.6659
+              ],
+              "peak_translation_mm_s": 0.0
+            },
+            "trash": {
+              "inverted": true,
+              "all_collision_shapes_union_envelope_mm": [
+                105.1609,
+                145.1611
+              ],
+              "peak_translation_mm_s": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
