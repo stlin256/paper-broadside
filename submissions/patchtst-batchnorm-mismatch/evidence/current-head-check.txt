@@ -1,0 +1,4 @@
+原稿采集时的主干复核
+仓库：https://github.com/thuml/Time-Series-Library
+采集时 main commit：6e01110dba954b293e5864b9aef79194a5d780f3
+该提交 models/PatchTST.py 第 64 行的 Encoder 末端参数仍为两次转置之间使用 BatchNorm1d。

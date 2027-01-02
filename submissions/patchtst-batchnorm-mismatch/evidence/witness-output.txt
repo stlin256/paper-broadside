@@ -1,0 +1,2 @@
+{"Encoder.norm_layer": {"bad": {"args": [16], "kind": "LayerNorm", "static_path": {"EncoderLayer_LayerNorm_lines": [34, 35], "Encoder_final_forward_line": 78, "internal_forward_lines": [47, 51]}}, "fixed": {"items": ["Transpose", "BatchNorm1d", "Transpose"], "kind": "Sequential", "static_path": {"EncoderLayer_LayerNorm_lines": [34, 35], "Encoder_final_forward_line": 78, "internal_forward_lines": [47, 51]}}}}
+PASS: Encoder.norm_layer changes from LayerNorm to a BatchNorm1d wrapper. EncoderLayer keeps both internal LayerNorm calls.

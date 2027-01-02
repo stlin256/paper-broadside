@@ -1,0 +1,27 @@
+固定原件与定位（所有内容均为链接、定位和原创摘要）
+
+论文 PDF
+- https://arxiv.org/pdf/2211.14730v2.pdf
+- arXiv v2，PatchTST ICLR 2023。SHA-256 ffd4021d25b4959883242f256b0fe4ec42f477f66db78c61bfacf7baa7848b0e
+- PDF 第 5 页 §3.1 Transformer Encoder。原文说明多头注意力块包含 BatchNorm 层，随后给出 MSE 损失与实例归一化说明。本核查只据此确认论文的归一化层口径，不把实例归一化误当作被核查的编码器层。
+
+被核查仓库与修复
+- https://github.com/thuml/Time-Series-Library/tree/77f11ea4bd3b32b42ff16e4f59f311fb78a08a6e
+- 固定旧 commit 77f11ea4bd3b32b42ff16e4f59f311fb78a08a6e，models/PatchTST.py 第 56–57 行把 Encoder 的 norm_layer 设为 torch.nn.LayerNorm(configs.d_model)。文件 SHA-256 23f9de05928db3fc7ab29fd4f6d600729b2e757a1e811af06d6e05e2e3fb9ae7
+- https://github.com/thuml/Time-Series-Library/tree/4b919c9d0ec376d999a36a9e5c21205044cacb7c
+- 合并修复 commit 4b919c9d0ec376d999a36a9e5c21205044cacb7c，models/PatchTST.py 第 7–13、64 行增加 Transpose 包装并使用 nn.BatchNorm1d(configs.d_model)。文件 SHA-256 48c709ef1936cd4fb3d4b1634c435fcf721a2c2846cbd1f851630dd1979e1839
+
+上游原始实现对照
+- https://github.com/yuqinie98/PatchTST/blob/main/PatchTST_supervised/models/PatchTST.py
+- 当前文件 SHA-256 49d8bb865e1226d6338842f4b33c4bc6992cefb048dc2a4a5a8c410ca708586b
+- 其构造参数默认 norm='BatchNorm'，与论文 §3.1 的 BatchNorm 口径一致。该文件未复制到附件。
+
+修复记录
+- https://github.com/thuml/Time-Series-Library/pull/429
+- PR 标题逐字为 “correct the normalization in PatchTST”。PR 正文说明该仓库默认 LayerNorm，与论文和 PatchTST 官方代码不一致，并改为 BatchNorm。
+
+编码器调用位置（两份固定文件逐字节一致）
+- https://github.com/thuml/Time-Series-Library/blob/77f11ea4bd3b32b42ff16e4f59f311fb78a08a6e/layers/Transformer_EncDec.py#L27-L78
+- https://github.com/thuml/Time-Series-Library/blob/4b919c9d0ec376d999a36a9e5c21205044cacb7c/layers/Transformer_EncDec.py#L27-L78
+- 两版 SHA-256 均为 7b26f4459735c341f161011f6bc24b9deb8ecc3bcf61e4f15431998272a44fb4。
+- 第 34–35、47、51 行为内部两层 LayerNorm 的创建和调用。第 59、77–78 行才是传入 Encoder 的末端归一化层的保存和调用。

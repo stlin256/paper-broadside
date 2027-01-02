@@ -1,0 +1,6 @@
+registry_url=https://stlin256.github.io/paper-broadside/registry.json
+entries_json_type=dict
+PatchTST=0
+yuqinie98/PatchTST=0
+BatchNorm=0
+LayerNorm=0

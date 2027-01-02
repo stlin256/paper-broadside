@@ -1,0 +1,6 @@
+四重查重记录（2026-12-31 UTC）
+
+1. 本地 data/cases 与 submissions：见 dedup-local-search.txt，PatchTST、原仓库、BatchNorm/LayerNorm 组合和 PR 标题均为 0 命中。
+2. 在线 registry 根路径 https://stlin256.github.io/paper-broadside/registry.json：见 dedup-registry-search.txt，上述选题关键词均为 0 命中。
+3. GitHub 全量 PR 标题与正文：使用 gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"，见 dedup-prs-search.txt。PatchTST、原仓库、PR 标题均为 0 命中。BatchNorm/LayerNorm 的泛词命中不作为选题命中，已单列核对。
+4. 排除清单：PatchTST 不在题目给出的 57 篇排除论文中。Informer 初筛因本地 PR #222 已登记而放弃，未纳入本投稿。

@@ -1,0 +1,9 @@
+PR 核对
+
+地址：https://github.com/thuml/Time-Series-Library/pull/429
+标题：correct the normalization in PatchTST
+合并时间：2024-06-03T13:23:58Z
+base：77f11ea4bd3b32b42ff16e4f59f311fb78a08a6e
+head：4b919c9d0ec376d999a36a9e5c21205044cacb7c
+关键变更定位：models/PatchTST.py。旧版第 56–57 行为 LayerNorm。修复版第 7–13 行定义 Transpose，第 64 行使用 Transpose、BatchNorm1d、Transpose 的顺序包装。
+核对判断：PR 明确把该差异描述为不符合 PatchTST 论文和官方代码的复现问题，本稿仅据两版代码确认 Encoder 末端参数改变，内部 EncoderLayer 仍保留两处 LayerNorm。

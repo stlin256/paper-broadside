@@ -1,0 +1,5 @@
+pdftotext 核对记录
+
+命令：pdftotext -f 5 -l 5 -layout patchtst-v2.pdf -
+页码：PDF 第 5 页，§3.1 Transformer Encoder
+核对结论：该页把 BatchNorm 放在多头注意力块的组成中，并在同页区分了 MSE 损失和实例归一化。固定 PDF SHA-256 见 source-and-paper.txt。未在附件粘贴 PDF 文本。
