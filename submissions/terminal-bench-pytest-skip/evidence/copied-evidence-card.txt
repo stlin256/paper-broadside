@@ -1,0 +1,18 @@
+Terminal-Bench 旧任务把跳过测试计为通过，按 2.0 标准不合格
+Terminal-Bench 用终端任务和自动测试评估智能体。论文 §2.3 要求测试当且仅当状态可接受时通过；以此标准回看旧任务 get-bitcoin-nodes。解析器实测：1 项通过、4 项跳过的 pytest 摘要被 PytestParser 判成 5 项通过，_is_resolved 为 True。按源码推演，启动空转 bitcoin_service.py 进程、4 项接口测试因服务未就绪跳过后，整题可判解决。该题不在 2.0 的 89 题中，不是复核主表成绩。
+原说法 · 论文 §2.3 用 Specificity 与 Integrity 要求测试当且仅当容器状态可接受时通过、且不得走捷径。我们用这把尺回看 registry 登记的旧任务 get-bitcoin-nodes；它不在论文 2.0 的 89 题中，共 5 项 pytest 检查，harness 以 all(PASSED) 判解决。
+动手核对 · 打开 terminal_bench/parsers/pytest_parser.py 与 harness/harness.py，运行附件 audit.py；或把一次真实 pytest 摘要（1 passed, 4 skipped）交给 PytestParser.parse，再用 harness 的 _is_resolved 看结果。猜一猜：解析器和判定函数会认为任务解决了吗？
+核对结果 · 实测：1 passed, 4 skipped 输出被 PytestParser 解析为 5 个 PASSED，_is_resolved=True；全通过=True，4 项失败=False，空摘要 {} 的 all([])=True。任务推演：空转 bitcoin_service.py 过检查，4 个 fixture 测试端口失败后 skip；未跑原容器。
+证据边界 · 解析器摘要实测，未跑 Docker/原题 harness；任务判分仅为源码推演，未跑原容器。这是用 2.0 标准回看 0.1.x 旧任务，该题不在 89 题中，不能据此说 2.0 成绩有误；0.1.0 限<0.2.4，固定提交 0.2.18。作者或视 skipped 为非失败；登记配置写 60 秒，10 次等待共 50 秒，另加请求/准备耗时，也可能先超时。
+来源定位 · https://arxiv.org/abs/2601.11868v1 论文 §2.3、附录 H；registry https://github.com/laude-institute/terminal-bench/blob/d28711d0da2675d0bb1d56de45ae5df6082438a3/registry.json：0.1.1→91e10457 的 tasks/get-bitcoin-nodes/task.yaml，0.1.0→5540a731 的 dataset 同路径；测试同归档 test_outputs.py（10–45 行，023b0ab7…），配置均 60 秒，run-tests.sh 异于归档 180 秒版；解析器见 pytest_parser.py 19–35、71–97 行与 harness.py 536–542 行。
+原文 · 代码
+    def to_test_status(self) -> UnitTestStatus:
+        match self:
+            case (
+                PytestTestStatus.PASSED
+                | PytestTestStatus.XFAIL
+                | ⟦PytestTestStatus.SKIPPED⟧
+            ):
+                return UnitTestStatus.PASSED
+批注　同一 case 分支把 PASSED、XFAIL、SKIPPED 都返回为 UnitTestStatus.PASSED；未改返回值和固定版本。
+v0.2.18（提交 d28711d0…）pytest_parser.py 第 19–26 行，to_test_status　https://github.com/laude-institute/terminal-bench/blob/d28711d0da2675d0bb1d56de45ae5df6082438a3/terminal_bench/parsers/pytest_parser.py#L19-L26
