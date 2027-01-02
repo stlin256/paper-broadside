@@ -1,0 +1,23 @@
+{
+  "episodes": 1693,
+  "chunks": 273465,
+  "affected": 549,
+  "affected_all_replaced_by_zeros": 549,
+  "error_line_printed": 549,
+  "affected_episodes": 394,
+  "position": {
+    "first": 544,
+    "interior": 5
+  },
+  "direct_decode_all_zero": 0,
+  "direct_max_error_normalized": 0.12,
+  "ids_changed_even_without_strip": 7,
+  "contains_whitespace_token": 6873,
+  "chunks_starting_every_5_steps": 55361,
+  "affected_starting_every_5_steps": 113,
+  "fallback_largest_arm_command_first_step": {
+    "median": 0.754,
+    "min": 0.465,
+    "max": 3.298
+  }
+}
