@@ -1,0 +1,16 @@
+PEFT 2f01ee66 Conv2d 轴错位导致重叠求和
+这是 PEFT 特定旧提交 `2f01ee66` 的 Conv2d 前向反例。4×4 输入、3×3 核、中心权重为 1 时，正确旋转权重得 `[6,7,10,11]`；窗口正确排列后重叠求和得 `[24,28,40,44]`；旧版轴未交换又 `view`，得 `[32,32,36,36]`。这是标准库替身见证，未重跑论文实验。
+原说法 · 论文 v3 式(2) 用列向量时，一般应写 `(Rw)·p = w·(Rᵀp)`。只有恒等旋转 `R=I` 等限定条件才能省略 `R`。第 6–7 页正文是注意力权重实验，附录 D 才是卷积初探。
+动手核对 · 固定旧提交 `2f01ee66`，运行 `evidence/witness.py`。用 4×4 输入 `[1…16]`、3×3 中心权重和恒等旋转，手算正确排列的 `6×4=24`，再核对旧版首项 `11+7+9+5=32`，并比较三路四项输出。
+核对结果 · AST 实跑的旧版为 `[32,32,36,36]`，正确排列的重叠求和为 `[24,28,40,44]`，直接旋转权重及修复版为 `[6,7,10,11]`。3×3 单滑窗两版均为 `[5]`，见证断言全过。
+证据边界 · 结论限于 PEFT `2f01ee66` 的这条 Conv2d 路径、恒等初始化和标准库替身张量。没有重跑论文第 6–7 页注意力实验或附录 D 卷积实验，也没有外推训练曲线、扩散样本或全部 stride、padding 组合。
+来源定位 · 论文 https://arxiv.org/pdf/2306.07280v3 p.5 式(1)(2)、p.6–7 与附录 D。旧版 https://github.com/huggingface/peft/commit/2f01ee6 `layer.py` L908–929；修复版 https://github.com/huggingface/peft/commit/3e8f605 L861–889；Issue https://github.com/huggingface/peft/issues/3829，PR https://github.com/huggingface/peft/pull/4157。
+原文 · 代码
+x_folded = F.fold(
+    ⟦x_reshaped.view(batch_size, in_channels * kernel_height * kernel_width, out_height * out_width)⟧,
+    output_size=(in_height, in_width),
+    kernel_size=(kernel_height, kernel_width),
+    stride=(1, 1),
+)
+批注　第 233 行把轴排成 [B, C, H_out, W_out, K_H, K_W] 后未交换窗口与核内维就直接 view 进 F.fold，导致重叠滑窗错位累加。
+2f01ee66，layer.py 第 236–241 行　https://github.com/huggingface/peft/blob/2f01ee6681b164efa52d8be7d21831eb3e113cbe/src/peft/tuners/oft/layer.py#L236-L241

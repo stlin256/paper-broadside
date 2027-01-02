@@ -1,0 +1,19 @@
+before_sha256=fd8bc18ff72555430d3115cd963a121d523217461ae71b4356bf9f4e9c9f3c23
+after_sha256=c4adeb36346507b5307521a36c09836c05fb00aed3a2b478af6f5bf7871382ac
+case=normal_no_overlap side=3
+  before_Conv2d_forward_lines=(908, 929)
+  after_Conv2d_forward_lines=(861, 889)
+  before={'shape': (1, 1, 1, 1), 'data': [5.0]}
+  after={'shape': (1, 1, 1, 1), 'data': [5.0]}
+  max_abs_difference=0.0
+case=trigger_overlap side=4
+  before_Conv2d_forward_lines=(908, 929)
+  after_Conv2d_forward_lines=(861, 889)
+  before={'shape': (1, 1, 2, 2), 'data': [32.0, 32.0, 36.0, 36.0]}
+  after={'shape': (1, 1, 2, 2), 'data': [6.0, 7.0, 10.0, 11.0]}
+  max_abs_difference=26.0
+  correctly_arranged_overlap_sum=[24.0, 28.0, 40.0, 44.0]
+  overlap_hand_check=6*4=24
+  misordered_first_term=11+7+9+5=32
+  direct_rotated_weight=[6, 7, 10, 11]
+status=PASS

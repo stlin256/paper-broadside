@@ -1,0 +1,7 @@
+候选：Controlling Text-to-Image Diffusion by Orthogonal Finetuning（OFT），arXiv:2306.07280v3；问题对象为 Hugging Face PEFT OFT Conv2d 前向，不是泛 OFT 主题。
+实时查重时间：2026-12-31 UTC。
+1) 本地 data/cases：按 arXiv:2306.07280 与完整论文标题检索，0 命中。
+2) 本地 submissions：按 arXiv:2306.07280 与完整论文标题检索，0 命中。
+3) 在线 registry.json：按 arXiv:2306.07280 与完整论文标题检索，0 命中。
+4) GitHub API 全量 pulls（state=all，分页合并）：按 arXiv:2306.07280 与完整论文标题检索 title+body，0 命中。
+说明：库中已有与 StarVLA 的“OFT”字样命中，但不是本论文标题、arXiv 编号或本次 Conv2d 失配主张，已排除为非同题。

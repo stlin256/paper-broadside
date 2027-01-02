@@ -1,0 +1,29 @@
+固定材料与哈希
+访问时间 2026-12-31 UTC
+
+论文
+- Controlling Text-to-Image Diffusion by Orthogonal Finetuning，arXiv:2306.07280v3，last revised 2024-03-14
+- PDF https://arxiv.org/pdf/2306.07280v3
+- PDF SHA-256 b1ee5f19a387e0216bfb030287c8c857bf57a9b6b3226c5f5a99f263d16c0910
+- pdftotext 已对 PDF 43/43 页逐页转换并核对相关页锚点。PDF 第 5 页 §3.2 式(1)、式(2) 定义 W=R W0 与正交约束。PDF 第 6 页 §4 说明 OFT 可用于卷积层。PDF 第 7 页 §4 说明推理时可把 R 乘入 W0 得等价权重。
+
+源码
+- 修复前基线 commit 2f01ee6681b164efa52d8be7d21831eb3e113cbe
+- https://github.com/huggingface/peft/commit/2f01ee6681b164efa52d8be7d21831eb3e113cbe
+- https://raw.githubusercontent.com/huggingface/peft/2f01ee6681b164efa52d8be7d21831eb3e113cbe/src/peft/tuners/oft/layer.py
+- layer.py SHA-256 fd8bc18ff72555430d3115cd963a121d523217461ae71b4356bf9f4e9c9f3c23
+- 修复提交 3e8f605975c56dd0dba6c3ed85563458e8c4c5e0
+- https://github.com/huggingface/peft/commit/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0
+- https://raw.githubusercontent.com/huggingface/peft/3e8f605975c56dd0dba6c3ed85563458e8c4c5e0/src/peft/tuners/oft/layer.py
+- layer.py SHA-256 c4adeb36346507b5307521a36c09836c05fb00aed3a2b478af6f5bf7871382ac
+- 修复前 Conv2d.forward 第 908–929 行，OFTRotationModule._unfold 第 188–212 行，_fold 第 214–243 行，forward 第 245–286 行
+- 修复后 Conv2d.forward 第 861–889 行，OFTRotationModule.rotate 第 241–257 行
+
+上游记录
+- Issue #3829 标题为 OFT Conv2d forward is wrong for kernels larger than 1x1: identity init changes the output and does not match the merged model。状态 closed。发起者 Nicholas022400701 的 author_association 为 CONTRIBUTOR。
+- https://github.com/huggingface/peft/issues/3829
+- PR #4157 标题为 FIX BOFT and OFT Conv2d layers。状态 closed，merged=true，merged_at 2026-11-15T09:44:21Z。作者 MaiAditya 的 author_association 为 CONTRIBUTOR。merge commit 为 3e8f605975c56dd0dba6c3ed85563458e8c4c5e0。
+- https://github.com/huggingface/peft/pull/4157
+
+链接实测
+上述论文、源码、Issue 和 PR URL 均以 curl -fsSI -L 实测 HTTP 200。
