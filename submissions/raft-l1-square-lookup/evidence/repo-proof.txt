@@ -1,0 +1,14 @@
+repository=https://github.com/princeton-vl/RAFT
+classification=论文作者官方仓库
+official_evidence=arXiv:2003.12039v3 PDF p.1 states "Code is available at https://github.com/princeton-vl/RAFT"
+stars_observed=4138 (4.1k)
+stars_source=https://api.github.com/repos/princeton-vl/RAFT
+measured_utc=2026-12-31T09:24:30Z
+fixed_commit=2888e15a51fa41140771d3f498ed8023cff098d1
+fixed_commit_url=https://github.com/princeton-vl/RAFT/commit/2888e15a51fa41140771d3f498ed8023cff098d1
+upstream_issue=https://github.com/princeton-vl/RAFT/issues/122
+upstream_issue_title=Local neighborhood difference between paper and implementation
+upstream_issue_state=closed
+upstream_author_reply_user=zachteed
+upstream_author_reply_association=COLLABORATOR
+upstream_author_reply_quote=You are correct, it looks like there is a typo in the paper (l_1 norm should be l_inf norm).  The version implemented in the code (B) is correct.

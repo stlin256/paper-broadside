@@ -1,0 +1,5 @@
+paper_url=https://arxiv.org/pdf/2003.12039v3
+paper_sha256=32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb
+version=arXiv:2003.12039v3
+pages=21
+checked_pages=6-7

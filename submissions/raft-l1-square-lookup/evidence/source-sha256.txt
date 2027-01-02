@@ -1,0 +1,5 @@
+sha256=66f85489672e8fbf531135b53cda710594cfd1d900e855200e2bf6268dd7264a
+source_url=https://raw.githubusercontent.com/princeton-vl/RAFT/2888e15a51fa41140771d3f498ed8023cff098d1/core/corr.py
+commit=2888e15a51fa41140771d3f498ed8023cff098d1
+repo=https://github.com/princeton-vl/RAFT
+retrieved_utc=2026-12-31T09:23:47Z

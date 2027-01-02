@@ -1,0 +1,10 @@
+candidate=RAFT: Recurrent All-Pairs Field Transforms for Optical Flow
+paper=https://arxiv.org/abs/2003.12039v3
+repo=https://github.com/princeton-vl/RAFT
+query terms=word-boundary RAFT|2003.12039|princeton-vl/RAFT|Recurrent All-Pairs Field Transforms|CorrBlock
+local_cases_hits=(none)
+local_submission_hits=(none)
+online_registry_hits=(none)
+all_pr_title_body_hits=(none)
+all_pr_count=481
+method=local rg over data/cases and submissions, exact candidate terms in online registry JSON, gh api --paginate --slurp repos/stlin256/paper-broadside/pulls?state=all&per_page=100 with title+body scan

@@ -1,0 +1,206 @@
+{
+  "source_url": "https://raw.githubusercontent.com/princeton-vl/RAFT/2888e15a51fa41140771d3f498ed8023cff098d1/core/corr.py",
+  "source_sha256": "66f85489672e8fbf531135b53cda710594cfd1d900e855200e2bf6268dd7264a",
+  "ast_target": "CorrBlock.__call__",
+  "ast_lines": [
+    29,
+    50
+  ],
+  "cases": {
+    "r0_control": {
+      "radius": 0,
+      "levels": 1,
+      "upstream_output_shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "upstream_offsets_emitted": 1,
+      "eq2_l1_offsets": 1,
+      "eq2_l1_offsets_expected": 1,
+      "outside_eq2_count": 0
+    },
+    "r2_counterexample": {
+      "radius": 2,
+      "levels": 1,
+      "upstream_output_shape": [
+        1,
+        25,
+        1,
+        1
+      ],
+      "upstream_offsets_emitted": 25,
+      "eq2_l1_offsets": 13,
+      "eq2_l1_offsets_expected": 13,
+      "outside_eq2_count": 12,
+      "upstream_offsets": [
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          -2.0,
+          1.0
+        ],
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          2.0
+        ],
+        [
+          0.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          1.0,
+          -2.0
+        ],
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          2.0
+        ],
+        [
+          2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          0.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "offsets_outside_eq2": [
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          1.0
+        ],
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ],
+        [
+          -1.0,
+          2.0
+        ],
+        [
+          1.0,
+          -2.0
+        ],
+        [
+          1.0,
+          2.0
+        ],
+        [
+          2.0,
+          -2.0
+        ],
+        [
+          2.0,
+          -1.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ]
+    },
+    "r4_default": {
+      "radius": 4,
+      "levels": 1,
+      "upstream_output_shape": [
+        1,
+        81,
+        1,
+        1
+      ],
+      "upstream_offsets_emitted": 81,
+      "eq2_l1_offsets": 41,
+      "eq2_l1_offsets_expected": 41,
+      "outside_eq2_count": 40
+    }
+  },
+  "verdict": "r=0 agrees (1 vs 1); r=2 emits 25 vs 13 and r=4 emits 81 vs 41 (square L_inf grid vs Eq. 2 L1 diamond)"
+}
