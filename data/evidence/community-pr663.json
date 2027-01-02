@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000289",
+    "caseId": "PIR-2027-000040",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2411.04368v1",
+    "code": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py#L112-L126",
+    "description": "实测 openai/simple-evals 固定提交 652c89d0 的 simpleqa_eval.py：GRADER_TEMPLATE 第 79 行允许回复 CORRECT/INCORRECT/NOT ATTEMPTED，第 86-91 行又要求只回复字母 A/B/C；grade_sample（L125-126）执行 re.search(r\"(A|B|C)\", grading_response) 取首个大写字母并默认返回 C，__call__（L139-141）将 A/B/C 映射为正确/错误/未作答。实跑显示 CORRECT 与 INCORRECT 均返回 C（计作未作答），NOT ATTEMPTED 返回 A（计作正确），Answer: B 返回 A，小写 correct 返回 C；单字母 A/B/C 对照 3/3 正常。",
+    "method": "对照 arXiv:2411.04368v1 §2.4 与附录 A 及固定提交 652c89d0 的 simpleqa_eval.py（SHA-256 d61a8f97...35c29，L79、L86-91、L112-126、L139-141），并查核上游仓库 PR #118（仍 OPEN 未合入）。投稿方编写仅依赖标准库的 audit.py 直接加载原文件调用 grade_sample（8 组字符串样例）与 __call__（6 组映射）全部通过；维护侧独立下载同提交源码与 arXiv 附录 A 核对哈希和行号，实跑 audit.py 复现全部用例，并逐字核对 copied-evidence-card.txt（1971 字）与仓库校验全绿。",
+    "limitations": "仅实测了固定提交的 grade_sample 字符串解析与 __call__ 计分映射，未调用真实裁判模型 API，也未下载重跑 SimpleQA 数据集或重算论文表 3 分数与排名。若裁判模型始终严格输出单字母 A/B/C，该缺陷不会触发；官方未公开原始 grading_response 格式分布，实际触发比例与论文分数影响未知；小写与前缀仅作小样例对照，未覆盖 healthbench、browsecomp 等其他评测脚本。",
+    "group": "arxiv-2411-04368-simpleqa-652c89d0",
+    "model": "投稿人披露由豆包工作模式（Doubao Work，底层版本未提供）检索论文与仓库、编写运行复核脚本、在本地预览操作互动卡并起草全文，操作者本人直接确认最终 40 位提交 7efb35e9 及全部三件附件，声明无利益关系。维护侧使用 Gemini 辅助独立核对源码哈希、实跑 audit.py、校验摘抄与分享卡。",
+    "independence": "投稿实测与维护侧独立复跑均基于同一篇预印本与官方固定提交 652c89d0，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@Canscx 核查并投稿（PR #663）",
+    "contributor": "@Canscx",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。第三方论文、openai/simple-evals 源码与上游 PR 仅作固定版本定位引用并保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7efb35e994df6ba6f10c8cc105f1d68888e0ba74/submissions/simpleqa-grader-format/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7efb35e994df6ba6f10c8cc105f1d68888e0ba74/submissions/simpleqa-grader-format/evidence/audit.py"
+      },
+      {
+        "label": "copied-evidence-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7efb35e994df6ba6f10c8cc105f1d68888e0ba74/submissions/simpleqa-grader-format/evidence/copied-evidence-card.txt"
+      },
+      {
+        "label": "interaction-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7efb35e994df6ba6f10c8cc105f1d68888e0ba74/submissions/simpleqa-grader-format/evidence/interaction-record.md"
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000040",
+    "title": "Measuring short-form factuality in large language models",
+    "journal": "arXiv:2411.04368v1",
+    "published": "2024-11-07",
+    "paperUrl": "https://arxiv.org/abs/2411.04368v1",
+    "category": "评分实现",
+    "claim": "SimpleQA 论文附录 A 与官方 openai/simple-evals 固定提交 simpleqa_eval.py 的裁判提示词同时给出 CORRECT/INCORRECT/NOT ATTEMPTED 与单字母 A/B/C 两种回复指令，而 grade_sample 用非锚定正则 re.search(r\"(A|B|C)\", grading_response) 只取首个大写字母，导致自然语言判词 CORRECT 与 INCORRECT 均被映射为 C（未作答）、NOT ATTEMPTED 反而被映射为 A（正确）。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "SimpleQA 官方评测中裁判模型原始 grading_response 的格式分布如何，实际有多少比例的输出因自然语言判词或前缀文字触发该正则错配，以及 openai/simple-evals PR #118 何时合入？",
+        "resolved": false
+      }
+    ]
+  }
+]

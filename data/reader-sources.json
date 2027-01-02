@@ -171,5 +171,6 @@
   "EVID-000285": "submissions/hamt-rxr-spl/README.md",
   "EVID-000286": "submissions/toolbench-tooleval-status-shuffle/README.md",
   "EVID-000287": "submissions/terminal-bench-pytest-skip/README.md",
-  "EVID-000288": "submissions/tora-grader-false-positives/README.md"
+  "EVID-000288": "submissions/tora-grader-false-positives/README.md",
+  "EVID-000289": "submissions/simpleqa-grader-format/README.md"
 }
