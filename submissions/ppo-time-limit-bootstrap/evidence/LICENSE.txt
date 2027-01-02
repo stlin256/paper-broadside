@@ -1,0 +1,12 @@
+许可拆分
+
+1. 原创代码与文档
+README.md、*.py、*.txt、*.md 中由本次调查原创的代码和文字采用 MITNC-1.0（No Claude）。分发时保留本声明与仓库 LICENSE 的排除条款。
+
+2. 原创数据与结构化元数据
+verify-output.json、sources.json、word-counts.json 等由本次调查原创的结构化数据采用 CC BY 4.0，依据项目 DATA-LICENSE.md。转载时保留作者、来源、许可链接和改动说明。
+
+3. 第三方材料
+论文、OpenAI Baselines 代码、Gym/环境及其他第三方材料不随本目录重新授权。另附固定提交短摘抄及固定 HTTPS 链接、版本定位和 SHA-256 哈希，使用时遵循各自许可。
+
+正文与分享卡中的上游短摘抄保留原许可与语境，不重新授权。

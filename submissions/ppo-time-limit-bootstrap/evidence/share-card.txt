@@ -1,0 +1,15 @@
+PPO 片段中间和末尾遇到时间上限，都会漏掉末状态估值
+PPO 用当前奖励和后续状态的估值来更新策略。假设任务仍能继续，只因计时到点而重置。奖励为 1，折扣为 0.99，重置前最后一个观测的估值为 100。公开程序无论在采样片段中间还是末尾遇到这个边界，都只算 1。保留这次估值会得到 100。
+原说法 · 论文 v2 第 5 页的式 (10)–(12) 用固定长度 T 步片段的末状态价值 `V(s_T)` 计算截断优势估计；仅对真终止把下一状态项置零、时间截断保留 bootstrap 是本次核查的对照规则。
+动手核对 · 把同一次超时放在两步片段的第一步和第二步。比较两处结束标记。用 1 加上 0.99 乘以重置前估值 100。再误用新回合初始估值 7 算一次，看看两个数相差多少。
+核对结果 · 中间读取下一步保存的结束标记，末尾读取当前结束标记。两处都屏蔽后续价值，回报均为 1。重置前估值给出 100，误用重置后估值只得 7.93。真正终止时回报 1 符合预期。
+证据边界 · 对照假设时间上限是外部截断，任务本身尚未终止。若时限属于任务定义或外层已修正回报，结论需另核。未重跑论文训练。
+来源定位 · https://arxiv.org/pdf/1707.06347v2 论文 v2 PDF 第 5 页，式 (10)–(12)；https://github.com/openai/baselines/tree/ea25b9e8b234e6ee1bca43083f8f3cf974143998 固定提交；`baselines/common/wrappers.py` 第 9–15 行、`baselines/ppo2/runner.py` 第 38–65 行、`baselines/common/vec_env/dummy_vec_env.py` 第 51–56 行。见证文件与哈希在 `evidence/`。
+原文 · 代码
+            if t == self.nsteps - 1:
+                nextnonterminal = 1.0 - self.dones
+                nextvalues = last_values
+            else:
+                nextnonterminal = ⟦1.0 - mb_dones[t+1]⟧
+批注　末步读当前结束标记，其余步读下一位置保存的标记。两处都未区分时间截断。
+ea25b9e，runner.py 第 57–61 行　https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/ppo2/runner.py#L57-L61

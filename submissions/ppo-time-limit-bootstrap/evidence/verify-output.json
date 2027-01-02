@@ -1,0 +1,75 @@
+{
+  "fixed_commit": "ea25b9e8b234e6ee1bca43083f8f3cf974143998",
+  "sha256_verified": {
+    "baselines/common/wrappers.py": "a5734e65e58d31e331d30b825c308f88c94aab9686bc2649b5d72d1e9fed5682",
+    "baselines/ppo2/runner.py": "aba4e1dfefccc714c84eada8edd78ceb02f9d901816c31cb1cd296e7fd3aa5e4",
+    "baselines/common/vec_env/dummy_vec_env.py": "aedda56a2eab3e293176bbf5b6a34cc0195b163e5c3b087a1eea4ddce52fdfbf",
+    "baselines/common/cmd_util.py": "bb0205cd117b21a8fe4d220dd9e31a164eeba4ea5812fc77109441a17073057c",
+    "baselines/common/retro_wrappers.py": "1dbb135079ec79c954f53efb75a1c24fe12d7da19a8f99af83412b65246f5980",
+    "setup.py": "4372f5e542d833b5b4259b6fe1b8232f581b5567e85c54abe0667db01ca485b6"
+  },
+  "timelimit_cases": [
+    {
+      "case": "before-limit continuation",
+      "calls": 1,
+      "underlying_done": false,
+      "returned_done": false,
+      "truncated_flag": false,
+      "observation": "ob",
+      "reward": 1.0
+    },
+    {
+      "case": "at-limit continuation",
+      "calls": 3,
+      "underlying_done": false,
+      "returned_done": true,
+      "truncated_flag": true,
+      "observation": "ob",
+      "reward": 1.0
+    },
+    {
+      "case": "at-limit underlying terminal",
+      "calls": 3,
+      "underlying_done": true,
+      "returned_done": true,
+      "truncated_flag": true,
+      "observation": "ob",
+      "reward": 1.0
+    }
+  ],
+  "gae_cases": {
+    "time_limit": [
+      {
+        "position": "internal",
+        "t": 0,
+        "done_source": "mb_dones[t+1]",
+        "code_return": 1.0,
+        "final_observation_value": 100,
+        "reset_observation_value": 7,
+        "bootstrap_reference": 100.0,
+        "wrong_reset_bootstrap_only": 7.93
+      },
+      {
+        "position": "last",
+        "t": 1,
+        "done_source": "self.dones",
+        "code_return": 1.0,
+        "final_observation_value": 100,
+        "reset_observation_value": 7,
+        "bootstrap_reference": 100.0,
+        "wrong_reset_bootstrap_only": 7.93
+      }
+    ],
+    "normal": 100.0,
+    "true_terminal": 1.0
+  },
+  "runner_reads_truncation_metadata": false,
+  "dummy_vec_env_resets_observation_on_done": true,
+  "entry_points": {
+    "cmd_util_calls_gym_make": true,
+    "cmd_util_calls_retro_make": true,
+    "retro_path_applies_timelimit": true,
+    "setup_pins_gym_0154_to_0159": true
+  },
+  "finding": "At a time-limit boundary the wrapper returns done=True with TimeLimit.truncated=True, while Runner.run uses only done for nextnonterminal and its extracted GAE loop returns 1.0 instead of the 100.0 bootstrap reference."
+}

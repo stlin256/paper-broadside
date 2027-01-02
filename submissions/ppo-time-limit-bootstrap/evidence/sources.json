@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "licenses": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_structured_json": "CC BY 4.0 (DATA-LICENSE.md)",
+    "third_party": "Fixed links, hashes and brief attributed code excerpt under original terms. No relicensing."
+  },
+  "researcher": "Codex GPT-6.3 Astra",
+  "ai_disclosure": "Codex GPT-6.3 Astra completed the investigation; Claude was not used.",
+  "access_date": "2026-12-31",
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "Proximal Policy Optimization Algorithms",
+      "url": "https://arxiv.org/pdf/1707.06347v2",
+      "version": "arXiv v2",
+      "http_status": 200,
+      "sha256": "e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+      "locations": ["PDF page 5, equations (10), (11), and (12)"]
+    },
+    {
+      "kind": "repository",
+      "title": "OpenAI Baselines",
+      "url": "https://github.com/openai/baselines/tree/ea25b9e8b234e6ee1bca43083f8f3cf974143998",
+      "commit": "ea25b9e8b234e6ee1bca43083f8f3cf974143998",
+      "http_status": 200,
+      "files": [
+        {
+          "path": "baselines/common/wrappers.py",
+          "url": "https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/wrappers.py#L9-L15",
+          "http_status": 200,
+          "sha256": "a5734e65e58d31e331d30b825c308f88c94aab9686bc2649b5d72d1e9fed5682",
+          "locations": ["lines 9-15"]
+        },
+        {
+          "path": "baselines/ppo2/runner.py",
+          "url": "https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/ppo2/runner.py#L38-L65",
+          "http_status": 200,
+          "sha256": "aba4e1dfefccc714c84eada8edd78ceb02f9d901816c31cb1cd296e7fd3aa5e4",
+          "locations": ["lines 38-65"]
+        },
+        {
+          "path": "baselines/common/vec_env/dummy_vec_env.py",
+          "url": "https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/vec_env/dummy_vec_env.py#L51-L56",
+          "http_status": 200,
+          "sha256": "aedda56a2eab3e293176bbf5b6a34cc0195b163e5c3b087a1eea4ddce52fdfbf",
+          "locations": ["lines 51-56"]
+        },
+        {
+          "path": "baselines/common/cmd_util.py",
+          "url": "https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/cmd_util.py#L75-L89",
+          "http_status": 200,
+          "sha256": "bb0205cd117b21a8fe4d220dd9e31a164eeba4ea5812fc77109441a17073057c",
+          "locations": ["lines 75-89, gym.make entry"]
+        },
+        {
+          "path": "baselines/common/retro_wrappers.py",
+          "url": "https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/retro_wrappers.py#L202-L210",
+          "http_status": 200,
+          "sha256": "1dbb135079ec79c954f53efb75a1c24fe12d7da19a8f99af83412b65246f5980",
+          "locations": ["lines 202-210, Retro TimeLimit entry"]
+        },
+        {
+          "path": "setup.py",
+          "url": "https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/setup.py#L30-L41",
+          "http_status": 200,
+          "sha256": "4372f5e542d833b5b4259b6fe1b8232f581b5567e85c54abe0667db01ca485b6",
+          "locations": ["lines 30-41, Gym 0.15.4 to below 0.16 pin"]
+        }
+      ]
+    }
+  ],
+  "source_notes": [
+    "The PDF and repository are third-party sources. Their links and hashes do not grant a new license.",
+    "The witness script reads these files from --upstream and never copies their source into the evidence directory."
+  ]
+}

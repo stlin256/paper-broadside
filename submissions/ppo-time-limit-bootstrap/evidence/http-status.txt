@@ -1,0 +1,20 @@
+固定来源 HTTP 核验（2026-12-31）
+
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://arxiv.org/pdf/1707.06347v2
+200 https://arxiv.org/pdf/1707.06347v2
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://arxiv.org/abs/1707.06347v2
+200 https://arxiv.org/abs/1707.06347v2
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/openai/baselines/tree/ea25b9e8b234e6ee1bca43083f8f3cf974143998
+200 https://github.com/openai/baselines/tree/ea25b9e8b234e6ee1bca43083f8f3cf974143998
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/ppo2/runner.py
+200 https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/ppo2/runner.py
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/wrappers.py
+200 https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/wrappers.py
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/vec_env/dummy_vec_env.py
+200 https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/vec_env/dummy_vec_env.py
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/cmd_util.py
+200 https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/cmd_util.py
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/retro_wrappers.py
+200 https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/baselines/common/retro_wrappers.py
+$ curl -L -sS -o /dev/null -w '%{http_code} %{url_effective}\n' https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/setup.py
+200 https://github.com/openai/baselines/blob/ea25b9e8b234e6ee1bca43083f8f3cf974143998/setup.py
