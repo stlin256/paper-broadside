@@ -1,0 +1,21 @@
+git blob SHA-1 (first column) = object hash in microsoft/ToRa tree 213c1c995038c73fab10343814df7a42f990f026; verified locally.
+Downloaded 2027-01-02 from raw.githubusercontent.com / api.github.com.
+
+OK   6b370cfe08      4587 eval/evaluate.py sha256=0a794cfc2c36935f5bf1e0a2873c4a5bb85b789e526e47cb2aceaacc6664e9a8
+OK   248fc5b0f0      4726 eval/grader.py sha256=1326b0fc88278f48c395d2276f22e33cef183543701093db5eff5572565c0a74
+OK   97b77ca21a      9956 utils/parser.py sha256=ac4e3323044acd46a07a073e4903b137ea702ee048b07d64e99cff7b317f4b3f
+OK   c8c283ef56      4401 utils/utils.py sha256=d462baa9d474792067962aeaf2368a589af5d0806c636ed4a79382c9c72e74a2
+OK   5ea30a1a10      6119 utils/python_executor.py sha256=499aa97a7bf26bdb8197574985f01dbd0b0824f5186e9b91ca47918c166af50c
+OK   95010bb572      3409 utils/data_loader.py sha256=664e70f6dfce58a9440d46e8a931fd97b30c54b2b8fe391046d3ebc2b38fbb6c
+OK   d047d69350       203 scripts/eval.sh sha256=24cfbc73d0b5d51c3d65785a284b737c9174f63960a5910650f54d92e8e55852
+OK   4d5cb00c10       504 requirements.txt sha256=2c42b044235d8dd4188df1232761cbdabe686a81146026141868c8edf6b076de
+OK   9cabc0e35b  11567381 outputs/llm-agents/tora-code-34b-v1.0/math/test_tora_-1_seed0_t0.0_s0_e5000.jsonl sha256=13ad8c861e57ff4d3872f3671a17367a430843b776bb24d41007f201526d357e
+OK   467fa376ea       264 outputs/llm-agents/tora-code-34b-v1.0/math/test_tora_-1_seed0_t0.0_s0_e5000.metrics sha256=323eca34802ce6e6b320e1c868e0a668d79a62d80c2f6588affefc3cbc6d098e
+OK   f0fdd3fac8   8511366 outputs/llm-agents/tora-70b-v1.0/math/test_tora_-1_seed0_t0.0_s0_e5000.jsonl sha256=f0f6a2c194fba624c1491a011f76397682c5ed1d6ba05ba13d9d0d2d207de3ac
+OK   2dfe94f8b3       265 outputs/llm-agents/tora-70b-v1.0/math/test_tora_-1_seed0_t0.0_s0_e5000.metrics sha256=1390312ae2a5bc905cdfdb48ce2eac34b4fd37db53590d639ac3763a2cf21184
+OK   9acb9443da   1767921 outputs/llm-agents/tora-code-34b-v1.0/gsm8k/test_tora_-1_seed0_t0.0_s0_e1319.jsonl sha256=f5bec001fd6d1a9c29df8911939e7864b3a10e89d778d418def335481619271f
+OK   817c6186b4        89 outputs/llm-agents/tora-code-34b-v1.0/gsm8k/test_tora_-1_seed0_t0.0_s0_e1319.metrics sha256=43410e9be19e269fc07f44889d0f0fb3fa3e32986e9a7837a39d4ec6f9357d0a
+OK   122ddce1d1   1763715 outputs/llm-agents/tora-70b-v1.0/gsm8k/test_tora_-1_seed0_t0.0_s0_e1319.jsonl sha256=abca7acb32cf9293fff2d4c7c39b14b5294c05827eeec9584e68446a35475ba0
+OK   7b6bbd1fd1        89 outputs/llm-agents/tora-70b-v1.0/gsm8k/test_tora_-1_seed0_t0.0_s0_e1319.metrics sha256=6753fd6712e5cf60f1beffbb680ea388d0e523a800c851318398e016151e2494
+OK   87d7931a3f   4101364 data/math/test.jsonl sha256=3371949f33dd702d04b43fddd7d53a028de0aaca0e76abb1b875a050297b3aa4
+OK   3e6e62b831    761421 data/gsm8k/test.jsonl sha256=9f098df7ff4522078d6ccec27a5c38a454790fdb51131bedfaa0e490070d5394

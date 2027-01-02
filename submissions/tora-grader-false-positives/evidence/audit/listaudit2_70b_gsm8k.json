@@ -1,0 +1,18 @@
+{
+ "tag": "70b_gsm8k",
+ "n_v0_correct": 1112,
+ "summary": {
+  "thousands_separator": 10,
+  "interval_bracket": 0,
+  "equivalent_form": 0,
+  "dup_only": 0,
+  "set_equal": 0,
+  "set_mismatch": 0,
+  "unclassified": 0
+ },
+ "interval_bracket": [],
+ "set_mismatch": [],
+ "dup_only": [],
+ "equivalent_form": [],
+ "unclassified": []
+}

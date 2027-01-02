@@ -1,0 +1,234 @@
+[
+ {
+  "idx": 67,
+  "line": 68,
+  "class": "B_missing_and_extra",
+  "missing": [
+   "\\frac{9}{2})"
+  ],
+  "extra": [
+   "4.5)"
+  ],
+  "missing_in_traj": false,
+  "multi_boxed": false,
+  "pred": "(1,4.5)",
+  "gt": "(1,\\frac{9}{2})"
+ },
+ {
+  "idx": 784,
+  "line": 785,
+  "class": "B_extra_values",
+  "missing": [],
+  "extra": [
+   "\\frac{\\log(3125)+i\\pi}{2\\log(5)}"
+  ],
+  "missing_in_traj": null,
+  "multi_boxed": false,
+  "pred": "\\frac{5}{2},\\frac{\\log(3125)+i\\pi}{2\\log(5)}",
+  "gt": "\\frac{5}{2}"
+ },
+ {
+  "idx": 1267,
+  "line": 1268,
+  "class": "B_extra_values",
+  "missing": [],
+  "extra": [
+   "21+6\\sqrt{3}i",
+   "21-6\\sqrt{3}i"
+  ],
+  "missing_in_traj": null,
+  "multi_boxed": false,
+  "pred": "39,21-6\\sqrt{3}i,21+6\\sqrt{3}i",
+  "gt": "39"
+ },
+ {
+  "idx": 2163,
+  "line": 2164,
+  "class": "A_traj_has_all_values",
+  "missing": [
+   "-7"
+  ],
+  "extra": [],
+  "missing_in_traj": true,
+  "multi_boxed": true,
+  "pred": "9",
+  "gt": "9,-7"
+ },
+ {
+  "idx": 2166,
+  "line": 2167,
+  "class": "B_missing_in_traj",
+  "missing": [
+   "-1",
+   "4"
+  ],
+  "extra": [],
+  "missing_in_traj": false,
+  "multi_boxed": false,
+  "pred": "-4,-2,1,2",
+  "gt": "-4,-2,-1,1,2,4"
+ },
+ {
+  "idx": 2175,
+  "line": 2176,
+  "class": "A_traj_has_all_values",
+  "missing": [
+   "-3"
+  ],
+  "extra": [],
+  "missing_in_traj": true,
+  "multi_boxed": true,
+  "pred": "\\frac{5}{2}",
+  "gt": "\\frac{5}{2},-3"
+ },
+ {
+  "idx": 2228,
+  "line": 2229,
+  "class": "B_missing_and_extra",
+  "missing": [
+   "-\\frac{1}{12}",
+   "\\frac{1}{2}"
+  ],
+  "extra": [
+   "0.5"
+  ],
+  "missing_in_traj": false,
+  "multi_boxed": true,
+  "pred": "0.5",
+  "gt": "\\frac{1}{2},-\\frac{1}{12}"
+ },
+ {
+  "idx": 2311,
+  "line": 2312,
+  "class": "B_missing_and_extra",
+  "missing": [
+   "-2"
+  ],
+  "extra": [
+   "2",
+   "3",
+   "\\ldots"
+  ],
+  "missing_in_traj": true,
+  "multi_boxed": false,
+  "pred": "1,2,3,\\ldots",
+  "gt": "1,-2"
+ },
+ {
+  "idx": 2363,
+  "line": 2364,
+  "class": "B_missing_and_extra",
+  "missing": [
+   "(\\frac{1}{2}",
+   "\\frac{\\sqrt{7}}{2})"
+  ],
+  "extra": [
+   "(0.5",
+   "1.32287565553230)"
+  ],
+  "missing_in_traj": false,
+  "multi_boxed": false,
+  "pred": "(0.5,1.32287565553230)",
+  "gt": "(\\frac{1}{2},\\frac{\\sqrt{7}}{2})"
+ },
+ {
+  "idx": 2479,
+  "line": 2480,
+  "class": "B_extra_values",
+  "missing": [],
+  "extra": [
+   "-1"
+  ],
+  "missing_in_traj": null,
+  "multi_boxed": false,
+  "pred": "0,1,-1",
+  "gt": "0,1"
+ },
+ {
+  "idx": 2568,
+  "line": 2569,
+  "class": "B_extra_values",
+  "missing": [],
+  "extra": [
+   "-2+2\\sqrt{3}i",
+   "-2-2\\sqrt{3}i"
+  ],
+  "missing_in_traj": null,
+  "multi_boxed": false,
+  "pred": "4,-2-2\\sqrt{3}i,-2+2\\sqrt{3}i",
+  "gt": "4"
+ },
+ {
+  "idx": 2703,
+  "line": 2704,
+  "class": "B_extra_values",
+  "missing": [],
+  "extra": [
+   "3"
+  ],
+  "missing_in_traj": null,
+  "multi_boxed": false,
+  "pred": "\\frac{2}{5},3",
+  "gt": "\\frac{2}{5}"
+ },
+ {
+  "idx": 3029,
+  "line": 3030,
+  "class": "B_extra_values",
+  "missing": [],
+  "extra": [
+   "(\\log(3)+i\\pi)\\frac{1}{\\log(2)}"
+  ],
+  "missing_in_traj": null,
+  "multi_boxed": false,
+  "pred": "\\frac{1}{2},1,2,(\\log(3)+i\\pi)\\frac{1}{\\log(2)}",
+  "gt": "\\frac{1}{2},1,2"
+ },
+ {
+  "idx": 4596,
+  "line": 4597,
+  "class": "B_missing_in_traj",
+  "missing": [
+   "2\\pi",
+   "\\frac{4\\pi}{3}"
+  ],
+  "extra": [],
+  "missing_in_traj": false,
+  "multi_boxed": false,
+  "pred": "0,\\frac{2\\pi}{3}",
+  "gt": "0,\\frac{2\\pi}{3},\\frac{4\\pi}{3},2\\pi"
+ },
+ {
+  "idx": 4771,
+  "line": 4772,
+  "class": "B_missing_and_extra",
+  "missing": [
+   "-\\frac{3}{4}",
+   "\\frac{3}{4}"
+  ],
+  "extra": [
+   "0.75"
+  ],
+  "missing_in_traj": false,
+  "multi_boxed": true,
+  "pred": "0.75",
+  "gt": "\\frac{3}{4},-\\frac{3}{4}"
+ },
+ {
+  "idx": 4835,
+  "line": 4836,
+  "class": "B_missing_and_extra",
+  "missing": [
+   "(\\frac{1}{\\sqrt{2}}",
+   "\\frac{1}{\\sqrt{2}})"
+  ],
+  "extra": [
+   "(\\frac{\\sqrt{2}}{2}",
+   "\\frac{\\sqrt{2}}{2})"
+  ],
+  "missing_in_traj": false,
+  "multi_boxed": false,
+  "pred": "(\\frac{\\sqrt{2}}{2},\\frac{\\sqrt{2}}{2})",
+  "gt": "(\\frac{1}{\\sqrt{2}},\\frac{1}{\\sqrt{2}})"
+ }
+]

@@ -1,0 +1,13 @@
+range endpoint dropped             math_equal('(-5,\\sqrt{26})', '(-5,\\sqrt{26}]') -> True
+domain endpoint 0 dropped          math_equal('(-\\infty,0)', '(-\\infty,0]') -> True
+k=0 wrongly included               math_equal('[-4,0]', '[-4,0)') -> True
+union: both endpoints dropped      math_equal('(-\\infty,-5)\\cup(5,\\infty)', '(-\\infty,-5]\\cup[5,\\infty)') -> True
+union: both endpoints dropped      math_equal('(-\\infty,-2)\\cup(2,\\infty)', '(-\\infty,-2]\\cup[2,\\infty)') -> True
+control: identical closed interval math_equal('[-2,7]', '[-2,7]') -> True
+--- inside the union case: element-wise and parse behaviour ---
+element math_equal('-5)\\cup(5', '-5]\\cup[5') -> True
+element math_equal('-\\infty,-2)\\cup(2,\\infty', '-\\infty,-2]\\cup[2,\\infty') -> True
+'(-\\infty,-5)\\cup(5,\\infty)'  parse_latex=ERR LaTeXParsingError                    parse_expr=ERR SyntaxError
+'(-\\infty,-5]\\cup[5,\\infty)'  parse_latex=ERR LaTeXParsingError                    parse_expr=ERR SyntaxError
+'(-5,\\sqrt{26})'                parse_latex=ERR LaTeXParsingError                    parse_expr=ERR SyntaxError
+'(-5,\\sqrt{26}]'                parse_latex=ERR LaTeXParsingError                    parse_expr=ERR SyntaxError
