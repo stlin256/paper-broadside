@@ -1,0 +1,33 @@
+file: run/action_tokenizer.py
+sha256: fdc98fcbf5b0926ef2181db71946d23ffbfa052cf8443dc933d52c42a191352c  MATCH
+numpy 2.5.4
+len(bins)=256  len(bin_centers)=255  action_token_begin_idx=31743  vocab_size(V)=32000
+bins[0]=-1.0 bins[1]=-0.992157 bins[127]=-0.003922 bins[128]=0.003922 bins[255]=1.0
+
+[A] 256 token ids -> distinct decoded values: 255
+    first 4 ids: [31744, 31745, 31746, 31747] -> decoded: [0.996078, 0.996078, 0.988235, 0.980392]
+    last 2 ids : [31998, 31999] -> decoded: [-0.988235, -0.996078]
+    decoded range: [-0.996078, 0.996078]  (1 - 1/255 = 0.996078)
+    ids sharing a decoded value with another id: [31744, 31745]
+
+[B] x=+0.000: digitize=128 -> token id=31872 -> decoded=0.000000
+
+[B] x=+0.500: digitize=192 -> token id=31808 -> decoded=0.501961
+
+[C] x=0.995 and x=1.0 (x>q99 is clipped to 1.0):
+    x=+0.995: token id=31745 -> decoded=0.996078
+    x=+1.000: token id=31744 -> decoded=0.996078
+    x=+1.700: token id=31744 -> decoded=0.996078
+
+[D] uniform grid [-1,1], n=200001: max|decode-x| code=0.003922 (1/255=0.003922); 256-bin scheme=0.003906 (1/256=0.003906)
+
+[E] independent re-derivation of normalize formula (q01=0, q99=1), x=q99 and beyond:
+    x=+0.50: normalized=-0.00000001 -> token id=31872 -> decoded=0.000000
+    x=+1.00: normalized=0.99999998 -> token id=31745 -> decoded=0.996078
+    x=+1.50: normalized=1.00000000 -> token id=31744 -> decoded=0.996078
+
+[F] degenerate dimension q01==q99==0 with min!=max (zeros_mask not triggered):
+    x=+0.00: normalized=-1.0000 -> token id=31999 -> decoded=-0.996078
+    x=+0.30: normalized=1.0000 -> token id=31744 -> decoded=0.996078
+
+[G] hand calc: bin width 2/255=0.007843, half width 1/255=0.003922; last center = bins[254]/2+bins[255]/2 = 0.996078
