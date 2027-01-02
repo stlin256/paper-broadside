@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000284",
+    "caseId": "PIR-2027-000038",
+    "date": "2027-01-02",
+    "description": "登记 PR #598（2216d54b）的 EVID-000287。锁定 Terminal-Bench 旧版 PytestParser 将 SKIPPED 映射为 PASSED 导致 1 通过 4 跳过被判 5 通过，并对照 2.0 标准回看 0.1.x 旧任务 get-bitcoin-nodes（不在 2.0 的 89 题中）；未跑原容器。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/598"
+  }
+]
