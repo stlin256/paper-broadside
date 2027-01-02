@@ -1,0 +1,9 @@
+Dedup proof for candidate: Panoptic-DeepLab: A Simple, Strong, and Fast Baseline for Bottom-Up Panoptic Segmentation
+Checked at 2026-12-31 UTC.
+
+1) Local data/cases: recursive exact/case-insensitive search for panoptic-deeplab and panoptic deep lab -> 0 matches.
+2) Local submissions: recursive exact/case-insensitive search of title/body/files -> 0 matches.
+3) Online registry: https://stlin256.github.io/paper-broadside/registry.json, all top-level lists searched -> 0 matches.
+4) GitHub PRs: gh api --paginate --slurp "repos/stlin256/paper-broadside/pulls?state=all&per_page=100", 450 PR records; title+body searched -> 0 matches.
+
+The candidate is distinct from all user-supplied exclusions and the four live duplicate checks above.

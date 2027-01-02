@@ -1,0 +1,7 @@
+Upstream version and maintainer-status checks
+
+Official repository: https://github.com/bowenc0221/panoptic-deeplab
+Merged PR #29 exact title: "Implements multi-scale and flip test". The PR author has author_association OWNER. GitHub reports state closed, merged_at 2020-07-22T06:43:06Z, merge commit d79a357a4861aec68f24abc4ec4c4c72d7321c5c.
+At that merge commit, segmentation/utils/test_utils.py:26-34 contains the target helper and segmentation/model/post_processing/instance_post_processing.py:53-75 consumes (offset_y, offset_x) on the final y/x coordinate grid.
+
+Related Issue #25 title: "Multi-scale and flip test implementation". The opener has author_association NONE. Maintainer replies have author_association OWNER. No ordinary commenter is described as a maintainer. No later correction specific to the per-axis scale mismatch was found in the checked repository history.

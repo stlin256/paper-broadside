@@ -1,0 +1,102 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/bowenc0221/panoptic-deeplab/d79a357a4861aec68f24abc4ec4c4c72d7321c5c/segmentation/utils/test_utils.py",
+    "sha256": "b9ff106bf3b3c10447030fd915df07271cbbf3d37f86d837cecf2dbe0340cfce"
+  },
+  "normal_stride_2": {
+    "upstream": {
+      "semantic": [
+        7.0
+      ],
+      "offset": [
+        2.0,
+        2.0
+      ]
+    },
+    "reference": {
+      "semantic": [
+        7.0
+      ],
+      "offset": [
+        2.0,
+        2.0
+      ],
+      "factors": [
+        2.0,
+        2.0
+      ]
+    }
+  },
+  "trigger_padded_rectangular": {
+    "upstream": {
+      "semantic": [
+        7.0
+      ],
+      "offset": [
+        2.0,
+        2.0
+      ]
+    },
+    "reference": {
+      "semantic": [
+        7.0
+      ],
+      "offset": [
+        4.266666666666667,
+        3.096774193548387
+      ],
+      "factors": [
+        4.266666666666667,
+        3.096774193548387
+      ]
+    }
+  },
+  "scale_one_padding_control": {
+    "source_shape": [
+      33,
+      65
+    ],
+    "target_shape": [
+      65,
+      97
+    ],
+    "scale": 1.0,
+    "upstream": {
+      "semantic": [
+        7.0
+      ],
+      "offset": [
+        1.0,
+        1.0
+      ]
+    },
+    "reference": {
+      "semantic": [
+        7.0
+      ],
+      "offset": [
+        2.0,
+        1.5
+      ],
+      "factors": [
+        2.0,
+        1.5
+      ]
+    }
+  },
+  "expected": {
+    "normal_offset": [
+      2.0,
+      2.0
+    ],
+    "trigger_per_axis_factors": [
+      4.266666666666667,
+      3.096774193548387
+    ],
+    "trigger_upstream_offset": [
+      2.0,
+      2.0
+    ]
+  },
+  "interpretation": "The merged helper multiplies both offset_y and offset_x by 1/scale. With align_corners=True and different target/source aspect ratios, group_pixels consumes coordinates whose y and x units require different factors. The upstream result therefore disagrees with the coordinate-consistent reference on both channels in the trigger case."
+}
