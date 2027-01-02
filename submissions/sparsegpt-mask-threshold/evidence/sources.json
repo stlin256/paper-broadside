@@ -1,0 +1,86 @@
+{
+  "license": {
+    "original_structured_metadata": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans",
+    "third_party_materials": "fixed HTTPS links and SHA-256 only, no relicensing",
+    "original_code_and_documentation": "MITNC-1.0 (No Claude)"
+  },
+  "sources": [
+    {
+      "kind": "paper_pdf",
+      "title": "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot",
+      "url": "https://arxiv.org/pdf/2301.00774v2",
+      "version": "arXiv v2, 2023-01-18",
+      "http_status": 200,
+      "sha256": "f0c5659c59ef5982e91f6e31171b84be319f3dfff8d39725c246c679be3246df",
+      "locations": [
+        "PDF page 5, Equation (7)",
+        "PDF page 6, section 3.2 and Algorithm 1",
+        "PDF page 8, Table 1"
+      ],
+      "third_party_license": "not relicensed"
+    },
+    {
+      "kind": "upstream_code_file",
+      "title": "SparseGPT official repository fixed file",
+      "url": "https://github.com/IST-DASLab/SparseGPT/blob/54c84435482f68967d796a894bb4e11d1f2c21f2/sparsegpt.py",
+      "commit": "54c84435482f68967d796a894bb4e11d1f2c21f2",
+      "version": "initial version, 2023-03-20",
+      "http_status": 200,
+      "sha256": "cca2ec0a006f963bc7750ebec8e2320aa2728fb242924cc3f2d5d23fb98530a7",
+      "locations": [
+        "lines 92-98, non-structured mask threshold",
+        "lines 100 and 106-108, N:M branch",
+        "lines 110-111, mask application"
+      ],
+      "third_party_license": "not relicensed"
+    },
+    {
+      "kind": "upstream_readme",
+      "title": "SparseGPT official README fixed commit",
+      "url": "https://github.com/IST-DASLab/SparseGPT/blob/54c84435482f68967d796a894bb4e11d1f2c21f2/README.md",
+      "commit": "54c84435482f68967d796a894bb4e11d1f2c21f2",
+      "http_status": 200,
+      "locations": [
+        "lines 30-34, 50% and 2:4 command examples"
+      ],
+      "third_party_license": "not relicensed"
+    },
+    {
+      "kind": "registry",
+      "url": "https://stlin256.github.io/paper-broadside/registry.json",
+      "http_status": 200,
+      "query_result": "zero matching SparseGPT records"
+    },
+    {
+      "kind": "pull_requests",
+      "url": "https://github.com/stlin256/paper-broadside/pulls",
+      "query": "gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state",
+      "query_result": "zero matching SparseGPT titles"
+    },
+    {
+      "kind": "upstream_driver",
+      "title": "SparseGPT OPT driver",
+      "url": "https://github.com/IST-DASLab/SparseGPT/blob/54c84435482f68967d796a894bb4e11d1f2c21f2/opt.py#L302-L304",
+      "commit": "54c84435482f68967d796a894bb4e11d1f2c21f2",
+      "sha256": "8783d1a19158136b1652c447afe3eef834424386e74be1fde52e3019c19b7d65",
+      "locations": [
+        "lines 302-304 skip fasterprune when sparsity and prunen are zero"
+      ],
+      "third_party_license": "not relicensed",
+      "http_status": 200
+    },
+    {
+      "kind": "upstream_driver",
+      "title": "SparseGPT BLOOM driver",
+      "url": "https://github.com/IST-DASLab/SparseGPT/blob/54c84435482f68967d796a894bb4e11d1f2c21f2/bloom.py#L268-L270",
+      "commit": "54c84435482f68967d796a894bb4e11d1f2c21f2",
+      "sha256": "562360ec472503863c31bb0ef35491ade58a25f3fb1d86377074da7432dd2a3f",
+      "locations": [
+        "lines 268-270 skip fasterprune when sparsity and prunen are zero"
+      ],
+      "third_party_license": "not relicensed",
+      "http_status": 200
+    }
+  ]
+}

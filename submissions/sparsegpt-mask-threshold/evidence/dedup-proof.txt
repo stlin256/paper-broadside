@@ -1,0 +1,20 @@
+四重查重记录（执行日期：2026-12-31 UTC）
+查询词：SparseGPT、2301.00774、IST-DASLab、sparsegpt、稀疏GPT、Sparse GPT；同时避开既有/在审名单 APPS、SEED-Bench、PPO、PDEBench、TFB、IFEval-Audio、MLVU、SWE-bench、TIFA、RDT-1B、PolyMath、MultiMedEval、LIBERO-Plus、MMTEB、WebLINX、PhysioWave、Wanda、LoRA、ORPO、DoLa、YaRN、MobileNet、BERT Adam、SimCLR、DINOv2、KernelBench、BigMoMo、HeRo、InfiNAS、word2vec。
+
+1) 本地 data/cases
+$ cd <REPO_ROOT>/paper-broadside && rg -i -n --no-heading --color=never -e 'SparseGPT|2301\.00774|IST-DASLab|sparsegpt|稀疏GPT|Sparse GPT' data/cases
+原样 stdout（0 bytes）：
+
+2) 本地 submissions
+$ cd <REPO_ROOT>/paper-broadside && rg -i -n --no-heading --color=never -e 'SparseGPT|2301\.00774|IST-DASLab|sparsegpt|稀疏GPT|Sparse GPT' submissions --glob '!TEMPLATE.md'
+原样 stdout（0 bytes）：
+
+3) 在线 registry.json（根路径）
+$ curl -L --fail --silent --show-error https://stlin256.github.io/paper-broadside/registry.json | python3 -c 'import json,sys; terms=("SparseGPT","2301.00774","IST-DASLab","sparsegpt","稀疏GPT","Sparse GPT"); x=json.load(sys.stdin); print("\n".join(json.dumps(c,ensure_ascii=False) for c in x.get("cases",[]) if any(t.lower() in json.dumps(c,ensure_ascii=False).lower() for t in terms)))'
+原样 stdout（0 bytes）：
+
+4) GitHub PR 全量列表
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json,sys; terms=("SparseGPT","2301.00774","IST-DASLab","sparsegpt","稀疏GPT","Sparse GPT"); print("\n".join(json.dumps(p,ensure_ascii=False) for p in json.load(sys.stdin) if any(t.lower() in p["title"].lower() for t in terms)))'
+原样 stdout（0 bytes）：
+
+结论：四个入口均为零命中。在线查询使用了 https://stlin256.github.io/paper-broadside/registry.json，PR 查询使用了指定的 450 条上限与 all 状态。

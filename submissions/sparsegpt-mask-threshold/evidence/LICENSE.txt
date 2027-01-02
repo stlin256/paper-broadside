@@ -1,0 +1,8 @@
+原创代码与文档，包括 README.md、verify_sparsegpt_mask.py、run-output.txt、dedup-proof.txt、share-card.txt、interactive-card-record.md 和本 LICENSE.txt，采用 MITNC-1.0 (No Claude)，见 https://github.com/stlin256/paper-broadside/blob/main/LICENSE。
+
+原创数据与结构化元数据，包括 results.json、sources.json 和 word-counts.json，采用 CC BY 4.0，遵循 DATA-LICENSE.md，见 https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans。
+
+第三方论文、代码和数据只保留固定 HTTPS 链接与 SHA-256 哈希，不重新授权，仍受各自许可约束。
+
+本次调查使用 Codex GPT-6.3 Astra，未使用 Claude。未启动浏览器，也未向外部提交或发送材料。
+与论文及评测项目的利益关系、附件来源、公开权限、元数据、脱敏和本人最终公开确认未代填，需由投稿人本人完成。

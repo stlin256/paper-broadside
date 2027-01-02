@@ -1,0 +1,14 @@
+命令（在固定提交文件所在目录运行，路径以占位符表示）：
+$ python3 evidence/verify_sparsegpt_mask.py --upstream <UPSTREAM_ROOT>/sparsegpt.py
+
+原样标准输出：
+upstream_sha256=cca2ec0a006f963bc7750ebec8e2320aa2728fb242924cc3f2d5d23fb98530a7
+unstructured sparsity=0.0: output=[0, 2.0, 3.0, 4.0] mask=[True, False, False, False] zero_count=1/4 loss=0.5
+unstructured sparsity=0.5: output=[0, 0, 0, 4.0] mask=[True, True, True, False] zero_count=3/4 loss=7.0
+unstructured sparsity=0.75: output=[0, 0, 0, 0] mask=[True, True, True, True] zero_count=4/4 loss=15.0
+n:m prunen=2 prunem=4: output=[0, 0, 3.0, 4.0] mask=[True, True, False, False] zero_count=2/4 loss=2.5
+unstructured sparsity=0.5 with no-op quantizer: output=[0, 0, 0, 4.0] mask=[True, True, True, False] zero_count=3/4 loss=7.0
+unstructured weights=[4.0, 1.0, 2.0, 3.0] sparsity=0.5: output=[4.0, 0, 0, 0] mask=[False, True, True, True] zero_count=3/4 loss=7.0
+mask is not None branch: unreachable in fixed method (mask is assigned None and never reassigned)
+unstructured sparsity=1.0: IndexError: list index out of range
+expected_exact_zero_counts_for_distinct_scores: sparsity=0.0 -> 0/4; 0.5 -> 2/4; 0.75 -> 3/4; 1.0 -> 4/4

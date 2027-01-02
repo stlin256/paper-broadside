@@ -1,0 +1,191 @@
+{
+  "license": "CC BY 4.0",
+  "upstream_commit": "54c84435482f68967d796a894bb4e11d1f2c21f2",
+  "upstream_sha256": "cca2ec0a006f963bc7750ebec8e2320aa2728fb242924cc3f2d5d23fb98530a7",
+  "input": {
+    "weights": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "reordered_weights": [
+      4.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "hessian": "identity",
+    "block_columns": 4
+  },
+  "observed": [
+    {
+      "branch": "unstructured",
+      "sparsity": 0.0,
+      "zero_count": 1,
+      "mask": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "output": [
+        0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "loss": 0.5,
+      "expected_loss": 0.5,
+      "expected_mask": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "expected_zero_count": 0
+    },
+    {
+      "branch": "unstructured",
+      "sparsity": 0.5,
+      "zero_count": 3,
+      "mask": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "output": [
+        0,
+        0,
+        0,
+        4.0
+      ],
+      "loss": 7.0,
+      "expected_loss": 7.0,
+      "expected_mask": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "expected_zero_count": 2
+    },
+    {
+      "branch": "unstructured",
+      "sparsity": 0.75,
+      "zero_count": 4,
+      "mask": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "output": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 15.0,
+      "expected_loss": 15.0,
+      "expected_mask": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "expected_zero_count": 3
+    },
+    {
+      "branch": "N:M",
+      "prunen": 2,
+      "prunem": 4,
+      "zero_count": 2,
+      "mask": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "output": [
+        0,
+        0,
+        3.0,
+        4.0
+      ],
+      "loss": 2.5,
+      "expected_loss": 2.5,
+      "expected_zero_count": 2
+    },
+    {
+      "branch": "unstructured + no-op quantizer",
+      "sparsity": 0.5,
+      "zero_count": 3,
+      "mask": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "output": [
+        0,
+        0,
+        0,
+        4.0
+      ],
+      "loss": 7.0,
+      "expected_loss": 7.0,
+      "expected_zero_count": 2
+    },
+    {
+      "branch": "unstructured reordered input",
+      "weights": [
+        4.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "sparsity": 0.5,
+      "zero_count": 3,
+      "mask": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "output": [
+        4.0,
+        0,
+        0,
+        0
+      ],
+      "loss": 7.0,
+      "expected_loss": 7.0,
+      "expected_mask": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "expected_zero_count": 2
+    }
+  ],
+  "sparsity_1_boundary": {
+    "exception": "IndexError: list index out of range",
+    "expected_zero_count": 4
+  },
+  "expected_exact_zero_count": {
+    "0.0": 0,
+    "0.5": 2,
+    "0.75": 3,
+    "1.0": 4
+  },
+  "boolean_indexing_fix": {
+    "comparison_dtype": "bool",
+    "boolean_slice_preserves_dtype": true,
+    "source_weight_unchanged_before_scoring": true,
+    "loss_assertion": "expected loss from unmodified input weights"
+  },
+  "method": "AST extracts and executes the upstream SparseGPT.fasterprune method with a standard-library tensor shim"
+}
