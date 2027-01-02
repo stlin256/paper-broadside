@@ -1,0 +1,10 @@
+SubChildren target 23 pool [2, 1, 1] prompt [2, 1, 1] P(any test)=1.000000000
+Test swap only: 2993 4 histogram fixed, prompt changed
+SubCiteseer semantic branch, missing sample_high_ppr_nodes, skipped
+['Train'] [89, 126, 246, 129, 66, 54, 105] 193 1.5691056910569106
+['Train', 'Validation'] [118, 167, 327, 171, 87, 72, 140] 333 2.036697247706422
+['Train', 'Validation', 'Test'] [147, 208, 410, 214, 110, 90, 175] 518 2.526829268292683
+SubCora target 5 pool [54, 18, 18] prompt [20, 5, 5] P(any test)=0.999755906
+SubHistory target 11 pool [1, 1, 0] prompt [1, 1, 0] P(any test)=0.000000000
+SubWikics target 0 pool [2, 8, 30] prompt [1, 7, 22] P(any test)=1.000000000
+Subarxiv2023 target 12 pool [1, 1, 0] prompt [1, 1, 0] P(any test)=0.000000000
