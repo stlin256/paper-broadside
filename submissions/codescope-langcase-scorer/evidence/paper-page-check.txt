@@ -1,0 +1,18 @@
+Paper PDF: https://arxiv.org/pdf/2311.08588v3.pdf
+Version: arXiv:2311.08588v3, dated 2024-06-07 on the first PDF page.
+Downloaded PDF SHA-256: f1feb2b4b3f9fc140dfee031ec1a7a82026fb3ed8b98fd92d20ef0173b70bf48
+PDF pages: 48
+
+Page 1, Abstract
+The paper states that CodeScope covers 43 programming languages and eight coding tasks, and that the benchmark is execution-based.
+
+Page 5, section 3.2.1
+Program Synthesis is the NL-to-PL task. The data section says it covers 14 programming languages with difficulty levels Easy [800,1600) and Hard [1600,2800).
+
+Page 6, section 3.2
+The Program Synthesis evaluation metric is Pass@k and uses MultiCodeEngine. The same page states that the benchmark uses the Codeforces4LLM data for code generation.
+
+Page 8, Table 4 caption
+The reported program-synthesis results are evaluated using Pass@5, while the neighboring tasks use Pass@1 and DSR@1. This is the public result context for the scorer documented in the repository.
+
+Each page was checked with pdftotext -f P -l P against this downloaded v3 PDF. No PDF page image or long quotation is included.

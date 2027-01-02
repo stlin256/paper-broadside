@@ -1,0 +1,12 @@
+Upstream project: https://github.com/WeixiangYAN/CodeScope
+Branch: main
+Fixed commit: 148e7e9b9a9a362953c321fce09497d7492116c0
+Commit subject: Add slides.
+Commit date: 2024-07-29T14:12:57-07:00
+HEAD check: origin/HEAD and origin/main both resolve to 148e7e9b9a9a362953c321fce09497d7492116c0 on 2026-12-31.
+File: program_synthesis/evaluator/score_program_synthesis.py
+Relevant lines: 6-9 build lower-case keys, 19-22 index with the unmodified lang_cluster, 51-64 difficulty buckets and output.
+File SHA-256: 10b38ad308d651cad2d0014f99b8a29b8bee6474c95dc0e1932f96a3374c9e1d
+The file was read from the fixed checkout for the AST witness. No upstream source text is reproduced in this package.
+The documented execution path also uses program_synthesis/evaluator/run_execeval.py at lines 7-31 and 34-46. It adds exec_outcome to each record and writes the dataset back, without changing lang_cluster.
+run_execeval.py SHA-256: c9bd3f317ae54286cae7f005af1102cd381b061a122ec9cd7420b4da8e49591c

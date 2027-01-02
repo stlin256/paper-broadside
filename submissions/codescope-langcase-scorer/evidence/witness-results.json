@@ -1,0 +1,109 @@
+{
+  "upstream_sha256": "10b38ad308d651cad2d0014f99b8a29b8bee6474c95dc0e1932f96a3374c9e1d",
+  "cases": {
+    "uppercase_pass": {
+      "exception_type": "KeyError",
+      "exception_key": "C++",
+      "stdout": ""
+    },
+    "lowercase_control": {
+      "exception_type": null,
+      "exception_key": null,
+      "stdout": "Number of problems solved by:\n\nc++  Easy: 1  Hard: 0\njava  Easy: 0  Hard: 0\npython  Easy: 0  Hard: 0\nc  Easy: 0  Hard: 0\nc#  Easy: 0  Hard: 0\nruby  Easy: 0  Hard: 0\ngo  Easy: 0  Hard: 0\njavascript  Easy: 0  Hard: 0\nkotlin  Easy: 0  Hard: 0\nphp  Easy: 0  Hard: 0\nrust  Easy: 0  Hard: 0\nperl  Easy: 0  Hard: 0\nd  Easy: 0  Hard: 0\ndelphi  Easy: 0  Hard: 0"
+    },
+    "uppercase_failed_control": {
+      "exception_type": null,
+      "exception_key": null,
+      "stdout": "Number of problems solved by:\n\nc++  Easy: 0  Hard: 0\njava  Easy: 0  Hard: 0\npython  Easy: 0  Hard: 0\nc  Easy: 0  Hard: 0\nc#  Easy: 0  Hard: 0\nruby  Easy: 0  Hard: 0\ngo  Easy: 0  Hard: 0\njavascript  Easy: 0  Hard: 0\nkotlin  Easy: 0  Hard: 0\nphp  Easy: 0  Hard: 0\nrust  Easy: 0  Hard: 0\nperl  Easy: 0  Hard: 0\nd  Easy: 0  Hard: 0\ndelphi  Easy: 0  Hard: 0"
+    },
+    "dedupe_and_boundaries": {
+      "exception_type": null,
+      "exception_key": null,
+      "stdout": "Number of problems solved by:\n\nc++  Easy: 0  Hard: 0\njava  Easy: 0  Hard: 0\npython  Easy: 1  Hard: 2\nc  Easy: 0  Hard: 0\nc#  Easy: 0  Hard: 0\nruby  Easy: 0  Hard: 0\ngo  Easy: 0  Hard: 0\njavascript  Easy: 0  Hard: 0\nkotlin  Easy: 0  Hard: 0\nphp  Easy: 0  Hard: 0\nrust  Easy: 0  Hard: 0\nperl  Easy: 0  Hard: 0\nd  Easy: 0  Hard: 0\ndelphi  Easy: 0  Hard: 0"
+    },
+    "optional_accepted_files": {
+      "exception_type": null,
+      "exception_key": null,
+      "stdout": "Number of problems solved by:\n\nc++  Easy: 0  Hard: 0\njava  Easy: 0  Hard: 0\npython  Easy: 0  Hard: 0\nc  Easy: 0  Hard: 0\nc#  Easy: 0  Hard: 0\nruby  Easy: 0  Hard: 0\ngo  Easy: 0  Hard: 0\njavascript  Easy: 0  Hard: 0\nkotlin  Easy: 0  Hard: 0\nphp  Easy: 0  Hard: 0\nrust  Easy: 0  Hard: 0\nperl  Easy: 1  Hard: 0\nd  Easy: 0  Hard: 1\ndelphi  Easy: 0  Hard: 0"
+    },
+    "empty_results": {
+      "exception_type": null,
+      "exception_key": null,
+      "stdout": "Number of problems solved by:\n\nc++  Easy: 0  Hard: 0\njava  Easy: 0  Hard: 0\npython  Easy: 0  Hard: 0\nc  Easy: 0  Hard: 0\nc#  Easy: 0  Hard: 0\nruby  Easy: 0  Hard: 0\ngo  Easy: 0  Hard: 0\njavascript  Easy: 0  Hard: 0\nkotlin  Easy: 0  Hard: 0\nphp  Easy: 0  Hard: 0\nrust  Easy: 0  Hard: 0\nperl  Easy: 0  Hard: 0\nd  Easy: 0  Hard: 0\ndelphi  Easy: 0  Hard: 0"
+    },
+    "uppercase_empty_tests": {
+      "exception_type": "KeyError",
+      "exception_key": "C++",
+      "stdout": ""
+    },
+    "lowercase_empty_tests": {
+      "exception_type": null,
+      "exception_key": null,
+      "stdout": "Number of problems solved by:\n\nc++  Easy: 1  Hard: 0\njava  Easy: 0  Hard: 0\npython  Easy: 0  Hard: 0\nc  Easy: 0  Hard: 0\nc#  Easy: 0  Hard: 0\nruby  Easy: 0  Hard: 0\ngo  Easy: 0  Hard: 0\njavascript  Easy: 0  Hard: 0\nkotlin  Easy: 0  Hard: 0\nphp  Easy: 0  Hard: 0\nrust  Easy: 0  Hard: 0\nperl  Easy: 0  Hard: 0\nd  Easy: 0  Hard: 0\ndelphi  Easy: 0  Hard: 0"
+    },
+    "all_uppercase_labels": {
+      "C++": {
+        "exception_type": "KeyError",
+        "exception_key": "C++"
+      },
+      "Java": {
+        "exception_type": "KeyError",
+        "exception_key": "Java"
+      },
+      "Python": {
+        "exception_type": "KeyError",
+        "exception_key": "Python"
+      },
+      "C": {
+        "exception_type": "KeyError",
+        "exception_key": "C"
+      },
+      "C#": {
+        "exception_type": "KeyError",
+        "exception_key": "C#"
+      },
+      "Ruby": {
+        "exception_type": "KeyError",
+        "exception_key": "Ruby"
+      },
+      "Go": {
+        "exception_type": "KeyError",
+        "exception_key": "Go"
+      },
+      "JavaScript": {
+        "exception_type": "KeyError",
+        "exception_key": "JavaScript"
+      },
+      "Kotlin": {
+        "exception_type": "KeyError",
+        "exception_key": "Kotlin"
+      },
+      "PHP": {
+        "exception_type": "KeyError",
+        "exception_key": "PHP"
+      },
+      "Rust": {
+        "exception_type": "KeyError",
+        "exception_key": "Rust"
+      },
+      "Perl": {
+        "exception_type": "KeyError",
+        "exception_key": "Perl"
+      },
+      "D": {
+        "exception_type": "KeyError",
+        "exception_key": "D"
+      },
+      "Delphi": {
+        "exception_type": "KeyError",
+        "exception_key": "Delphi"
+      }
+    },
+    "missing_results_file": {
+      "exception_type": "FileNotFoundError"
+    },
+    "malformed_json": {
+      "exception_type": "JSONDecodeError"
+    }
+  }
+}

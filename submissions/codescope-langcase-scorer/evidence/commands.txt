@@ -1,0 +1,6 @@
+PYTHONDONTWRITEBYTECODE=1 python3 -S evidence/witness.py --upstream <fixed-checkout>/program_synthesis/evaluator/score_program_synthesis.py --output evidence/witness-results.json
+
+Expected fixed input SHA-256
+10b38ad308d651cad2d0014f99b8a29b8bee6474c95dc0e1932f96a3374c9e1d
+
+The witness extracts count_passed_problems from the supplied upstream file with ast and does not import pandas or execute any unrelated project code.

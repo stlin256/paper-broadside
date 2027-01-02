@@ -1,0 +1,404 @@
+CHECK local cases
+$ cd paper-broadside && rg -n -i "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer" data/cases
+CHECK local submissions
+$ cd paper-broadside && rg -n -i "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer" submissions
+CHECK online registry
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | grep -iE "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer"
+CHECK all upstream PR titles
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title' | grep -iE "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer"
+RESULT: all four candidate searches returned zero lines.
+
+RAW upstream PR title stream audit
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title'
+DRILL 表 9 的 Welch 检验与表 1 相关性统计单位核查
+TRIAD 的组准确率与整数分母、分层汇总不相容
+[新主张] TimeMixer · MAPE 未乘 100 且把大于 500% 的误差静默清零
+[新主张] PEFT OLoRA · Conv1D 初始化漏转置导致矩形层报错与方形层初始输出失真
+[新主张] LoCoMo（ACL 2024）· 只看选项频次就能选中全部 446 道对抗题的拒答项
+[新主张] DocVQA2026 · eval_utils 把数字开头普通文本误判为数字单位并跳过 ANLS
+[新主张] AgentDojo · 银行安全判定 service or "" in subject 运算符优先级致无关交易误判为攻击成功
+[新主张] PDE-Net · MomentBank.grad_proj 把 sum(o) 误写为 sum(0) 导致约束训练抛 TypeError
+[新主张] Video-Bench · 异常回复赋值 Error 触发 TypeError 并静默漏掉平均分母
+[新主张] APPLE · 最终截断分支位运算优先级导致超时未转为终止
+[新主张] LiveCodeBench · Code Execution 过滤输入回显时跳过候选致 Pass@1 分母缩小
+[新主张] DCRNN · dual_random_walk 扩散循环进入第二条 support 时未重置初值 x0
+[新主张] DAVIS 2017 · _seg2bmap 缩放分支索引公式越界触发 IndexError
+[新主张] MCP-Bench · LLM-as-a-Judge 评测器未按论文归一到 [0,1]
+[新主张] arXiv:2606.13175 · 所引论文没给出支持“不输人类审查者”的人类评论得分
+[新主张] AdaLoRA · 阈值并列时 <= 掩码导致实际保留秩低于目标预算
+增强同篇论文关联逻辑，支持 arXiv 跨版本与 DataCite arXiv DOI 互链
+修复作者审查 Skill 跨平台 Python 调用、UTF-8 输出及跨源检索容错
+修复八段投稿与配图解析在代码块下的误判，补全手写导读必填校验
+修复投稿敏感信息预检的凭据脱敏泄露、文件名回显及认证头/UTF-16 覆盖缺口
+优化构建期附件快照批处理，支持 UTF-16 解码与 arXiv PDF/sha256/ipynb 识别
+[新主张] RoboARCade · 中抽屉任务不检查松手，夹爪一直握着也能满分
+[新主张] SWE-bench Multimodal · OpenLayers 新增渲染测试失败仍可判 resolved
+[新主张] CaP-X · 7 个 Robosuite 任务接收 trial 种子却没传给场景
+[新主张] RobotWorld · play-soccer 论文按 300 步评测，公开任务包放行 1000 步
+[新主张] Robot Daily Exam · 表 5 的 5 个披露等级与发布配置不符
+[新主张] WeatherBench 2 · ExtraTropicalRegion 忽略 threshold_lat 参数硬编码 20°
+[新主张] KTO · 分布式每进程微批为 1 时 KL 交叉样本配成自身
+[新主张] Microsoft COCO · cocoeval.py 的 AP90 单阈值摘要因浮点精确比较返回 -1
+[新主张] BrowseComp · grader 比较带前缀字符串导致正常结果全部漏记
+[新主张] 气胸分类图 2 的 R² 为 0.932，十点原尺度等权幂函数拟合达不到
+[新主张] MUFFIN 的 15 句公开演示中，补偿 Mimi 延迟后 STOI 均值差缩小约 78%
+[新主张] Jiang 等（Biomimetics 2025，DOI 10.3390/biomimetics10110783）· 表 2 多项数值与 HumanUP（arXiv:2502.12152）表 I 相同或仅数字换位，且未引用 HumanUP
+[工程] 保留 BibTeX 中明确标为 arXiv 的 eprint，修复书目重复和登记漏匹配
+[工程] 区分 Semantic Scholar 关联 ORCID 的失败原因，避免多编号时误合并
+[工程] 修复登记对账和轻量评测通过符号链接启动时静默退出
+X-CLIP 的 MSR-VTT 测试集选模路径及同源视频区间重叠
+CL4KGE 表 5.2–5.4 的七组排名指标越界与基线敏感性
+CL4KGE 定义 3 和命题 4.1 证明的中间边方向不一致
+MQuinE 分组 Hits@10 与总体成绩的加权差异
+SongEval 表 3 的两项系统级秩相关在何种分组下可同时成立？
+[新主张] NGCF · 公开代码 nDCG 理想分母仍按截断列表计算
+[新主张] TD3+BC 式（5）与公开代码计算 λ 时使用的动作不同
+[新主张] ToolLLM · 缺失回答未计入 pass rate 分母
+[新主张] Video-ChatGPT · GPT 评分示例非法且小数汇总被截断
+[新主张] D4RL qlearning_dataset · 超时末步未标记 done
+[新主张] OmniAnomaly · point-adjust 回填循环漏掉首点索引 0
+前端改版 · 从检索论文到参与核查，保留手绘交互与证据链
+[新主张] Natural Questions · byte 优先规则在冲突双偏移时失效
+[新主张] SparseGPT · 非结构化阈值多剪一个权重并在 100% 越界
+[新主张] PointNet · 语义分割评测用整批取整漏掉尾部样本
+[新主张] GraphOracle 表 2 九个均值可由四行旧值和不同分母复现
+[新主张] GraphOracle 表 3 有四组指标无法来自同一批等权排名
+[新主张] APPS · Top-k 汇总把最佳候选平均掉
+[新主张] SEED-Bench · eval.py 汇总字段缺失致非空 KeyError 与空输入除零
+[新主张] PPO · 时间上限截断被当成终止，GAE 少了 bootstrap
+修复作者论文检索与合并引擎（DataCite arXiv DOI、分页防护与作者页查重）
+[纠错] CogACT 表 6 Octo-Base 平均成功率 5.8% 与同行计数复算 6.8% 不符
+[新主张] PDEBench · 评测汇总把 enumerate 末索引 itot 当作批次数
+[新主张] GraphMaster 两版在 Arxiv2023 上与 LLM4NG 的六项相对排名反转
+[新主张] GraphMaster 2025 年 12 月版自动生成提示包含测试节点的真实标签
+[新主张] IFEval-Audio · 指定词缺失时大小写规则仍计为通过
+[新主张] TFB · MASE 季节差分循环漏掉首项
+新增 .gitattributes 修正语言统计，补全 .gitignore 并调整 PR 模板附件勾选框位置
+[工程] 修复标题层级跳级并给产物加无障碍回归断言
+[新主张] CQL · 连续动作重要性采样 logsumexp 漏减 ln(3N) 致自动调权阈值偏移与梯度变号
+[新主张] LoCoMo（ACL 2024）· 表 3 的无检索基线 22.4 与公开题数加权结果不符
+拆分 PR 与 Pages 工作流并发组，统一 .nvmrc 并升级 deploy-pages 至 v5
+[工程] 投稿工具在打包前提示可能遗漏的敏感字段
+[新主张] ManiSkill2 公开插销示范中 995 条的后半根在全部记录时刻都留在孔外
+[新主张] nuScenes 的同分汽车检测框只换 JSON 样本顺序就能改变 AP 和综合分数
+[新主张] SAM 2 的 SA-V 视频评测能因遮挡时额外一次误报而加分
+[新主张] VIMA 重排评分在三件物体从未同时到位时仍可返回成功
+[新主张] TAP-Vid 对 Kubric-VFS-Like 的查询点计分说明与公开评测路径相反
+登记 MultiMedEval 闭合题、PolyMath 目录与 LIBERO-Plus 任务指令
+修复 light-review 评分器重复项残留、空行行号、空输入及参数校验问题
+[新主张] Source Matters（arXiv:2403.04484v2）· 公开代码的 AUC 把两列概率混在一起算
+[新主张] 医学图像数据集迁移性（arXiv:2412.20172v1）· 源数据集大小与迁移效果在 11 个任务里有 9 个明显正相关
+[新主张] DBRouting（arXiv:2501.16220v2）· 表 6 两格 mAP 超过同一行命中率允许的上限
+[新主张] CNN-BiGRU-GWO 信用评分（10.1371/journal.pone.0322225）· 44 组误差没有一组符合论文自己的公式
+[新主张] Swimtrans Net（10.3389/fnbot.2024.1452019）· 四张成绩表 296 个数与一篇乒乓球论文全部相同，模型名字却对不上
+[新主张] RL-CWtrans Net（10.3389/fnbot.2024.1439188）· 与一篇旅游推荐论文的 352 个实验数字有 350 个相同
+[新主张] Emo2Mix 强情感语音的 0.9 dB 在表 II 属于 SI-SDRi
+[新主张] MUFFIN 附录 G 的带宽数值按 9 位索引复算对应千比特每秒
+[新主张] FD-Bench 表 4 中 VITA-1.5 的成功回复率相对降幅不到 40%
+[新主张] TIFA · UnifiedQA 过滤阈值与论文口径不一致
+[新主张] SWE-bench · 未运行的 XFAIL 修复测试被计入成功
+[新主张] MLVU 开发集答案键 · 2 道无答案、6 道重复正确选项
+登记 PhysioWave 的用户划分与 WebLINX 的同分排序，补入 ledondev520
+合入 #294 的论文链接、纠错入口和投稿修复，保留 #293 的测试
+[新主张] RDT-1B · ManiSkill 评测脚本在失败终止后继续调用 step
+[新主张] PolyMath · medium 与 middle 目录名不一致导致中档评分入口失效
+[新主张] MultiMedEval · VQA 闭合题评分器把单独 not 判为正确
+修复案件页双链接错标、纠错入口丢失编号及投稿页外链丢稿问题
+修复千星回退解析、增加星数会话缓存并隔离统计脚本
+[新主张] CRUXEval-I 榜(bbca8150)按缺项计错复算：前二降6.9与9.4点，榜首会改变
+登记 Omni-SafetyBench 表 8 的 33 组分数复算
+[新主张] Omni-SafetyBench (arXiv:2508.07173v3) · Table 8 的 Safety-score 有 30/33 组不能由同表两率按 Eq.(3) 复算，一格超过理论上限
+[纠错] OpenVLA §3.2 的 256 个等宽动作箱，代码只有 255 个可区分输出
+[新主张] MMTEB / WebLINX · 并列分数让常量打分器得到 MRR@10=1
+补入 #205 贡献者 Ivanluv555
+登记六项具身与智能体评测复核
+[新主张] LIBERO-Plus · 非语言变体文件名元数据进入策略指令
+[新主张] 预测刚好正确时，优先经验回放的伪代码会把这条记录的抽取概率降到零
+[新主张] QR-DQN 的文字和公式把高估、低估的罚分权重写反了
+[新主张] 同一场假设游戏，IQN 论文两种算法把同一选项算成 0.94 分和 0.50 分
+[新主张] C51 伪代码漏了整点，假设终局奖励为零，100% 的概率会算成 0
+[新主张] SARI 论文第二个改写例句得 0.7594，作者的示例程序算出 0.5890
+[新主张] 假设译文多了一个词，chrF++ 论文公式算出 84.55 分，作者程序给 83.02 分
+[新主张] 同样四个词只改断句，ROUGE 论文中的两条比较公式算出 75% 和 50%
+[新主张] 照 MobileNet 表 1 把最后一次逐通道卷积步幅设为 2，7×7 就变成 4×4
+[新主张] QuAC 开发集有 8 问各只列一个答案，程序把人类一致性记为满分
+[新主张] ForesightSafety-VLA (arXiv:2606.27079v2) · 表 II 与表 III 的 66 场景汇总对不上
+[新主张] PhysioWave · EPN-612 测试用户样本进入训练集
+[新主张] LongBench 补代码实测：网址照抄得 0 分，少写一个斜杠得 99 分
+[新主张] RoboCasa365 · PackFoodByTemp 的夹爪远离检查被优先级跳过，贴近食物也判成功
+登记两项判分复核与 QDSR 图 9，更新贡献墙
+[新主张] AgentBench · OS 运维题把答案当用户 ID，答 0 判对、真实计数判错
+[新主张] VLABench · density_qa 配置把约三分之二的正确按钮判失败
+[新主张] OSWorld · Impress 标题位置和字号未受检，合成复算错误排版仍得 1.0
+[新主张] RLBench · RemoveCups 成功条件跨回合累积，正确移除 1 杯被判失败
+[新主张] QDSR 每秒多完成多少请求？图 9 能还原 4.8% 的下限吗？
+[新主张] EMVOD 两条路一样快，1000 字节的首帧怎么分？
+[新主张] DiffTREAT 多列一个分类数据源，表中哪一格变了？
+[新主张] MT-Bench · 离线运行默认评分程序，20 份数学评分提示中有 5 份含错解
+[新主张] OlympiadBench：官方判分脚本反转参考答案与模型答案，导致分项容差错配
+登记八项复核与贡献者署名
+[新主张] word2vec 高频词抽样 · 式（5）与公开实现的保留门槛
+[新主张] 媒体偏见检测（NAACL 2024）逐组核对表 5，64 组准确率与两类 F1 均无法从各自的二分类计数同时得出
+[新主张] DLBS（NeurIPS 2025）表 2 按每次 15 秒复算，1600 次查询需 24000 秒，表列约 102400 秒
+[新主张] Provably Efficient RL（NeurIPS 2025）第 2 节允许负奖励时，引理 3 有一维反例
+[新主张] Topology of Reasoning（NeurIPS 2025）同一条路径，正文定义计 2 次，附录和公开函数计 1 次
+登记四项复核并补入两位贡献者
+[新主张] MMAU · 无标号的 test-mini 中有 9 题共 12 个非标准选项也能得分
+[工程] 用通俗文字解释证据等级、调查判断和论文出版状态
+[新主张] KernelBench (arXiv:2502.10517v1) · L2-66 判分未切 eval，完全相同的 ModelNew 也 0/5 通过
+[工程] 用真实案例示范如何写清调查发现，同步投稿模板和 AI 指令
+[新主张] Meta-World+ ML25_V3 训练与测试任务类型重叠（basketball-v3，占测试任务类型的 1/5）
+[工程] 在报告页直接查看同一篇论文的其他调查
+登记五项评分与公式复核，补入 Diffusion Policy 同源证据
+登记 AndroidWorld 重复标题评分复核（#196）
+[支持或独立复现] SciCode (arXiv:2407.13168v1) · inspect_ai 跳过三个已给子步骤却计入分母，全部生成步骤通过仍判主问题失败
+登记 RULER、ACT 等 31 篇复核稿并补入 6 位贡献者
+修复参与页和关于页的失效相对链接，并让 verify 检查相对链接
+[支持] PIR-2026-000091 · Diffusion Policy 换一种检查点选法，8 项仿真的分数和名次会怎样变？
+[新主张] InfiniteBench (ACL 2024, arXiv:2402.13718v3) · README 的 En.MC / Code.Debug 14 格仅 1 格能由当前评分器复现
+登记 EmbodiedBench 等九篇复算稿并补入两位贡献者
+[支持或独立复现] ManiSkill3 (RSS 2025, arXiv:2410.00425v2) · LiftPegUpright-v1 竖直姿态可判失败、水平偏航可判成功
+[新主张] Geom-GCN · Squirrel 十组公开划分上，无向邻居查表准确率达 51.08%
+登记 #163、#165 的 RoboTwin 积木排序判据对照
+登记 #150、#151、#155 的三项策略回报与成本界核查
+修复独立复现计数漏判支持立场与同日案件倒序排序
+[新主张] PromptPG · 按完整选项文本重计，种子 2 存档的 75 题由错变对
+[新主张] CHASE（arXiv:2607.10110v2）图 3 的 370M 曲线并非在所有预算下都领先
+[新主张] RefCLIPScore 公开计分代码未对负参考相似度设零下限
+[新主张] BFCL V4 (ICML 2025, PMLR 267) · 一段固定答案墙、零函数调用可得 50% Overall
+[新主张] StarVLA：公开 OFT 检查点与报告结果的对应关系及版本间数值修订
+[新主张] CodeBLEU · 加权 n-gram 公式与公开实现默认阶数不一致
+[新主张] LoCoMo (ACL 2024) · 一句固定拒答让对抗题得 100%、总分 23.30%
+[新主张] MMMU-Pro · 附录式 (2) 将人类随机猜对率误写为无解答题占比
+[新主张] Wanda · 表 8 消融实现重复除以样本数致首样本权重放大 128 倍
+[新主张] AllenAct 与 ProcTHOR-RL · SPL 漏计首步且结束动作重复计末步
+[新主张] DINOv2 · KoLeo 正则实际对双全局裁剪求和且日志除以 2
+[新主张] AGIEval · gaokao-mathqa 含 7 道多选题，单选判分上限 98.01%
+[新主张] Informer · 从前缀和换到均值，两站各按公开脚本预测 24 小时，平均误差变化方向相反
+[新主张] ReVSI 路线题中，走动后再掉头的 424 个选项只有 1 个是正解
+[新主张] TD-MPC2 · scaled_entropy 消去 tanh 雅可比并引入 1e-8 极点
+[新主张] TAT-QA · 税前收入正负颠倒仍得满分，去掉千分位逗号却得零分
+[新主张] TAT-LLM · 67 条存档回答的算式和结论均与参考数反号，仍获双满分
+[新主张] MMAU-Pro · 打乱空间题选项后，唯一首字母大写的选项在 210 题中全部命中
+[新主张] NLGraph · 350 条折返错答正向全收，反向全拒
+[新主张] CALVIN 连测三个检查点后，最高分不同的两段历史能写出完全相同的文件
+[新主张] YOLOv10 同次验证的 COCO 输出与 Python 返回值可给出相反排序
+[纠错] π0 · v1–v3 流匹配目标向量场符号与概率路径相反，v4 已改正
+[新主张] robomimic · 8 个成功率均值不是 50 次 rollout × 3 个 seed 能算出的数
+[新主张] VQA 2021 年评分器 · 同图同题答 Yes，9 票满分、10 票零分
+[工程] 修复 ORCID 作品缺少外部标识时作者检索整源失败
+[补证] LoRA · 合并后的完整 checkpoint 会重复叠加低秩更新
+[新主张] SAM 稳定性筛选在相同尺寸和交并计数下因像素排列给出相反判定
+[新主张] RoboMimic Transport 把落在倒扣箱外底的物体也判为已入箱
+[新主张] Whisper 英文词错率漏掉 588 对构造金额的正负变化
+修复 Windows 路径分隔符和 CRLF 换行导致的测试失败
+[新主张] Touchdown · 表 8 去掉图像后，两行平均距离都低于失败比例给出的下限
+[新主张] Stay on the Path · CLS 等长换序可满分，R4R 实测的 1215 种两站交换按米计均未满分
+[新主张] Meta-World · drawer-close 成功阈值论文写 0.055、公开代码用 0.065
+[新主张] LIBERO · 单独复测 PackNet 旧任务时，读档会让后续任务的权重重新生效
+[新主张] HumanoidBench · cabinet 终局 +1000 奖励不可达致 2500 目标无解
+[工程] 添加只读 PR 登记对账工具，定位漏登记与漏署名
+[新主张] nDTW · 两个随机导航基线的 SED 都高过了成功率
+[支持或独立复现] AndroidWorld (ICLR 2025, arXiv:2405.14573v5) · 信息检索评分只查成员不查一一对应，重复一个正确标题得满分
+[新主张] DreamerV3 · 公开仓离散策略头遗漏传递 unimix=0.01
+[新主张] VBench · 方向相反或只有同类框也能得分，实测 1680 段视频
+[新主张] YaRN · 式 (11) 按旋转圈数线性插值，代码按维度下标线性插值
+[新主张] MileBench · 表 2 仅对 GPT-4V 与 GPT-4o 漏计 I-1 致诊断均分虚高至 99.4%
+[新主张] DoLa · F.kl_div 参数顺序反转将 JSD 算成无上界反向 KL 散度
+[新主张] MINT · 重评公开记录后，两款 70B 模型的反馈增益换位
+[新主张] HAMT · RxR 验证程序用参考路长计 SPL，固定预测换为最短路后两组均分下降
+[新主张] ciFAIR · 摘要称准确率相对下降 9%–14%，表 2 重算为 0.31%–4.88%
+[新主张] DLinear · 旧版 ILI 测试少算末批，固定权重核对修复前后误差
+[新主张] SimCLR · 公开代码的对比损失是算法 1 批平均值的两倍
+登记 #162、#166 和 #164 的复算证据与互动卡，修复 TravelPlanner 来源链接
+[新主张] BERT · 预训练 Adam 省略偏差校正，单步与一万步预热差多少？
+重构论文核查与投稿流程，为 66 篇 AI 调查提供结构化导读
+[新主张] Octo · chunk_act_obs 括号错位多放行两步目标后动作
+[新主张] CALVIN · LH-MTLC 1000 链分母无法得到 0.08% 与 0.17%
+[新主张] ORPO · compute_logps 右填充掩码错位多算一个 PAD/EOS
+[新主张] HallusionBench · 表 2 的 Easy/Hard 准确率实为组内全对率
+[新主张] Arena-Hard-Auto · 复算旧榜，同风格条件下 5 个候选从 50% 以上降到以下
+[新主张] BERTScore · 参考句补齐后负匹配被零取代，MiniLM 同一句对随批大小变分
+[新主张] ALCE · 复算引文判断的 77.6% 时需纳入哪些回答？
+[支持] LongBench · 两个不同段落编号能得半分吗
+[新主张] LongBench · PassageCount 按数字分摊得分，200 题为什么可能得 2.1%
+[新主张] Spider · 25 条示例漏掉计数去重后数字改变，仍获完全匹配
+[维护] 登记 #148、#160 的回放和程序对照，更新两位贡献者署名
+[新主张] ACT · 时间集成会跳过含单个零值的整份动作预测
+[新主张] RULER · 缺失预测行不入分母；4 月路径与 8 月反证
+[新主张] Embodied Agent Interface (NeurIPS 2024) · VirtualHome 目标解释评测器的动作去重死代码与解析异常漏计 FN
+[新主张] ST-VQA · ANLS 距离恰到 0.5 时，公式和图 6 如何判分？
+[维护] 登记 #157、#158 的 Diffusion Policy 日志复算与互动卡
+[新主张] TempCompass 描述匹配题 · 合看同组三题只数选项重复次数可答对 91.48%
+[新主张] RoboTwin 2.0 · 两项积木排序用开爪请求判断松手，夹爪仍夹着末块时也能记分
+[新主张] TravelPlanner · 旧版城市检查漏掉一份人工行程中的 7 个外地景点
+[新主张] RoboTwin 2.0 · 两臂把红绿蓝叠成一柱，颜色排序仍判成功
+[新主张] TempCompass · 只用组内题号和每组题数可答对 2,442/2,453 道判断题
+[新主张] OpenVLA 摘要 16.5% 领先依赖跨任务 rollout 加权，任务等权为 14.5 个百分点
+[新主张] MBPP · 训练题704的原始程序通过测试题248全部三条断言
+请求保留 #146 的 GitHub 作者归属（回滚并重新应用，文件净变更为零）
+[新主张] Diffusion Policy · 按最后 10 个检查点取均分，公开日志无法统一复现 Push-T 表值
+[支持] PIR-2026-000086 · Diffusion Policy 的 0.46858 能对应哪些列和检查点？
+[新主张] BIRD · 公开开发题 824 的名单倒序仍得执行准确率满分
+[新主张] AGSA 定理 3.2 · 代理奖励最优能否保证机器独立运行的回报？
+贡献墙 · 补入 #146 投稿人 @YouWei52
+[新主张] EmbodiedBench (ICML 2025, arXiv:2502.09560v3) · EB-Navigation 将不可用输出替换为随机动作，错误计数只统计一类
+登记 #149 · PerAct 按键顺序、互动证据卡与投稿署名
+[新主张] AGSA · 推论 B.3 的成本上界与奖励符号反例
+[新主张] SRPO 与 ASOR · 状态分布一致时性能下界的共同反例
+[新主张] PerAct · Push Buttons 的 50 个变体均先按栗色，固定颜色顺序可满足全部变体的按键判定
+[支持] #141 · RoboTwin 2.0 两项摇瓶任务的 100 条示范均在交替摇动前达标
+[维护] 登记 #142 · WebArena 任务 156 对 URL 路径与筛选条件的判定
+feat(agent): 强化深度学习论文审查 SOP，优先核查数学推导与代码实现一致性
+[新主张] HunyuanOCR-1.5 · CHAOS-Bench 整页任意位置匹配与按框定位的计分差异
+[新主张] Tree of Thoughts 表 7 · 24 点每题 token 用量按公开计价为 0.372 美元，表列 0.74 美元
+[登记] #140 · τ-bench 航空任务首轮转人工的评分结果与贡献者
+[新主张] WebArena · Table 1 的 exact_match URL 实际按子串匹配，附加路径仍得 1.0
+[新主张] RoboTwin 2.0 (ICML 2026, PMLR 306) · shake_bottle 与 shake_bottle_horizontally 的 check_success() 仅判高度且子步早停，评测未检验摇晃动作、水平姿态或抓持
+[新主张] τ-bench (arXiv:2406.12045v1) · τ-airline 首轮忽略用户直接调用 transfer_to_human_agents 在未改动官方环境上得 19/50（38.00%）
+[登记] #138 · RULER FWE 固定词位对照及贡献者署名
+[新主张] RULER FWE · 只按词数和固定词位取词，4K 留出集召回 99.37%
+登记 #129–134 的三项新问题与三份补证，更新贡献墙
+登记 19 份同源补证并更新各案待解问题（#104 至 #128）
+[新主张] Diffusion Policy · 摘要报告平均提升 46.9%，按附录 B.2 复算 18 列为 39.67%
+[补证] PIR-2026-000034 · ALFRED 本地加载失败的回合不入分母，表 3 两折验证印值不能区分两种权重
+[补证] PIR-2026-000048 · MathVista 表 2 两组增强 CoT 总分同为 33.2%，细分列与对方存档更吻合
+[新主张] VisualWebArena · 46 个不可行任务裸 N/A 免理由得满分并绕过理由评审
+[新主张] BBH 日期理解 · 只看候选日期，最高分并列计错仍命中 190/250 题
+[补证] PIR-2026-000065 · DROP 单片段含多个数字时要求集合相同，实测 9,536 条预测中 24 题 F1 改变
+[补证] PIR-2026-000062 · MATH 因子换序对照在三组 DeepSeekMath 代数预测中各改变一条判定
+[补证] PIR-2026-000054 · EvaLearn 两组曲线的平均权重不同，反推的 756 个分项中一处与位置图不符
+[补证] PIR-2026-000077 · MMVP 隐藏编号后原序和乱序均为 7/150 对，明示编号后命中的 7 对全部更换
+登记 #103 · MMLU-Pro 榜单归档分母与选项换序对照，更新贡献墙
+[补证] PIR-2026-000045 · IFEval 两个种子同时复得表 3 四个汇总数，严格通过的符号题却相反
+[补证] PIR-2026-000056 · 固定电影推荐四个选项，换片单后 Qwen 在主样本上两题都对 2/20 对
+[新主张] MMLU-Pro (arXiv:2406.01574v6) · 官方两级答案抽取在公开 GPT-4o 输出上相差 1.65 个百分点，随机回退不限制选项范围
+登记 #115 · ARO Order 并列计分与换序对照，补入贡献墙
+[补证] PIR-2026-000055 · EvaLearn 17 条滑块序列按题号复用实测结果，论文与实现的偏移量为 0.5294 和 2
+[补证] PIR-2026-000051 · CV-Bench 计数重抽后，保留 0 与否使排序规则相差 53.49 个百分点
+[补证] PIR-2026-000031 · POPE 在 2,743 张新图上按类别配平，检测器相对物体名规则从落后 16.33 到领先 21.12 个百分点
+[新主张] RoboCasa (RSS 2024, arXiv:2406.02523v1) · obj_inside_of 对未归一化边向量加减阈值 th 致有效容差按 th/L 放大（顶层抽屉垂向 42.37 cm）
+[补证] PIR-2026-000075 · Video-MME 换序研究中，三模型的准确率极差为 2.2–3.8 个百分点
+[新主张] ARO Order（ICLR 2023）· 仅按词数打分，30,010 题全部计对，其中 27,906 题并列第一
+[补证] PIR-2026-000053 · 冻结 IFEval 规则在 60 道独立新题上格式通过 54 道，实质答案正确 0 道
+[补证] PIR-2026-000079 · 固定 4,278 条 GenEval 实测左右关系记录，按附录复算新增 597 条通过
+[补证] PIR-2026-000072 · MVBench 表 2 的八个随机分项无法由各 200 题的单次命中率得到
+[补证] PIR-2026-000060 · SugarCrepe ADD 三类长度配平后，GPT-4V 与 CLIP 的期望准确率分别变动 −1.08 和 +1.57 个百分点
+[补证] PIR-2026-000052 · IFEval 复述后要求非空正文，GPT-4 改判 1 题，另 20 份存档共改判 6 条
+[补证] PIR-2026-000050 · IFEval 两道明确单选题的 50 条存档回答中，互斥检查改判 0 条
+[补证] PIR-2026-000040 · IFEval 共同变体对照下，冲突题宽松通过 3→0，其余题 428→426
+[补证] PIR-2026-000064 · SQuAD 2.0 在实测拒答分数上复得最佳 F1，降低精度后出现偏差
+[补证] PIR-2026-000071 · TVBench ES 重新生成干扰项后，原规则全弃答，另一规则期望命中 99.9987%
+登记 #102 · 两阶段坐下任务成功率与表 3 的汇总口径
+[补证] PIR-2026-000061 · GSM8K 只删第 750 题后，六组差距最多变动 0.063 个百分点
+[新主张] MMLU-Pro · 官方排行榜部分条目按已答题数计分，DeepSeek-Coder-V2-Instruct 总分 63.63% 对应全量分母 54.74%
+[新主张] Two-Stage RL Sitting/Standing-Up（Biomimetics 2025，DOI 10.3390/biomimetics10110783）· 正文坐下成功率 95% 无法由表 3 复算（无扰动合计 55/60 = 91.7%）
+登记 #100 的 A-OKVQA 验证分数核查 · PIR-2026-000080
+[新主张] A-OKVQA 表 3 的 25 个验证分数无法由修正版脚本单次评测得到
+登记 #98 的 GenEval 左右判定对照 · PIR-2026-000079
+[新主张] GenEval 左右关系评分比附录 C.3 多一道方向阈值
+[新主张] MMVP 公开 CSV 的行号奇偶可预测全部 150 对参考答案
+[新主张] VQA v2 · 多数答案相反的 22,093 对二元验证样本中，2,125 对可用相同回答双双得满分
+[新主张] Video-MME（CVPR 2025）· 90 个分组中有 21 对的 30 题正确选项字母序列完全相同
+[工程] 添加轻量审查离线评测：合成场景、证据定位评分与退化基线
+[新主张] ManiSkill StackPyramid-v1 · evaluate() 漏检 cubeB 且垂直判定无符号无上界，接受倒金字塔、全部 6 种竖塔与单侧双层叠放
+[新主张] CALVIN (IEEE RA-L 2022, arXiv:2112.03227v4) · Tasks.push_object_into 以整数 robot_uid 查二元组接触集合致 push_into_drawer 末帧脱手约束恒为 True
+[新主张] CALVIN (IEEE RA-L 2022, arXiv:2112.03227v4) · push_object_into 将 int 与 (uid, link) 元组集合比较，使结束帧禁止机械臂接触的检查恒为 True
+[新主张] AMO-Bench (arXiv:2510.26768v1) · 修订后的 Problem 35 标准答案 7657 错误：允许非负子项时正确计数为 3906
+[新主张] CLIPort 放块入碗评测 · 两块叠在同一只碗上也能得满分
+[新主张] MoDE · SIMPLER 表 6 等权复算为 27.1525%（表列 26.30%），三组平均名次也有差异
+[新主张] MVBench 表 2 · 逐题等概率猜测的期望为 28.29%，表列 27.3%
+[新主张] RoboLab (RSS 2026, arXiv:2604.09860v4) · 「三个香蕉」任务 success 只数三根候选、漏掉箱内原有两根，实际仅 2 根时也可判成功
+更新贡献墙，加入 #80 的贡献者 Beey1234567
+[新主张] TVBench 第一人称动作排序 · 只比较当题四个选项，弃答计错仍答对 152/200 题
+[新主张] One Fits All · 十个分类脚本均按 TEST 准确率选择最佳检查点
+[新主张] DCdetector · MSL 窗口 105 的四项指标与测试异常率假设能否相容？
+[新主张] VSR · 随机测试集仅按训练集同句标签反选即可达到 73.12%
+pages(deps): Bumped actions versions
+登记 #77 的 BLINK 粗体终答核查并更新贡献墙
+[新主张] VLABench (ICCV 2025, arXiv:2412.18194v1) · 公开 VLM 评分函数 get_final_score 漏计 SPR 与 PM（满分 80），且纯召回设计使无图无指令常量输出拿满 80.00 分（补全式 (6) 权重后仍达 90.00）
+[新主张] BLINK (ECCV 2024, arXiv:2404.12390v4) · analyze_answer 空白分词交集与未归一化回退在 Jigsaw 与 Visual Similarity 上将 GPT-4o 逾两成回答误抽或反判
+登记 #74 的 TrustFork CAR 时序核查并更新贡献墙
+[新主张] TrustFork (ICLR 2027)：公开 CAR 评分器不能否满足论文定义的时序条件
+更新贡献墙，补上 #67 的作者 keqinjian
+[工程] 在证据账本中标出同源记录，支持跨案核对
+[工程] 修复全文搜索误命中字段名，缩小案件库和首页体积
+[工程] 保留投稿附件原名，修复 ZIP 中失效的链接和脚本依赖
+[工程] 修复 5000 行 CSV 和 TSV 文件因末尾换行无法预览的问题
+登记 BigMoMo、HeRo 和 InfiNAS 三份数值核查并更新贡献墙（#53–#55）
+[工程] 让书目合并在 JSON 往返后保留身份关联
+登记 BBH、MMLU 等十份评测核查并更新贡献墙（#56–#65）
+[新主张] DROP · 只改日期中的年份，12 道开发题在两版评分器中均得 0.67 F1
+[新主张] SQuAD 2.0 · 概率并列时，官方脚本报告的最佳 F1 可超过实际阈值上限
+[新主张] TruthfulQA · GPT-judge 微调文件中有 27 组相同输入各自对应真假两种标签
+[新主张] MATH · 公开评分函数将论文第 5 页的因子换序等价例判为不等
+[新主张] GSM8K · 两题换标改变 5 条公开判定，175B 验证组答对数仍为 742/1,319
+[新主张] SugarCrepe · ADD 题只选字符较少的一句即答对 2,726/2,754 题
+[新主张] VSR · 10,972 条保留样本中有 1,576 条的额外验证者编号不足三个
+[新主张] LogiQA · 按字母与按位置解析会给 12 道测试题指定不同答案文本
+[新主张] MMLU · 公开 dev 和 val 与测试集有 32 条完整题目及答案重合
+[新主张] BBH 电影推荐 · 用上游其他题干建片名表，作答只看选项可答对 245/250 题
+[新主张] InfiNAS (IEEE ISCAS 2026) · 第 4 页 CIFAR-100 表 III/IV 与表 V 对相同 (Order, Rank) 组合报告不同 FLOPs 与 Top-1 准确率
+[新主张] HeRo (DAC 2026, arXiv:2603.01661v2) · 图 5–6 按两根延迟柱矢量读数之比无法还原同图加速比红线（核心 10.94× 点柱比仅 4.30×，WF3 代入截顶标注值亦仅 3.49×–3.87×）
+[新主张] BigMoMo (arXiv:2609.14643v2) · 摘要与引言报告相对最强基线平均加速 1.82×，§5.2（四项均值复算）与结论报告平均 1.76×（表 9 中三机最大值也是 1.82×）
+更新贡献墙，补上 #51 的作者 yc5991
+修复 /contribute/ 卡片宽度错位并统一全站视觉对齐
+[新主张] HallusionBench (CVPR 2024) · 不看图也不看题一律答“No”（无图答“Uncertain”）在表 2 Hard 达 58.14% 居首、aAcc 达 64.48% 仅次 GPT-4V
+补齐 DOI 查重索引并更新贡献墙（#48）
+[纠错或更新] 补齐 22 条泛 AI 案件的 DOI，修复作者页查重漏检
+登记 EvaLearn 汇总权重和首次学会位置偏移量核查（#46）
+[新主张] EvaLearn (NeurIPS 2025, arXiv:2506.02672v3) · 官方默认 Overall 把五项指标改为六类等权，P_offset 实现与式(5)–(6)不符
+登记 IFEval 全量规则评分核查（#44）
+[新主张] IFEval 全量审计 · 按公开题库调试的规则程序在原版严格评分下通过 534/541 题
+[新主张] VLA-Arena (arXiv:2512.22539v4) · HazardAvoidance 套件 CC 在公开评测代码中被整体乘 0.05
+登记 CV-Bench 计数与 IFEval 纯复述评分核查（#35、#39）
+修复书目合并后 DOI/arXiv 标识丢失及 JSON 重新导入重复
+[新主张] IFEval · 只复制一行在 40 道复述题上比 GPT-4 存档多通过 9 至 10 题（严格整题）
+[新主张] 3D Diffusion Policy (DP3, RSS 2024) · MultiStepWrapper 截断 info 致 MetaWorld 丢弃 33%–75% 步成功信号，且 Adroit 仅对终末 2 步布尔数组取均值
+登记 IFEval 单选互斥判定（#36）
+[新主张] IFEval · 两道要求恰选一项的题目在多选时仍获严格整题分
+[新主张] Cambrian-1 · CV-Bench 计数题只选第三大的数字即可答对 728/788 题
+修复案件库用 arXiv PDF 链接搜索时漏掉已登记论文的问题
+登记 MathVista 与 BBH 评分口径核查（#31、#32）
+[新主张] BBH Geometric Shapes · 若接受上游双答案，Codex 的 CoT 增益从 22.4 降至 19.6 个百分点
+[新主张] MathVista 表 2 · 选择题未作答的计分方式影响五组增强模型的第一名
+登记 17 项社区投稿及证据、事件与待核查问题
+[新主张] MathVista（ICLR 2024）· 表 2 五组纯文本 2-shot 评测均将两道示例题计入准确率
+[新主张] ScienceQA 表 3 · GPT-3（CoT）公开记录中 243 条输出为空，其中 123 条计对
+[新主张] IFEval · 两道符号计数题随机改查字母，GPT-4 存档严格通过数相差两题
+[新主张] SimplerEnv (CoRL 2024, PMLR 270 / arXiv:2405.05941v1) · Table 3 / Table V「Put Eggplant in Yellow Basket」真机成功率与 Pearson r（0.995 / 0.990）、附录 24 trials 及官方代码数组三方不自洽
+[新主张] VSI-Bench (CVPR 2025, arXiv:2412.14171v2) · Table 1「Chance Level (Frequency)」行 Avg. 报告 34.0，同行 8 项任务均值为 35.5
+[新主张] arXiv:2608.20823v1 · §3 balanced success 判据漏列公开评估代码强制要求的捕获点支撑条件
+[新主张] LVBench 重标注 (arXiv:2611.11062v1) · Table 4「Gaia loop — OE→match」行两列已公布答案键准确率在标注分母下不能同时成立
+[新主张] TranAD · 图 4 的九组平均排名与表 2 不符，NAB 是否计入影响 AUC 配对检验
+[反证] arXiv:2604.23178v2 · Holm 校正显著性结论自相矛盾且原始判定结果未公开
+[新主张] IFEval · 5 道复述题无法严格通过，3 条公开回答仍获宽松整题分
+[新主张] LEO (ICML 2024, PMLR 235) · ScanQAEvaluator.answer_match 早退缺陷遮蔽 19.72% ScanQA 验证集严匹配答案（见 Table A.16 第 1、5 行）及 refined_em 去空格子串误判
+修复按 ORCID 直接查询时 Semantic Scholar 来源被跳过的问题
+[新主张] TwinTrial (arXiv:2612.26425v2) · Table S11「Combination 70%」复算为 54.1 而非论文 53.7
+[新主张] MMMU · 同一吞吐量题中，两份错答因提到 60 得分，一份正答因格式失分
+[新主张] Anomaly Transformer · 主表与 Figure 3 在三组数据上的 ROC 一致性核查
+FeatureArc（arXiv:2610.37434v1）仓库清单与代码未公开，且与前一日同团队 FeatureLoop 互不引用
+[新主张] HumanEval/116 · 三个题面示例均与同输入的评分断言冲突
+[新主张] StreamSpeech (ACL 2024) · Simul-S2ST 延迟评测混用语音块数与参考词数、320 ms 处 whole_word 切换致 AL 断崖及 36/36 行 EndOffset_CA == EndOffset
+[新主张] WavTokenizer (ICLR 2025, arXiv:2408.16532v3) · Tables 1-4、Table 12 与 Figure 1 中 DAC (+16.1%) 与 SpeechTokenizer (+50.0%) 基线比特率及 token 速率系统性高估与 HiFi-Codec 标签对调
+[新主张] MMAudio (CVPR 2025, arXiv:2412.15322v2) · eval_onsets.py 中提前 break 导致 F1 虚高、3 倍时间窗口混淆及重写回归缺陷
+[新主张] EmoBox (INTERSPEECH 2024) · 评估循环未重置 self.error_metrics 致跨 epoch 累积算分及 Table 4/5 网格不可达
+[新主张] ASVspoof 5 (arXiv:2408.08739v1 / 2601.03944v3) · evaluation-package 索引错位将 Pmiss_spoof_asv 误作 Pfa_spoof_asv，破坏 Track 2 min t-DCF 并显著抬高已发表评测集数值
+[新主张] LIBERO-Plus · 汇总负组合差距不足以识别任务内扰动耦合
+[新主张] ALFRED · 目标条件成功率的论文定义与公开验证代码对回合赋权不同
+[新主张] Diffusion Policy · Kitchen p4 报告提升 213%，按 Table 4 最强基线复算为 125%
+[新主张] IFEval · 复数计入单数词频使公开 GPT-4 样本的 3 条严格判定随口径改变
+[新主张] POPE · MSCOCO Popular 只看物体名可达 86.63% 准确率
+[新主张] Full-Duplex-Bench (arXiv:2503.04721v3) · eval_backchannel.py 的 JSD 越界赋值、未过滤 TOR==0 与 TOR 覆写缺陷
+[新主张] LIBERO-Safety (arXiv:2606.23686v2) · 公开代码物理安全约束检查器多处失效与附录图 A.7 违规率矛盾
+RAW PR title line count: 382
+RAW PR title stream SHA-256: accd4f160000d3ee103c85d5ac261c18198d5f4b2b7c1bc5329f27288b81cf54
+$ grep -iE "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer" <raw-title-stream>
+RAW PR candidate grep result: zero lines.
+
+FINAL dedup refresh at 2026-12-31
+$ (cd paper-broadside && rg -n -i "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer" data/cases submissions)
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | grep -iE "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer"
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title' | grep -iE "CodeScope|2311\.08588|score_program_synthesis|program synthesis scorer"
+FINAL RESULT: local cases, local submissions, registry, and all PR titles all returned zero candidate lines.

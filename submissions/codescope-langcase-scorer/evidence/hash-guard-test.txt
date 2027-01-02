@@ -1,0 +1,3 @@
+Command: PYTHONDONTWRITEBYTECODE=1 python3 evidence/witness.py --upstream <tampered-checkout>/score_program_synthesis.py
+Exit status: 1
+SHA-256 mismatch: expected 10b38ad308d651cad2d0014f99b8a29b8bee6474c95dc0e1932f96a3374c9e1d, got a952e5f9defdd28433692644a2facf3ded34448935c6160358562c2387fac063

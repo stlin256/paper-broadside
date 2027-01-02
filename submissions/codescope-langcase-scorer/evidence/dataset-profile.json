@@ -1,0 +1,39 @@
+{
+  "license_note": "Original structured metadata is CC BY 4.0. The dataset itself remains third-party material and is linked only.",
+  "source": "https://github.com/WeixiangYAN/CodeScope/blob/148e7e9b9a9a362953c321fce09497d7492116c0/data/program_synthesis_data.jsonl",
+  "sha256": "288fc25a4ddd66083824bf13b9a5ffd01d48cec02ae87d3440b038893df61867",
+  "records": 803,
+  "language_counts": {
+    "C++": 60,
+    "Java": 60,
+    "Python": 60,
+    "C": 60,
+    "C#": 60,
+    "Ruby": 60,
+    "Go": 60,
+    "JavaScript": 41,
+    "Kotlin": 59,
+    "PHP": 43,
+    "Rust": 60,
+    "D": 60,
+    "Perl": 60,
+    "Delphi": 60
+  },
+  "first_line_by_language": {
+    "C++": 1,
+    "Java": 61,
+    "Python": 121,
+    "C": 180,
+    "C#": 240,
+    "Ruby": 300,
+    "Go": 360,
+    "JavaScript": 420,
+    "Kotlin": 461,
+    "PHP": 520,
+    "Rust": 563,
+    "D": 623,
+    "Perl": 683,
+    "Delphi": 743
+  },
+  "observation": "All 14 distinct lang_cluster values are the original mixed-case labels shown in the source metadata. The scorer initializes the corresponding keys after lowercasing them."
+}

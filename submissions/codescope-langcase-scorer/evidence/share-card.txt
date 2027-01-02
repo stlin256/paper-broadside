@@ -1,0 +1,12 @@
+CodeScope 用原语言名查询小写键，14 种标签的通过记录均触发报错
+CodeScope 用测试用例给生成的程序打分。评分器建表时把 C++ 变成 c++，计数时却用 C++ 查表。用官方 14 种标签分别构造一条含一个通过用例的记录，每种都触发找不到键的错误。失败记录跳过了这次查询。
+原说法 · 论文 v3 第 6 页称程序合成采用 Pass@k，并在第 8 页 Table 4 报告 Pass@5。项目 README 给出执行后运行 `score_program_synthesis.py` 的评分步骤，评分器应按语言和难度输出统计。
+动手核对 · 将语言标签设为 C++，分别测一条只有一个 PASSED 用例的记录、一条有失败用例的记录、一条 testcases 为空列表的记录。再测完全没有记录的空文件。把标签改成 c++，重复通过和空列表两种测试。
+核对结果 · C++ 的通过记录和空列表记录均触发 KeyError。失败记录和空文件都输出零。小写 c++ 的通过记录与空列表记录都计为一道简单题。空列表不执行循环，初始通过标志仍为 1。
+证据边界 · 报错发生在原语言名与小写键不符且进入计数分支时。空列表仅用于核查控制流，未确认正式数据存在这种输入。历史运行若预先统一小写即可绕过，未据此重算论文表格。
+来源定位 · 论文固定版 https://arxiv.org/abs/2311.08588v3 第 5–6 页 §3.2、第 8 页 Table 4。代码固定 commit https://github.com/WeixiangYAN/CodeScope/blob/148e7e9b9a9a362953c321fce09497d7492116c0/program_synthesis/evaluator/score_program_synthesis.py#L6-L22 （`score_program_synthesis.py:6–64`、`run_execeval.py:7–46`）。
+原文 · 代码
+            if pass_flag:
+                if result_content["src_uid"] not in ⟦record_dict[result_content["lang_cluster"]]⟧[0]:
+批注　通过标志为真时用原语言名查表，第 9 行建表时则将键转成小写。
+148e7e9b，score_program_synthesis.py 第 19–20 行　https://github.com/WeixiangYAN/CodeScope/blob/148e7e9b9a9a362953c321fce09497d7492116c0/program_synthesis/evaluator/score_program_synthesis.py#L19-L20

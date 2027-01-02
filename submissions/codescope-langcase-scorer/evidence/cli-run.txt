@@ -1,0 +1,11 @@
+Command: PYTHONDONTWRITEBYTECODE=1 python3 score_program_synthesis.py --result_dir <results>/ --model_name demo
+Exit status: 1
+Traceback (most recent call last):
+  File "<upstream-checkout>/program_synthesis/evaluator/score_program_synthesis.py", line 88, in <module>
+    main()
+  File "<upstream-checkout>/program_synthesis/evaluator/score_program_synthesis.py", line 80, in main
+    count_passed_problems(support_lang_clusters, results_path, results_perl_path, results_d_path, results_delphi_path)
+  File "<upstream-checkout>/program_synthesis/evaluator/score_program_synthesis.py", line 20, in count_passed_problems
+    if result_content["src_uid"] not in record_dict[result_content["lang_cluster"]][0]:
+                                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'C++'
