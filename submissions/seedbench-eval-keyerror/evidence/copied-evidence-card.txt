@@ -1,0 +1,30 @@
+SEED-Bench 官方评测脚本写完预测就崩溃，分维度准确率从未算出
+SEED-Bench 用 1.9 万道四选一题测多模态模型，按 12 个能力维度统计准确率。官方 eval.py 比较四个选项的损失，把每题预测写入 results.json 后汇总各维度准确率。固定版本核对发现：记录只写 question_id 和 prediction，汇总却读取 gt 和 q_type_id。用 4 道合成题实测，预测写完即报 KeyError: 'gt'；补上这两个字段的对照输出各维度 50% 和总准确率 50%。这是脚本实测，未重跑论文成绩。
+原说法 · 论文摘要与 §3.4 说 SEED-Bench 有 19,242 道四选一题、12 个评估维度和 18 个模型结果，按最高似然选项预测，不靠人工或 GPT 判分。仓库 EVALUATION.md 指引运行 eval.py，称完成后可得到各评估维度准确率与 results.json。
+动手核对 · 打开提交 991e849b… 的 eval.py，看第 116–119 行写入的 answer_record，再对照第 129–134 行汇总读取的字段。把 4 道合成题（两个维度各 2 题、各对 1 题）交给 run_inference：官方代码写完 4 条预测后会怎样？运行 audit.py 可复现，模型和 torch 用最小桩替代。
+核对结果 · 实测 run_inference 打印“Calculating accuracy...”后抛 KeyError: 'gt'，4 条预测已写入 results.json（仅 question_id、prediction）。补上 gt 与 q_type_id 后，类型 1、类型 3 均为 50.00%，总计 50.00%。崩溃源于记录缺字段，不是模型或输入异常。
+证据边界 · 只执行固定提交的 run_inference，未加载真实 InstructBLIP 或完整题库，未重算论文表 3 或排行榜成绩。预测文件已写出（样例成绩文件另带 gt_answer），可能仍可由外部脚本汇总，因此不能推断已发布分数错误；若维护者另有脱离本文件的汇总脚本，也不受影响。历史运行使用的脚本版本未公开。
+来源定位 · https://arxiv.org/abs/2307.16125v2 摘要、§1、§3.4 与表 3；代码 https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py#L80-L147 第 80–147 行；说明 https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/EVALUATION.md
+差异 · 代码
+gt = qa_item['answer']
+answer_record = {
+    'question_id': qa_item['question_id'],
+    'prediction': pred_id
+}
+answer_list.append(answer_record)
+# output prediction record for each question
+output_f.write(json.dumps(answer_record) + "\n")
+step += 1
+
+print("evaluation finished! Calculating accuracy...")
+type_counts = {}
+correct_counts = {}
+
+for item in answer_list:
+    pred, gt, data_type = item['prediction'], ⟦item['gt'], item['q_type_id']⟧
+批注　第 116–119 行只写入 question_id 和 prediction，第 130 行却读取记录中不存在的 gt 与 q_type_id
+提交 991e849b… 的 eval.py 第 115–130 行，run_inference 记录与汇总字段　https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py#L115-L130
+原文 · 文本
+After the evaluation is finished, ⟦you can obtain the accuracy of each evaluation dimension and also 'results.json' in 'results' folder⟧, which can be submitted to [SEED-Bench Leaderboard](https://huggingface.co/spaces/AILab-CVC/SEED-Bench_Leaderboard).
+批注　仓库说明 eval.py 完成后会给出各评估维度准确率与 results.json，可提交排行榜
+提交 991e849b… 的 EVALUATION.md 第 22 行，Run Evaluation for SEED-Bench-1 段　https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/EVALUATION.md#L14-L22
