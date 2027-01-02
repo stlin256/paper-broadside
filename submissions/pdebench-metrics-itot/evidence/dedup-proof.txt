@@ -1,0 +1,17 @@
+# 四重查重记录（访问时间 2026-12-31 UTC）
+# 主题关键词：PDEBench / PDEBENCH / pdebench / 2210.07182 / PDEBench: An Extensive Benchmark for Scientific Machine Learning
+
+$ rg -n -i 'PDEBench|PDEBENCH|pdebench|2210\.07182' paper-broadside/data/cases paper-broadside/submissions
+（无输出）
+
+$ curl -LfsS -w '\nHTTP %{http_code}\n' https://stlin256.github.io/paper-broadside/data/registry.json -o /dev/null
+curl: (56) The requested URL returned error: 404
+HTTP 404
+
+# 用户指定在线路径返回 404，改查站点当前实际发布的 registry.json
+$ curl -LfsS https://stlin256.github.io/paper-broadside/registry.json | python3 -c 'import json,sys,re; s=sys.stdin.read(); print({k:len(re.findall(k,s,re.I)) for k in ["PDEBench","PDEBENCH","pdebench","2210.07182"]})'
+{'PDEBench': 0, 'PDEBENCH': 0, 'pdebench': 0, '2210.07182': 0}
+
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json,sys,re; x=json.load(sys.stdin); hits=[p for p in x if re.search(r"PDEBench|PDEBENCH|pdebench|2210\\.07182", p["title"], re.I)]; print("pr_count="+str(len(x))); print("matches="+repr(hits))'
+pr_count=319
+matches=[]

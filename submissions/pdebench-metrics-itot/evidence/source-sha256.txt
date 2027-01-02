@@ -1,0 +1,5 @@
+PDEBench metrics.py (commit 4ff3e3a4aa1561721b5571fa3a048a0a463e0568)  f2ffecdc9d25cec2f2095368b7cff3c12cd665f8eba4e35721961bb5007f89dd
+PDEBench NeurIPS paper PDF  41367b3d2267c121440ea17702b11c83d469cc052402eb5c430a92316a74f905
+PDEBench supplementary PDF  a38615828d74ac2e642c7d842be0ecd97e87e4b9622c61eb91b1e84d68f67fad
+PDEBench fno/train.py (same commit)  22da584c435548340f19084c8d03df5384cd21675c382ce437015c2c0fabca05
+PDEBench unet/train.py (same commit)  33b89e3b8753d770aa31ab450e654616bcc925b5e52fece7af77b4567e58be52

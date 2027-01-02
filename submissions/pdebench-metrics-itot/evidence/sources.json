@@ -1,0 +1,43 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0 via DATA-LICENSE.md",
+    "third_party": "Fixed links, hashes and brief attributed code excerpt under original terms. No relicensing."
+  },
+  "paper": {
+    "title": "PDEBench: An Extensive Benchmark for Scientific Machine Learning",
+    "url": "https://arxiv.org/abs/2210.07182",
+    "venue": "NeurIPS 2022 Datasets and Benchmarks Track",
+    "pdf_url": "https://papers.nips.cc/paper_files/paper/2022/file/0a9747136d411fb83f0cf81820d44afb-Paper-Datasets_and_Benchmarks.pdf",
+    "pdf_sha256": "41367b3d2267c121440ea17702b11c83d469cc052402eb5c430a92316a74f905",
+    "location": "PDF page 8, section 4.2, Figure 2"
+  },
+  "supplement": {
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/0a9747136d411fb83f0cf81820d44afb-Supplemental-Datasets_and_Benchmarks.pdf",
+    "sha256": "a38615828d74ac2e642c7d842be0ecd97e87e4b9622c61eb91b1e84d68f67fad",
+    "location": "PDF page 12, Table 5, Detailed Baseline Score"
+  },
+  "code": [
+    {
+      "commit": "4ff3e3a4aa1561721b5571fa3a048a0a463e0568",
+      "url": "https://github.com/pdebench/PDEBench/blob/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/metrics.py",
+      "raw_url": "https://raw.githubusercontent.com/pdebench/PDEBench/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/metrics.py",
+      "sha256": "f2ffecdc9d25cec2f2095368b7cff3c12cd665f8eba4e35721961bb5007f89dd",
+      "location": "metrics() lines 309-593; final aggregation lines 460-465"
+    },
+    {
+      "commit": "4ff3e3a4aa1561721b5571fa3a048a0a463e0568",
+      "url": "https://github.com/pdebench/PDEBench/blob/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/fno/train.py",
+      "location": "non-training metrics() call lines 155-179",
+      "sha256": "22da584c435548340f19084c8d03df5384cd21675c382ce437015c2c0fabca05"
+    },
+    {
+      "commit": "4ff3e3a4aa1561721b5571fa3a048a0a463e0568",
+      "url": "https://github.com/pdebench/PDEBench/blob/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/unet/train.py",
+      "location": "non-training metrics() call lines 170-194",
+      "sha256": "33b89e3b8753d770aa31ab450e654616bcc925b5e52fece7af77b4567e58be52"
+    }
+  ],
+  "http_status_checked": 200,
+  "accessed": "2026-12-31 UTC"
+}

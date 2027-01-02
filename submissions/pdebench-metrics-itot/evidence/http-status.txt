@@ -1,0 +1,8 @@
+$ curl -ILs -o /dev/null -w '%{http_code} URL\n' <fixed-url>
+200 https://arxiv.org/abs/2210.07182
+200 https://papers.nips.cc/paper_files/paper/2022/file/0a9747136d411fb83f0cf81820d44afb-Paper-Datasets_and_Benchmarks.pdf
+200 https://proceedings.neurips.cc/paper_files/paper/2022/file/0a9747136d411fb83f0cf81820d44afb-Supplemental-Datasets_and_Benchmarks.pdf
+200 https://github.com/pdebench/PDEBench/tree/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/metrics.py
+200 https://github.com/pdebench/PDEBench/tree/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/fno/train.py
+200 https://github.com/pdebench/PDEBench/tree/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/unet/train.py
+200 https://raw.githubusercontent.com/pdebench/PDEBench/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/metrics.py

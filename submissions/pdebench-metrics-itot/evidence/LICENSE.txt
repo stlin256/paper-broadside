@@ -1,0 +1,10 @@
+原创代码与文档
+README.md、*.py、*.txt、*.md 采用 MITNC-1.0 (No Claude)。
+
+原创数据与结构化元数据
+results.json、sources.json 等原创 JSON 采用 CC BY 4.0，依据 DATA-LICENSE.md。署名应保留 Paper Broadside、案件链接、许可链接和改动说明。
+
+第三方材料
+PDEBench 代码、论文、补充材料和数据不在本交付物中重新授权。另附固定提交短摘抄及固定 HTTPS 链接和 SHA-256。第三方许可、版权和使用条件仍以原仓库和论文发布方为准。
+
+正文与分享卡中的上游短摘抄保留原许可与语境，不重新授权。

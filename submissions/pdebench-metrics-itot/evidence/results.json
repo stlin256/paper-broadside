@@ -1,0 +1,79 @@
+{
+  "license": "CC BY 4.0",
+  "source_sha256": "f2ffecdc9d25cec2f2095368b7cff3c12cd665f8eba4e35721961bb5007f89dd",
+  "upstream_commit": "4ff3e3a4aa1561721b5571fa3a048a0a463e0568",
+  "controlled_metric_per_batch": 1.0,
+  "runs": [
+    {
+      "mode": "FNO",
+      "batches": 0,
+      "observed": "UnboundLocalError",
+      "line": 460,
+      "first_unbound": "err_RMSE",
+      "itot": 0,
+      "division_reached": false
+    },
+    {
+      "mode": "FNO",
+      "batches": 1,
+      "observed": "ZeroDivisionError",
+      "line": 460,
+      "itot": 0,
+      "division_reached": true,
+      "scalar_stub": true,
+      "float_tensor_inference": "positive/0 -> inf, zero/0 -> nan (not run)"
+    },
+    {
+      "mode": "FNO",
+      "batches": 2,
+      "observed_first_metric": 2.0,
+      "equal_batch_mean": 1.0,
+      "factor": 2.0
+    },
+    {
+      "mode": "FNO",
+      "batches": 3,
+      "observed_first_metric": 1.5,
+      "equal_batch_mean": 1.0,
+      "factor": 1.5
+    },
+    {
+      "mode": "Unet",
+      "batches": 0,
+      "observed": "UnboundLocalError",
+      "line": 460,
+      "first_unbound": "err_RMSE",
+      "itot": null,
+      "division_reached": false
+    },
+    {
+      "mode": "Unet",
+      "batches": 1,
+      "observed": "ZeroDivisionError",
+      "line": 460,
+      "itot": 0,
+      "division_reached": true,
+      "scalar_stub": true,
+      "float_tensor_inference": "positive/0 -> inf, zero/0 -> nan (not run)"
+    },
+    {
+      "mode": "Unet",
+      "batches": 2,
+      "observed_first_metric": 2.0,
+      "equal_batch_mean": 1.0,
+      "factor": 2.0
+    },
+    {
+      "mode": "Unet",
+      "batches": 3,
+      "observed_first_metric": 1.5,
+      "equal_batch_mean": 1.0,
+      "factor": 1.5
+    },
+    {
+      "mode": "PINN",
+      "batches": 0,
+      "observed": "NotImplementedError"
+    }
+  ]
+}

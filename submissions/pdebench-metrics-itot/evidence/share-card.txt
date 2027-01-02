@@ -1,0 +1,11 @@
+PDEBench 用最后一批的编号作分母，单批时分母为零
+PDEBench 汇总模型预测误差。假设每批误差都是 1，按批等权平均仍是 1。公开程序从 0 编号，用末批编号作分母。两批得到 2，三批得到 1.5。只有一批时编号为 0，空加载器则在除法前就报错。
+原说法 · 论文 PDF 第 8 页第 4.2 节说 Figure 2 汇总各模型表现的平均值，补充材料 PDF 第 12 页表 5 也把 RMSE、nRMSE 等列为基线汇总指标。这里另设各批等权的对照，论文未指定批次权重。
+动手核对 · 给两批误差各写一个 1，批次编号从 0 起。把总和分别除以末批编号和批次数。再删掉一批，看看分母是多少。若一批也没有，先检查累加量是否赋过值。
+核对结果 · 两条路径空载时都先读到未赋值的 err_RMSE。单批时 Python 标量替身抛出除零异常，浮点张量按运算语义会得到无穷或非数，后者未实跑。N≥2 时结果是按批等权均值的 N/(N−1) 倍。
+证据边界 · 对照按批等权。批大小不同或指标非线性时，按样本汇总可能另有结果。没有原始输出、配置和运行记录，不能据此改写论文表格。
+来源定位 · 论文：https://arxiv.org/abs/2210.07182 （NeurIPS 2022 主 PDF 第 8 页 §4.2 Figure 2，补充材料 PDF 第 12 页表 5，直链与哈希见 `evidence/sources.json`）。代码：https://github.com/pdebench/PDEBench/blob/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/metrics.py#L309-L474 （FNO/U-Net 调用见 `fno/train.py` L155–179、`unet/train.py` L170–194）。
+原文 · 代码
+    err_RMSE = np.array(err_RMSE.data.cpu() ⟦/ itot⟧)
+批注　先读取累积误差，再除以循环末索引。空载时读取累积误差就会失败。
+4ff3e3a，metrics.py 第 460 行　https://github.com/pdebench/PDEBench/blob/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/metrics.py#L460

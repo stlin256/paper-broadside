@@ -1,0 +1,5 @@
+# 从全新目录执行，<UPSTREAM_ROOT> 指向固定提交的外部 PDEBench 工作树
+PYTHONDONTWRITEBYTECODE=1 python3 -S evidence/verify_itot.py --upstream <UPSTREAM_ROOT>/pdebench/models/metrics.py --results evidence/results.json
+# 预期：脚本先校验 metrics.py SHA-256，再用 Python AST 动态加载上游 metrics()，覆盖 FNO、Unet、PINN、0/1/2/3 批。
+# 固定提交来源
+https://raw.githubusercontent.com/pdebench/PDEBench/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/metrics.py
