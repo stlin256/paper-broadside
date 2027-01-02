@@ -1,0 +1,813 @@
+{
+  "source": "https://bizcompass.dev.ypemc.com/assets/bizcompass-data-C7-kJlDC.js",
+  "source_sha256": "d056d52872dc8a5391b531fcd0d699345552df51de6d9589a50469ca193cd843",
+  "unit": "percent",
+  "scope": "Derived extract, table13 accuracies only. Decimal strings preserve all source digits. Not individual answers.",
+  "table13": [
+    {
+      "model": "GPT-4o-2024-05-13",
+      "fin": {
+        "single_choice": {
+          "accuracy": "69.1371605"
+        },
+        "multiple_choice": {
+          "accuracy": "58.18"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "58.7893939"
+        },
+        "multiple_choice": {
+          "accuracy": "40.44"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "56.348049499999995"
+        },
+        "multiple_choice": {
+          "accuracy": "48.3"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "58.49069180000001"
+        },
+        "multiple_choice": {
+          "accuracy": "50.62"
+        }
+      }
+    },
+    {
+      "model": "GPT-4.1-2025-04-14",
+      "fin": {
+        "single_choice": {
+          "accuracy": "76.5471605"
+        },
+        "multiple_choice": {
+          "accuracy": "63.94"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "67.8793939"
+        },
+        "multiple_choice": {
+          "accuracy": "52.04"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "66.8780495"
+        },
+        "multiple_choice": {
+          "accuracy": "56.97"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "69.5006918"
+        },
+        "multiple_choice": {
+          "accuracy": "62.03999999999999"
+        }
+      }
+    },
+    {
+      "model": "GPT-5-2025-08-07",
+      "fin": {
+        "single_choice": {
+          "accuracy": "89.1971605"
+        },
+        "multiple_choice": {
+          "accuracy": "76.97"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "88.78939390000001"
+        },
+        "multiple_choice": {
+          "accuracy": "71.78999999999999"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "86.3780495"
+        },
+        "multiple_choice": {
+          "accuracy": "72.14"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "90.88069180000001"
+        },
+        "multiple_choice": {
+          "accuracy": "76.85"
+        }
+      }
+    },
+    {
+      "model": "Gemini-2.5-Flash-thinking",
+      "fin": {
+        "single_choice": {
+          "accuracy": "89.8171605"
+        },
+        "multiple_choice": {
+          "accuracy": "74.24"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "83.3293939"
+        },
+        "multiple_choice": {
+          "accuracy": "65.2"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "83.8980495"
+        },
+        "multiple_choice": {
+          "accuracy": "70.28"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "89.6206918"
+        },
+        "multiple_choice": {
+          "accuracy": "71.3"
+        }
+      }
+    },
+    {
+      "model": "Gemini-2.5-Pro-thinking",
+      "fin": {
+        "single_choice": {
+          "accuracy": "91.0471605"
+        },
+        "multiple_choice": {
+          "accuracy": "84.55"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "88.78939390000001"
+        },
+        "multiple_choice": {
+          "accuracy": "75.24"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "87.6180495"
+        },
+        "multiple_choice": {
+          "accuracy": "77.71000000000001"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "92.1406918"
+        },
+        "multiple_choice": {
+          "accuracy": "79.32000000000001"
+        }
+      }
+    },
+    {
+      "model": "Llama3-8B",
+      "fin": {
+        "single_choice": {
+          "accuracy": "38.8871605"
+        },
+        "multiple_choice": {
+          "accuracy": "14.549999999999999"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "30.609393899999997"
+        },
+        "multiple_choice": {
+          "accuracy": "14.11"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "31.2680495"
+        },
+        "multiple_choice": {
+          "accuracy": "21.05"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "29.8706918"
+        },
+        "multiple_choice": {
+          "accuracy": "16.36"
+        }
+      }
+    },
+    {
+      "model": "Llama-3-70B-Instruct",
+      "fin": {
+        "single_choice": {
+          "accuracy": "65.1271605"
+        },
+        "multiple_choice": {
+          "accuracy": "53.33"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "56.3593939"
+        },
+        "multiple_choice": {
+          "accuracy": "37.93"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "56.6580495"
+        },
+        "multiple_choice": {
+          "accuracy": "50.77"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "59.430691800000005"
+        },
+        "multiple_choice": {
+          "accuracy": "45.37"
+        }
+      }
+    },
+    {
+      "model": "Llama-3.3-70B-Instruct",
+      "fin": {
+        "single_choice": {
+          "accuracy": "71.6071605"
+        },
+        "multiple_choice": {
+          "accuracy": "54.24"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "62.419393899999996"
+        },
+        "multiple_choice": {
+          "accuracy": "42.63"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "64.7080495"
+        },
+        "multiple_choice": {
+          "accuracy": "56.35"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "66.9806918"
+        },
+        "multiple_choice": {
+          "accuracy": "48.77"
+        }
+      }
+    },
+    {
+      "model": "Llama-4-Scout",
+      "fin": {
+        "single_choice": {
+          "accuracy": "76.2371605"
+        },
+        "multiple_choice": {
+          "accuracy": "56.97"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "59.9993939"
+        },
+        "multiple_choice": {
+          "accuracy": "41.69"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "58.518049500000004"
+        },
+        "multiple_choice": {
+          "accuracy": "45.2"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "65.0906918"
+        },
+        "multiple_choice": {
+          "accuracy": "49.07"
+        }
+      }
+    },
+    {
+      "model": "Claude-3-7-Sonnet-20250219",
+      "fin": {
+        "single_choice": {
+          "accuracy": "74.0771605"
+        },
+        "multiple_choice": {
+          "accuracy": "62.73"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "66.3593939"
+        },
+        "multiple_choice": {
+          "accuracy": "48.59"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "60.6780495"
+        },
+        "multiple_choice": {
+          "accuracy": "56.04"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "64.1506918"
+        },
+        "multiple_choice": {
+          "accuracy": "54.010000000000005"
+        }
+      }
+    },
+    {
+      "model": "Claude-Sonnet-4-20250514",
+      "fin": {
+        "single_choice": {
+          "accuracy": "88.2671605"
+        },
+        "multiple_choice": {
+          "accuracy": "74.85000000000001"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "82.1193939"
+        },
+        "multiple_choice": {
+          "accuracy": "66.77"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "82.3480495"
+        },
+        "multiple_choice": {
+          "accuracy": "75.22999999999999"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "89.6206918"
+        },
+        "multiple_choice": {
+          "accuracy": "71.3"
+        }
+      }
+    },
+    {
+      "model": "Claude-Opus-4-20250514",
+      "fin": {
+        "single_choice": {
+          "accuracy": "90.4271605"
+        },
+        "multiple_choice": {
+          "accuracy": "81.21000000000001"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "85.7593939"
+        },
+        "multiple_choice": {
+          "accuracy": "77.74"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "86.0680495"
+        },
+        "multiple_choice": {
+          "accuracy": "74.3"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "90.2506918"
+        },
+        "multiple_choice": {
+          "accuracy": "79.01"
+        }
+      }
+    },
+    {
+      "model": "Claude-3-7-Sonnet-20250219-thinking",
+      "fin": {
+        "single_choice": {
+          "accuracy": "90.1271605"
+        },
+        "multiple_choice": {
+          "accuracy": "79.09"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "85.1493939"
+        },
+        "multiple_choice": {
+          "accuracy": "69.91000000000001"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "84.5180495"
+        },
+        "multiple_choice": {
+          "accuracy": "73.68"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "90.5706918"
+        },
+        "multiple_choice": {
+          "accuracy": "73.77"
+        }
+      }
+    },
+    {
+      "model": "Qwen3-235B-A22B",
+      "fin": {
+        "single_choice": {
+          "accuracy": "87.6571605"
+        },
+        "multiple_choice": {
+          "accuracy": "75.76"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "84.23939390000001"
+        },
+        "multiple_choice": {
+          "accuracy": "72.72999999999999"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "85.13804950000001"
+        },
+        "multiple_choice": {
+          "accuracy": "74.92"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "90.2506918"
+        },
+        "multiple_choice": {
+          "accuracy": "74.07000000000001"
+        }
+      }
+    },
+    {
+      "model": "Qwen2.5-7Bb-Instruct",
+      "fin": {
+        "single_choice": {
+          "accuracy": "73.1471605"
+        },
+        "multiple_choice": {
+          "accuracy": "53.64"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "59.0893939"
+        },
+        "multiple_choice": {
+          "accuracy": "42.32"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "60.6780495"
+        },
+        "multiple_choice": {
+          "accuracy": "52.629999999999995"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "63.2106918"
+        },
+        "multiple_choice": {
+          "accuracy": "49.69"
+        }
+      }
+    },
+    {
+      "model": "Qwen/QwQ-32B",
+      "fin": {
+        "single_choice": {
+          "accuracy": "88.2671605"
+        },
+        "multiple_choice": {
+          "accuracy": "74.85000000000001"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "82.1193939"
+        },
+        "multiple_choice": {
+          "accuracy": "65.52"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "83.8980495"
+        },
+        "multiple_choice": {
+          "accuracy": "72.76"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "89.94069180000001"
+        },
+        "multiple_choice": {
+          "accuracy": "68.83"
+        }
+      }
+    },
+    {
+      "model": "Grok-4-0709",
+      "fin": {
+        "single_choice": {
+          "accuracy": "86.1071605"
+        },
+        "multiple_choice": {
+          "accuracy": "80"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "82.4193939"
+        },
+        "multiple_choice": {
+          "accuracy": "70.53"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "81.4280495"
+        },
+        "multiple_choice": {
+          "accuracy": "71.83"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "86.4806918"
+        },
+        "multiple_choice": {
+          "accuracy": "70.67999999999999"
+        }
+      }
+    },
+    {
+      "model": "Grok-3",
+      "fin": {
+        "single_choice": {
+          "accuracy": "74.0771605"
+        },
+        "multiple_choice": {
+          "accuracy": "65.45"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "64.8493939"
+        },
+        "multiple_choice": {
+          "accuracy": "50.470000000000006"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "64.3980495"
+        },
+        "multiple_choice": {
+          "accuracy": "56.35"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "69.5006918"
+        },
+        "multiple_choice": {
+          "accuracy": "60.19"
+        }
+      }
+    },
+    {
+      "model": "Deepseek-V3-250324",
+      "fin": {
+        "single_choice": {
+          "accuracy": "79.0171605"
+        },
+        "multiple_choice": {
+          "accuracy": "64.24"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "68.4893939"
+        },
+        "multiple_choice": {
+          "accuracy": "52.349999999999994"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "67.1780495"
+        },
+        "multiple_choice": {
+          "accuracy": "56.35"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "76.73069179999999"
+        },
+        "multiple_choice": {
+          "accuracy": "56.48"
+        }
+      }
+    },
+    {
+      "model": "Deepseek-R1-0528",
+      "fin": {
+        "single_choice": {
+          "accuracy": "87.0371605"
+        },
+        "multiple_choice": {
+          "accuracy": "76.36"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "81.81939390000001"
+        },
+        "multiple_choice": {
+          "accuracy": "65.52"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "72.4480495"
+        },
+        "multiple_choice": {
+          "accuracy": "69.66"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "70.4406918"
+        },
+        "multiple_choice": {
+          "accuracy": "71.3"
+        }
+      }
+    },
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-7B",
+      "fin": {
+        "single_choice": {
+          "accuracy": "72.2271605"
+        },
+        "multiple_choice": {
+          "accuracy": "50.61"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "58.1793939"
+        },
+        "multiple_choice": {
+          "accuracy": "35.42"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "68.7280495"
+        },
+        "multiple_choice": {
+          "accuracy": "44.269999999999996"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "70.7506918"
+        },
+        "multiple_choice": {
+          "accuracy": "40.43"
+        }
+      }
+    },
+    {
+      "model": "Deepseek-R1-Distill-Llama-70B",
+      "fin": {
+        "single_choice": {
+          "accuracy": "86.7271605"
+        },
+        "multiple_choice": {
+          "accuracy": "73.33"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "78.78939390000001"
+        },
+        "multiple_choice": {
+          "accuracy": "61.129999999999995"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "78.6380495"
+        },
+        "multiple_choice": {
+          "accuracy": "65.63"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "82.7006918"
+        },
+        "multiple_choice": {
+          "accuracy": "61.419999999999995"
+        }
+      }
+    },
+    {
+      "model": "Deepseek-R1-Distill-Qwen-32B",
+      "fin": {
+        "single_choice": {
+          "accuracy": "82.4071605"
+        },
+        "multiple_choice": {
+          "accuracy": "71.21"
+        }
+      },
+      "econ": {
+        "single_choice": {
+          "accuracy": "78.78939390000001"
+        },
+        "multiple_choice": {
+          "accuracy": "56.74"
+        }
+      },
+      "om": {
+        "single_choice": {
+          "accuracy": "79.5680495"
+        },
+        "multiple_choice": {
+          "accuracy": "65.02"
+        }
+      },
+      "stat": {
+        "single_choice": {
+          "accuracy": "85.5306918"
+        },
+        "multiple_choice": {
+          "accuracy": "61.11"
+        }
+      }
+    }
+  ]
+}
