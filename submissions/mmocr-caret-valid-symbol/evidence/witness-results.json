@@ -1,0 +1,94 @@
+{
+  "upstream_sha256": "83b1fb3a8efd1ba78f7ffee5833ad1121b51360c769a0647809fb2a24c0d1c65",
+  "ast_target": "WordMetric.__init__ self.valid_symbol assignment",
+  "assignment_line": 45,
+  "default_pattern_length": 18,
+  "cases": [
+    {
+      "name": "case_only",
+      "prediction": "AbC",
+      "truth": "abc",
+      "prediction_normalized": "abc",
+      "truth_normalized": "abc",
+      "upstream_match": true
+    },
+    {
+      "name": "ordinary_symbol_removed",
+      "prediction": "A_B",
+      "truth": "AB",
+      "prediction_normalized": "ab",
+      "truth_normalized": "ab",
+      "upstream_match": true
+    },
+    {
+      "name": "caret_symbol_should_be_removed",
+      "prediction": "A^B",
+      "truth": "AB",
+      "prediction_normalized": "a^b",
+      "truth_normalized": "ab",
+      "upstream_match": false
+    },
+    {
+      "name": "unicode_kept",
+      "prediction": "北京",
+      "truth": "北京",
+      "prediction_normalized": "北京",
+      "truth_normalized": "北京",
+      "upstream_match": true
+    },
+    {
+      "name": "empty_boundary",
+      "prediction": "",
+      "truth": "",
+      "prediction_normalized": "",
+      "truth_normalized": "",
+      "upstream_match": true
+    },
+    {
+      "name": "only_punctuation_boundary",
+      "prediction": "_-",
+      "truth": "",
+      "prediction_normalized": "",
+      "truth_normalized": "",
+      "upstream_match": true
+    }
+  ],
+  "valid_symbol_comparison": [
+    {
+      "prediction": "^A",
+      "truth": "A",
+      "default": "^a",
+      "custom": "a",
+      "default_match": false,
+      "custom_match": true
+    },
+    {
+      "prediction": "A^",
+      "truth": "A",
+      "default": "a^",
+      "custom": "a",
+      "default_match": false,
+      "custom_match": true
+    },
+    {
+      "prediction": "A",
+      "truth": "A",
+      "default": "a",
+      "custom": "a",
+      "default_match": true,
+      "custom_match": true
+    }
+  ],
+  "bytes_exception": "TypeError",
+  "corrected_caret_case_matches": true,
+  "assertions": {
+    "case_only_matches": true,
+    "ordinary_symbol_removed": true,
+    "caret_is_not_removed": true,
+    "caret_should_match_after_correct_filter": true,
+    "unicode_kept": true,
+    "empty_boundary": true,
+    "punctuation_boundary": true,
+    "bytes_type_error": true
+  }
+}

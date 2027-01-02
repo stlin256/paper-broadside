@@ -1,0 +1,17 @@
+Fixed paper verification
+PDF: https://arxiv.org/pdf/2108.06543v1
+PDF SHA-256: d51b07950d03fe5030bd783c1c9e43d642a5007328458e4f737085b02e9b9e48
+Version marker: arXiv:2108.06543v1 [cs.CV], 14 Aug 2021
+Page count checked with pdfinfo: 4
+
+Command: pdftotext -f 1 -l 1 -layout mmocr-2108.06543v1.pdf -
+Verified page 1 contains the abstract describing MMOCR as a text detection, recognition and understanding toolbox with detailed benchmarks.
+
+Command: pdftotext -f 2 -l 2 -layout mmocr-2108.06543v1.pdf -
+Verified page 2 contains the text recognition subsection and Figure 1 caption listing the supported recognition algorithms.
+
+Command: pdftotext -f 3 -l 3 -layout mmocr-2108.06543v1.pdf -
+Verified page 3 contains Table 1, including the MMOCR recognition row.
+
+Command: pdftotext -f 4 -l 4 -layout mmocr-2108.06543v1.pdf -
+Verified page 4 contains section 4, Conclusions. No formula number is cited. Table 1 is cited only as the paper's OCR-toolbox context.

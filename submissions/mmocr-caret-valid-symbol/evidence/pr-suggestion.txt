@@ -1,0 +1,5 @@
+Suggested PR title
+[新主张] MMOCR WordMetric 的符号过滤器误保留插入符号
+
+Suggested short body
+MMOCR 固定版本的 WordMetric 将插入符号误放进默认允许字符集合。按文档所述的 ignore_case_symbol 口径，A^B 与 AB 应在归一化后相等，但固定提交实跑得到不同结果。AST 见证脚本已校验上游文件 SHA-256，并对比默认与自定义过滤器对 ^A、A^、A 的处理。

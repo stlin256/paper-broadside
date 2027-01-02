@@ -1,0 +1,11 @@
+MMOCR 默认忽略符号时仍保留插入符 ^
+文字识别评分可以忽略大小写和符号。假设标准答案是 A，预测只在前面或后面多了一个 ^。MMOCR 的 WordMetric 默认过滤器会留下这个符号，两条都判错。改用自定义字符范围后，同样的比较可以通过。
+原说法 · 代码文档将 `ignore_case_symbol` 定义为忽略字母大小写和符号，并把该模式标成默认评测口径。调用点随后用同一个正则清理预测和真值。
+动手核对 · 将标准答案设为 A，在 ignore_case_symbol 模式下依次输入 ^A、A^、A。先用默认 valid_symbol，再换成只保留英文字母、数字和原中文区间的表达式，比较转小写、过滤后的结果。
+核对结果 · 默认得到 ^a、a^、a，只有第三条匹配。自定义后都得到 a，三条都匹配。方括号开头的第一个 ^ 表示取反，后面三个 ^ 是字面字符，因此默认过滤器会保留它们。
+证据边界 · 见证执行第 45 行的正则编译赋值，按第 69–77 行模拟归一化和比较。结论限于 WordMetric 默认参数下的忽略符号模式，用户可以更换过滤器。未重跑数据集或估计准确率变化。
+来源定位 · https://github.com/open-mmlab/mmocr/blob/966296f26ac34cf0e96d40ab4a0a94c9a697909a/mmocr/evaluation/metrics/recog_metric.py#L15-L77 WordMetric 的模式定义、默认参数和过滤步骤。第 131–149、232–249 行也有相同默认值。 https://arxiv.org/pdf/2108.06543v1 论文 v1 第 1–4 页，表 1 仅作文字识别背景。
+原文 · 代码
+                 valid_symbol: str = '[^A-Z⟦^a-z^0-9^⟧\u4e00-\u9fa5]',
+批注　第一个插入符表示取反，标记范围里的三个插入符都按普通字符处理。
+966296f2，recog_metric.py 第 41 行　https://github.com/open-mmlab/mmocr/blob/966296f26ac34cf0e96d40ab4a0a94c9a697909a/mmocr/evaluation/metrics/recog_metric.py#L41

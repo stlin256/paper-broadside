@@ -1,0 +1,20 @@
+{
+  "license": "CC BY 4.0",
+  "slug": "mmocr-caret-valid-symbol",
+  "title": "MMOCR 默认忽略符号时仍保留插入符 ^",
+  "domain": "OCR / computer vision evaluation",
+  "upstream": {
+    "repository": "https://github.com/open-mmlab/mmocr",
+    "commit": "966296f26ac34cf0e96d40ab4a0a94c9a697909a",
+    "file": "mmocr/evaluation/metrics/recog_metric.py",
+    "sha256": "83b1fb3a8efd1ba78f7ffee5833ad1121b51360c769a0647809fb2a24c0d1c65"
+  },
+  "paper": {
+    "url": "https://arxiv.org/pdf/2108.06543v1",
+    "version": "arXiv:2108.06543v1",
+    "sha256": "d51b07950d03fe5030bd783c1c9e43d642a5007328458e4f737085b02e9b9e48"
+  },
+  "finding": "The default symbol-filter character class treats caret as an allowed character, so ignore_case_symbol fails to ignore caret.",
+  "tooling": "Codex GPT-6.3 Astra",
+  "claude_used": false
+}
