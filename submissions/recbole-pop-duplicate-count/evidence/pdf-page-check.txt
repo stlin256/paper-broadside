@@ -1,0 +1,10 @@
+pdftotext 页码核对
+
+执行了：pdftotext -f 2 -l 2 -layout recbole-v3.pdf -
+结果：第 2 页包含“Unified recommendation framework”与“Extensive and standard evaluation protocols”两项能力说明。
+
+执行了：pdftotext -f 4 -l 4 -layout recbole-v3.pdf -
+结果：第 4 页 §2.2.1 标题为“Unified Implementation Interface”，说明模型通过 calculate_loss(·) 训练接口连接统一框架。
+
+PDF SHA-256：b0662cb0329e021482452754c29b9fcce1c462086def9731776de08df8e0f5e5
+原文定位：https://arxiv.org/pdf/2011.01731v3#page=2 与 https://arxiv.org/pdf/2011.01731v3#page=4

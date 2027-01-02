@@ -1,0 +1,34 @@
+实时查重时间 UTC: 2026-12-31 07:17:51
+对象: RecBole Pop 推荐基线，固定论文 arXiv:2011.01731v3，固定源码 commits 7b02be5 与 32a0d9a
+
+一、本地 data/cases 与 submissions
+RecBole: 0 file(s)
+2011.01731: 0 file(s)
+RUCAIBox/RecBole: 0 file(s)
+RecBole Pop: 0 file(s)
+duplicate item counting: 0 file(s)
+Pop recommender: 0 file(s)
+recbole-pop-duplicate-count: 0 file(s)
+
+二、在线 registry.json
+HTTP status: 200
+RecBole: 0 occurrence(s)
+2011.01731: 0 occurrence(s)
+RUCAIBox/RecBole: 0 occurrence(s)
+RecBole Pop: 0 occurrence(s)
+duplicate item counting: 0 occurrence(s)
+Pop recommender: 0 occurrence(s)
+recbole-pop-duplicate-count: 0 occurrence(s)
+
+三、GitHub 全量 PR 标题与正文
+command: gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+PR records fetched: 402
+RecBole: 0 hit(s)
+2011.01731: 0 hit(s)
+RUCAIBox/RecBole: 0 hit(s)
+RecBole Pop: 0 hit(s)
+duplicate item counting: 0 hit(s)
+Pop recommender: 0 hit(s)
+recbole-pop-duplicate-count: 0 hit(s)
+
+结论: 选题精确标识在本地、在线登记库和全量 PR 标题/正文均为零命中。在线 registry HTTP 200。

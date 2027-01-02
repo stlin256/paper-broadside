@@ -1,0 +1,11 @@
+RecBole 旧版 Pop 在同一批中把重复物品只计一次
+Pop 用物品的交互次数衡量热门程度。假设所有计数从零开始，同一批里三件物品分别出现 3、2、1 次。用张量替身执行两版计数函数，旧版把三件物品都记成 1 次，修复版记成 3、2、1 次。按各版最大计数复算，旧版三者同分，修复版才拉开差距。这个例子不能预测整库排名。
+原说法 · 论文 v3 第 2 页把 RecBole 描述为统一实现与标准评测框架，第 4 页 §2.2.1 规定模型通过 `calculate_loss` 接口接入。官方 Pop 文档称它记录物品流行度并推荐最热门物品。
+动手核对 · 初值全为零，把 `[3, 5, 3, 7, 3, 5]` 作为一批，分别按两版 `calculate_loss` 记录物品 3、5、7 的计数。再模仿 `predict`，把每个计数除以该版物品计数的最大值。哪些物品同分？
+核对结果 · 零初值样例中，旧版计数为 1、1、1，最大值为 1，得分均为 1。修复版计数为 3、2、1，最大值为 3，得分依次为 1、2/3、1/3。得分按样例复算，未跑整库排序。
+证据边界 · 证据只说明 Pop 的批内重复计数错误及其修复，不等于 RecBole 所有模型或论文表格都受影响。批大小为 1、批内无重复，或只比较未受影响的排序时，结果可能不变。整套数据集的分数和排名变化仍需按原配置重跑。
+来源定位 · https://arxiv.org/pdf/2011.01731v3#page=2 第2页与第4页 §2.2.1 · https://github.com/RUCAIBox/RecBole/blob/7b02be5/recbole/model/general_recommender/pop.py#L45-L51 旧版 · https://github.com/RUCAIBox/RecBole/blob/32a0d9a8/recbole/model/general_recommender/pop.py#L45-L53 修复版 · https://recbole.io/docs/user_guide/model/general/pop.html Pop文档 · https://github.com/RUCAIBox/RecBole/pull/2199 PR#2199
+原文 · 代码
+        self.item_cnt[item, :] = ⟦self.item_cnt[item, :] + 1⟧
+批注　同一批里的重复索引读取相同旧值，右侧没有按出现次数累加。
+7b02be5e，pop.py 第 47 行　https://github.com/RUCAIBox/RecBole/blob/7b02be5ec80a88310f2d04a27a82adfcbb5dc211/recbole/model/general_recommender/pop.py#L47

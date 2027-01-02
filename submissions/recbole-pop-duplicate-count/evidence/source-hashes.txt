@@ -1,0 +1,24 @@
+固定原件与版本
+
+论文 PDF
+- URL: https://arxiv.org/pdf/2011.01731v3
+- 版本: arXiv:2011.01731v3，CIKM 2021 版本
+- SHA-256: b0662cb0329e021482452754c29b9fcce1c462086def9731776de08df8e0f5e5
+- 核对页: 第 2 页（统一框架与标准评测协议），第 4 页 §2.2.1（统一实现接口）
+
+旧版上游源码
+- URL: https://raw.githubusercontent.com/RUCAIBox/RecBole/7b02be5ec80a88310f2d04a27a82adfcbb5dc211/recbole/model/general_recommender/pop.py
+- 固定 commit: 7b02be5ec80a88310f2d04a27a82adfcbb5dc211
+- 位置: Pop.calculate_loss，45–51 行
+- SHA-256: f83c5e876bcdc67ff34774759385b2b70a53ce5ddaa39ea93faa7488989cb151
+
+修复版上游源码
+- URL: https://raw.githubusercontent.com/RUCAIBox/RecBole/32a0d9a848676931769cfbb1e4fa706218035e01/recbole/model/general_recommender/pop.py
+- 固定 commit: 32a0d9a848676931769cfbb1e4fa706218035e01
+- 位置: Pop.calculate_loss，45–53 行
+- SHA-256: 2e16ecba7cb81a3982f1999a2a9a42f11f079f5970eea8b04cecd57854ed5078
+
+上游修复事件
+- PR: https://github.com/RUCAIBox/RecBole/pull/2199
+- 合并提交: a973f726f7b4534d3658143e2c5ee05ebbd24f55
+- PR 标题: Fix: Correct item counting in Pop recommender for duplicate items in batches

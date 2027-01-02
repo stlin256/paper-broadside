@@ -1,0 +1,87 @@
+{
+  "ast": "stdlib ast.parse + exec of pinned upstream Pop.calculate_loss",
+  "batch_item_ids": [
+    3,
+    5,
+    3,
+    7,
+    3,
+    5
+  ],
+  "expected_counts": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0
+  ],
+  "old": {
+    "commit": "7b02be5ec80a88310f2d04a27a82adfcbb5dc211",
+    "source_url": "https://raw.githubusercontent.com/RUCAIBox/RecBole/7b02be5ec80a88310f2d04a27a82adfcbb5dc211/recbole/model/general_recommender/pop.py",
+    "source_sha256": "f83c5e876bcdc67ff34774759385b2b70a53ce5ddaa39ea93faa7488989cb151",
+    "counts": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "max_cnt": [
+      1
+    ],
+    "sample_scores_by_id": {
+      "3": "1",
+      "5": "1",
+      "7": "1"
+    }
+  },
+  "fixed": {
+    "commit": "32a0d9a848676931769cfbb1e4fa706218035e01",
+    "source_url": "https://raw.githubusercontent.com/RUCAIBox/RecBole/32a0d9a848676931769cfbb1e4fa706218035e01/recbole/model/general_recommender/pop.py",
+    "source_sha256": "2e16ecba7cb81a3982f1999a2a9a42f11f079f5970eea8b04cecd57854ed5078",
+    "counts": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+    ],
+    "max_cnt": [
+      3
+    ],
+    "sample_scores_by_id": {
+      "3": "1",
+      "5": "2/3",
+      "7": "1/3"
+    }
+  },
+  "verdict": {
+    "old_unique_item_counts": {
+      "3": 1,
+      "5": 1,
+      "7": 1
+    },
+    "fixed_counts": {
+      "3": 3,
+      "5": 2,
+      "7": 1
+    },
+    "old_is_wrong": true,
+    "fixed_matches_expected": true
+  }
+}
