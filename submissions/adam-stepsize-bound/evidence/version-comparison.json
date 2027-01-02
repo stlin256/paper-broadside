@@ -1,0 +1,339 @@
+{
+  "paper": "Adam: A Method for Stochastic Optimization (arXiv:1412.6980)",
+  "claim_examined": "§2.1: |Δt| ≤ α(1−β1)/√(1−β2) (Case A) / |Δt| ≤ α (Case B, 含等号)",
+  "versions": [
+    {
+      "version": "v1 (2014-12-22)",
+      "bound_claim": "-α·β1/β2 ≤ Δt ≤ +α·β1/β2",
+      "note": "该式在含偏置修正的更新规则下不成立（无偏置时也无此界）",
+      "source": "adam-v1.pdf 第 2 页"
+    },
+    {
+      "version": "v2–v8 (2015-01 至 2017-01)",
+      "bound_claim": "Case A: |Δt| ≤ α(1−β1)/√(1−β2)；Case B: |Δt| ≤ α",
+      "note": "引入现行分段上界",
+      "source": "adam-v2.pdf / adam-v8.pdf §2.1"
+    },
+    {
+      "version": "v9 (2017-01-30, 现行版)",
+      "bound_claim": "同 v2–v8，未作修正",
+      "note": "反例针对现行版原文",
+      "source": "adam-v9.pdf 第 2–3 页 §2.1"
+    }
+  ],
+  "counterexamples": [
+    {
+      "name": "counterexample-1-caseB-boundary",
+      "beta1": 0.9,
+      "beta2": 0.99,
+      "steps": 2,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "gradients": [
+        0.9090909090909091,
+        1.0
+      ],
+      "measured_ratio_at_t": 1.0011325744522117,
+      "closed_form_sup_at_t": 1.0011325744522113,
+      "max_ratio_over_steps": 1.0011325744522117,
+      "step_of_max": 2,
+      "violates_paper_bound": true,
+      "excess_over_bound": 0.0011325744522117098,
+      "exact_ratio": "sqrt(3980/3971)",
+      "exact_ratio_value": 1.0011325744522115
+    },
+    {
+      "name": "counterexample-2-caseA",
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "steps": 210,
+      "paper_case": "A",
+      "paper_bound_ratio": 3.1622776601683773,
+      "gradients": [
+        6.384233329630254e-09,
+        7.086498995889583e-09,
+        7.866013885437438e-09,
+        8.731275412835556e-09,
+        9.691715708247466e-09,
+        1.0757804436154688e-08
+      ],
+      "measured_ratio_at_t": 3.164881843380938,
+      "closed_form_sup_at_t": 3.1648818433809383,
+      "max_ratio_over_steps": 3.164881843380938,
+      "step_of_max": 210,
+      "violates_paper_bound": true,
+      "excess_over_bound": 0.0008235150396065372,
+      "first_violating_step": {
+        "steps": 210,
+        "ratio": 3.164881843380938
+      }
+    },
+    {
+      "name": "counterexample-3-caseB-interior",
+      "beta1": 0.9,
+      "beta2": 0.98,
+      "steps": 300,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "gradients": [
+        4.3638470158942463e-11,
+        4.751744528418179e-11,
+        5.1741218198331285e-11,
+        5.634043759373851e-11,
+        6.13484764909597e-11,
+        6.680167440126723e-11
+      ],
+      "measured_ratio_at_t": 1.6957682142923438,
+      "closed_form_sup_at_t": 1.6957682142923438,
+      "max_ratio_over_steps": 1.6957682142923438,
+      "step_of_max": 300,
+      "violates_paper_bound": true,
+      "excess_over_bound": 0.6957682142923438
+    },
+    {
+      "name": "control-sparse",
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "steps": 50,
+      "paper_case": "A",
+      "paper_bound_ratio": 3.1622776601683773,
+      "gradients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_ratio_at_t": 0.7021483980037773,
+      "closed_form_sup_at_t": 1.6142644685575576,
+      "max_ratio_over_steps": 0.7021483980037773,
+      "step_of_max": 50,
+      "violates_paper_bound": false,
+      "excess_over_bound": -0.7779611806869637
+    },
+    {
+      "name": "control-constant-gradient",
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "steps": 5,
+      "paper_case": "A",
+      "paper_bound_ratio": 3.1622776601683773,
+      "gradients": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "measured_ratio_at_t": 0.9999999999999983,
+      "closed_form_sup_at_t": 1.010769190873887,
+      "max_ratio_over_steps": 1.0,
+      "step_of_max": 1,
+      "violates_paper_bound": false,
+      "excess_over_bound": -0.6837722339831624
+    },
+    {
+      "name": "control-random",
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "steps": 200,
+      "paper_case": "A",
+      "paper_bound_ratio": 3.1622776601683773,
+      "gradients": [
+        0.9417154046806644,
+        -1.3965781047011498,
+        -0.6797144480784211,
+        0.3705035674606598,
+        -1.016348894188071,
+        -0.07212002278507135
+      ],
+      "measured_ratio_at_t": 0.226232042597202,
+      "closed_form_sup_at_t": 3.0960789300473923,
+      "max_ratio_over_steps": 1.0,
+      "step_of_max": 1,
+      "violates_paper_bound": false,
+      "excess_over_bound": -0.9284591465680606
+    }
+  ],
+  "asymptotic_scan": [
+    {
+      "beta1": 0.9,
+      "beta2": 0.9,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 1.0,
+      "asymptotic_violates": false
+    },
+    {
+      "beta1": 0.95,
+      "beta2": 0.9,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": Infinity,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.99,
+      "beta2": 0.9,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": Infinity,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 1.1649647450214347,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.95,
+      "beta2": 0.95,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 1.0000000000000004,
+      "asymptotic_violates": false
+    },
+    {
+      "beta1": 0.99,
+      "beta2": 0.95,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": Infinity,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.9,
+      "beta2": 0.98,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 1.6977493752543298,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.95,
+      "beta2": 0.98,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 1.2572371141874248,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.99,
+      "beta2": 0.98,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": Infinity,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.9,
+      "beta2": 0.99,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 2.3452078799117135,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.95,
+      "beta2": 0.99,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 1.6818357317441648,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.99,
+      "beta2": 0.99,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 0.9999999999999994,
+      "asymptotic_violates": false
+    },
+    {
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "paper_case": "A",
+      "paper_bound_ratio": 3.1622776601683773,
+      "asymptotic_sup_ratio": 7.270291799999694,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.95,
+      "beta2": 0.999,
+      "paper_case": "A",
+      "paper_bound_ratio": 1.5811388300841904,
+      "asymptotic_sup_ratio": 5.0873204160485175,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.99,
+      "beta2": 0.999,
+      "paper_case": "B",
+      "paper_bound_ratio": 1.0,
+      "asymptotic_sup_ratio": 2.2990681342044392,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.9,
+      "beta2": 0.9999,
+      "paper_case": "A",
+      "paper_bound_ratio": 10.000000000000549,
+      "asymptotic_sup_ratio": 22.946465618047746,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.95,
+      "beta2": 0.9999,
+      "paper_case": "A",
+      "paper_bound_ratio": 5.00000000000028,
+      "asymptotic_sup_ratio": 16.020232331103497,
+      "asymptotic_violates": true
+    },
+    {
+      "beta1": 0.99,
+      "beta2": 0.9999,
+      "paper_case": "A",
+      "paper_bound_ratio": 1.000000000000056,
+      "asymptotic_sup_ratio": 7.106335201776338,
+      "asymptotic_violates": true
+    }
+  ],
+  "eps_sensitivity": [
+    {
+      "eps": 0.0,
+      "ratio_at_t300": 1.6957682142923436,
+      "violates": true
+    },
+    {
+      "eps": 1e-08,
+      "ratio_at_t300": 1.6957681644089704,
+      "violates": true
+    },
+    {
+      "eps": 1e-06,
+      "ratio_at_t300": 1.695763225969546,
+      "violates": true
+    },
+    {
+      "eps": 0.0001,
+      "ratio_at_t300": 1.6952695272408926,
+      "violates": true
+    },
+    {
+      "eps": 0.001,
+      "ratio_at_t300": 1.690794507668764,
+      "violates": true
+    },
+    {
+      "eps": 0.01,
+      "ratio_at_t300": 1.6473102964588804,
+      "violates": true
+    }
+  ],
+  "method": "自写复算脚本，按论文算法 1 定义逐步递推 m、v 与偏置修正；上确界由 Cauchy-Schwarz 闭式给出，取等条件 g_i ∝ w_i/z_i",
+  "license": "本文件为原创数据，CC BY 4.0"
+}
