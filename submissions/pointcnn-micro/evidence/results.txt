@@ -1,0 +1,11 @@
+paper nearest: sum=744.53, n=13, mean=57.27153846, report=57.26
+mean range=[57.26692308,57.27653846], report range=[57.255,57.265], gap=0.00192308
+paper truncate: sum=744.53, n=13, mean=57.27153846, report=57.26
+mean range=[57.27153846,57.28153846], report range=[57.26,57.27], gap=0.00153846
+perfect control nearest: sum=1300.0, n=13, mean=100.00000000, report=100.0
+mean range=[99.95000000,100.00000000], report range=[99.95,100], gap=0.00000000
+micro from OA=75.30020160, range=[75.29251939,75.30788447]
+fixture perfect=False: OA=93.33333333, macro=90.38461538, micro=87.50000000
+upstream Average IoU=90.38461538
+fixture perfect=True: OA=100.00000000, macro=100.00000000, micro=100.00000000
+upstream Average IoU=100.00000000
