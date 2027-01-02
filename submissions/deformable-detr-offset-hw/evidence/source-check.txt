@@ -1,0 +1,27 @@
+Deformable DETR 固定版本核对记录
+
+论文
+- arXiv v1: https://arxiv.org/abs/2010.04159v1
+- PDF: https://arxiv.org/pdf/2010.04159v1
+- 临时下载文件 SHA-256: 1f67b0e8394bbd67e20f7d1099cc24ec0c557cf702ecc14dd441c8bfbd368e27
+- 用 pdftotext -layout -f 5 -l 5 核对第 5 页：第 4.1 节、公式 (3) 给出多尺度采样位置 φ_l(p̂_q)+Δp，并说明 p̂_q 是 (x,y) 归一化坐标，φ_l 负责缩放到各层特征图。
+- 用 pdftotext -layout -f 10 -l 10 核对第 10 页：附录 A.4 继续按 x、y 分量分别调制采样偏移。
+
+代码
+- 官方仓库: https://github.com/fundamentalvision/Deformable-DETR
+- 发布版父提交: https://github.com/fundamentalvision/Deformable-DETR/tree/dc33c7de943647fb306baed46105293dbefb589b
+- 发布版文件: https://raw.githubusercontent.com/fundamentalvision/Deformable-DETR/dc33c7de943647fb306baed46105293dbefb589b/models/ops/modules/ms_deform_attn.py
+- 发布版文件 SHA-256: 75fb380cb21c501fd42dec5ee988ae827ad4134590063873b2de49955478ac95
+- 发布版源码位置: forward 文档第 81、84 行分别给出二维 reference_points 与 (H,W) 的 input_spatial_shapes，第 102--104 行实际计算。reference_points 的最后一维按 x,y 使用，sampling_offsets 却直接除以 input_spatial_shapes 的 H,W 顺序。
+- 修复合并提交: https://github.com/fundamentalvision/Deformable-DETR/tree/11169a60c33333af00a4849f1808023eba96a931
+- 修复版文件: https://raw.githubusercontent.com/fundamentalvision/Deformable-DETR/11169a60c33333af00a4849f1808023eba96a931/models/ops/modules/ms_deform_attn.py
+- 修复版文件 SHA-256: 1a093690d4fd1cb50aadba936f3450b54f7919dbed7dc68410a1ee622a40e408
+- 修复版源码位置: forward 第 103--105 行，先 stack([W,H]) 再除以它。
+
+官方更正
+- Issue: https://github.com/fundamentalvision/Deformable-DETR/issues/6
+- PR: https://github.com/fundamentalvision/Deformable-DETR/pull/7
+- PR 标题逐字核对为 “Fix offset norm hw order bug in MSDeformAttn module.”。
+- 官方 changelog: https://github.com/fundamentalvision/Deformable-DETR/blob/11169a60c33333af00a4849f1808023eba96a931/docs/changelog.md
+- changelog 原句短引为 “Fix a bug of sampling offset normalization” 和 “This bug only occurs in this released version but not in the original implementation used in our paper.”
+- issue 回复明确承认这是 released version 的 mistake，且不是论文所用版本。

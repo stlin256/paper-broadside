@@ -1,0 +1,9 @@
+四重实时查重记录（2026-12-31 UTC）
+
+1. 本地 data/cases：按 Deformable DETR、deformable-detr、offset norm、sampling offset、ms_deform_attn、normalization bug 检索，0 命中。
+2. 本地 submissions：使用同一组关键词检索文件名与正文，0 命中。
+3. 在线登记 https://stlin256.github.io/paper-broadside/registry.json (HTTP 200)，响应 722006 字节，使用同一组关键词检索，0 命中。
+4. GitHub 全量 PR：执行 gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"，得到 422 条 PR，逐条检索标题和正文，0 命中。
+
+排除清单复核：Deformable DETR 不在用户给出的 64 篇排除项中。
+结论：四项均为零命中，未发现同题已登记、已投稿或已合并。

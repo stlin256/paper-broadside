@@ -1,0 +1,14 @@
+Public HTTPS URL check for README and text evidence
+200 https://arxiv.org/abs/2010.04159v1
+200 https://arxiv.org/pdf/2010.04159v1
+200 https://github.com/fundamentalvision/Deformable-DETR
+200 https://github.com/fundamentalvision/Deformable-DETR/blob/11169a60c33333af00a4849f1808023eba96a931/docs/changelog.md
+200 https://github.com/fundamentalvision/Deformable-DETR/blob/11169a60c33333af00a4849f1808023eba96a931/models/ops/modules/ms_deform_attn.py
+200 https://github.com/fundamentalvision/Deformable-DETR/blob/dc33c7de943647fb306baed46105293dbefb589b/models/ops/modules/ms_deform_attn.py
+200 https://github.com/fundamentalvision/Deformable-DETR/issues/6
+200 https://github.com/fundamentalvision/Deformable-DETR/pull/7
+200 https://github.com/fundamentalvision/Deformable-DETR/tree/11169a60c33333af00a4849f1808023eba96a931
+200 https://github.com/fundamentalvision/Deformable-DETR/tree/dc33c7de943647fb306baed46105293dbefb589b
+200 https://raw.githubusercontent.com/fundamentalvision/Deformable-DETR/11169a60c33333af00a4849f1808023eba96a931/models/ops/modules/ms_deform_attn.py
+200 https://raw.githubusercontent.com/fundamentalvision/Deformable-DETR/dc33c7de943647fb306baed46105293dbefb589b/models/ops/modules/ms_deform_attn.py
+200 https://stlin256.github.io/paper-broadside/registry.json

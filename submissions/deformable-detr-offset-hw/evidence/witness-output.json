@@ -1,0 +1,64 @@
+{
+  "ast_direct_execution": true,
+  "box_xywh": [
+    0.5,
+    0.5,
+    0.4,
+    0.2
+  ],
+  "conclusion": "2D points only: released parent uses [H,W] for xy offsets; fixed merge uses [W,H]",
+  "expected_denominator_xy": [
+    "W",
+    "H"
+  ],
+  "fixed_merge": {
+    "box_sampling_locations_xy": [
+      0.54,
+      0.52
+    ],
+    "sampling_locations_xy": [
+      0.5666666666666667,
+      0.6
+    ],
+    "source_lines": {
+      "branch_start": 102,
+      "normalization": 105
+    },
+    "source_sha256": "1a093690d4fd1cb50aadba936f3450b54f7919dbed7dc68410a1ee622a40e408"
+  },
+  "input_spatial_shapes_hw": [
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "n_points": 1,
+  "offset_xy": [
+    0.2,
+    0.2
+  ],
+  "reference_point_xy": [
+    0.5,
+    0.5
+  ],
+  "released_parent": {
+    "box_sampling_locations_xy": [
+      0.54,
+      0.52
+    ],
+    "sampling_locations_xy": [
+      0.6,
+      0.5666666666666667
+    ],
+    "source_lines": {
+      "branch_start": 102,
+      "normalization": 104
+    },
+    "source_sha256": "75fb380cb21c501fd42dec5ee988ae827ad4134590063873b2de49955478ac95"
+  },
+  "third_party_dependencies": []
+}

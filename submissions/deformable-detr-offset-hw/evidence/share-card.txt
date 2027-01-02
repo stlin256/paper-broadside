@@ -1,0 +1,13 @@
+Deformable DETR 发布版在二维参考点分支用反了宽高
+Deformable DETR 在参考点附近采样来检测物体。把像素偏移换成比例时，横向应除以宽，纵向应除以高。发布版对二维参考点把这两个分母用反了。以高 2、宽 3 的特征图为例，同样向右、向下各移 0.2，横向比例本应增加约 0.067，却增加了 0.1。传入带宽高的四维框时，代码走另一条路径。
+原说法 · 论文第 4.1 节公式 (3) 定义采样位置为归一化参考点经过各层缩放后加上二维偏移，并把坐标写成 x、y。源码文档同时把 input_spatial_shapes 定义为 (H,W)。因此二维偏移的 x 分量应除以 W，y 分量应除以 H。
+动手核对 · 在高 2、宽 3 的特征图上，从 (0.5,0.5) 出发，偏移为 (0.2,0.2)。把偏移分别除以 (2,3) 和 (3,2)，再加到参考点上。运行见证，对比两个版本，再把参考点换成 (0.5,0.5,0.4,0.2) 的框，每头每层采样一次。
+核对结果 · 张量替身捕获的首层采样位置在二维分支由 (0.6,0.5667) 变为 (0.5667,0.6)。四维框分支按框宽高缩放偏移，两版都得到 (0.54,0.52)。
+证据边界 · 只有 reference_points 最后一维为 2 才走这条表达式，方形层无法区分两种顺序。官方说明论文实验使用的版本未含该问题，未复跑训练或 COCO 评测。
+来源定位 · https://arxiv.org/abs/2010.04159v1 p.5 Eq.(3); https://github.com/fundamentalvision/Deformable-DETR/blob/dc33c7de943647fb306baed46105293dbefb589b/models/ops/modules/ms_deform_attn.py L102-L107; https://github.com/fundamentalvision/Deformable-DETR/blob/11169a60c33333af00a4849f1808023eba96a931/models/ops/modules/ms_deform_attn.py L102-L108.
+原文 · 代码
+        if reference_points.shape[-1] == 2:
+            sampling_locations = reference_points[:, :, None, :, None, :] \
+                                 + sampling_offsets / ⟦input_spatial_shapes⟧[None, None, None, :, None, :]
+批注　参考点末维为 2 时，偏移直接除以按高、宽排列的特征图尺寸。
+dc33c7de，ms_deform_attn.py 第 102–104 行　https://github.com/fundamentalvision/Deformable-DETR/blob/dc33c7de943647fb306baed46105293dbefb589b/models/ops/modules/ms_deform_attn.py#L102-L104
