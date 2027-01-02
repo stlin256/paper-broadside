@@ -1,0 +1,47 @@
+{
+  "combination_table": {
+    "000": {
+      "fixed": 0.8000000000000002,
+      "old": 0.8000000000000002
+    },
+    "001": {
+      "fixed": 0.8000000000000002,
+      "old": 0.0
+    },
+    "010": {
+      "fixed": 0.8000000000000002,
+      "old": 0.0
+    },
+    "011": {
+      "fixed": 0.8000000000000002,
+      "old": 0.0
+    },
+    "100": {
+      "fixed": 0.8000000000000002,
+      "old": 0.0
+    },
+    "101": {
+      "fixed": 0.8000000000000002,
+      "old": 0.0
+    },
+    "110": {
+      "fixed": 0.8000000000000002,
+      "old": 0.0
+    },
+    "111": {
+      "fixed": 0.0,
+      "old": 0.0
+    }
+  },
+  "fixed_commit": "4026f4fa4094674433b182e57a7c112ab617e7db",
+  "fixed_source_sha256": "f7d515ec78522ab48d5aa3212e875e15e1fb3163bae7c0f31637262fd3ef3c25",
+  "mixed_combinations": 6,
+  "mixed_combinations_note": "6/8 are constructed combinations only and do not estimate real evaluation frequency.",
+  "old_commit": "8b943a778cea56fdd1df7d3e44dff207a21e68bf",
+  "old_source_sha256": "3ddf553c76e59b23577b51751cb330c08c1d29ce2294b26801b1cc202eee4c7d",
+  "similarities": [
+    0.8,
+    0.8,
+    0.8
+  ]
+}

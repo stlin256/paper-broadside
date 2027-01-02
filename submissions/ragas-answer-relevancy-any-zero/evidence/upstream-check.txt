@@ -1,0 +1,7 @@
+上游更正核对
+Issue #2326：标题 “why answer_relavancy getting nan and sometime get 0. why is that?”，state=closed，author_association=NONE（提问者）。
+https://github.com/vibrantlabsai/ragas/issues/2326
+PR #2327：标题 “fix: answer_relevancy scoring logic to prevent false zero”，state=closed，merged=true，author_association=MEMBER（提交者 anistark）。
+https://github.com/vibrantlabsai/ragas/pull/2327
+PR body 明写 “Fixes #2326” 与 “fixed answer_relevancy scoring logic to prevent false zero scores for valid answers”。合并提交的父提交为旧版 8b943a778cea56fdd1df7d3e44dff207a21e68bf，修复提交为 4026f4fa4094674433b182e57a7c112ab617e7db。
+证据只把 MEMBER 维护者评论标为维护者，不把 NONE 用户评论标为维护者或作者。

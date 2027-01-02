@@ -1,0 +1,3 @@
+curl -fsSI 200 https://arxiv.org/abs/2309.15217v2
+curl -fsSI 200 https://github.com/vibrantlabsai/ragas/blob/8b943a778cea56fdd1df7d3e44dff207a21e68bf/src/ragas/metrics/_answer_relevance.py#L114-L129
+curl -fsSI 200 https://github.com/vibrantlabsai/ragas/blob/4026f4fa4094674433b182e57a7c112ab617e7db/src/ragas/metrics/_answer_relevance.py#L114-L129

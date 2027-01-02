@@ -1,0 +1,11 @@
+RAGAS 官方仓库：vibrantlabsai/ragas（论文脚注仍指向 explodinggradients/ragas），Apache-2.0，GitHub API stargazers_count=16736。
+旧版固定提交：8b943a778cea56fdd1df7d3e44dff207a21e68bf，文件 src/ragas/metrics/_answer_relevance.py。
+- 提示词与示例 L26–60：https://github.com/vibrantlabsai/ragas/blob/8b943a778cea56fdd1df7d3e44dff207a21e68bf/src/ragas/metrics/_answer_relevance.py#L26-L60
+- 调用同一 row["response"] 的位置 L137–146：https://github.com/vibrantlabsai/ragas/blob/8b943a778cea56fdd1df7d3e44dff207a21e68bf/src/ragas/metrics/_answer_relevance.py#L137-L146
+- _calculate_score L114–129：https://github.com/vibrantlabsai/ragas/blob/8b943a778cea56fdd1df7d3e44dff207a21e68bf/src/ragas/metrics/_answer_relevance.py#L114-L129
+- 源码 SHA-256 3ddf553c76e59b23577b51751cb330c08c1d29ce2294b26801b1cc202eee4c7d。
+修复提交：4026f4fa4094674433b182e57a7c112ab617e7db，同一文件 _calculate_score L114–129，源码 SHA-256 f7d515ec78522ab48d5aa3212e875e15e1fb3163bae7c0f31637262fd3ef3c25。
+固定链接：https://github.com/vibrantlabsai/ragas/blob/4026f4fa4094674433b182e57a7c112ab617e7db/src/ragas/metrics/_answer_relevance.py#L114-L129
+上游更正核对
+Issue #2326：https://github.com/vibrantlabsai/ragas/issues/2326，state=closed，author_association=NONE。
+PR #2327：https://github.com/vibrantlabsai/ragas/pull/2327，state=closed，merged=true，author_association=MEMBER。PR body 明写修复 valid answers 的 false zero。旧版与修复提交的父子关系、状态和作者归属见 `evidence/upstream-check.txt`。

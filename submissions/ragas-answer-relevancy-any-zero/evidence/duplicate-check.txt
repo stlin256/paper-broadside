@@ -1,0 +1,6 @@
+四路查重（2026-12-31 09:22:20 UTC）
+检索词：RAGAS；2309.15217；explodinggradients/ragas；vibrantlabsai/ragas；Response Relevancy；response_relevancy；_calculate_score。
+1. 本地 data/cases：45 个 JSON 文件、207 条记录，0 命中。
+2. 本地 submissions：递归扫描 1117 个文件，0 命中。
+3. 在线 registry.json：JSON 解析后 678 个带 id/title/paperUrl 的条目，0 命中。
+4. GitHub PR：gh api --paginate --slurp 全量 5 页、480 个 PR，检索 title+body，0 命中。
