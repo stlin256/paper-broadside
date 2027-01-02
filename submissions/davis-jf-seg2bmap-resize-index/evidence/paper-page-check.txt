@@ -1,0 +1,10 @@
+Paper version and page locator verification (pdftotext -f P -l P)
+
+URL: https://arxiv.org/pdf/1704.00675v3
+Version: arXiv:1704.00675v3 [cs.CV] 1 Mar 2018 (checked on PDF page 1)
+PDF SHA-256: 6eb8dfd7f19ad1a80154769128c63cf46fd4b35ebac1a26e1dcfebed9e3bbf54
+Total PDF pages: 6
+
+Verified page locators:
+- PDF page 1: title "The 2017 DAVIS Challenge on Video Object Segmentation" and arXiv v3 timestamp
+- PDF page 3: Section 3 defines region similarity J, boundary accuracy F (bipartite matching F-measure), per-object mean m(M, S), and overall metric M(S) = 1/2 [m(J, S) + m(F, S)]

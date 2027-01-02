@@ -1,0 +1,92 @@
+{
+  "loop_check": {
+    "source_ones_yx": [
+      [
+        0,
+        4
+      ]
+    ],
+    "boundary_yx": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "first_IndexError": {
+      "y": 0,
+      "x": 3,
+      "j": 0,
+      "i": 4
+    },
+    "empty_mask_no_error": true
+  },
+  "upstream_commit": "ac7c43fca936f9722837b7fbd337d284ba37004b",
+  "upstream_sha256": "a71bfb6d2da563ebf50251bda9876cf0b4b6193842543b0a3a286190529e26be",
+  "source_nodes": {
+    "guard_assert_line": 150,
+    "same_size_branch_line": 167,
+    "j_assignment_line": 174,
+    "i_assignment_line": 175,
+    "write_assignment_line": 176
+  },
+  "normal_same_size": {
+    "source_shape_h_w": [
+      4,
+      8
+    ],
+    "target_shape_h_w": [
+      4,
+      8
+    ],
+    "assertion_passes": true,
+    "same_size_branch_taken": true
+  },
+  "valid_aspect_ratio_resize": {
+    "source_shape_h_w": [
+      4,
+      8
+    ],
+    "target_shape_h_w": [
+      2,
+      4
+    ],
+    "assertion_passes": true,
+    "same_size_branch_taken": false,
+    "fixture_boundary_pixel": {
+      "y": 0,
+      "x": 4
+    },
+    "j_from_upstream_expression": 0,
+    "i_from_upstream_expression": 5,
+    "output_valid_index_ranges": {
+      "y": [
+        0,
+        1
+      ],
+      "x": [
+        0,
+        3
+      ]
+    },
+    "assignment_in_bounds": false,
+    "upstream_write_statement_result": "IndexError: grid index out of range",
+    "result": "the extracted upstream write raises IndexError for b[0][4] on a 2x4 output"
+  },
+  "invalid_height_control": {
+    "source_shape_h_w": [
+      4,
+      8
+    ],
+    "target_shape_h_w": [
+      5,
+      8
+    ],
+    "guard_should_reject": true,
+    "upstream_assertion_passes": true,
+    "result": "guard incorrectly accepts height > source height"
+  }
+}

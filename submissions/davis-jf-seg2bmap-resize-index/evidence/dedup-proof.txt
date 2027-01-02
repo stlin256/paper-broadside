@@ -1,0 +1,19 @@
+Dedup proof for DAVIS _seg2bmap resize-index defect
+Query title: DAVIS 评测器缩放边界图索引越界
+Slug: davis-jf-seg2bmap-resize-index
+UTC: 2026-12-31T05:28:08Z
+
+[A] local cases and submissions exact-term scan
+ZERO_HITS
+
+[B] live registry exact-term scan
+ZERO_HITS
+
+[C] live registry title/slug key scan
+ZERO_HITS
+
+[D] all upstream PR titles exact-term scan
+ZERO_HITS
+
+[D-count] total PR titles fetched
+366
