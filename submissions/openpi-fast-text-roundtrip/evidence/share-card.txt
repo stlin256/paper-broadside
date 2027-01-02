@@ -1,0 +1,25 @@
+照抄标准答案，27 万段仿真机器人动作仍有 549 段在解码时丢失
+FAST 把一小段机器人动作压成几个编号，让语言模型像写字一样预测动作。论文说这套转换很容易还原。作者团队的开源项目 openpi 还原时多走一步，先把编号变成文字，删掉首尾空白，再变回编号。有些编号的文字全是制表符，会被当成空白删掉。我们把 LIBERO 仿真示范当作模型的完美输出来测，273465 段中有 549 段（0.20%）解码失败，整段换成默认值。这里没有运行模型，对任务成功率的影响未知。
+原说法 · 论文第 5 页说，转换流程的每一步都容易逆转，预测出的动作可以快速解码，其中压缩编号那一步是无损的。取整会带来小误差。openpi 是作者团队的公开实现，本稿查它的 pi0_fast_libero 配置，每段动作 10 步，每步 7 个数，共 70 个。
+动手核对 · 编号 3 的示范里，从第 171 帧起的一段动作被压成 11 个编号，还原后应有 70 个数。首个编号 1049 的文字是 7 个制表符，它带着 2 个数。假设首尾空白都被删掉，还剩几个数？能排成 10 行 7 列吗？先写下答案，再揭晓。
+核对结果 · 剩 68 个，排不满 10×7。实测 openpi 会打印解码错误，并把整段换成 0。同一串编号跳过文字直接解码，就能正常还原。全量重放有 549 段这样失败，涉及 1693 条示范中的 394 条。其中 544 段丢了开头的编号，5 段是中间相邻的制表符被重新切分。
+证据边界 · FAST 本身没有出错，绕开文字后 273465 段都能还原。问题在 openpi 的解码外壳，论文实验是否用了这段代码未知。片段取自每一帧，彼此重叠。真实模型碰到这些编号的频率可能不同。openpi 的 PR 1071 已先报告此缺陷，本稿补的是发生率。要判断成绩影响，需在修复前后重跑任务。
+来源定位 · https://arxiv.org/pdf/2501.09747v1#page=5 论文 v1 第 5 页 V-B 节。https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/models/tokenizer.py#L119-L134 openpi 215abfb 解码函数第 119–134 行。https://huggingface.co/datasets/physical-intelligence/libero/tree/a4336d589d589045d1c56423ffdf3b88a0e19b1f LIBERO 数据集 a4336d5 版。
+原文 · 文本
+All operations in our tokenization pipeline are ⟦easily invertible⟧
+批注　这句话说的是 FAST 流程本身。直接解码的实测支持它，openpi 外层多出的文字往返不满足它。
+论文 v1 第 5 页 V-B 节，算法 1 之前一段的首句前半　https://arxiv.org/pdf/2501.09747v1#page=5
+差异 · 代码
+        raw_action_tokens = np.array(
+            self._paligemma_tokenizer.encode(decoded_tokens.split("Action: ")[1].split("|")[0]⟦.strip()⟧)
+        )
+批注　编号已经变成文字。strip 删除首尾空白，也会删掉文字全是制表符的有效编号。
+openpi 215abfb，tokenizer.py 第 128–130 行　https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/models/tokenizer.py#L128-L130
+对照 · 代码
+            except Exception as e:
+                print(f"Error decoding tokens: {e}")
+                print(f"Tokens: {token}")
+                decoded_dct_coeff = ⟦np.zeros((self.time_horizon, self.action_dim))⟧
+批注　数量排不成规定的行列时会进入这里。程序只打印一行错误，再把整段换成零，调用方收不到失败标记。
+FAST 官方仓库 ec4d7aa，processing_action_tokenizer.py 第 91–94 行　https://huggingface.co/physical-intelligence/fast/blob/ec4d7aa71691cac0b8bed6942be45684db2110f4/processing_action_tokenizer.py#L91-L94
+核对结果 · 首个编号被当成空白删除后，70 个数只剩 68 个。投稿人自绘，允许公开。
