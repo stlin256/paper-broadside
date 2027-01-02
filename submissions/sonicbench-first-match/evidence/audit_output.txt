@@ -1,0 +1,52 @@
+tables: T3=36 T13=36 T14=36; files=864; systems=36
+mapping: 36/36 systems resolved to exactly one printed name; ambiguous: {}
+
+cells compared: 864
+variant A (first match) reproduces published: 864/864
+variant B (last  match) reproduces published: 740/864
+discriminating cells (A != B): 124
+  in discriminating cells: A matches 124, B matches 0, neither 0
+    GAMA/pitch_comparison.jsonl: published=38 A=38* B=41
+    GAMA/brightness_comparison.jsonl: published=42 A=42* B=41
+    GAMA/loudness_comparison.jsonl: published=38 A=38* B=37
+    GAMA/velocity_comparison.jsonl: published=45 A=45* B=47
+    GAMA/duration_comparison.jsonl: published=24 A=24* B=23
+    GAMA/tempo_comparison.jsonl: published=49 A=49* B=50
+    GAMA/direction_comparison.jsonl: published=29 A=29* B=30
+    GAMA/distance_comparison.jsonl: published=36 A=36* B=39
+    GAMA/distance_recog.jsonl: published=19 A=19* B=22
+    GAMA/reverberation_recog.jsonl: published=39 A=39* B=42
+    GAMA/texture_recog.jsonl: published=76 A=76* B=62
+    GAMA/counting_recog.jsonl: published=30 A=30* B=19
+    GLM-4-Voice/pitch_comparison.jsonl: published=50 A=50* B=46
+    GLM-4-Voice/brightness_comparison.jsonl: published=51 A=51* B=54
+    GLM-4-Voice/brightness_recog.jsonl: published=50 A=50* B=53
+    GLM-4-Voice/loudness_comparison.jsonl: published=47 A=47* B=48
+    GLM-4-Voice/loudness_recog.jsonl: published=51 A=51* B=50
+    GLM-4-Voice/velocity_comparison.jsonl: published=49 A=49* B=50
+    GLM-4-Voice/velocity_recog.jsonl: published=55 A=55* B=54
+    GLM-4-Voice/duration_comparison.jsonl: published=47 A=47* B=56
+
+systems with prediction != source field (>=100 rows): 9 -> ['Audio-Reasoner', 'GAMA', 'MiMo-Audio_think_mode', 'Step-Audio2_think', 'audio-flamingo_2_Sound-CoT', 'mellow', 'r1-aqa', 'r1-aqa_think_mode', 'step_audio_r1']
+  rows differing: 18248 of 21600 rows with a source field
+
+winning-rule distribution over 86400 rows (0 = direct steps 1-2, 1-5 = regex rules, abstain = no match): {0: 67221, 2: 5, 3: 191, 5: 11779, 'abstain': 7204}
+
+Table 3 cross-check (432 attribute cells, 36 systems): A matches 432, B matches 383
+  group derived: 9 systems, 216 cells, 68 discriminating, A hits 68, B hits 0
+  group non_derived: 27 systems, 648 cells, 56 discriminating, A hits 56, B hits 0
+
+rows where first != last match (same rule): 1379
+  winning-rule distribution: {2: 2, 3: 36, 5: 1341}
+  rows whose correctness would flip under last-match: 1379
+  in Gemini counting_comparison.jsonl: 4
+    row  40 rule5 matches=17 gold=B first=A(✗) last=B(✓)
+    row  77 rule5 matches=4 gold=B first=A(✗) last=B(✓)
+    row  84 rule5 matches=7 gold=A first=A(✓) last=B(✗)
+    row  91 rule5 matches=7 gold=B first=A(✗) last=B(✓)
+  >>> row 77: rule5 with 4 matches; gold=B; first-match takes A (wrong), last-match takes B (correct)
+      tail: 'ng series of squeaks.\n\nNow I just need to tabulate the sound events in each fragment...\n\nB'
+  >>> row 84: rule5 with 7 matches; gold=A; first-match takes A (correct), last-match takes B (wrong)
+      tail: "as twelve, and Clip 2 has thirteen.  Clearly, Clip 2 has more. The answer is 'B'. Done.\n\nB"
+
+written: stats_multimatch.json
