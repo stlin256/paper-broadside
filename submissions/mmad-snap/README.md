@@ -1,25 +1,24 @@
 ## 一句话标题
-没回答也可能被判对：MMAD评分器把banana匹配成Yes.
+零相似度仍返回候选：banana被配成Yes.
 
 ## 一分钟读懂
-MMAD测多模态模型看工业图片判断异常。选择题本应看模型选了什么。公开评分代码在解析不到选项时，用字符相似度把整句回答硬配到最近选项且阈值0。于是banana与Yes.、No.相似度都0，仍返回排第一的Yes.。这不证明原论文分数全错，只说明不合规回答会被制造判定，读分须看解析失败率。
+MMAD测多模态模型看工业图片判断异常。公开评估代码在解析不到选项时，用字符相似度硬配最近选项且阈值0。banana与Yes.、No.相似度都0，仍返回Yes.；交换选项顺序仍返回Yes.，故不是偏向首选项。这只说明零相似度不弃权，不证明原分数全错。
 
 ## 原说法
-MMAD论文报告39672道选择题的准确率，GPT-4o平均74.9%。后续审计称其评分器调用get_close_matches(response, options, cutoff=0.0)。
+MMAD报告39672道选择题准确率，GPT-4o平均74.9%。固定版gpt4o.py在解析失败分支调用get_close_matches(response_text, options_values, n=1, cutoff=0.0)。
 
 ## 动手核对
-运行evidence/repro.py。输入banana，选项Yes.和No.，先算相似度，再看cutoff=0返回什么；对照输入No应返回No.。点击揭晓前先猜banana会弃权还是被判Yes.。
+先猜：banana配Yes./No.会弃权吗？再交换顺序猜一次。运行evidence/repro.py揭晓；对照No应返回No.。
 
 ## 核对结果
-实测banana相似度[0.0,0.0]仍返回Yes.；The object is a nail.返回Yes.（0.24对0.167）；No返回No.。零阈值不弃权，平局偏向首选项。
+实测两种顺序banana相似度均[0.0,0.0]且都返回Yes.；No返回No.。零阈值仍返回候选，平局偏首选项不成立。
 
 ## 证据边界
-这是最小样例实测，非全量重跑。原模型多按格式答字母时影响小；后续审计称不合规模型换规则可差21-22点。不能据此断言造假或排名必变。
+仅复算标准库最小例并定位固定版调用，未全量重跑、未统计解析失败率，不能推算原榜单影响。模型合规答题时可能不触发。
 
 ## 来源定位
+https://github.com/jam-cc/MMAD/blob/49db95b39b49acd344c7b915d0b422b09d303102/evaluation/examples/GPT4/gpt4o.py 固定版49db95b，摘抄：closest_matches = get_close_matches(response_text, options_values, n=1, cutoff=0.0)
 https://proceedings.iclr.cc/paper_files/paper/2025/hash/d91ffbe9c126765755ff52d36b715683-Abstract-Conference.html ICLR2025摘要39672题74.9%
-https://arxiv.org/pdf/2611.03377 后续审计MMAD评分器cutoff=0
-https://github.com/jam-cc/MMAD 官方代码仓库入口
 
 ## 调查记录
-2027-01-01访问。协议核查：MITNC-1.0仅排除Anthropic/Claude，本工具为Meta Muse Spark，属独立第三方非Anthropic用途，未提交PR。主张：零阈值匹配制造判定。反证检查：正常对照No正确返回；若模型全合规则不触发。未全量跑MMAD、未核官方仓库逐行提交哈希，官方代码路径以审计论文转述为准，投稿前须Fan人工核对。GenUI步骤：1展示banana与两选项 2读者猜弃权/Yes/No 3揭晓相似度与返回 4对照No。证据卡（可单独分享）：MMAD选择题评分器在解析失败时以cutoff=0硬配选项；banana与Yes./No.相似度均为0仍判Yes.，平局偏首选项。影响限于不合规回答，不证明原分数造假；来源见上。附件evidence/repro.py与output.txt为自写复算，可公开。目标分支：待Fan确认后在个人Fork新建分支向stlin256/paper-broadside:main发Draft PR，现未公开。
+2027-01-02按维护者意见修订，PR #613保留Draft，未提交新版。主张收窄为零相似度仍返回候选；反证检查交换顺序仍Yes.，推翻首选项说法。正常对照No正确。GenUI步骤：1展示banana与两选项 2猜弃权/Yes/No 3交换顺序再猜 4揭晓相似度与返回 5对照No；已实际运行脚本，未预览网页互动卡。分享卡：对象MMAD评估代码，条件解析失败且cutoff=0，发现banana零相似度仍配Yes.且倒序不变，影响限于不合规回答，可能解释为兜底匹配，局限未全量重跑，来源固定版gpt4o.py。附件evidence/repro.py、output.txt自写复算。AI工具Meta Muse Spark参与复算起草，待Fan逐项核对确认利益关系与许可。
