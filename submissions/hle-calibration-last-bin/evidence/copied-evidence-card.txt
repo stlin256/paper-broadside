@@ -1,0 +1,19 @@
+HLE 校准误差漏掉最高置信度分箱，100 条错答可算成 0
+HLE 通过让模型自报置信度并计算置信度与实际正确率的差距来评估校准。官方脚本把样本按置信度排序后每 100 条分箱，却只循环到倒数第二个箱，最后 100 条最高置信度样本不计入。构造 2,500 条合成数据实测：前 2,400 条置信度 0 且全错、最后 100 条置信度 90% 且全错，官方函数返回 0，补上末箱为 18%。这是函数实测，不是重跑 HLE 成绩；论文原始预测未公开。
+原说法 · 论文 §4.2 说让模型自报 0–100% 置信度，采用 Hendrycks 等人的 RMS 校准误差实现；表 1 报告各模型 Calibration Error（如 GPT-4o 89、o1 83），表 2 为纯文本子集。代码第 151 行把 `calib_err(..., p='2', beta=100)` 乘 100 后打印。
+动手核对 · 运行 audit.py 或看提交 22ed3074… 的 hle_eval/run_judge_results.py 第 96–127 行。看第 102–107 行：`bins` 末箱延伸到 `len(confidence)`，循环却写 `range(len(bins) - 1)`。设 2,500 条：前 2,400 条置信度 0、正确 0，最后 100 条置信度 0.9、正确 0；猜原函数输出？
+核对结果 · 实测原 `calib_err` 返回 0.0；把循环改为遍历全部箱后返回 0.18（18%），与手算 `sqrt(100/2500×0.9²)=0.18` 一致。正常对照：全部校准良好时两者均为 0；中段第 11 箱出错时两者均为 0.18。n=2,158 的末箱 158 条全错同样被跳过，原函数 0、补全后约 0.244。
+证据边界 · 只实测固定提交的 `calib_err` 纯函数，未取得论文各模型的逐题预测或置信度，不能换算表 1/表 2 的具体校准误差变化，也不能推断“高于 70%”的结论是否改变。原始 Hendrycks 工具也有同样的循环；HLE 自述沿用该实现。若最高置信度箱恰好校准良好，跳过它对数值影响很小。
+来源定位 · https://arxiv.org/abs/2501.14249v12 第 8 页 §4.2、第 9 页表 1；代码 https://github.com/centerforaisafety/hle/blob/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle_eval/run_judge_results.py#L96-L127 第 96–127 行 `calib_err`，第 151 行调用
+差异 · 代码
+bins = [[i * beta, (i + 1) * beta] for i in range(len(confidence) // beta)]
+bins[-1] = [bins[-1][0], len(confidence)]
+...
+total_examples = len(confidence)
+for i in ⟦range(len(bins) - 1)⟧:
+批注　bins 已把末箱延长到样本总数，循环却少遍历一箱，最高置信度箱不参与 cerr
+提交 22ed3074… 的 hle_eval/run_judge_results.py 第 102–107 行，calib_err　https://github.com/centerforaisafety/hle/blob/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle_eval/run_judge_results.py#L102-L107
+原文 · 文本
+To measure calibration, we prompt models to provide both an answer and their confidence from 0% to 100% (Section C.1.1), employing the setup from Wei et al. [56]. ⟦The implementation of our RMS calibration error is from Hendrycks et al. [24].⟧
+批注　论文说明自报置信度评分，并明确 RMS 校准误差实现沿用 Hendrycks 等人的工具
+v12 第 8 页 §4.2 Calibration Error 段　https://arxiv.org/abs/2501.14249v12
