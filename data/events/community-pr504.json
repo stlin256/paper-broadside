@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000280",
+    "caseId": "PIR-2027-000034",
+    "date": "2027-01-02",
+    "description": "登记 PR #504（e9fc4b29）的 EVID-000283。锁定固定版 estimate_pose 在计算归一化焦距均值 f_mean 时重复取 K0[0,0]、K1[1,1] 导致的构造示例不对称；未重跑全量姿态 AUC。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/504"
+  }
+]

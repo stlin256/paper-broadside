@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000034",
+    "title": "SuperGlue: Learning Feature Matching with Graph Neural Networks",
+    "journal": "arXiv:1911.11763v2",
+    "published": "2020-03-17",
+    "paperUrl": "https://arxiv.org/abs/1911.11763v2",
+    "category": "代码实现",
+    "claim": "SuperGlue 官方固定提交代码 models/utils.py 第 292 行在计算相对姿态 RANSAC 归一化阈值的平均焦距 f_mean 时重复取值 K0[0,0] 与 K1[1,1]（漏用 K0[1,1] 与 K1[0,0]），导致非对称焦距对交换图像顺序后阈值发生改变。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "在 SuperGlue 原室内/室外姿态评测集的实际相机内参分布下，将 f_mean 修正为四项对角焦距均值后，5°、10°、20° 的姿态误差 AUC 会变化多少？",
+        "resolved": false
+      }
+    ]
+  }
+]
