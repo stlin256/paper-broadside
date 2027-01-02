@@ -1,0 +1,22 @@
+Llama3.1-8B-Instruct
+Base    mean8=67.5075 reported= 62.83 diff=+4.6775 implied_9th=  25.41
+SK      mean8=67.5375 reported= 63.31 diff=+4.2275 implied_9th=  29.49
+PoE     mean8=67.4737 reported= 63.14 diff=+4.3337 implied_9th=  28.47
+LP      mean8=65.9112 reported= 61.36 diff=+4.5512 implied_9th=  24.95
+ALBM    mean8=68.6487 reported= 63.92 diff=+4.7287 implied_9th=  26.09
+InfoRM  mean8=67.3637 reported= 62.80 diff=+4.5637 implied_9th=  26.29
+Ours    mean8=74.9775 reported= 74.98 diff=-0.0025 implied_9th=  75.00
+recomputed ranking: Ours 74.98 > ALBM 68.65 > SK 67.54 > Base 67.51 > PoE 67.47 > InfoRM 67.36 > LP 65.91
+Ours minus Base: reported 12.15, recomputed 7.4700
+
+OpenRLHF-Llama3-8B-SFT
+Base    mean8=62.0787 reported= 55.68 diff=+6.3987 implied_9th=   4.49
+SK      mean8=62.7638 reported= 56.94 diff=+5.8238 implied_9th=  10.35
+PoE     mean8=63.8713 reported= 57.85 diff=+6.0213 implied_9th=   9.68
+LP      mean8=62.6262 reported= 56.54 diff=+6.0862 implied_9th=   7.85
+ALBM    mean8=63.5775 reported= 57.72 diff=+5.8575 implied_9th=  10.86
+InfoRM  mean8=61.9825 reported= 55.34 diff=+6.6425 implied_9th=   2.20
+Ours    mean8=62.2525 reported= 62.25 diff=+0.0025 implied_9th=  62.23
+recomputed ranking: PoE 63.87 > ALBM 63.58 > SK 62.76 > LP 62.63 > Ours 62.25 > Base 62.08 > InfoRM 61.98
+Ours minus Base: reported 6.57, recomputed 0.1737
+
