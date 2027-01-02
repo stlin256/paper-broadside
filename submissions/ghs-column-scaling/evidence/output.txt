@@ -1,0 +1,9 @@
+MATH factor 0.92 diffs [0.004, -0.004, 0.0, -0.002, 0.002] max_abs 0.004
+OlympiadBench factor 0.9 diffs [-0.0, 0.0, 0.0, 0.0, 0.0] max_abs 0.0
+GSM8K factor 0.96 diffs [-0.004, -0.004, 0.0, 0.0, -0.002] max_abs 0.004
+BBH factor 0.95 diffs [-0.005, -0.005, 0.005, 0.0, 0.0] max_abs 0.005
+MMLU-CF factor 0.94 diffs [-0.004, 0.004, 0.002, 0.004, -0.004] max_abs 0.004
+LongBench factor 0.93 diffs [0.002, -0.004, -0.003, 0.005, 0.005] max_abs 0.005
+HotpotQA factor 0.94 diffs [0.002, -0.002, 0.002, -0.004, 0.004] max_abs 0.004
+MuSiQue factor 0.93 diffs [-0.003, -0.003, 0.005, -0.002, -0.004] max_abs 0.005
+MATH example [('CoT', 78.3, 72.036, 72.04), ('ToT', 79.2, 72.864, 72.86), ('GoT', 83.0, 76.36, 76.36), ('AoT', 83.6, 76.912, 76.91), ('GHS-TDA', 83.9, 77.188, 77.19)]
