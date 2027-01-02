@@ -1,0 +1,34 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0 (DATA-LICENSE.md)",
+    "third_party_materials": "No relicense; fixed HTTPS links and SHA-256 hashes only",
+    "ai_disclosure": "Codex GPT-6.3 Astra, Claude not used"
+  },
+  "sources": [
+    {
+      "kind": "paper_pdf",
+      "url": "https://arxiv.org/pdf/1612.00593v2",
+      "sha256": "f13e3b3c744a3977155876e2d5dcd1d0cf83c22f98ce9cc11e0a2f5e37388b6a",
+      "location": "PDF page 6, section 5.1 and Table 3 for 13-class mean IoU/point accuracy; PDF page 7 continuation for the all-points sentence"
+    },
+    {
+      "kind": "upstream_code",
+      "url": "https://github.com/charlesq34/pointnet/blob/2618f72bc1a0fd21b074096e748016960d44ef55/sem_seg/train.py",
+      "sha256": "9dbbf3aa48ac3a1005bde02161d812065926e7dacc3179b85256e587f47b2092",
+      "location": "fixed commit 2618f72, train_one_epoch line 204 and eval_one_epoch block lines 242-271 (assignment line 246)"
+    },
+    {
+      "kind": "upstream_readme",
+      "url": "https://github.com/charlesq34/pointnet/blob/2618f72bc1a0fd21b074096e748016960d44ef55/sem_seg/README.md",
+      "sha256": "4216fbe749a6d6cb163483a3a4f8b59ff72cfd1e6b3b901dacaaa5d97f23c6b6",
+      "location": "fixed commit 2618f72, testing instructions lines 26-34, including room-level inference and eval_iou_accuracy"
+    },
+    {
+      "kind": "companion_upstream_code",
+      "url": "https://github.com/charlesq34/pointnet/blob/2618f72bc1a0fd21b074096e748016960d44ef55/sem_seg/batch_inference.py",
+      "sha256": "478d451a27bb7cf576018e4d11c9fda9a4fab3280a9d1455450042d4e4d5f49d",
+      "location": "fixed commit 2618f72, room inference example default batch size 1 at line 12"
+    }
+  ]
+}

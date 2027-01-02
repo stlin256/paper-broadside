@@ -1,0 +1,68 @@
+{
+  "upstream_file": "train.py",
+  "sha256": "9dbbf3aa48ac3a1005bde02161d812065926e7dacc3179b85256e587f47b2092",
+  "assignments": [
+    {
+      "function": "train_one_epoch",
+      "line": 204,
+      "expression": "file_size // BATCH_SIZE"
+    },
+    {
+      "function": "eval_one_epoch",
+      "line": 246,
+      "expression": "file_size // BATCH_SIZE"
+    }
+  ],
+  "cases": [
+    {
+      "case": "exact_multiple",
+      "file_size": 48,
+      "batch_size": 24,
+      "upstream_num_batches": 2,
+      "covered_items_by_range_loop": 48,
+      "omitted_items": 0
+    },
+    {
+      "case": "one_item_remainder",
+      "file_size": 49,
+      "batch_size": 24,
+      "upstream_num_batches": 2,
+      "covered_items_by_range_loop": 48,
+      "omitted_items": 1
+    },
+    {
+      "case": "smaller_than_batch",
+      "file_size": 23,
+      "batch_size": 24,
+      "upstream_num_batches": 0,
+      "covered_items_by_range_loop": 0,
+      "omitted_items": 23
+    },
+    {
+      "case": "empty_input",
+      "file_size": 0,
+      "batch_size": 24,
+      "upstream_num_batches": 0,
+      "covered_items_by_range_loop": 0,
+      "omitted_items": 0
+    },
+    {
+      "case": "room_inference_batch_one",
+      "file_size": 49,
+      "batch_size": 1,
+      "upstream_num_batches": 49,
+      "covered_items_by_range_loop": 49,
+      "omitted_items": 0
+    },
+    {
+      "case": "room_inference_batch_seven",
+      "file_size": 49,
+      "batch_size": 7,
+      "upstream_num_batches": 7,
+      "covered_items_by_range_loop": 49,
+      "omitted_items": 0
+    }
+  ],
+  "zero_batch_case": "rejected with ZeroDivisionError",
+  "finding": "Training validation covers only full input blocks when file_size is not divisible by BATCH_SIZE; the room-inference batch-size 1 and 7 controls cover all 49 blocks."
+}

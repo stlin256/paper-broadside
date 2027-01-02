@@ -1,0 +1,5 @@
+原创代码与文档（README.md、evidence/*.py、evidence/*.txt、evidence/*.md）采用 MITNC-1.0 (No Claude)。
+原创数据与结构化元数据（evidence/*.json，包括 results.json、sources.json、word-counts.json）采用 CC BY 4.0，依据 DATA-LICENSE.md。
+第三方论文、代码与数据不重新授权，仅保留固定 HTTPS 链接与 SHA-256 哈希，按其原许可使用。
+AI 参与：Codex GPT-6.3 Astra。未使用 Claude。
+与论文及评测项目的利益关系、本人核对新版正文和附件、公开权限及脱敏确认未代填，需由投稿人本人完成。

@@ -1,0 +1,21 @@
+Paper PDF verification
+
+$ curl -fsSL https://arxiv.org/pdf/1612.00593v2 -o <PAPER_PDF>
+$ sha256sum <PAPER_PDF>
+f13e3b3c744a3977155876e2d5dcd1d0cf83c22f98ce9cc11e0a2f5e37388b6a  <PAPER_PDF>
+
+$ pdfinfo <PAPER_PDF> | rg 'Pages|File size'
+Pages:           19
+File size:       9083131 bytes
+
+$ pdftotext -f 6 -l 6 -layout <PAPER_PDF> - | rg -n -C 2 'Semantic Segmentation in Scenes|Table 3|average IoU over 13 classes'
+Semantic Segmentation in Scenes ...
+Table 3. Results on semantic segmentation in scenes. Metric is
+average IoU over 13 classes (structural and furniture elements plus
+clutter) and classification accuracy calculated on points.
+
+$ pdftotext -f 7 -l 7 -layout <PAPER_PDF> - | rg -n -C 2 'At test time, we test on all the points'
+At test time, we test on all the points.
+
+Table 3 and its 13-class/point-accuracy definitions are on PDF page 6. The
+all-points sentence is on PDF page 7 in the continuation of section 5.1.

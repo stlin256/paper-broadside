@@ -1,0 +1,17 @@
+四重查重命令和原样结果（路径均使用占位符）：
+
+$ rg -n -i --glob '*.json' --glob '*.md' 'pointnet|1612\.00593|point net|s3dis|point cloud' <PAPER_BROADSIDE_ROOT>/data/cases <PAPER_BROADSIDE_ROOT>/submissions || true
+LOCAL_HITS=[]
+
+$ python3 - <<'PY'
+import json, urllib.request
+terms = ['pointnet', '1612.00593', 'point net', 's3dis', 'point cloud']
+text = urllib.request.urlopen('https://stlin256.github.io/paper-broadside/registry.json').read().decode().lower()
+print([(term, text.count(term)) for term in terms if text.count(term)])
+PY
+REGISTRY_HITS=[]
+
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json,sys; terms=["pointnet","1612.00593","point net","s3dis","point cloud"]; rows=json.load(sys.stdin); print([(r["number"],r["title"],r["state"]) for r in rows if any(t in r["title"].lower() for t in terms)])'
+PR_HITS=[]
+
+未复制第三方 PDF、源码、数据或模型。附件仅保留本地原创记录、标准库脚本、结构化结果与固定链接。

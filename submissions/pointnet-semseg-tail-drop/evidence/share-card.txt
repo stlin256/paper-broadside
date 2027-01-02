@@ -1,0 +1,11 @@
+PointNet 训练验证用整批循环可能漏掉尾部样本
+论文第 5.1 节的 Table 3 报告 13 类平均 IoU 和点级准确率，并在第 7 页续文说明测试时使用全部点。固定代码的训练中验证表达式先把输入块数除以批大小取整，再只跑整批。标准库实跑显示，49 个输入块、批大小 24 时只覆盖 48 个，23 个时一个也不评。这个结论限定为训练验证或自定义不可整除批次，正式按房间测试示例用批大小 1，不据此推断 Table 3 改变多少。
+原说法 · 论文第 5.1 节 Table 3 报告 S3DIS 的 13 类平均 IoU 与点级准确率；“At test time, we test on all the points.” 位于第 7 页 §5.1 续文。这里把论文的正式测试口径与训练中验证的输入块计数分开。
+动手核对 · 把 `file_size=49`、`BATCH_SIZE=24` 代入训练中验证的批次数表达式，数一数 `range(num_batches)` 实际覆盖多少输入块。再用每批 1 块和每批 7 块的 49 块对照，判断它们是否有余数。
+核对结果 · 固定提交中 `train_one_epoch` 与 `eval_one_epoch` 都执行 `file_size // BATCH_SIZE`。实跑得到 49→2 批→48 个，23→0 批→0 个，48→2 批→48 个；49 块每批 1 或 7 时分别覆盖 49 个，没有余数。
+证据边界 · 这证明评测循环会漏尾，未证明论文 Table 3 的固定数据恰好有余数，也未量化表中分数变化。需拿到论文同版测试数组，比较向上取整并屏蔽填充后的完整点级结果。
+来源定位 · 论文 https://arxiv.org/pdf/1612.00593v2 的 PDF 第 6 页 Table 3 与第 7 页 §5.1 续文。固定提交 train.py 第 204、246 行及评测块第 242–271 行；官方 README 第 26–34 行、batch_inference.py 第 12 行。四个固定链接和哈希见 evidence/sources.json。
+原文 · 代码
+num_batches = ⟦file_size // BATCH_SIZE⟧
+批注　评测按文件向下取整，49 块每批 24 块只形成两整批。第 204 行训练也这样算。
+2618f72b，train.py 第 246 行　https://github.com/charlesq34/pointnet/blob/2618f72bc1a0fd21b074096e748016960d44ef55/sem_seg/train.py#L246
