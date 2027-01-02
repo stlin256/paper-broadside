@@ -1,0 +1,14 @@
+已检查公开链接，结果均为 HTTP 200 或有效重定向
+
+https://arxiv.org/pdf/1901.00148v1 200
+https://raw.githubusercontent.com/open-mmlab/mmpose/de67839c2748bada18605ddfd283838f674acdc1/mmpose/models/heads/heatmap_heads/mspn_head.py 200
+https://raw.githubusercontent.com/open-mmlab/mmpose/e0eb5d4f4dd9844ad1bd1bc7caa3251f7c9eec60/mmpose/models/heads/heatmap_heads/mspn_head.py 200
+https://raw.githubusercontent.com/open-mmlab/mmpose/main/mmpose/models/heads/heatmap_heads/mspn_head.py 200
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/mmpose/models/heads/heatmap_heads/mspn_head.py#L395-L416 200
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/mmpose/codecs/megvii_heatmap.py#L72-L75 200
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/mmpose/datasets/transforms/common_transforms.py#L1014-L1028 200
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/mmpose/datasets/transforms/formatting.py#L199-L210 200
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/configs/body_2d_keypoint/topdown_heatmap/coco/td-hm_mspn50_8xb32-210e_coco-256x192.py#L97-L105 200
+https://github.com/open-mmlab/mmpose/pull/2993 200
+https://github.com/open-mmlab/mmpose/issues/2991 200
+https://stlin256.github.io/paper-broadside/registry.json 200

@@ -1,0 +1,11 @@
+论文：Rethinking on Multi-Stage Networks for Human Pose Estimation
+公开版本：https://arxiv.org/pdf/1901.00148v1
+版本：arXiv v1
+SHA-256：63d878e73cd2137dcc3b926df1aa579fb2092166301dd8e9e6db6a22b6b7979e
+
+逐页核对
+pdftotext -f 4 -l 4 -layout：PDF 第 4 页含 §3.3 Coarse-to-Fine Supervision。该节说明每个阶段采用四个尺度的中间监督，并在所有尺度的热图上使用 L2 loss。
+pdftotext -f 5 -l 5 -layout：PDF 第 5 页为 §4.2 Implementation Details，承接 MSPN 在 COCO minival 上的实现与实验设置。
+
+结论
+论文的多尺度监督口径要求代码为每个尺度选择对应权重。旧实现的轴顺序使多层输入无法满足这一损失接口的批次与关键点形状契约。

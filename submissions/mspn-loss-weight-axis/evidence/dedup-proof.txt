@@ -1,0 +1,15 @@
+查重日期：2026-12-31 UTC
+
+本地入口
+在 paper-broadside/data/cases 与 paper-broadside/submissions 中检索 MSPN、mmpose、mspn-loss-weight-axis、keypoint_weights、Multi-Stage Pose，五组查询均为 0 命中。
+
+在线登记库
+https://stlin256.github.io/paper-broadside/registry.json
+检索同五组字符串，五组均为 0 命中。
+
+GitHub 全量 PR
+使用 gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" 获取全部 PR 标题与正文。
+检索 MSPN、mmpose、mspn-loss-weight-axis、keypoint_weights、Multi-Stage Pose，五组均为 0 命中。
+
+排除清单
+MSPN、MMPose 和该问题不在用户给定的 55 篇排除名单中。

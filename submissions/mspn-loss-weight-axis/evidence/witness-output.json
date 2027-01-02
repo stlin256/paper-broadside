@@ -1,0 +1,161 @@
+{
+  "before_sha256": "a7d51bd36f55a367d712d5538c55e85aca4c6f50ad4cec953e44799fd05d59ec",
+  "after_sha256": "e0d0aeadba81d61ffc7bbaf6763127344ac9aed15478872220546ef8c73b2600",
+  "normal_single_level_control": {
+    "label": "before L=1 control",
+    "status": "ok",
+    "selected": [
+      [
+        11,
+        11,
+        11
+      ],
+      [
+        12,
+        12,
+        12
+      ]
+    ],
+    "loss_shape": [],
+    "acc_shape": []
+  },
+  "minimal_multilevel_counterexample_before": {
+    "label": "before L=2",
+    "selected": [
+      [
+        11,
+        11,
+        11
+      ],
+      [
+        21,
+        21,
+        21
+      ],
+      [
+        12,
+        12,
+        12
+      ],
+      [
+        22,
+        22,
+        22
+      ]
+    ],
+    "status": "error",
+    "error": "ValueError: target_weights shape (4, 3) != expected (2, 3)"
+  },
+  "minimal_multilevel_counterexample_after": {
+    "label": "after L=2",
+    "status": "ok",
+    "selected": [
+      [
+        11,
+        11,
+        11
+      ],
+      [
+        12,
+        12,
+        12
+      ]
+    ],
+    "loss_shape": [],
+    "acc_shape": []
+  },
+  "ast": "parsed and executed MSPNHead.loss from both URLs",
+  "batch_3_level_0": [
+    {
+      "label": "before",
+      "selected": [
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          21,
+          21,
+          21
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          22,
+          22,
+          22
+        ],
+        [
+          13,
+          13,
+          13
+        ],
+        [
+          23,
+          23,
+          23
+        ]
+      ],
+      "status": "error",
+      "error": "ValueError: target_weights shape (6, 3) != expected (3, 3)"
+    },
+    {
+      "label": "after",
+      "status": "ok",
+      "selected": [
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          12,
+          12,
+          12
+        ],
+        [
+          13,
+          13,
+          13
+        ]
+      ],
+      "loss_shape": [],
+      "acc_shape": []
+    }
+  ],
+  "batch_3_level_1": [
+    {
+      "label": "before",
+      "selected": null,
+      "status": "error",
+      "error": "IndexError: tensor index out of range"
+    },
+    {
+      "label": "after",
+      "status": "ok",
+      "selected": [
+        [
+          21,
+          21,
+          21
+        ],
+        [
+          22,
+          22,
+          22
+        ],
+        [
+          23,
+          23,
+          23
+        ]
+      ],
+      "loss_shape": [],
+      "acc_shape": []
+    }
+  ]
+}

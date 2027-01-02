@@ -1,0 +1,34 @@
+对象：open-mmlab/mmpose 的 MSPNHead.loss
+
+旧提交
+URL：https://raw.githubusercontent.com/open-mmlab/mmpose/de67839c2748bada18605ddfd283838f674acdc1/mmpose/models/heads/heatmap_heads/mspn_head.py
+固定提交：de67839c2748bada18605ddfd283838f674acdc1
+文件位置：mmpose/models/heads/heatmap_heads/mspn_head.py，第 367–432 行；可疑拼接在第 395–397 行，按层取权重在第 409–416 行
+SHA-256：a7d51bd36f55a367d712d5538c55e85aca4c6f50ad4cec953e44799fd05d59ec
+
+修复提交
+URL：https://raw.githubusercontent.com/open-mmlab/mmpose/e0eb5d4f4dd9844ad1bd1bc7caa3251f7c9eec60/mmpose/models/heads/heatmap_heads/mspn_head.py
+固定提交：e0eb5d4f4dd9844ad1bd1bc7caa3251f7c9eec60
+文件位置：同一文件，第 367–434 行；修复在第 395–399 行
+SHA-256：e0d0aeadba81d61ffc7bbaf6763127344ac9aed15478872220546ef8c73b2600
+
+上游修复记录
+PR：https://github.com/open-mmlab/mmpose/pull/2993
+标题：[Fix] fix loss computation in MSPNHead
+问题记录：https://github.com/open-mmlab/mmpose/issues/2991
+当前主干同文件 SHA-256：e0d0aeadba81d61ffc7bbaf6763127344ac9aed15478872220546ef8c73b2600
+当前主干 URL：https://raw.githubusercontent.com/open-mmlab/mmpose/main/mmpose/models/heads/heatmap_heads/mspn_head.py
+
+核对说明
+旧代码对每个样本的 [层数, 实例数, 关键点数] 权重默认沿第 0 维拼接，随后把第 0 维当实例批次。修复沿第 1 维合并实例，再交换前两维，才得到注释所称的 [B×N, L, K]。
+
+调用链定位
+MegviiHeatmap 编码器将单层 keypoint_weights 定义为 [N, K]：
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/mmpose/codecs/megvii_heatmap.py#L72-L75
+GenerateTarget 在多层编码时保留每层结果列表：
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/mmpose/datasets/transforms/common_transforms.py#L1014-L1028
+PackPoseInputs 对多层标签调用 np.stack：
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/mmpose/datasets/transforms/formatting.py#L199-L210
+因此固定的多层训练路径把每个样本的权重保存为 [L, N, K]，旧代码却把第 0 轴直接当作批次和实例合并轴。
+官方 MSPN COCO 配置确实启用 `GenerateTarget` 的 `multilevel=True`：
+https://github.com/open-mmlab/mmpose/blob/de67839c2748bada18605ddfd283838f674acdc1/configs/body_2d_keypoint/topdown_heatmap/coco/td-hm_mspn50_8xb32-210e_coco-256x192.py#L97-L105
