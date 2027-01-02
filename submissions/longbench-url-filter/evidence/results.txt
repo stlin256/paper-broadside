@@ -1,0 +1,25 @@
+matcher fuzzywuzzy.StringMatcher
+same input and reference s="a/b" 1.0
+same input and reference s="a//b" 0.0
+same input and reference s="a#b" 0.0
+same input and reference s="a`b" 0.0
+leading comment 1.0
+second line selected 1.0
+count 500 scores [(0.0, 8), (1.0, 492)]
+not full [3, 31, 101, 158, 199, 206, 246, 476]
+eval.py percent 98.4
+row 199 exact length 81 raw ratio 100 eval.py percent 0.0
+row 199 one slash removed length 80 raw ratio 99 eval.py percent 99.0
+
+matcher difflib
+same input and reference s="a/b" 1.0
+same input and reference s="a//b" 0.0
+same input and reference s="a#b" 0.0
+same input and reference s="a`b" 0.0
+leading comment 1.0
+second line selected 1.0
+count 500 scores [(0.0, 8), (1.0, 492)]
+not full [3, 31, 101, 158, 199, 206, 246, 476]
+eval.py percent 98.4
+row 199 exact length 81 raw ratio 100 eval.py percent 0.0
+row 199 one slash removed length 80 raw ratio 99 eval.py percent 99.0
