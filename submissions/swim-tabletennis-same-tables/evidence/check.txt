@@ -1,0 +1,26 @@
+numbers.csv
+  A Table 2 对 B Table 1  共 56 格，相同 56 格
+  A Table 3 对 B Table 2  共 112 格，相同 112 格
+  A Table 4 对 B Table 3  共 64 格，相同 64 格
+  A Table 5 对 B Table 4  共 64 格，相同 64 格
+  合计 296 格，相同 296 格
+
+同一批数字在两篇里各记在谁名下（A 表 4、表 5，B 表 3、表 4）
+  Table 4  A 记为 ViT   B 记为 MCNN  16/16 格相同，例如 PKU-MMD 上的 88.95
+  Table 4  A 记为 MRNN  B 记为 MRNN  16/16 格相同，例如 PKU-MMD 上的 86.52
+  Table 4  A 记为 MGCN  B 记为 ViT   16/16 格相同，例如 PKU-MMD 上的 86.78
+  Table 4  A 记为 Ours  B 记为 Ours  16/16 格相同，例如 PKU-MMD 上的 97.96
+  Table 5  A 记为 ViT   B 记为 MCNN  16/16 格相同，例如 PKU-MMD 上的 256.95
+  Table 5  A 记为 MRNN  B 记为 MRNN  16/16 格相同，例如 PKU-MMD 上的 318.75
+  Table 5  A 记为 MGCN  B 记为 ViT   16/16 格相同，例如 PKU-MMD 上的 321.07
+  Table 5  A 记为 Ours  B 记为 Ours  16/16 格相同，例如 PKU-MMD 上的 194.41
+
+PKU-MMD 数据集上，两篇写给 ViT 的四个数（准确率、召回率、F1、AUC）
+  A ['88.95', '92.82', '90.72', '87.73']
+  B ['86.78', '86.79', '89.16', '87.28']
+
+  说明：A Table 2 有 56 个数，B Table 1 有 112 个数，只比两边都有的 56 格
+
+重新下载的原文
+  合计 296 格，相同 296 格
+  与 numbers.csv 逐格核对，全部一致

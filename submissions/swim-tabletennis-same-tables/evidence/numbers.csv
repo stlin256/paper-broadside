@@ -1,0 +1,297 @@
+table_a,table_b,metric,model_a,dataset_a,value_a,model_b,dataset_b,value_b,equal
+Table 2,Table 1,Accuracy,Morais et al. (2022),PKU-MMD,88.70,Gao et al.,PKU-MMD,88.7,yes
+Table 2,Table 1,Recall,Morais et al. (2022),PKU-MMD,91.79,Gao et al.,PKU-MMD,91.79,yes
+Table 2,Table 1,F1,Morais et al. (2022),PKU-MMD,90.62,Gao et al.,PKU-MMD,90.62,yes
+Table 2,Table 1,AUC,Morais et al. (2022),PKU-MMD,90.89,Gao et al.,PKU-MMD,90.89,yes
+Table 2,Table 1,Accuracy,Morais et al. (2022),Sports-1M,85.75,Gao et al.,Table Tennis 3D,85.75,yes
+Table 2,Table 1,Recall,Morais et al. (2022),Sports-1M,86.57,Gao et al.,Table Tennis 3D,86.57,yes
+Table 2,Table 1,F1,Morais et al. (2022),Sports-1M,84.29,Gao et al.,Table Tennis 3D,84.29,yes
+Table 2,Table 1,AUC,Morais et al. (2022),Sports-1M,91.67,Gao et al.,Table Tennis 3D,91.67,yes
+Table 2,Table 1,Accuracy,Wang et al. (2018),PKU-MMD,89.81,Zieg et al.,PKU-MMD,89.81,yes
+Table 2,Table 1,Recall,Wang et al. (2018),PKU-MMD,86.43,Zieg et al.,PKU-MMD,86.43,yes
+Table 2,Table 1,F1,Wang et al. (2018),PKU-MMD,84.72,Zieg et al.,PKU-MMD,84.72,yes
+Table 2,Table 1,AUC,Wang et al. (2018),PKU-MMD,86.05,Zieg et al.,PKU-MMD,86.05,yes
+Table 2,Table 1,Accuracy,Wang et al. (2018),Sports-1M,85.56,Zieg et al.,Table Tennis 3D,85.56,yes
+Table 2,Table 1,Recall,Wang et al. (2018),Sports-1M,86.50,Zieg et al.,Table Tennis 3D,86.5,yes
+Table 2,Table 1,F1,Wang et al. (2018),Sports-1M,85.57,Zieg et al.,Table Tennis 3D,85.57,yes
+Table 2,Table 1,AUC,Wang et al. (2018),Sports-1M,90.60,Zieg et al.,Table Tennis 3D,90.6,yes
+Table 2,Table 1,Accuracy,Kim et al. (2024b),PKU-MMD,93.01,Gao et al.,PKU-MMD,93.01,yes
+Table 2,Table 1,Recall,Kim et al. (2024b),PKU-MMD,92.87,Gao et al.,PKU-MMD,92.87,yes
+Table 2,Table 1,F1,Kim et al. (2024b),PKU-MMD,90.76,Gao et al.,PKU-MMD,90.76,yes
+Table 2,Table 1,AUC,Kim et al. (2024b),PKU-MMD,91.30,Gao et al.,PKU-MMD,91.3,yes
+Table 2,Table 1,Accuracy,Kim et al. (2024b),Sports-1M,87.85,Gao et al.,Table Tennis 3D,87.85,yes
+Table 2,Table 1,Recall,Kim et al. (2024b),Sports-1M,86.84,Gao et al.,Table Tennis 3D,86.84,yes
+Table 2,Table 1,F1,Kim et al. (2024b),Sports-1M,84.24,Gao et al.,Table Tennis 3D,84.24,yes
+Table 2,Table 1,AUC,Kim et al. (2024b),Sports-1M,92.32,Gao et al.,Table Tennis 3D,92.32,yes
+Table 2,Table 1,Accuracy,Wen et al. (2022),PKU-MMD,92.59,Liu et al.,PKU-MMD,92.59,yes
+Table 2,Table 1,Recall,Wen et al. (2022),PKU-MMD,93.02,Liu et al.,PKU-MMD,93.02,yes
+Table 2,Table 1,F1,Wen et al. (2022),PKU-MMD,86.75,Liu et al.,PKU-MMD,86.75,yes
+Table 2,Table 1,AUC,Wen et al. (2022),PKU-MMD,93.28,Liu et al.,PKU-MMD,93.28,yes
+Table 2,Table 1,Accuracy,Wen et al. (2022),Sports-1M,90.94,Liu et al.,Table Tennis 3D,90.94,yes
+Table 2,Table 1,Recall,Wen et al. (2022),Sports-1M,85.28,Liu et al.,Table Tennis 3D,85.28,yes
+Table 2,Table 1,F1,Wen et al. (2022),Sports-1M,86.06,Liu et al.,Table Tennis 3D,86.06,yes
+Table 2,Table 1,AUC,Wen et al. (2022),Sports-1M,90.58,Liu et al.,Table Tennis 3D,90.58,yes
+Table 2,Table 1,Accuracy,Xia et al. (2022),PKU-MMD,92.78,Gao et al.,PKU-MMD,92.78,yes
+Table 2,Table 1,Recall,Xia et al. (2022),PKU-MMD,84.36,Gao et al.,PKU-MMD,84.36,yes
+Table 2,Table 1,F1,Xia et al. (2022),PKU-MMD,89.22,Gao et al.,PKU-MMD,89.22,yes
+Table 2,Table 1,AUC,Xia et al. (2022),PKU-MMD,86.51,Gao et al.,PKU-MMD,86.51,yes
+Table 2,Table 1,Accuracy,Xia et al. (2022),Sports-1M,91.78,Gao et al.,Table Tennis 3D,91.78,yes
+Table 2,Table 1,Recall,Xia et al. (2022),Sports-1M,92.14,Gao et al.,Table Tennis 3D,92.14,yes
+Table 2,Table 1,F1,Xia et al. (2022),Sports-1M,88.87,Gao et al.,Table Tennis 3D,88.87,yes
+Table 2,Table 1,AUC,Xia et al. (2022),Sports-1M,85.39,Gao et al.,Table Tennis 3D,85.39,yes
+Table 2,Table 1,Accuracy,Austin et al. (2022),PKU-MMD,91.90,D'Ambr et al.,PKU-MMD,91.9,yes
+Table 2,Table 1,Recall,Austin et al. (2022),PKU-MMD,88.92,D'Ambr et al.,PKU-MMD,88.92,yes
+Table 2,Table 1,F1,Austin et al. (2022),PKU-MMD,89.65,D'Ambr et al.,PKU-MMD,89.65,yes
+Table 2,Table 1,AUC,Austin et al. (2022),PKU-MMD,91.02,D'Ambr et al.,PKU-MMD,91.02,yes
+Table 2,Table 1,Accuracy,Austin et al. (2022),Sports-1M,89.40,D'Ambr et al.,Table Tennis 3D,89.4,yes
+Table 2,Table 1,Recall,Austin et al. (2022),Sports-1M,91.64,D'Ambr et al.,Table Tennis 3D,91.64,yes
+Table 2,Table 1,F1,Austin et al. (2022),Sports-1M,88.00,D'Ambr et al.,Table Tennis 3D,88,yes
+Table 2,Table 1,AUC,Austin et al. (2022),Sports-1M,88.75,D'Ambr et al.,Table Tennis 3D,88.75,yes
+Table 2,Table 1,Accuracy,Ours,PKU-MMD,98.40,Ours,PKU-MMD,98.4,yes
+Table 2,Table 1,Recall,Ours,PKU-MMD,94.10,Ours,PKU-MMD,94.1,yes
+Table 2,Table 1,F1,Ours,PKU-MMD,92.92,Ours,PKU-MMD,92.92,yes
+Table 2,Table 1,AUC,Ours,PKU-MMD,95.38,Ours,PKU-MMD,95.38,yes
+Table 2,Table 1,Accuracy,Ours,Sports-1M,97.69,Ours,Table Tennis 3D,97.69,yes
+Table 2,Table 1,Recall,Ours,Sports-1M,95.36,Ours,Table Tennis 3D,95.36,yes
+Table 2,Table 1,F1,Ours,Sports-1M,92.85,Ours,Table Tennis 3D,92.85,yes
+Table 2,Table 1,AUC,Ours,Sports-1M,95.63,Ours,Table Tennis 3D,95.63,yes
+Table 3,Table 2,Parameters (M),Mora et al.,PKU-MMD,284.70,Gao et al.,PKU-MMD,284.70,yes
+Table 3,Table 2,FLOPs (G),Mora et al.,PKU-MMD,348.62,Gao et al.,PKU-MMD,348.62,yes
+Table 3,Table 2,Inference time (ms),Mora et al.,PKU-MMD,352.21,Gao et al.,PKU-MMD,352.21,yes
+Table 3,Table 2,Training time (s),Mora et al.,PKU-MMD,380.81,Gao et al.,PKU-MMD,380.81,yes
+Table 3,Table 2,Parameters (M),Mora et al.,Sports-1M,366.44,Gao et al.,Table Tennis 3D,366.44,yes
+Table 3,Table 2,FLOPs (G),Mora et al.,Sports-1M,333.58,Gao et al.,Table Tennis 3D,333.58,yes
+Table 3,Table 2,Inference time (ms),Mora et al.,Sports-1M,226.31,Gao et al.,Table Tennis 3D,226.31,yes
+Table 3,Table 2,Training time (s),Mora et al.,Sports-1M,385.26,Gao et al.,Table Tennis 3D,385.26,yes
+Table 3,Table 2,Parameters (M),Mora et al.,UCF101,281.16,Gao et al.,NTU RGB+D+I,281.16,yes
+Table 3,Table 2,FLOPs (G),Mora et al.,UCF101,239.26,Gao et al.,NTU RGB+D+I,239.26,yes
+Table 3,Table 2,Inference time (ms),Mora et al.,UCF101,247.05,Gao et al.,NTU RGB+D+I,247.05,yes
+Table 3,Table 2,Training time (s),Mora et al.,UCF101,224.91,Gao et al.,NTU RGB+D+I,224.91,yes
+Table 3,Table 2,Parameters (M),Mora et al.,Finegym,291.43,Gao et al.,MSR Daily Activity 3D,291.43,yes
+Table 3,Table 2,FLOPs (G),Mora et al.,Finegym,390.57,Gao et al.,MSR Daily Activity 3D,390.57,yes
+Table 3,Table 2,Inference time (ms),Mora et al.,Finegym,293.65,Gao et al.,MSR Daily Activity 3D,293.65,yes
+Table 3,Table 2,Training time (s),Mora et al.,Finegym,552.79,Gao et al.,MSR Daily Activity 3D,552.79,yes
+Table 3,Table 2,Parameters (M),Wang et al.,PKU-MMD,246.45,Zieg et al.,PKU-MMD,246.45,yes
+Table 3,Table 2,FLOPs (G),Wang et al.,PKU-MMD,306.29,Zieg et al.,PKU-MMD,306.29,yes
+Table 3,Table 2,Inference time (ms),Wang et al.,PKU-MMD,250.15,Zieg et al.,PKU-MMD,250.15,yes
+Table 3,Table 2,Training time (s),Wang et al.,PKU-MMD,321.75,Zieg et al.,PKU-MMD,321.75,yes
+Table 3,Table 2,Parameters (M),Wang et al.,Sports-1M,383.63,Zieg et al.,Table Tennis 3D,383.63,yes
+Table 3,Table 2,FLOPs (G),Wang et al.,Sports-1M,284.73,Zieg et al.,Table Tennis 3D,284.73,yes
+Table 3,Table 2,Inference time (ms),Wang et al.,Sports-1M,215.01,Zieg et al.,Table Tennis 3D,215.01,yes
+Table 3,Table 2,Training time (s),Wang et al.,Sports-1M,256.24,Zieg et al.,Table Tennis 3D,256.24,yes
+Table 3,Table 2,Parameters (M),Wang et al.,UCF101,256.07,Zieg et al.,NTU RGB+D+I,256.07,yes
+Table 3,Table 2,FLOPs (G),Wang et al.,UCF101,398.62,Zieg et al.,NTU RGB+D+I,398.62,yes
+Table 3,Table 2,Inference time (ms),Wang et al.,UCF101,378.94,Zieg et al.,NTU RGB+D+I,378.94,yes
+Table 3,Table 2,Training time (s),Wang et al.,UCF101,264.11,Zieg et al.,NTU RGB+D+I,264.11,yes
+Table 3,Table 2,Parameters (M),Wang et al.,Finegym,391.39,Zieg et al.,MSR Daily Activity 3D,391.39,yes
+Table 3,Table 2,FLOPs (G),Wang et al.,Finegym,323.81,Zieg et al.,MSR Daily Activity 3D,323.81,yes
+Table 3,Table 2,Inference time (ms),Wang et al.,Finegym,255.00,Zieg et al.,MSR Daily Activity 3D,255.00,yes
+Table 3,Table 2,Training time (s),Wang et al.,Finegym,701.46,Zieg et al.,MSR Daily Activity 3D,701.46,yes
+Table 3,Table 2,Parameters (M),Kim et al.,PKU-MMD,394.57,Gao et al.,PKU-MMD,394.57,yes
+Table 3,Table 2,FLOPs (G),Kim et al.,PKU-MMD,302.36,Gao et al.,PKU-MMD,302.36,yes
+Table 3,Table 2,Inference time (ms),Kim et al.,PKU-MMD,268.70,Gao et al.,PKU-MMD,268.70,yes
+Table 3,Table 2,Training time (s),Kim et al.,PKU-MMD,300.09,Gao et al.,PKU-MMD,300.09,yes
+Table 3,Table 2,Parameters (M),Kim et al.,Sports-1M,297.02,Gao et al.,Table Tennis 3D,297.02,yes
+Table 3,Table 2,FLOPs (G),Kim et al.,Sports-1M,267.47,Gao et al.,Table Tennis 3D,267.47,yes
+Table 3,Table 2,Inference time (ms),Kim et al.,Sports-1M,335.63,Gao et al.,Table Tennis 3D,335.63,yes
+Table 3,Table 2,Training time (s),Kim et al.,Sports-1M,318.37,Gao et al.,Table Tennis 3D,318.37,yes
+Table 3,Table 2,Parameters (M),Kim et al.,UCF101,392.47,Gao et al.,NTU RGB+D+I,392.47,yes
+Table 3,Table 2,FLOPs (G),Kim et al.,UCF101,204.51,Gao et al.,NTU RGB+D+I,204.51,yes
+Table 3,Table 2,Inference time (ms),Kim et al.,UCF101,352.01,Gao et al.,NTU RGB+D+I,352.01,yes
+Table 3,Table 2,Training time (s),Kim et al.,UCF101,365.77,Gao et al.,NTU RGB+D+I,365.77,yes
+Table 3,Table 2,Parameters (M),Kim et al.,Finegym,289.43,Gao et al.,MSR Daily Activity 3D,289.43,yes
+Table 3,Table 2,FLOPs (G),Kim et al.,Finegym,380.40,Gao et al.,MSR Daily Activity 3D,380.40,yes
+Table 3,Table 2,Inference time (ms),Kim et al.,Finegym,390.17,Gao et al.,MSR Daily Activity 3D,390.17,yes
+Table 3,Table 2,Training time (s),Kim et al.,Finegym,646.34,Gao et al.,MSR Daily Activity 3D,646.34,yes
+Table 3,Table 2,Parameters (M),Wen et al.,PKU-MMD,360.45,Liu et al.,PKU-MMD,360.45,yes
+Table 3,Table 2,FLOPs (G),Wen et al.,PKU-MMD,372.32,Liu et al.,PKU-MMD,372.32,yes
+Table 3,Table 2,Inference time (ms),Wen et al.,PKU-MMD,350.90,Liu et al.,PKU-MMD,350.90,yes
+Table 3,Table 2,Training time (s),Wen et al.,PKU-MMD,276.81,Liu et al.,PKU-MMD,276.81,yes
+Table 3,Table 2,Parameters (M),Wen et al.,Sports-1M,211.49,Liu et al.,Table Tennis 3D,211.49,yes
+Table 3,Table 2,FLOPs (G),Wen et al.,Sports-1M,394.80,Liu et al.,Table Tennis 3D,394.80,yes
+Table 3,Table 2,Inference time (ms),Wen et al.,Sports-1M,210.15,Liu et al.,Table Tennis 3D,210.15,yes
+Table 3,Table 2,Training time (s),Wen et al.,Sports-1M,280.26,Liu et al.,Table Tennis 3D,280.26,yes
+Table 3,Table 2,Parameters (M),Wen et al.,UCF101,278.58,Liu et al.,NTU RGB+D+I,278.58,yes
+Table 3,Table 2,FLOPs (G),Wen et al.,UCF101,293.34,Liu et al.,NTU RGB+D+I,293.34,yes
+Table 3,Table 2,Inference time (ms),Wen et al.,UCF101,392.30,Liu et al.,NTU RGB+D+I,392.30,yes
+Table 3,Table 2,Training time (s),Wen et al.,UCF101,201.62,Liu et al.,NTU RGB+D+I,201.62,yes
+Table 3,Table 2,Parameters (M),Wen et al.,Finegym,212.63,Liu et al.,MSR Daily Activity 3D,212.63,yes
+Table 3,Table 2,FLOPs (G),Wen et al.,Finegym,281.38,Liu et al.,MSR Daily Activity 3D,281.38,yes
+Table 3,Table 2,Inference time (ms),Wen et al.,Finegym,377.04,Liu et al.,MSR Daily Activity 3D,377.04,yes
+Table 3,Table 2,Training time (s),Wen et al.,Finegym,344.44,Liu et al.,MSR Daily Activity 3D,344.44,yes
+Table 3,Table 2,Parameters (M),Xia et al.,PKU-MMD,220.15,Gao et al.,PKU-MMD,220.15,yes
+Table 3,Table 2,FLOPs (G),Xia et al.,PKU-MMD,308.97,Gao et al.,PKU-MMD,308.97,yes
+Table 3,Table 2,Inference time (ms),Xia et al.,PKU-MMD,262.39,Gao et al.,PKU-MMD,262.39,yes
+Table 3,Table 2,Training time (s),Xia et al.,PKU-MMD,284.24,Gao et al.,PKU-MMD,284.24,yes
+Table 3,Table 2,Parameters (M),Xia et al.,Sports-1M,277.00,Gao et al.,Table Tennis 3D,277.00,yes
+Table 3,Table 2,FLOPs (G),Xia et al.,Sports-1M,287.63,Gao et al.,Table Tennis 3D,287.63,yes
+Table 3,Table 2,Inference time (ms),Xia et al.,Sports-1M,341.14,Gao et al.,Table Tennis 3D,341.14,yes
+Table 3,Table 2,Training time (s),Xia et al.,Sports-1M,326.45,Gao et al.,Table Tennis 3D,326.45,yes
+Table 3,Table 2,Parameters (M),Xia et al.,UCF101,377.11,Gao et al.,NTU RGB+D+I,377.11,yes
+Table 3,Table 2,FLOPs (G),Xia et al.,UCF101,231.85,Gao et al.,NTU RGB+D+I,231.85,yes
+Table 3,Table 2,Inference time (ms),Xia et al.,UCF101,226.82,Gao et al.,NTU RGB+D+I,226.82,yes
+Table 3,Table 2,Training time (s),Xia et al.,UCF101,299.58,Gao et al.,NTU RGB+D+I,299.58,yes
+Table 3,Table 2,Parameters (M),Xia et al.,Finegym,211.83,Gao et al.,MSR Daily Activity 3D,211.83,yes
+Table 3,Table 2,FLOPs (G),Xia et al.,Finegym,201.10,Gao et al.,MSR Daily Activity 3D,201.10,yes
+Table 3,Table 2,Inference time (ms),Xia et al.,Finegym,353.09,Gao et al.,MSR Daily Activity 3D,353.09,yes
+Table 3,Table 2,Training time (s),Xia et al.,Finegym,393.48,Gao et al.,MSR Daily Activity 3D,393.48,yes
+Table 3,Table 2,Parameters (M),Aust et al.,PKU-MMD,277.86,D'Ambr et al.,PKU-MMD,277.86,yes
+Table 3,Table 2,FLOPs (G),Aust et al.,PKU-MMD,349.36,D'Ambr et al.,PKU-MMD,349.36,yes
+Table 3,Table 2,Inference time (ms),Aust et al.,PKU-MMD,237.29,D'Ambr et al.,PKU-MMD,237.29,yes
+Table 3,Table 2,Training time (s),Aust et al.,PKU-MMD,318.66,D'Ambr et al.,PKU-MMD,318.66,yes
+Table 3,Table 2,Parameters (M),Aust et al.,Sports-1M,295.59,D'Ambr et al.,Table Tennis 3D,295.59,yes
+Table 3,Table 2,FLOPs (G),Aust et al.,Sports-1M,367.22,D'Ambr et al.,Table Tennis 3D,367.22,yes
+Table 3,Table 2,Inference time (ms),Aust et al.,Sports-1M,310.72,D'Ambr et al.,Table Tennis 3D,310.72,yes
+Table 3,Table 2,Training time (s),Aust et al.,Sports-1M,358.42,D'Ambr et al.,Table Tennis 3D,358.42,yes
+Table 3,Table 2,Parameters (M),Aust et al.,UCF101,349.71,D'Ambr et al.,NTU RGB+D+I,349.71,yes
+Table 3,Table 2,FLOPs (G),Aust et al.,UCF101,374.47,D'Ambr et al.,NTU RGB+D+I,374.47,yes
+Table 3,Table 2,Inference time (ms),Aust et al.,UCF101,315.61,D'Ambr et al.,NTU RGB+D+I,315.61,yes
+Table 3,Table 2,Training time (s),Aust et al.,UCF101,355.74,D'Ambr et al.,NTU RGB+D+I,355.74,yes
+Table 3,Table 2,Parameters (M),Aust et al.,Finegym,278.65,D'Ambr et al.,MSR Daily Activity 3D,278.65,yes
+Table 3,Table 2,FLOPs (G),Aust et al.,Finegym,328.45,D'Ambr et al.,MSR Daily Activity 3D,328.45,yes
+Table 3,Table 2,Inference time (ms),Aust et al.,Finegym,282.99,D'Ambr et al.,MSR Daily Activity 3D,282.99,yes
+Table 3,Table 2,Training time (s),Aust et al.,Finegym,314.98,D'Ambr et al.,MSR Daily Activity 3D,314.98,yes
+Table 3,Table 2,Parameters (M),Ours,PKU-MMD,218.45,Ours,PKU-MMD,218.45,yes
+Table 3,Table 2,FLOPs (G),Ours,PKU-MMD,199.13,Ours,PKU-MMD,199.13,yes
+Table 3,Table 2,Inference time (ms),Ours,PKU-MMD,104.60,Ours,PKU-MMD,104.60,yes
+Table 3,Table 2,Training time (s),Ours,PKU-MMD,195.89,Ours,PKU-MMD,195.89,yes
+Table 3,Table 2,Parameters (M),Ours,Sports-1M,101.85,Ours,Table Tennis 3D,101.85,yes
+Table 3,Table 2,FLOPs (G),Ours,Sports-1M,160.69,Ours,Table Tennis 3D,160.69,yes
+Table 3,Table 2,Inference time (ms),Ours,Sports-1M,126.53,Ours,Table Tennis 3D,126.53,yes
+Table 3,Table 2,Training time (s),Ours,Sports-1M,161.61,Ours,Table Tennis 3D,161.61,yes
+Table 3,Table 2,Parameters (M),Ours,UCF101,185.80,Ours,NTU RGB+D+I,185.80,yes
+Table 3,Table 2,FLOPs (G),Ours,UCF101,163.17,Ours,NTU RGB+D+I,163.17,yes
+Table 3,Table 2,Inference time (ms),Ours,UCF101,161.21,Ours,NTU RGB+D+I,161.21,yes
+Table 3,Table 2,Training time (s),Ours,UCF101,158.02,Ours,NTU RGB+D+I,158.02,yes
+Table 3,Table 2,Parameters (M),Ours,Finegym,170.85,Ours,MSR Daily Activity 3D,170.85,yes
+Table 3,Table 2,FLOPs (G),Ours,Finegym,206.78,Ours,MSR Daily Activity 3D,206.78,yes
+Table 3,Table 2,Inference time (ms),Ours,Finegym,221.82,Ours,MSR Daily Activity 3D,221.82,yes
+Table 3,Table 2,Training time (s),Ours,Finegym,226.91,Ours,MSR Daily Activity 3D,226.91,yes
+Table 4,Table 3,Accuracy,ViT,PKU-MMD,88.95,MCNN,PKU-MMD,88.95,yes
+Table 4,Table 3,Recall,ViT,PKU-MMD,92.82,MCNN,PKU-MMD,92.82,yes
+Table 4,Table 3,F1,ViT,PKU-MMD,90.72,MCNN,PKU-MMD,90.72,yes
+Table 4,Table 3,AUC,ViT,PKU-MMD,87.73,MCNN,PKU-MMD,87.73,yes
+Table 4,Table 3,Accuracy,ViT,Sports-1M,89.35,MCNN,Table Tennis 3D,89.35,yes
+Table 4,Table 3,Recall,ViT,Sports-1M,91.22,MCNN,Table Tennis 3D,91.22,yes
+Table 4,Table 3,F1,ViT,Sports-1M,85.91,MCNN,Table Tennis 3D,85.91,yes
+Table 4,Table 3,AUC,ViT,Sports-1M,91.86,MCNN,Table Tennis 3D,91.86,yes
+Table 4,Table 3,Accuracy,ViT,UCF101,90.3,MCNN,NTU RGB+D+I,90.3,yes
+Table 4,Table 3,Recall,ViT,UCF101,92.15,MCNN,NTU RGB+D+I,92.15,yes
+Table 4,Table 3,F1,ViT,UCF101,84.42,MCNN,NTU RGB+D+I,84.42,yes
+Table 4,Table 3,AUC,ViT,UCF101,84.97,MCNN,NTU RGB+D+I,84.97,yes
+Table 4,Table 3,Accuracy,ViT,Finegym,93.85,MCNN,MSR Daily Activity 3D,93.85,yes
+Table 4,Table 3,Recall,ViT,Finegym,92.36,MCNN,MSR Daily Activity 3D,92.36,yes
+Table 4,Table 3,F1,ViT,Finegym,90.18,MCNN,MSR Daily Activity 3D,90.18,yes
+Table 4,Table 3,AUC,ViT,Finegym,89.14,MCNN,MSR Daily Activity 3D,89.14,yes
+Table 4,Table 3,Accuracy,MRNN,PKU-MMD,86.52,MRNN,PKU-MMD,86.52,yes
+Table 4,Table 3,Recall,MRNN,PKU-MMD,85.66,MRNN,PKU-MMD,85.66,yes
+Table 4,Table 3,F1,MRNN,PKU-MMD,89.62,MRNN,PKU-MMD,89.62,yes
+Table 4,Table 3,AUC,MRNN,PKU-MMD,85.96,MRNN,PKU-MMD,85.96,yes
+Table 4,Table 3,Accuracy,MRNN,Sports-1M,86.47,MRNN,Table Tennis 3D,86.47,yes
+Table 4,Table 3,Recall,MRNN,Sports-1M,90.96,MRNN,Table Tennis 3D,90.96,yes
+Table 4,Table 3,F1,MRNN,Sports-1M,87.28,MRNN,Table Tennis 3D,87.28,yes
+Table 4,Table 3,AUC,MRNN,Sports-1M,92.8,MRNN,Table Tennis 3D,92.8,yes
+Table 4,Table 3,Accuracy,MRNN,UCF101,86.45,MRNN,NTU RGB+D+I,86.45,yes
+Table 4,Table 3,Recall,MRNN,UCF101,88.41,MRNN,NTU RGB+D+I,88.41,yes
+Table 4,Table 3,F1,MRNN,UCF101,90.79,MRNN,NTU RGB+D+I,90.79,yes
+Table 4,Table 3,AUC,MRNN,UCF101,84.18,MRNN,NTU RGB+D+I,84.18,yes
+Table 4,Table 3,Accuracy,MRNN,Finegym,94.51,MRNN,MSR Daily Activity 3D,94.51,yes
+Table 4,Table 3,Recall,MRNN,Finegym,90.54,MRNN,MSR Daily Activity 3D,90.54,yes
+Table 4,Table 3,F1,MRNN,Finegym,89.9,MRNN,MSR Daily Activity 3D,89.9,yes
+Table 4,Table 3,AUC,MRNN,Finegym,89.24,MRNN,MSR Daily Activity 3D,89.24,yes
+Table 4,Table 3,Accuracy,MGCN,PKU-MMD,86.78,ViT,PKU-MMD,86.78,yes
+Table 4,Table 3,Recall,MGCN,PKU-MMD,86.79,ViT,PKU-MMD,86.79,yes
+Table 4,Table 3,F1,MGCN,PKU-MMD,89.16,ViT,PKU-MMD,89.16,yes
+Table 4,Table 3,AUC,MGCN,PKU-MMD,87.28,ViT,PKU-MMD,87.28,yes
+Table 4,Table 3,Accuracy,MGCN,Sports-1M,91.2,ViT,Table Tennis 3D,91.2,yes
+Table 4,Table 3,Recall,MGCN,Sports-1M,89.01,ViT,Table Tennis 3D,89.01,yes
+Table 4,Table 3,F1,MGCN,Sports-1M,84.45,ViT,Table Tennis 3D,84.45,yes
+Table 4,Table 3,AUC,MGCN,Sports-1M,86.44,ViT,Table Tennis 3D,86.44,yes
+Table 4,Table 3,Accuracy,MGCN,UCF101,91.7,ViT,NTU RGB+D+I,91.7,yes
+Table 4,Table 3,Recall,MGCN,UCF101,86.08,ViT,NTU RGB+D+I,86.08,yes
+Table 4,Table 3,F1,MGCN,UCF101,86.21,ViT,NTU RGB+D+I,86.21,yes
+Table 4,Table 3,AUC,MGCN,UCF101,93.57,ViT,NTU RGB+D+I,93.57,yes
+Table 4,Table 3,Accuracy,MGCN,Finegym,96.36,ViT,MSR Daily Activity 3D,96.36,yes
+Table 4,Table 3,Recall,MGCN,Finegym,90.92,ViT,MSR Daily Activity 3D,90.92,yes
+Table 4,Table 3,F1,MGCN,Finegym,84.96,ViT,MSR Daily Activity 3D,84.96,yes
+Table 4,Table 3,AUC,MGCN,Finegym,84.5,ViT,MSR Daily Activity 3D,84.5,yes
+Table 4,Table 3,Accuracy,Ours,PKU-MMD,97.96,Ours,PKU-MMD,97.96,yes
+Table 4,Table 3,Recall,Ours,PKU-MMD,94.94,Ours,PKU-MMD,94.94,yes
+Table 4,Table 3,F1,Ours,PKU-MMD,92.04,Ours,PKU-MMD,92.04,yes
+Table 4,Table 3,AUC,Ours,PKU-MMD,93.31,Ours,PKU-MMD,93.31,yes
+Table 4,Table 3,Accuracy,Ours,Sports-1M,96.91,Ours,Table Tennis 3D,96.91,yes
+Table 4,Table 3,Recall,Ours,Sports-1M,94.93,Ours,Table Tennis 3D,94.93,yes
+Table 4,Table 3,F1,Ours,Sports-1M,92.27,Ours,Table Tennis 3D,92.27,yes
+Table 4,Table 3,AUC,Ours,Sports-1M,91.36,Ours,Table Tennis 3D,91.36,yes
+Table 4,Table 3,Accuracy,Ours,UCF101,97.3,Ours,NTU RGB+D+I,97.3,yes
+Table 4,Table 3,Recall,Ours,UCF101,94.22,Ours,NTU RGB+D+I,94.22,yes
+Table 4,Table 3,F1,Ours,UCF101,92.05,Ours,NTU RGB+D+I,92.05,yes
+Table 4,Table 3,AUC,Ours,UCF101,92.28,Ours,NTU RGB+D+I,92.28,yes
+Table 4,Table 3,Accuracy,Ours,Finegym,97.93,Ours,MSR Daily Activity 3D,97.93,yes
+Table 4,Table 3,Recall,Ours,Finegym,95.02,Ours,MSR Daily Activity 3D,95.02,yes
+Table 4,Table 3,F1,Ours,Finegym,91.53,Ours,MSR Daily Activity 3D,91.53,yes
+Table 4,Table 3,AUC,Ours,Finegym,92.96,Ours,MSR Daily Activity 3D,92.96,yes
+Table 5,Table 4,Parameters (M),ViT,PKU-MMD,256.95,MCNN,PKU-MMD,256.95,yes
+Table 5,Table 4,FLOPs (G),ViT,PKU-MMD,338.35,MCNN,PKU-MMD,338.35,yes
+Table 5,Table 4,Inference time (ms),ViT,PKU-MMD,393.07,MCNN,PKU-MMD,393.07,yes
+Table 5,Table 4,Training time (s),ViT,PKU-MMD,258.51,MCNN,PKU-MMD,258.51,yes
+Table 5,Table 4,Parameters (M),ViT,Sports-1M,276.95,MCNN,Table Tennis 3D,276.95,yes
+Table 5,Table 4,FLOPs (G),ViT,Sports-1M,277.14,MCNN,Table Tennis 3D,277.14,yes
+Table 5,Table 4,Inference time (ms),ViT,Sports-1M,211.95,MCNN,Table Tennis 3D,211.95,yes
+Table 5,Table 4,Training time (s),ViT,Sports-1M,304.25,MCNN,Table Tennis 3D,304.25,yes
+Table 5,Table 4,Parameters (M),ViT,UCF101,290.48,MCNN,NTU RGB+D+I,290.48,yes
+Table 5,Table 4,FLOPs (G),ViT,UCF101,244.71,MCNN,NTU RGB+D+I,244.71,yes
+Table 5,Table 4,Inference time (ms),ViT,UCF101,369.26,MCNN,NTU RGB+D+I,369.26,yes
+Table 5,Table 4,Training time (s),ViT,UCF101,277.63,MCNN,NTU RGB+D+I,277.63,yes
+Table 5,Table 4,Parameters (M),ViT,Finegym,284.11,MCNN,MSR Daily Activity 3D,284.11,yes
+Table 5,Table 4,FLOPs (G),ViT,Finegym,266.05,MCNN,MSR Daily Activity 3D,266.05,yes
+Table 5,Table 4,Inference time (ms),ViT,Finegym,376.88,MCNN,MSR Daily Activity 3D,376.88,yes
+Table 5,Table 4,Training time (s),ViT,Finegym,261.19,MCNN,MSR Daily Activity 3D,261.19,yes
+Table 5,Table 4,Parameters (M),MRNN,PKU-MMD,318.75,MRNN,PKU-MMD,318.75,yes
+Table 5,Table 4,FLOPs (G),MRNN,PKU-MMD,393.93,MRNN,PKU-MMD,393.93,yes
+Table 5,Table 4,Inference time (ms),MRNN,PKU-MMD,236.07,MRNN,PKU-MMD,236.07,yes
+Table 5,Table 4,Training time (s),MRNN,PKU-MMD,369.32,MRNN,PKU-MMD,369.32,yes
+Table 5,Table 4,Parameters (M),MRNN,Sports-1M,301.51,MRNN,Table Tennis 3D,301.51,yes
+Table 5,Table 4,FLOPs (G),MRNN,Sports-1M,353.38,MRNN,Table Tennis 3D,353.38,yes
+Table 5,Table 4,Inference time (ms),MRNN,Sports-1M,372.09,MRNN,Table Tennis 3D,372.09,yes
+Table 5,Table 4,Training time (s),MRNN,Sports-1M,284.97,MRNN,Table Tennis 3D,284.97,yes
+Table 5,Table 4,Parameters (M),MRNN,UCF101,399.19,MRNN,NTU RGB+D+I,399.19,yes
+Table 5,Table 4,FLOPs (G),MRNN,UCF101,207.78,MRNN,NTU RGB+D+I,207.78,yes
+Table 5,Table 4,Inference time (ms),MRNN,UCF101,335.02,MRNN,NTU RGB+D+I,335.02,yes
+Table 5,Table 4,Training time (s),MRNN,UCF101,242.50,MRNN,NTU RGB+D+I,242.50,yes
+Table 5,Table 4,Parameters (M),MRNN,Finegym,241.92,MRNN,MSR Daily Activity 3D,241.92,yes
+Table 5,Table 4,FLOPs (G),MRNN,Finegym,318.94,MRNN,MSR Daily Activity 3D,318.94,yes
+Table 5,Table 4,Inference time (ms),MRNN,Finegym,235.60,MRNN,MSR Daily Activity 3D,235.60,yes
+Table 5,Table 4,Training time (s),MRNN,Finegym,254.69,MRNN,MSR Daily Activity 3D,254.69,yes
+Table 5,Table 4,Parameters (M),MGCN,PKU-MMD,321.07,ViT,PKU-MMD,321.07,yes
+Table 5,Table 4,FLOPs (G),MGCN,PKU-MMD,395.71,ViT,PKU-MMD,395.71,yes
+Table 5,Table 4,Inference time (ms),MGCN,PKU-MMD,389.45,ViT,PKU-MMD,389.45,yes
+Table 5,Table 4,Training time (s),MGCN,PKU-MMD,285.72,ViT,PKU-MMD,285.72,yes
+Table 5,Table 4,Parameters (M),MGCN,Sports-1M,329.34,ViT,Table Tennis 3D,329.34,yes
+Table 5,Table 4,FLOPs (G),MGCN,Sports-1M,218.99,ViT,Table Tennis 3D,218.99,yes
+Table 5,Table 4,Inference time (ms),MGCN,Sports-1M,223.32,ViT,Table Tennis 3D,223.32,yes
+Table 5,Table 4,Training time (s),MGCN,Sports-1M,394.38,ViT,Table Tennis 3D,394.38,yes
+Table 5,Table 4,Parameters (M),MGCN,UCF101,222.73,ViT,NTU RGB+D+I,222.73,yes
+Table 5,Table 4,FLOPs (G),MGCN,UCF101,392.74,ViT,NTU RGB+D+I,392.74,yes
+Table 5,Table 4,Inference time (ms),MGCN,UCF101,335.08,ViT,NTU RGB+D+I,335.08,yes
+Table 5,Table 4,Training time (s),MGCN,UCF101,369.61,ViT,NTU RGB+D+I,369.61,yes
+Table 5,Table 4,Parameters (M),MGCN,Finegym,271.74,ViT,MSR Daily Activity 3D,271.74,yes
+Table 5,Table 4,FLOPs (G),MGCN,Finegym,386.78,ViT,MSR Daily Activity 3D,386.78,yes
+Table 5,Table 4,Inference time (ms),MGCN,Finegym,360.86,ViT,MSR Daily Activity 3D,360.86,yes
+Table 5,Table 4,Training time (s),MGCN,Finegym,287.40,ViT,MSR Daily Activity 3D,287.40,yes
+Table 5,Table 4,Parameters (M),Ours,PKU-MMD,194.41,Ours,PKU-MMD,194.41,yes
+Table 5,Table 4,FLOPs (G),Ours,PKU-MMD,205.12,Ours,PKU-MMD,205.12,yes
+Table 5,Table 4,Inference time (ms),Ours,PKU-MMD,182.92,Ours,PKU-MMD,182.92,yes
+Table 5,Table 4,Training time (s),Ours,PKU-MMD,151.13,Ours,PKU-MMD,151.13,yes
+Table 5,Table 4,Parameters (M),Ours,Sports-1M,228.52,Ours,Table Tennis 3D,228.52,yes
+Table 5,Table 4,FLOPs (G),Ours,Sports-1M,201.28,Ours,Table Tennis 3D,201.28,yes
+Table 5,Table 4,Inference time (ms),Ours,Sports-1M,164.08,Ours,Table Tennis 3D,164.08,yes
+Table 5,Table 4,Training time (s),Ours,Sports-1M,197.32,Ours,Table Tennis 3D,197.32,yes
+Table 5,Table 4,Parameters (M),Ours,UCF101,233.65,Ours,NTU RGB+D+I,233.65,yes
+Table 5,Table 4,FLOPs (G),Ours,UCF101,164.94,Ours,NTU RGB+D+I,164.94,yes
+Table 5,Table 4,Inference time (ms),Ours,UCF101,190.38,Ours,NTU RGB+D+I,190.38,yes
+Table 5,Table 4,Training time (s),Ours,UCF101,116.67,Ours,NTU RGB+D+I,116.67,yes
+Table 5,Table 4,Parameters (M),Ours,Finegym,209.00,Ours,MSR Daily Activity 3D,209.00,yes
+Table 5,Table 4,FLOPs (G),Ours,Finegym,185.40,Ours,MSR Daily Activity 3D,185.40,yes
+Table 5,Table 4,Inference time (ms),Ours,Finegym,104.83,Ours,MSR Daily Activity 3D,104.83,yes
+Table 5,Table 4,Training time (s),Ours,Finegym,130.44,Ours,MSR Daily Activity 3D,130.44,yes
