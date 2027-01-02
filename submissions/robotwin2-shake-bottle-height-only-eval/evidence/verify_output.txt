@@ -1,0 +1,92 @@
+=== 1. Input File SHA-256 Digests ===
+  envs/shake_bottle.py                           2e37395b302eb37ecac39b2a676ea119c4bf7a1dcc9e6df75cd683a5cf37b026
+  envs/shake_bottle_horizontally.py              def5f373a3a289c946bb32c6d01145672432dbe1d2b71a10992e5280d5f8dead
+  envs/_base_task.py                             ef2784670e207aec2c20a148ec6e9b826dec5701aa6c099af6df50bed95c83a1
+  envs/utils/create_actor.py                     6bababee8e70da2460b2bbf47d3b5fbb20ccf73368782a7be596a63c962dce6d
+  scripts/eval_policy_xpolicylab.py              d3d1e23ffb52e29677699377a9b1dd44fa39f277504f3a6aa60452abc4a83287
+  scripts/collect_data.py                        c6185ecd22ed342e7d0a7bb738b8cb11b31bd78e03d32798ed9a5ec75f5f2005
+  env_cfg/task_config/_eval_step_limit.yml       41c62bd26184977bae45aee555edd0cc21de5cddf560c2595921fc23a1e3b551
+  env_cfg/task_config/demo_clean.yml             3acfcd508078a51e3a48fd7e2f6e61c1b9a6ced0cc44dedd149b55114248e2ab
+  env_cfg/task_config/demo_randomized.yml        2c4637952d5c80b521e4d24a3f9f5257262abcd2f15933616b1e58d2430473c0
+  robotwin_leaderboard.json                      ca346a5172060828cc51b7332efb53845f1d164c4fb37d01082262da9b577add
+  chen26j.pdf (PMLR 306)                         4c99e4dd93fd53e75dcccf726795d6ae501fee45b79523704f0ef2051d92c312
+
+=== 2. AST Comparison of check_success() ===
+  shake_bottle.check_success lines:              L82-L84
+  shake_bottle_horizontally.check_success lines: L92-L94
+  AST identical (excluding line numbers):        True
+  Attributes accessed in check_success:          ['bottle', 'get_pose', 'p', 'table_z_bias']
+  Calls made in check_success:                   ['get_pose']
+  Orientation / gripper / contact signals used:  []
+  Stateful attribute writes in check_success:    False
+
+=== 3. Spawn Parameters and Phase Ordering in play_once() ===
+  Base_Task.create_table_and_wall default table_height: 0.74 (+ self.table_z_bias)
+  shake_bottle.load_actors zlim values:                 [[0.785], [0.785]] (+ self.table_z_bias via preprocess)
+  shake_bottle_horizontally.load_actors zlim values:    [[0.785], [0.785]] (+ self.table_z_bias via preprocess)
+  shake_bottle.play_once:
+    L47: calls=['move', 'grasp_actor']
+    L51: calls=['move', 'move_by_displacement'] z_kw=['Constant(value=0.1)']
+    L57: calls=['euler2quat']
+    L62: calls=['euler2quat']
+    L67: for loop (range(3)) calling ['move', 'move_by_displacement']
+    L74: calls=['move', 'move_by_displacement']
+  shake_bottle_horizontally.play_once:
+    L47: calls=['move', 'grasp_actor']
+    L51: calls=['move', 'move_by_displacement'] z_kw=['Constant(value=0.1)']
+    L54: calls=['euler2quat']
+    L57: calls=['move', 'move_by_displacement']
+    L63: calls=['euler2quat']
+    L68: calls=['euler2quat']
+    L72: calls=['move', 'move_by_displacement'] z_kw=['Constant(value=0.0)']
+    L74: calls=['move', 'move_by_displacement'] z_kw=['UnaryOp(op=USub(), operand=Constant(value=0.03))']
+    L77: for loop (range(2)) calling ['move', 'move_by_displacement']
+    L84: calls=['move', 'move_by_displacement']
+
+=== 4. Early-Exit Structure in Base_Task.take_action() and eval_policy_xpolicylab.py ===
+  Base_Task.take_action starts at L1556, top eval_success guard at L1557
+    check_success branch L1743-L1748: sets_eval_success_true=True, immediately_returns=True
+  eval_policy_xpolicylab.py L780: if task_env.eval_success -> sets_succ_true=True, breaks_loop=True
+  eval_policy_xpolicylab.py L981: if task_env.eval_success -> sets_succ_true=True, breaks_loop=True
+
+=== 5. Direct Execution of Upstream check_success() on Constructed States ===
+  Case                                                                 | shake_bottle | shake_horiz
+  --------------------------------------------------------------------------------------------------
+  C1: Spawn z=0.785, bias=0.0 (unmoved)                                | False        | False      
+  C2: Pure +2cm vertical lift (z=0.805, 0 shakes)                      | True         | True       
+  C3: Pure lift under random_table_height (bias=-0.025, z=0.780)       | True         | True       
+  C4: Inverted upright pose (q=[0,1,0,0], z=0.810)                     | True         | True       
+  C5: Ungrasped / bounced mid-air (both grippers open, no contact, z=0.850) | True         | True       
+  C6: Wrong-arm lift (bottle x=+0.12, left arm holds, z=0.820)         | True         | True       
+  C7: Horizontal bottle resting on table (z=0.760)                     | False        | False      
+  C8: Boundary equality z == 0.8 + bias (0.800)                        | False        | False      
+
+=== 6. Synthetic Multi-Phase Trajectory Replay under take_action() Substep Early-Exit ===
+  shake_bottle: total constructed substeps=55
+    -> Terminated as eval_success=True at substep 7/55: Phase 2: initial vertical lift (+0.10m) (substep 2), z=0.8050m, tilt=0.0 deg, shake_cycles_started=0
+  shake_bottle_horizontally: total constructed substeps=55
+    -> Terminated as eval_success=True at substep 7/55: Phase 2: initial vertical lift (+0.10m) (substep 2), z=0.8050m, tilt=0.0 deg, shake_cycles_started=0
+
+=== 7. Paper Table 15 (PMLR 306, p. 20) Context ===
+  DP Hard across 50 tasks: sum=32% -> mean=0.64% (Table 15 reports 0.6%)
+  DP Hard non-zero tasks (4/50): {'Click Alarmclock': 5, 'Shake Bottle Horizontally': 18, 'Shake Bottle': 8, 'Turn Switch': 1}
+  Share of DP Hard points from Shake Bottle + Shake Bottle Horizontally: 26/32 = 81.25%
+  Table 15 | Shake Bottle Horizontally : RDT 84/51%, Pi0 99/51%, ACT 63/4%, DP 59/18%, DP3 100/25%
+  Table 15 | Shake Bottle              : RDT 74/45%, Pi0 97/60%, ACT 74/10%, DP 65/8%, DP3 98/19%
+  Table 15 | 50-task Avg (reported)    : RDT 34.5/13.7%, Pi0 46.4/16.3%, ACT 29.7/1.7%, DP 28.0/0.6%, DP3 55.2/5.0%
+
+=== 8. Official Leaderboard Context (robotwin_leaderboard.json) ===
+  Leaderboard updated: 2026-12-02 | total entries: 39 | entries with non-null per-task scores: 38
+  Top 5 tasks by Hard (clean2random) mean across 38 leaderboard entries:
+    # 1 Shake Bottle Horizontally     Hard=72.68% (n=38)  Easy=96.82% (Easy rank #3)
+    # 2 Shake Bottle                  Hard=72.34% (n=38)  Easy=96.89% (Easy rank #2)
+    # 3 Grab Roller                   Hard=67.50% (n=38)  Easy=98.03% (Easy rank #1)
+    # 4 Click Alarmclock              Hard=61.34% (n=38)  Easy=86.53% (Easy rank #13)
+    # 5 Place Container Plate         Hard=60.87% (n=38)  Easy=94.16% (Easy rank #5)
+  Easy mean gap (Shake Bottle vs Shake Bottle Horizontally): 0.08 pp
+  Hard mean gap (Shake Bottle vs Shake Bottle Horizontally): 0.34 pp
+  Baseline RDT (sft): LB easy/hard_mean=34.50/13.72%, SB=74.0/45.0%, SBH=84.0/51.0%, matches Table 15=True
+  Baseline Pi0 (sft): LB easy/hard_mean=46.42/16.34%, SB=97.0/60.0%, SBH=99.0/51.0%, matches Table 15=True
+  Baseline ACT (sft): LB easy/hard_mean=29.74/1.74%, SB=74.0/10.0%, SBH=63.0/4.0%, matches Table 15=True
+  Baseline DP  (sft): LB easy/hard_mean=28.04/0.64%, SB=65.0/8.0%, SBH=59.0/18.0%, matches Table 15=True
+  Baseline DP3 (sft): LB easy/hard_mean=55.24/4.96%, SB=98.0/19.0%, SBH=100.0/25.0%, matches Table 15=True
