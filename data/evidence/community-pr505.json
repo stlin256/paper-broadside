@@ -1,0 +1,67 @@
+[
+  {
+    "id": "EVID-000282",
+    "caseId": "PIR-2027-000033",
+    "position": "支持",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/27245589131d17368cccdfa990cbf16e-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "code": "https://github.com/amazon-science/RAGChecker/blob/6091f08c00e676e87a970f2aeb4a23a484746348/ragchecker/computation.py#L103-L124",
+    "description": "在两块检索文本（1 块相关、1 块无关）最小矩阵对照中：仅无关块支持的正常对照两边均为 (0.0, 1.0)；单条错误声明同时被两类块支持时，附录两式得 (1.0, 1.0)，代码因第 115 行互斥只计相关类得 (1.0, 0.0)；两条混合对照附录得 (0.5, 1.0)，代码得 (0.5, 0.5)，差额恰等于同时命中两类块的错误声明占比。",
+    "method": "对照 NeurIPS 2024 论文第 5 页 §3.3.2–3.3.3 与第 16 页附录 B.3，以及官方固定提交 6091f08c 的 computation.py 与 evaluator.py。运行纯标准库脚本 witness.py 在线下载并校验固定源码 SHA-256，用 ast.parse 提取原始 to_bool 与 evaluate_noise_sensitivity 执行三组输入；维护侧独立复跑 witness.py 与输出逐字节比对一致。",
+    "limitations": "论文第 5 页将错误声明分成三类可作避免重复计数的解释，代码第 115 行亦注有 # to keep them exclusive，但正文与附录公式均未说明重叠时优先归入相关类。本证据未访问模型 API 或重跑 4,162 条基准与论文主表，无法推断实际主表排名与总分变化。",
+    "group": "neurips2024-ragchecker-6091f08c",
+    "model": "投稿人披露 OpenAI Codex（GPT-6.3 Astra）与 Google Antigravity 协助检索、脚本编写、摘抄核对与本地复测（未使用 Claude），原账号本人确认最终 40 位提交 b933f8ea 及全部十件附件，声明无利益关系。维护侧使用 Gemini 辅助核对摘抄、复跑 witness.py 并逐字节比对 share-card.txt。",
+    "independence": "原稿脚本与维护侧复跑均基于同一公开论文 PDF 与官方固定提交源码，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@ledondev520 核查并投稿（PR #505）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。第三方论文与上游固定提交代码仅作定位引用并遵守原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/README.md",
+    "attachments": [
+      {
+        "label": "witness.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/witness.py"
+      },
+      {
+        "label": "witness-output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/witness-output.txt"
+      },
+      {
+        "label": "paper-sha256.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/paper-sha256.txt"
+      },
+      {
+        "label": "source-sha256.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/source-sha256.txt"
+      },
+      {
+        "label": "dedupe.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/dedupe.txt"
+      },
+      {
+        "label": "upstream-issue-36.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/upstream-issue-36.json"
+      },
+      {
+        "label": "README-evidence.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/README-evidence.txt"
+      },
+      {
+        "label": "link-checks.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/link-checks.txt"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/share-card.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b933f8eaf4434298f0c566aebd5b08d2d10ba324/submissions/ragchecker-noise-overlap/evidence/interactive-card-record.md"
+      }
+    ]
+  }
+]
