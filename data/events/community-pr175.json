@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000281",
+    "caseId": "PIR-2027-000035",
+    "date": "2027-01-02",
+    "description": "登记 PR #175（2b32443d）的 EVID-000284。覆盖 LongBench 去重计数及英中段落检索三项数字比例评分实现，附第三方 600 行与本机 600 行对照（计数线索与 PR #174 同源）；未取得表 3 原始预测。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/175"
+  }
+]

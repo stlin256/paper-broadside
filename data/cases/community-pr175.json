@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000035",
+    "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+    "journal": "ACL 2024",
+    "published": "2024-08-01",
+    "paperUrl": "https://aclanthology.org/2024.acl-long.172/",
+    "category": "评分实现",
+    "claim": "LongBench 表 1 将去重计数、英文和中文段落检索列为精确匹配准确率（Accuracy (EM)），但固定提交代码 metrics.py 对三项均在整条回答中提取所有连续数字串并按命中次数除以出现总数给部分分；第三方存档中文检索第 167 行含两个不同段落编号仍得 0.5 分，使 200 题总分由 0.50% 变为 0.75%。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "LongBench 论文表 3 中 5 处不符合单次 200 题 0.5 个百分点步进的单元格（如 Llama2-7B-chat-4k 的 2.1%、9.8% 等）的原始逐题预测与聚合脚本中，数字比例部分分实际贡献了多少？",
+        "resolved": false
+      }
+    ]
+  }
+]
