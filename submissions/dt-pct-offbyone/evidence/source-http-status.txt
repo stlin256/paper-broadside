@@ -1,0 +1,6 @@
+200 https://arxiv.org/abs/2106.01345v2
+200 https://arxiv.org/pdf/2106.01345v2
+200 https://github.com/kzl/decision-transformer/commit/f04280e3668a992c41b38bdfb6b6181d61b4dc52
+200 https://raw.githubusercontent.com/kzl/decision-transformer/f04280e3668a992c41b38bdfb6b6181d61b4dc52/gym/experiment.py
+200 https://github.com/kzl/decision-transformer/tree/master
+200 https://github.com/kzl/decision-transformer/blob/master/gym/experiment.py#L109

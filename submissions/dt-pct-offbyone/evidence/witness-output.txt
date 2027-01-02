@@ -1,0 +1,107 @@
+{
+  "initialization_lines": [
+    106,
+    107,
+    108
+  ],
+  "first_over_budget_input": {
+    "traj_lens": [
+      2,
+      3,
+      7
+    ],
+    "sorted_inds": [
+      2,
+      1,
+      0
+    ],
+    "target": 1
+  },
+  "first_over_budget_bug_output": [
+    1,
+    2,
+    1
+  ],
+  "first_over_budget_fixed_output": [
+    1,
+    2,
+    1
+  ],
+  "bug_commit": "f04280e3668a992c41b38bdfb6b6181d61b4dc52",
+  "fixed_commit": "e2d82e68f330c00f763507b3b01d774740bee53f",
+  "bug_sha256": "494b9b792262beef683763771cc1644d06d2240cadc7c4c4060a19b92385a5c0",
+  "fixed_sha256": "6cfb1c220e9ae6f1f8a720ee5b6de4db2e93de5170ee35163adbb28af4782227",
+  "bug_line": 109,
+  "fixed_line": 109,
+  "bug_comparator": "Lt",
+  "fixed_comparator": "LtE",
+  "boundary_input": {
+    "traj_lens": [
+      2,
+      3,
+      7
+    ],
+    "sorted_inds": [
+      2,
+      1,
+      0
+    ],
+    "target": 5
+  },
+  "boundary_bug_output": [
+    1,
+    2,
+    1
+  ],
+  "boundary_fixed_output": [
+    2,
+    5,
+    0
+  ],
+  "control_input": {
+    "traj_lens": [
+      2,
+      3,
+      7
+    ],
+    "sorted_inds": [
+      2,
+      1,
+      0
+    ],
+    "target": 6
+  },
+  "control_bug_output": [
+    2,
+    5,
+    0
+  ],
+  "control_fixed_output": [
+    2,
+    5,
+    0
+  ],
+  "full_budget_input": {
+    "traj_lens": [
+      2,
+      3,
+      7
+    ],
+    "sorted_inds": [
+      2,
+      1,
+      0
+    ],
+    "target": 12
+  },
+  "full_budget_bug_output": [
+    2,
+    5,
+    0
+  ],
+  "full_budget_fixed_output": [
+    3,
+    12,
+    -1
+  ]
+}

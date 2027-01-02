@@ -1,0 +1,23 @@
+四重实时查重记录
+检索对象: Decision Transformer / decision-transformer / pct_traj / Percentile Behavior Cloning / DT %BC
+访问时间 UTC: 2026-12-31T07:06:00.458705+00:00
+
+1) 本地 data/cases 与 submissions
+命中文件: 无
+逐项命中: {'Decision Transformer': 0, 'decision-transformer': 0, 'pct_traj': 0, 'Percentile Behavior Cloning': 0, 'DT %BC': 0}
+
+2) 在线 registry.json
+URL: https://stlin256.github.io/paper-broadside/registry.json
+SHA-256: 70b2f7e1f35bbe76762fda241500fa72d35c719542ec50612647e1e6059a8a9c
+逐项命中: {'Decision Transformer': 0, 'decision-transformer': 0, 'pct_traj': 0, 'Percentile Behavior Cloning': 0, 'DT %BC': 0}
+
+3) GitHub 全量 PR 标题与正文
+命令: gh api --paginate repos/stlin256/paper-broadside/pulls?state=all&per_page=100
+返回记录数: 399
+响应 SHA-256: df7620c54494ca0867de530137f0fcc259361c331c19824ba44498533a244e2a
+逐项命中: {'Decision Transformer': 0, 'decision-transformer': 0, 'pct_traj': 0, 'Percentile Behavior Cloning': 0, 'DT %BC': 0}
+
+4) 已投/已合排除清单
+用户指定的 50 篇排除论文逐项核对，Decision Transformer 不在清单中。
+
+结论: 四个来源对本选题关键词均为零命中。

@@ -1,0 +1,22 @@
+Decision Transformer · Wave20-AY 固定原件记录
+
+论文
+- URL: https://arxiv.org/pdf/2106.01345v2
+- 版本: arXiv:2106.01345v2
+- 页数: 21
+- SHA-256: 6ff675a7b8286ca7bf8e01e4b90a41bf5c90f4c3c007e17fdb4d24e26fd05e28
+- 核对位置: 第 8 页 §5.1，%BC 按 episode return 排序后取数据中前 X% timesteps；第 19 页 §A.2.2，说明作者实际运行了 BC 与 percentile BC。
+
+上游源码
+- 仓库: https://github.com/kzl/decision-transformer
+- 缺陷提交: f04280e3668a992c41b38bdfb6b6181d61b4dc52
+- 缺陷文件: gym/experiment.py，第 106–113 行；同文件第 289 行将 pct_traj 默认设为 1.0
+- 缺陷文件 SHA-256: 494b9b792262beef683763771cc1644d06d2240cadc7c4c4060a19b92385a5c0
+- 修复版本: 固定提交 e2d82e68f330c00f763507b3b01d774740bee53f
+- 修复文件: gym/experiment.py，第 106–113 行
+- 修复文件 SHA-256: 6cfb1c220e9ae6f1f8a720ee5b6de4db2e93de5170ee35163adbb28af4782227
+- 修复提交信息: off-by-one bug in % hyperparameter
+
+仅保存上述链接、定位和哈希，未复制上游源码或论文页面文本。
+
+修复版固定链接 https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/gym/experiment.py
