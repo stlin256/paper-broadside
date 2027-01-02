@@ -1,0 +1,153 @@
+{
+  "gmm_head": [
+    {
+      "seed": 100,
+      "task0": {
+        "both_changes_match_online": true,
+        "different_weights": 419904,
+        "input_vectors_with_any_delta_over_1e-6": 64,
+        "max_abs_difference": 0.01343577,
+        "mean_abs_difference": 0.00330196
+      },
+      "task1": {
+        "both_changes_match_online": true,
+        "different_weights": 0,
+        "input_vectors_with_any_delta_over_1e-6": 0,
+        "max_abs_difference": 0.0,
+        "mean_abs_difference": 0.0
+      },
+      "weight_count": 2239488
+    },
+    {
+      "seed": 200,
+      "task0": {
+        "both_changes_match_online": true,
+        "different_weights": 419904,
+        "input_vectors_with_any_delta_over_1e-6": 64,
+        "max_abs_difference": 0.01184278,
+        "mean_abs_difference": 0.00400928
+      },
+      "task1": {
+        "both_changes_match_online": true,
+        "different_weights": 0,
+        "input_vectors_with_any_delta_over_1e-6": 0,
+        "max_abs_difference": 0.0,
+        "mean_abs_difference": 0.0
+      },
+      "weight_count": 2239488
+    },
+    {
+      "seed": 300,
+      "task0": {
+        "both_changes_match_online": true,
+        "different_weights": 419904,
+        "input_vectors_with_any_delta_over_1e-6": 64,
+        "max_abs_difference": 0.01492587,
+        "mean_abs_difference": 0.00476444
+      },
+      "task1": {
+        "both_changes_match_online": true,
+        "different_weights": 0,
+        "input_vectors_with_any_delta_over_1e-6": 0,
+        "max_abs_difference": 0.0,
+        "mean_abs_difference": 0.0
+      },
+      "weight_count": 2239488
+    }
+  ],
+  "libero": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "tiny": {
+    "conv": {
+      "first_checkpoint_task0": [
+        2.0,
+        2.0
+      ],
+      "mask": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "old_task_controls_first_input": {
+        "field_0_order_0": -1.0,
+        "field_0_order_1": 0.0,
+        "field_1_order_0": -1.0,
+        "field_1_order_1": 2.0
+      },
+      "second_checkpoint_task0": {
+        "online": [
+          2.0,
+          2.0
+        ],
+        "standalone": [
+          -1.0,
+          2.0
+        ],
+        "weight_differences": 1
+      },
+      "second_checkpoint_task1": {
+        "online": [
+          -1.0,
+          2.0
+        ],
+        "standalone": [
+          -1.0,
+          2.0
+        ],
+        "weight_differences": 0
+      },
+      "weights": [
+        2.0,
+        -3.0,
+        0.0,
+        0.0
+      ]
+    },
+    "linear": {
+      "first_checkpoint_task0": [
+        2.0,
+        2.0
+      ],
+      "mask": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "old_task_controls_first_input": {
+        "field_0_order_0": -1.0,
+        "field_0_order_1": 0.0,
+        "field_1_order_0": -1.0,
+        "field_1_order_1": 2.0
+      },
+      "second_checkpoint_task0": {
+        "online": [
+          2.0,
+          2.0
+        ],
+        "standalone": [
+          -1.0,
+          2.0
+        ],
+        "weight_differences": 1
+      },
+      "second_checkpoint_task1": {
+        "online": [
+          -1.0,
+          2.0
+        ],
+        "standalone": [
+          -1.0,
+          2.0
+        ],
+        "weight_differences": 0
+      },
+      "weights": [
+        2.0,
+        -3.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
