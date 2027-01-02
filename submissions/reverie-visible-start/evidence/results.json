@@ -1,0 +1,226 @@
+{
+  "finding": "Seven v2 validation instructions have a target visible within 3m at the initial panoramic viewpoint and receive navigation success from a zero-movement local submission.",
+  "runtime": {
+    "python": "3.12.12",
+    "numpy": "1.26.4",
+    "networkx": "3.7"
+  },
+  "inputs": {
+    "repo.zip": {
+      "url": "https://codeload.github.com/YuankaiQi/REVERIE/zip/56f77b3ef0c647c33f7c61c58ab015c75dbd5469",
+      "sha256": "16ce423521cade328d3960c4bcf64f9349c3da354d9958f4b739cc965eb94921"
+    },
+    "boxes-v2.zip": {
+      "url": "https://drive.usercontent.google.com/download?id=1QXvcfIdxCyMxuamg2rTSZjLqdz5pVUyV&export=download&confirm=t",
+      "sha256": "ed5e2964408be67ab0c11f6008228a7f7e5f2d9d0327a16be661aa33aa3a0885"
+    },
+    "objpos.json": {
+      "url": "https://drive.usercontent.google.com/download?id=1F0e1x43JZwjrqLSCmN0emMMxX7FRQbkL&export=download&confirm=t",
+      "sha256": "f212e0deb9618f7687b4ef0efaa7a24e1515264f2654101d9d5924faa3478c63"
+    },
+    "hop-eval.py": {
+      "url": "https://raw.githubusercontent.com/YanyuanQiao/HOP-REVERIE-Challenge/74738b314e1fc9defb570ce3598dab3989b9be51/r2r_src/eval.py",
+      "sha256": "825d6f9e42ccf51bab3f01dbd2dd0dd1e262dd6d6cf9c85ef60f84e36845fe66"
+    }
+  },
+  "reverie_commit": "56f77b3ef0c647c33f7c61c58ab015c75dbd5469",
+  "hop_commit": "74738b314e1fc9defb570ce3598dab3989b9be51",
+  "annotation_sha256": {
+    "tasks/REVERIE/data/REVERIE_train.json": "97751da795bbe3a70c2e7c91dfd42faf6e17cfcf0dcb2699e6265a021f412342",
+    "tasks/REVERIE/data/REVERIE_val_seen.json": "3a9e6ee1d202446fbbc2eeb59f04fc7acfb8f34ae50060cdc6b68ea30674c62a",
+    "tasks/REVERIE/data/REVERIE_val_unseen.json": "4df35a0847e242df6db1794b1e0d8676fee0f2f2432a599311a643388550e63c",
+    "tasks/REVERIE/data_v2/REVERIE_train.json": "67ce4fd05a0eaf6fd3bb7dad32d671330e7a91fa8dedfc5ca8f002a7304aceb4",
+    "tasks/REVERIE/data_v2/REVERIE_val_seen.json": "6776ce0c5e8c2c928742c05c693a353e30e15fab293e441991c65f700a876b61",
+    "tasks/REVERIE/data_v2/REVERIE_val_unseen.json": "c150d0ffec4484a45c710ad240ae6b62ffa05626c2bb46a9d69ac93fa6124de5"
+  },
+  "original_source_locations": {
+    "Evaluation": [
+      14,
+      161
+    ],
+    "Evaluation.__init__": [
+      17,
+      40
+    ],
+    "Evaluation._get_nearest": [
+      42,
+      50
+    ],
+    "Evaluation._score_item": [
+      52,
+      95
+    ],
+    "Evaluation.score": [
+      97,
+      143
+    ],
+    "Evaluation.bleu_score": [
+      145,
+      161
+    ],
+    "loadObjProposals": [
+      163,
+      207
+    ],
+    "load_datasets": [
+      209,
+      242
+    ],
+    "load_nav_graphs": [
+      244,
+      273
+    ]
+  },
+  "execution": "Unmodified original HOP Evaluation constructor, loaders, score and _score_item via AST. Only file/directory reads are mapped to frozen ZIP members.",
+  "original_scorer_not_modified": true,
+  "stop_policy_uses_instruction_or_target": false,
+  "predicted_object_rule": "Smallest numeric current-viewpoint proposal ID, or -1 if the viewpoint has no proposals",
+  "online_submission_made": false,
+  "images_or_simulator_loaded": false,
+  "model_inference_run": false,
+  "v2": [
+    {
+      "split": "val_seen",
+      "task_count": 501,
+      "instruction_count": 1384,
+      "raw_panorama_visible_instruction_count": 31,
+      "no_initial_candidates_instruction_count": 3,
+      "raw_visible_but_farther_than_3m_instruction_count": 26,
+      "stop_success_task_count": 2,
+      "stop_success_instruction_count": 5,
+      "stop_score": {
+        "steps": 0.0,
+        "lengths": 0.0,
+        "success_rate": 0.0036127167630057803,
+        "oracle_rate": 0.0036127167630057803,
+        "spl": 0.0036127167630057803,
+        "rgs": 0.0,
+        "rgspl": 0.0
+      },
+      "reference_path_score": {
+        "steps": 5.228323699421965,
+        "lengths": 10.540228232204305,
+        "success_rate": 1.0,
+        "oracle_rate": 1.0,
+        "spl": 0.9994948031269945,
+        "rgs": 0.0,
+        "rgspl": 0.0
+      },
+      "reference_plus_gold_object_control_rgs": 1.0,
+      "actual_stop_success_ids_equal_predicted_ids": true,
+      "all_independent_labels_match_original_loader": true,
+      "single_viewpoint_output_accepted_by_published_local_scorer": true,
+      "successful_start_tasks": [
+        {
+          "task_index_zero_based": 409,
+          "public_task_id": "3898_60",
+          "instruction_count": 3,
+          "visible_view_count": 6,
+          "positive_bboxes_and_valid_view_indices": true,
+          "selected_object_is_initial_candidate": true,
+          "selected_object_correct": false,
+          "start_to_object_euclidean_m": 2.207957648716343,
+          "reference_edges": 6,
+          "reference_length_m": 8.255017174013988,
+          "reference_shortest_length_m": 8.255017174013986
+        },
+        {
+          "task_index_zero_based": 475,
+          "public_task_id": "3898_54",
+          "instruction_count": 2,
+          "visible_view_count": 6,
+          "positive_bboxes_and_valid_view_indices": true,
+          "selected_object_is_initial_candidate": true,
+          "selected_object_correct": false,
+          "start_to_object_euclidean_m": 2.7106142688344645,
+          "reference_edges": 6,
+          "reference_length_m": 8.255017174013988,
+          "reference_shortest_length_m": 8.255017174013986
+        }
+      ]
+    },
+    {
+      "split": "val_unseen",
+      "task_count": 1292,
+      "instruction_count": 3433,
+      "raw_panorama_visible_instruction_count": 83,
+      "no_initial_candidates_instruction_count": 0,
+      "raw_visible_but_farther_than_3m_instruction_count": 81,
+      "stop_success_task_count": 1,
+      "stop_success_instruction_count": 2,
+      "stop_score": {
+        "steps": 0.0,
+        "lengths": 0.0,
+        "success_rate": 0.0005825808330905913,
+        "oracle_rate": 0.0005825808330905913,
+        "spl": 0.0005825808330905913,
+        "rgs": 0.0,
+        "rgspl": 0.0
+      },
+      "reference_path_score": {
+        "steps": 4.97028837751238,
+        "lengths": 9.521834466920318,
+        "success_rate": 1.0,
+        "oracle_rate": 1.0,
+        "spl": 0.9986976936235681,
+        "rgs": 0.0,
+        "rgspl": 0.0
+      },
+      "reference_plus_gold_object_control_rgs": 1.0,
+      "actual_stop_success_ids_equal_predicted_ids": true,
+      "all_independent_labels_match_original_loader": true,
+      "single_viewpoint_output_accepted_by_published_local_scorer": true,
+      "successful_start_tasks": [
+        {
+          "task_index_zero_based": 1128,
+          "public_task_id": "2617_268",
+          "instruction_count": 2,
+          "visible_view_count": 4,
+          "positive_bboxes_and_valid_view_indices": true,
+          "selected_object_is_initial_candidate": true,
+          "selected_object_correct": false,
+          "start_to_object_euclidean_m": 2.627603822500074,
+          "reference_edges": 4,
+          "reference_length_m": 7.809534431599019,
+          "reference_shortest_length_m": 7.809534431599019
+        }
+      ]
+    }
+  ],
+  "original_data_controls": [
+    {
+      "split": "train",
+      "task_count": 4150,
+      "instruction_count": 10466,
+      "old_bbox_start_visible_tasks": 7,
+      "old_bbox_start_visible_instructions": 16
+    },
+    {
+      "split": "val_seen",
+      "task_count": 515,
+      "instruction_count": 1423,
+      "old_bbox_start_visible_tasks": 0,
+      "old_bbox_start_visible_instructions": 0
+    },
+    {
+      "split": "val_unseen",
+      "task_count": 1328,
+      "instruction_count": 3521,
+      "old_bbox_start_visible_tasks": 0,
+      "old_bbox_start_visible_instructions": 0
+    }
+  ],
+  "summary": {
+    "v2_validation_tasks": 1793,
+    "v2_validation_instructions": 4817,
+    "successful_stop_validation_tasks": 3,
+    "successful_stop_validation_instructions": 7,
+    "all_assertions_passed": true
+  },
+  "limits": [
+    "This is an offline real-annotation and original-local-scorer audit, not image verification or robot rollout.",
+    "Navigation success does not establish correct object grounding. Grounding success here is zero.",
+    "The small counts describe the frozen v2 release. They do not reconstruct the CVPR 2020 model scores or current remote-server behavior.",
+    "All visible annotations without the 3m filter are a separate descriptive count, not a navigation success estimate."
+  ]
+}
