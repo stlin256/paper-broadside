@@ -1,0 +1,22 @@
+固定论文版本与逐页核对
+
+论文 PDF
+- URL: https://aclanthology.org/D19-1481.pdf
+- 标题: Trouble on the Horizon: Forecasting the Derailment of Online Conversations as they Develop
+- 版本: EMNLP-IJCNLP 2019 正式论文，访问日 2026-12-31
+- PDF SHA-256: 4f776015d5ee3195cb87c489646900ee0367d563aad832c95715a23f6e49e6a3
+- pdftotext -layout，共 12 页
+
+逐页定位
+- 第 5 页，§4 “Conversational Forecasting Model”：式 (2) 将 h_n^con 定义为读入第 n 条评论后的上下文状态，随后文字说它编码“up to and including the n-th comment”。
+- 第 6 页，§4 “Prediction component”：预测器以 h_n^con 为输入，输出 p_event(c_{n+1})，即基于当前评论预测下一条评论/事件。§5 开头继续把 CMV 纳入同一评测。
+- 第 6 页，§4 训练段：正样本把 c_1,...,c_{e-1} 输入并以事件为 1，负样本把 c_1,...,c_{N-1} 输入并以 0，说明输入上下文不包含待预测事件。
+- 第 5 页脚注 8：移除评论前的评论数量施加相同长度限制。固定源码 config.py 的 CONTEXT_SIZE=16 与本脚本的长上下文对照相符。
+- 第 8 页，§6 “Early warning”：论文把首次触发点到实际攻击的评论差写作预警提前量，要求触发点对应真实上下文中的评论。
+
+源码版本
+- 上游仓库: https://github.com/jpwchang/CRAFT
+- 修复提交: https://github.com/jpwchang/CRAFT/commit/83a1e9eebb683420977adaae6cd5acab60ab4f7b
+- 83a1e9e 当前 main HEAD，父提交 7b9ca0b26c07f6d3228027e761323cbc60ba467f
+- 修复提交 README 明确写明 CGA-CMV bug 导致代码行为偏离原研究代码，并称已于 2024-04-24 修复。未发现该仓库匹配的开放或已合并 PR，故这里引用直接提交状态。
+- 固定 notebook 原始字节 SHA-256 及 AST 实测见 witness.py 与 witness-output.txt。未把论文 PDF、第三方源码或整页文本复制进交付目录。

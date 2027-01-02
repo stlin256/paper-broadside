@@ -1,0 +1,21 @@
+dedup date UTC: 2026-12-31
+candidate: CRAFT / Trouble on the Horizon / jpwchang/CRAFT / ACL D19-1481 / CGA-CMV
+matching policy: exact candidate identifiers above; bare English token CRAFT is non-discriminative and reported separately
+
+[local data/cases]
+files_scanned=45
+exact_hits={'full_title': [], 'repo': [], 'paper_id': [], 'dataset_bug': [], 'fixed_commit': []}
+
+[local submissions]
+files_scanned=735
+exact_hits={'full_title': [], 'repo': [], 'paper_id': [], 'dataset_bug': [], 'fixed_commit': []}
+bare_CRAFT_hits=1 (generic/non-discriminative; excluded from candidate match)
+
+[online registry]
+registry_cases=207 evidence=235 events=231
+exact_hits={'full_title': [], 'repo': [], 'paper_id': [], 'dataset_bug': [], 'fixed_commit': []}
+
+[GitHub PRs all states]
+pr_pages=5 prs=450
+exact_hits={'full_title': [], 'repo': [], 'paper_id': [], 'dataset_bug': [], 'fixed_commit': []}
+result=zero exact candidate hits in all four sources

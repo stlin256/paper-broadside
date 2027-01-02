@@ -1,0 +1,24 @@
+CRAFT CGA-CMV AST witness
+source_base=https://raw.githubusercontent.com/jpwchang/CRAFT
+before_ref=7b9ca0b26c07f6d3228027e761323cbc60ba467f
+before_sha256=d2629792d3ac02b566cf94810b4fc2d59b44cb59ad6f1cd19f2f5a92545c1443
+before_ast_function=loadPairs
+fixed_ref=83a1e9eebb683420977adaae6cd5acab60ab4f7b
+fixed_sha256=a05854d2163b127998fb752ab5bdd1d3b8e4e268e4d2547cc6639d3982e99b48
+fixed_ast_function=loadPairs
+
+normal control: two real comments, forecast for second comment
+before_normal_comment_id=c1 context_len=1
+fixed_normal_comment_id=c0 context_len=1
+
+CMV counterexample: three real comments plus removed-comment dummy
+before_cmv_comment_id=c2_dummyreply context_len=3 joinable=False
+fixed_cmv_comment_id=c2 context_len=3 joinable=True
+
+context-window counterexample: 18 real comments plus dummy
+before_long_comment_id=c17_dummyreply context_len=18
+fixed_long_comment_id=c17 context_len=16
+
+verdict=before implementation stores p_event(c_n) under c_(n+1), so CMV's synthetic c_(N+1) cannot be joined; fixed implementation stores it under c_n and applies CONTEXT_SIZE=16
+upstream_status=83a1e9e is current main HEAD; README says bug fixed on 2024-04-24; no matching PR was found in CRAFT pull requests
+ast_execution=passed
