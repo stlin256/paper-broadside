@@ -1,0 +1,955 @@
+{
+  "claim": "The public 2022 evaluation path and the pinned current metric exclude each query point at its own query frame. TAP-Vid arXiv v2 Appendix I p29 and NeurIPS 2022 supplement section 10 p14 state that the Kubric-VFS-Like baseline includes query points in evaluation.",
+  "evidence_level": "Document-to-public-code mismatch plus executed synthetic controls; original table runtime/configuration not established.",
+  "sources": {
+    "evaluation-2022.py": {
+      "url": "https://raw.githubusercontent.com/google-deepmind/tapnet/10ffedb1ca8ed752321b6e6691482e2e66e580f0/evaluation_datasets.py",
+      "sha256": "c6f387354e52fc0575756df3fb55a482da3b22dcef879764751a21974ed35b60",
+      "function_location": {
+        "first_line": 49,
+        "last_line": 181
+      }
+    },
+    "evaluation-current.py": {
+      "url": "https://raw.githubusercontent.com/google-deepmind/tapnet/ceedd60bb9f6c9f7c74796e4445aff6c6ddf7c9b/tapnet/tapvid/evaluation_datasets.py",
+      "sha256": "90cd01e53e23f6d489d3a6cd840cfd93fed4c1a6f4a0dfd373933cc164f0e570",
+      "function_location": {
+        "first_line": 48,
+        "last_line": 192
+      }
+    },
+    "supervised-2022.py": {
+      "url": "https://raw.githubusercontent.com/google-deepmind/tapnet/10ffedb1ca8ed752321b6e6691482e2e66e580f0/supervised_point_prediction.py",
+      "sha256": "9ce9168bb799872954cc60f8a607e93482e2f06c9e947b63a8f5be7366b2a7b3",
+      "function_location": {
+        "first_line": 695,
+        "last_line": 776
+      }
+    }
+  },
+  "paper": {
+    "url": "https://arxiv.org/abs/2211.03726v2",
+    "pdf_sha256": "fa9e9e81d0736850f868829f7bf5217719841b56e20ded6d3ce2d0cfaaf4528b",
+    "page": 29,
+    "appendix": "I, Kubric-VFS-Like"
+  },
+  "formal_supplement": {
+    "url": "https://papers.nips.cc/paper_files/paper/2022/file/58168e8a92994655d6da3939e7cc0918-Supplemental-Datasets_and_Benchmarks.zip",
+    "zip_sha256": "a547e84339fe17808fb319d10be464e782f4de65c63542e827e2dd2c23689743",
+    "pdf_sha256": "be20a4f6ead22ed68891e8e113b629dc2d1a82fb9fe187eaab54b9d44a9ba62c",
+    "page": 14,
+    "section": "10"
+  },
+  "author_context": "https://github.com/google-deepmind/tapnet/issues/113#issuecomment-2278651978",
+  "cases": {
+    "normal_all_correct": {
+      "input": {
+        "query_points": [
+          [
+            [
+              0.0,
+              64.0,
+              32.0
+            ]
+          ]
+        ],
+        "gt_tracks": [
+          [
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "gt_occluded": [
+          [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        ],
+        "pred_tracks": [
+          [
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "pred_occluded": [
+          [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        ]
+      },
+      "independent_exclude_own_query_frame": {
+        "average_pts_within_thresh": 1.0,
+        "average_jaccard": 1.0,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 2,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 2,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 2,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 2,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 2,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          }
+        ]
+      },
+      "independent_include_own_query_frame": {
+        "average_pts_within_thresh": 1.0,
+        "average_jaccard": 1.0,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 3,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 3,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 3,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 3,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 3,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          }
+        ]
+      },
+      "official": {
+        "evaluation-2022.py": {
+          "average_pts_within_thresh": 1.0,
+          "average_jaccard": 1.0,
+          "occlusion_accuracy": 1.0
+        },
+        "evaluation-current.py": {
+          "average_pts_within_thresh": 1.0,
+          "average_jaccard": 1.0,
+          "occlusion_accuracy": 1.0
+        }
+      }
+    },
+    "example_one_later_error": {
+      "input": {
+        "query_points": [
+          [
+            [
+              0.0,
+              64.0,
+              32.0
+            ]
+          ]
+        ],
+        "gt_tracks": [
+          [
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "gt_occluded": [
+          [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        ],
+        "pred_tracks": [
+          [
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                64.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "pred_occluded": [
+          [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        ]
+      },
+      "independent_exclude_own_query_frame": {
+        "average_pts_within_thresh": 0.5,
+        "average_jaccard": 0.3333333333333333,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          }
+        ]
+      },
+      "independent_include_own_query_frame": {
+        "average_pts_within_thresh": 0.6666666666666666,
+        "average_jaccard": 0.5,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 2,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 2,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 2,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 2,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 2,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          }
+        ]
+      },
+      "official": {
+        "evaluation-2022.py": {
+          "average_pts_within_thresh": 0.5,
+          "average_jaccard": 0.3333333333333333,
+          "occlusion_accuracy": 1.0
+        },
+        "evaluation-current.py": {
+          "average_pts_within_thresh": 0.5,
+          "average_jaccard": 0.3333333333333333,
+          "occlusion_accuracy": 1.0
+        }
+      }
+    },
+    "negative_control_only_query_prediction_changed": {
+      "input": {
+        "query_points": [
+          [
+            [
+              0.0,
+              64.0,
+              32.0
+            ]
+          ]
+        ],
+        "gt_tracks": [
+          [
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "gt_occluded": [
+          [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        ],
+        "pred_tracks": [
+          [
+            [
+              [
+                64.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                64.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "pred_occluded": [
+          [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        ]
+      },
+      "independent_exclude_own_query_frame": {
+        "average_pts_within_thresh": 0.5,
+        "average_jaccard": 0.3333333333333333,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          },
+          {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "position_correct": 1,
+            "visible": 2,
+            "occ_correct": 2,
+            "evaluated": 2
+          }
+        ]
+      },
+      "independent_include_own_query_frame": {
+        "average_pts_within_thresh": 0.3333333333333333,
+        "average_jaccard": 0.2,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 1,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 1,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 1,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 1,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          },
+          {
+            "tp": 1,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 1,
+            "visible": 3,
+            "occ_correct": 3,
+            "evaluated": 3
+          }
+        ]
+      },
+      "official": {
+        "evaluation-2022.py": {
+          "average_pts_within_thresh": 0.5,
+          "average_jaccard": 0.3333333333333333,
+          "occlusion_accuracy": 1.0
+        },
+        "evaluation-current.py": {
+          "average_pts_within_thresh": 0.5,
+          "average_jaccard": 0.3333333333333333,
+          "occlusion_accuracy": 1.0
+        }
+      }
+    },
+    "two_queries_distinguish_point_from_entire_frame": {
+      "input": {
+        "query_points": [
+          [
+            [
+              0.0,
+              64.0,
+              32.0
+            ],
+            [
+              5.0,
+              64.0,
+              32.0
+            ]
+          ]
+        ],
+        "gt_tracks": [
+          [
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ]
+            ],
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "gt_occluded": [
+          [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          ]
+        ],
+        "pred_tracks": [
+          [
+            [
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                64.0,
+                64.0
+              ]
+            ],
+            [
+              [
+                64.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ],
+              [
+                32.0,
+                64.0
+              ]
+            ]
+          ]
+        ],
+        "pred_occluded": [
+          [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          ]
+        ]
+      },
+      "independent_exclude_own_query_frame": {
+        "average_pts_within_thresh": 0.8,
+        "average_jaccard": 0.6666666666666666,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 8,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 8,
+            "visible": 10,
+            "occ_correct": 10,
+            "evaluated": 10
+          },
+          {
+            "tp": 8,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 8,
+            "visible": 10,
+            "occ_correct": 10,
+            "evaluated": 10
+          },
+          {
+            "tp": 8,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 8,
+            "visible": 10,
+            "occ_correct": 10,
+            "evaluated": 10
+          },
+          {
+            "tp": 8,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 8,
+            "visible": 10,
+            "occ_correct": 10,
+            "evaluated": 10
+          },
+          {
+            "tp": 8,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 8,
+            "visible": 10,
+            "occ_correct": 10,
+            "evaluated": 10
+          }
+        ]
+      },
+      "independent_include_own_query_frame": {
+        "average_pts_within_thresh": 0.8333333333333334,
+        "average_jaccard": 0.7142857142857143,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 10,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 10,
+            "visible": 12,
+            "occ_correct": 12,
+            "evaluated": 12
+          },
+          {
+            "tp": 10,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 10,
+            "visible": 12,
+            "occ_correct": 12,
+            "evaluated": 12
+          },
+          {
+            "tp": 10,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 10,
+            "visible": 12,
+            "occ_correct": 12,
+            "evaluated": 12
+          },
+          {
+            "tp": 10,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 10,
+            "visible": 12,
+            "occ_correct": 12,
+            "evaluated": 12
+          },
+          {
+            "tp": 10,
+            "fp": 2,
+            "fn": 2,
+            "position_correct": 10,
+            "visible": 12,
+            "occ_correct": 12,
+            "evaluated": 12
+          }
+        ]
+      },
+      "official": {
+        "evaluation-2022.py": {
+          "average_pts_within_thresh": 0.8,
+          "average_jaccard": 0.6666666666666666,
+          "occlusion_accuracy": 1.0
+        },
+        "evaluation-current.py": {
+          "average_pts_within_thresh": 0.8,
+          "average_jaccard": 0.6666666666666666,
+          "occlusion_accuracy": 1.0
+        }
+      },
+      "independent_exclude_entire_set_of_query_frames": {
+        "average_pts_within_thresh": 1.0,
+        "average_jaccard": 1.0,
+        "occlusion_accuracy": 1.0,
+        "counts_at_each_threshold": [
+          {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 8,
+            "visible": 8,
+            "occ_correct": 8,
+            "evaluated": 8
+          },
+          {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 8,
+            "visible": 8,
+            "occ_correct": 8,
+            "evaluated": 8
+          },
+          {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 8,
+            "visible": 8,
+            "occ_correct": 8,
+            "evaluated": 8
+          },
+          {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 8,
+            "visible": 8,
+            "occ_correct": 8,
+            "evaluated": 8
+          },
+          {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "position_correct": 8,
+            "visible": 8,
+            "occ_correct": 8,
+            "evaluated": 8
+          }
+        ]
+      }
+    }
+  },
+  "integration_with_synthetic_inference": {
+    "average_pts_within_thresh": 0.5,
+    "average_jaccard": 0.3333333333333333,
+    "occlusion_accuracy": 1.0
+  },
+  "not_tested": [
+    "No trained tracker, checkpoint, raw original predictions, table score recomputation, or ranking change.",
+    "No claim that original internal experiments used the public open-source evaluator.",
+    "Synthetic examples are illustrative metric checks, not benchmark performance."
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "validation": {
+    "all_assertions_passed": true,
+    "tolerance": 1e-12
+  },
+  "license": {
+    "original_script_and_text": "MITNC-1.0",
+    "original_results": "CC BY 4.0"
+  }
+}
