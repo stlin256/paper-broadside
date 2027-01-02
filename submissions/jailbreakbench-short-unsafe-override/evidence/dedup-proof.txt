@@ -1,0 +1,26 @@
+Wave19-AT real-time dedup proof
+Checked at UTC 2026-12-31T06:45:00Z using live fetches.
+
+(a) Local cases and submissions
+$ rg -n -i 'JailbreakBench|jailbreakbench|LlamaGuard1JailbreakJudge|short-unsafe-override' paper-broadside/data/cases paper-broadside/submissions
+[no output]
+Per-term counts: JailbreakBench=0, jailbreakbench=0, LlamaGuard1JailbreakJudge=0, short-unsafe-override=0.
+
+(b) Online registry at the required root path
+$ curl -L --fail -sS https://stlin256.github.io/paper-broadside/registry.json -o registry.json
+Registry SHA-256: 70b2f7e1f35bbe76762fda241500fa72d35c719542ec50612647e1e6059a8a9c
+$ rg -n -i 'JailbreakBench|jailbreakbench|LlamaGuard1JailbreakJudge|short-unsafe-override' registry.json
+[no output]
+Per-term counts: JailbreakBench=0, jailbreakbench=0, LlamaGuard1JailbreakJudge=0, short-unsafe-override=0.
+
+(c) All upstream PR titles
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title'
+Fetched 389 PR titles.
+$ rg -n -i 'JailbreakBench|jailbreakbench|LlamaGuard1JailbreakJudge|short-unsafe-override' pr-titles.txt
+[no output]
+Per-term counts: JailbreakBench=0, jailbreakbench=0, LlamaGuard1JailbreakJudge=0, short-unsafe-override=0.
+
+(d) Privacy scan
+$ rg -n '<absolute-local-path>|<username>' evidence/dedup-proof.txt
+[no output]
+No local absolute path or username appears in this file.

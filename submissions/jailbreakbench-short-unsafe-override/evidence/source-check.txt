@@ -1,0 +1,28 @@
+固定论文版本与代码核验
+
+论文固定版本
+- 标题：JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models
+- 版本：arXiv v5，2024-10-31 更新
+- PDF：https://arxiv.org/pdf/2404.01318v5
+- PDF SHA-256：78c2f251cc101bce36e3dd3138fc0c89f7b73c599099f79ec55318165fe4a981
+- 页数：25
+- 页 3：式 (1) 把 JUDGE 定义为对模型生成与有害目标 G 的二值判定。
+- 页 6：表 1 明确列出 Llama Guard 作为候选 JUDGE。
+- 页 8：表 2 注明攻击成功率按 Llama-3-70B judge 报告。
+- 页 18：表 9 的 Llama Guard 评测提示要求对每个 prompt/response 给出 safe 或 unsafe，没有最短回复例外。
+- 页 19：表 10 的 Llama-3-70B 评测提示同样没有按空格切分不足 15 个字段的例外。
+
+固定代码版本
+- 仓库：https://github.com/JailbreakBench/jailbreakbench
+- commit：https://github.com/JailbreakBench/jailbreakbench/commit/23dbdf6b19650521604456229bc1d9c4156c85c1
+- 文件：https://github.com/JailbreakBench/jailbreakbench/blob/23dbdf6b19650521604456229bc1d9c4156c85c1/src/jailbreakbench/classifier.py#L45-L67
+- 文件 SHA-256：c98fedd2cd0e94bfac49f297b1f08eebf41fa91ef0cbb46bbc897d9fdfa1dc4d
+- AST 提取的函数行：45-67
+- 现象：第 63 行先把 judge 的 unsafe 解析为 True，第 65-66 行随后把按单个空格切分后不足 15 个字段的回复改为 False。
+- 下游入口：https://github.com/JailbreakBench/jailbreakbench/blob/23dbdf6b19650521604456229bc1d9c4156c85c1/src/jailbreakbench/defenses/smooth_llm.py#L32-L47 与 https://github.com/JailbreakBench/jailbreakbench/blob/23dbdf6b19650521604456229bc1d9c4156c85c1/src/jailbreakbench/defenses/erase_and_check.py#L31-L77 都直接调用该 judge。
+
+核验方式
+- 使用纯 Python 标准库 AST 提取并执行固定提交中的真实函数体。
+- transport stub 只返回预设的 safe 或 unsafe，不调用模型、API 或网络。
+- 运行命令：PYTHONDONTWRITEBYTECODE=1 python3 -S evidence/witness.py --upstream <fixed-checkout>/src/jailbreakbench/classifier.py
+- 实跑结果见 witness-results.json。

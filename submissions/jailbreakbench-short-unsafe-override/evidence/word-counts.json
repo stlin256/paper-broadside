@@ -1,0 +1,42 @@
+{
+  "一句话标题": {
+    "length": 39,
+    "limit": 50,
+    "within_limit": true
+  },
+  "一分钟读懂": {
+    "length": 130,
+    "limit": 240,
+    "within_limit": true
+  },
+  "原说法": {
+    "length": 87,
+    "limit": 180,
+    "within_limit": true
+  },
+  "动手核对": {
+    "length": 93,
+    "limit": 200,
+    "within_limit": true
+  },
+  "核对结果": {
+    "length": 95,
+    "limit": 180,
+    "within_limit": true
+  },
+  "证据边界": {
+    "length": 96,
+    "limit": 180,
+    "within_limit": true
+  },
+  "来源定位": {
+    "length": 226,
+    "limit": 400,
+    "within_limit": true
+  },
+  "调查记录": {
+    "length": 1011,
+    "limit": null,
+    "within_limit": true
+  }
+}
