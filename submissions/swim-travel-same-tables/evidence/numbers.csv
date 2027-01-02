@@ -1,0 +1,353 @@
+table_a,table_b,metric,model_a,dataset_a,value_a,model_b,dataset_b,value_b,equal
+Table 1,Table 1,Accuracy,Wang et al.,Swimming Technique,87.48,Chen et al. (2021),TripAdvisor,87.48,yes
+Table 1,Table 1,Recall,Wang et al.,Swimming Technique,93.14,Chen et al. (2021),TripAdvisor,93.14,yes
+Table 1,Table 1,F1,Wang et al.,Swimming Technique,91.22,Chen et al. (2021),TripAdvisor,91.22,yes
+Table 1,Table 1,AUC,Wang et al.,Swimming Technique,86.14,Chen et al. (2021),TripAdvisor,86.14,yes
+Table 1,Table 1,Accuracy,Wang et al.,ImageNet,85.73,Chen et al. (2021),Expedia,85.73,yes
+Table 1,Table 1,Recall,Wang et al.,ImageNet,91.83,Chen et al. (2021),Expedia,91.83,yes
+Table 1,Table 1,F1,Wang et al.,ImageNet,90.91,Chen et al. (2021),Expedia,90.91,yes
+Table 1,Table 1,AUC,Wang et al.,ImageNet,91.97,Chen et al. (2021),Expedia,91.97,yes
+Table 1,Table 1,Accuracy,Wang et al.,Kinetics,87.92,Chen et al. (2021),Yelp,87.92,yes
+Table 1,Table 1,Recall,Wang et al.,Kinetics,84.49,Chen et al. (2021),Yelp,84.49,yes
+Table 1,Table 1,F1,Wang et al.,Kinetics,86.12,Chen et al. (2021),Yelp,86.12,yes
+Table 1,Table 1,AUC,Wang et al.,Kinetics,88.45,Chen et al. (2021),Yelp,88.45,yes
+Table 1,Table 1,Accuracy,Wang et al.,Sports-1M,88.5,Chen et al. (2021),Open Images,88.50,yes
+Table 1,Table 1,Recall,Wang et al.,Sports-1M,90.42,Chen et al. (2021),Open Images,90.42,yes
+Table 1,Table 1,F1,Wang et al.,Sports-1M,85.89,Chen et al. (2021),Open Images,85.89,yes
+Table 1,Table 1,AUC,Wang et al.,Sports-1M,90.6,Chen et al. (2021),Open Images,90.60,yes
+Table 1,Table 1,Accuracy,Aust et al.,Swimming Technique,86.08,Park and Liu (2022),TripAdvisor,86.08,yes
+Table 1,Table 1,Recall,Aust et al.,Swimming Technique,91.66,Park and Liu (2022),TripAdvisor,91.66,yes
+Table 1,Table 1,F1,Aust et al.,Swimming Technique,88.04,Park and Liu (2022),TripAdvisor,88.04,yes
+Table 1,Table 1,AUC,Aust et al.,Swimming Technique,89.55,Park and Liu (2022),TripAdvisor,89.55,yes
+Table 1,Table 1,Accuracy,Aust et al.,ImageNet,86.53,Park and Liu (2022),Expedia,86.53,yes
+Table 1,Table 1,Recall,Aust et al.,ImageNet,85.2,Park and Liu (2022),Expedia,85.20,yes
+Table 1,Table 1,F1,Aust et al.,ImageNet,88.25,Park and Liu (2022),Expedia,88.25,yes
+Table 1,Table 1,AUC,Aust et al.,ImageNet,93.34,Park and Liu (2022),Expedia,93.34,yes
+Table 1,Table 1,Accuracy,Aust et al.,Kinetics,89.77,Park and Liu (2022),Yelp,89.77,yes
+Table 1,Table 1,Recall,Aust et al.,Kinetics,90.46,Park and Liu (2022),Yelp,90.46,yes
+Table 1,Table 1,F1,Aust et al.,Kinetics,88.06,Park and Liu (2022),Yelp,88.06,yes
+Table 1,Table 1,AUC,Aust et al.,Kinetics,92.25,Park and Liu (2022),Yelp,92.25,yes
+Table 1,Table 1,Accuracy,Aust et al.,Sports-1M,87.72,Park and Liu (2022),Open Images,87.72,yes
+Table 1,Table 1,Recall,Aust et al.,Sports-1M,89.18,Park and Liu (2022),Open Images,89.18,yes
+Table 1,Table 1,F1,Aust et al.,Sports-1M,88.18,Park and Liu (2022),Open Images,88.18,yes
+Table 1,Table 1,AUC,Aust et al.,Sports-1M,89.02,Park and Liu (2022),Open Images,89.02,yes
+Table 1,Table 1,Accuracy,Biewe et al.,Swimming Technique,89,Duan et al. (2020),TripAdvisor,89.00,yes
+Table 1,Table 1,Recall,Biewe et al.,Swimming Technique,84.34,Duan et al. (2020),TripAdvisor,84.34,yes
+Table 1,Table 1,F1,Biewe et al.,Swimming Technique,89.74,Duan et al. (2020),TripAdvisor,89.74,yes
+Table 1,Table 1,AUC,Biewe et al.,Swimming Technique,93.64,Duan et al. (2020),TripAdvisor,93.64,yes
+Table 1,Table 1,Accuracy,Biewe et al.,ImageNet,89.72,Duan et al. (2020),Expedia,89.72,yes
+Table 1,Table 1,Recall,Biewe et al.,ImageNet,88.8,Duan et al. (2020),Expedia,88.80,yes
+Table 1,Table 1,F1,Biewe et al.,ImageNet,86.53,Duan et al. (2020),Expedia,86.53,yes
+Table 1,Table 1,AUC,Biewe et al.,ImageNet,86.52,Duan et al. (2020),Expedia,86.52,yes
+Table 1,Table 1,Accuracy,Biewe et al.,Kinetics,88.19,Duan et al. (2020),Yelp,88.19,yes
+Table 1,Table 1,Recall,Biewe et al.,Kinetics,86.35,Duan et al. (2020),Yelp,86.35,yes
+Table 1,Table 1,F1,Biewe et al.,Kinetics,85.05,Duan et al. (2020),Yelp,85.05,yes
+Table 1,Table 1,AUC,Biewe et al.,Kinetics,85.88,Duan et al. (2020),Yelp,85.88,yes
+Table 1,Table 1,Accuracy,Biewe et al.,Sports-1M,87.4,Duan et al. (2020),Open Images,87.40,yes
+Table 1,Table 1,Recall,Biewe et al.,Sports-1M,85.35,Duan et al. (2020),Open Images,85.35,yes
+Table 1,Table 1,F1,Biewe et al.,Sports-1M,89.85,Duan et al. (2020),Open Images,89.85,yes
+Table 1,Table 1,AUC,Biewe et al.,Sports-1M,91.71,Duan et al. (2020),Open Images,91.71,yes
+Table 1,Table 1,Accuracy,Sant et al.,Swimming Technique,92.2,Zhou et al. (2020),TripAdvisor,92.20,yes
+Table 1,Table 1,Recall,Sant et al.,Swimming Technique,87.94,Zhou et al. (2020),TripAdvisor,87.94,yes
+Table 1,Table 1,F1,Sant et al.,Swimming Technique,84.97,Zhou et al. (2020),TripAdvisor,84.97,yes
+Table 1,Table 1,AUC,Sant et al.,Swimming Technique,85.72,Zhou et al. (2020),TripAdvisor,85.72,yes
+Table 1,Table 1,Accuracy,Sant et al.,ImageNet,94.32,Zhou et al. (2020),Expedia,94.32,yes
+Table 1,Table 1,Recall,Sant et al.,ImageNet,88.1,Zhou et al. (2020),Expedia,88.10,yes
+Table 1,Table 1,F1,Sant et al.,ImageNet,86.49,Zhou et al. (2020),Expedia,86.49,yes
+Table 1,Table 1,AUC,Sant et al.,ImageNet,87.81,Zhou et al. (2020),Expedia,87.81,yes
+Table 1,Table 1,Accuracy,Sant et al.,Kinetics,88.44,Zhou et al. (2020),Yelp,88.44,yes
+Table 1,Table 1,Recall,Sant et al.,Kinetics,89.89,Zhou et al. (2020),Yelp,89.89,yes
+Table 1,Table 1,F1,Sant et al.,Kinetics,90.12,Zhou et al. (2020),Yelp,90.12,yes
+Table 1,Table 1,AUC,Sant et al.,Kinetics,87.87,Zhou et al. (2020),Yelp,87.87,yes
+Table 1,Table 1,Accuracy,Sant et al.,Sports-1M,95.55,Zhou et al. (2020),Open Images,95.55,yes
+Table 1,Table 1,Recall,Sant et al.,Sports-1M,88.96,Zhou et al. (2020),Open Images,88.96,yes
+Table 1,Table 1,F1,Sant et al.,Sports-1M,85.78,Zhou et al. (2020),Open Images,85.78,yes
+Table 1,Table 1,AUC,Sant et al.,Sports-1M,92.98,Zhou et al. (2020),Open Images,92.98,yes
+Table 1,Table 1,Accuracy,Cabr et al.,Swimming Technique,94.76,Hu et al. (2020),TripAdvisor,94.76,yes
+Table 1,Table 1,Recall,Cabr et al.,Swimming Technique,90.07,Hu et al. (2020),TripAdvisor,90.07,yes
+Table 1,Table 1,F1,Cabr et al.,Swimming Technique,89.28,Hu et al. (2020),TripAdvisor,89.28,yes
+Table 1,Table 1,AUC,Cabr et al.,Swimming Technique,88.41,Hu et al. (2020),TripAdvisor,88.41,yes
+Table 1,Table 1,Accuracy,Cabr et al.,ImageNet,96.27,Hu et al. (2020),Expedia,96.27,yes
+Table 1,Table 1,Recall,Cabr et al.,ImageNet,90.69,Hu et al. (2020),Expedia,90.69,yes
+Table 1,Table 1,F1,Cabr et al.,ImageNet,88.7,Hu et al. (2020),Expedia,88.70,yes
+Table 1,Table 1,AUC,Cabr et al.,ImageNet,85.32,Hu et al. (2020),Expedia,85.32,yes
+Table 1,Table 1,Accuracy,Cabr et al.,Kinetics,92.92,Hu et al. (2020),Yelp,92.92,yes
+Table 1,Table 1,Recall,Cabr et al.,Kinetics,88.52,Hu et al. (2020),Yelp,88.52,yes
+Table 1,Table 1,F1,Cabr et al.,Kinetics,84.64,Hu et al. (2020),Yelp,84.64,yes
+Table 1,Table 1,AUC,Cabr et al.,Kinetics,88.97,Hu et al. (2020),Yelp,88.97,yes
+Table 1,Table 1,Accuracy,Cabr et al.,Sports-1M,87.41,Hu et al. (2020),Open Images,87.41,yes
+Table 1,Table 1,Recall,Cabr et al.,Sports-1M,86.96,Hu et al. (2020),Open Images,86.96,yes
+Table 1,Table 1,F1,Cabr et al.,Sports-1M,87.87,Hu et al. (2020),Open Images,87.87,yes
+Table 1,Table 1,AUC,Cabr et al.,Sports-1M,87.33,Hu et al. (2020),Open Images,87.33,yes
+Table 1,Table 1,Accuracy,Ma et al.,Swimming Technique,94,Sharma (2024),TripAdvisor,94.00,yes
+Table 1,Table 1,Recall,Ma et al.,Swimming Technique,87.76,Sharma (2024),TripAdvisor,87.76,yes
+Table 1,Table 1,F1,Ma et al.,Swimming Technique,86.02,Sharma (2024),TripAdvisor,86.02,yes
+Table 1,Table 1,AUC,Ma et al.,Swimming Technique,88.98,Sharma (2024),TripAdvisor,88.98,yes
+Table 1,Table 1,Accuracy,Ma et al.,ImageNet,89.16,Sharma (2024),Expedia,89.16,yes
+Table 1,Table 1,Recall,Ma et al.,ImageNet,87.84,Sharma (2024),Expedia,87.84,yes
+Table 1,Table 1,F1,Ma et al.,ImageNet,89.23,Sharma (2024),Expedia,89.23,yes
+Table 1,Table 1,AUC,Ma et al.,ImageNet,90.74,Sharma (2024),Expedia,90.74,yes
+Table 1,Table 1,Accuracy,Ma et al.,Kinetics,86.88,Sharma (2024),Yelp,86.88,yes
+Table 1,Table 1,Recall,Ma et al.,Kinetics,87.07,Sharma (2024),Yelp,87.07,yes
+Table 1,Table 1,F1,Ma et al.,Kinetics,88.64,Sharma (2024),Yelp,88.64,yes
+Table 1,Table 1,AUC,Ma et al.,Kinetics,91.7,Sharma (2024),Yelp,91.70,yes
+Table 1,Table 1,Accuracy,Ma et al.,Sports-1M,89.33,Sharma (2024),Open Images,89.33,yes
+Table 1,Table 1,Recall,Ma et al.,Sports-1M,88.09,Sharma (2024),Open Images,88.09,yes
+Table 1,Table 1,F1,Ma et al.,Sports-1M,89.13,Sharma (2024),Open Images,89.13,yes
+Table 1,Table 1,AUC,Ma et al.,Sports-1M,89.64,Sharma (2024),Open Images,89.64,yes
+Table 1,Table 1,Accuracy,Ours,Swimming Technique,97.03,Ours,TripAdvisor,97.03,yes
+Table 1,Table 1,Recall,Ours,Swimming Technique,94.01,Ours,TripAdvisor,94.01,yes
+Table 1,Table 1,F1,Ours,Swimming Technique,93.85,Ours,TripAdvisor,93.85,yes
+Table 1,Table 1,AUC,Ours,Swimming Technique,96.22,Ours,TripAdvisor,96.22,yes
+Table 1,Table 1,Accuracy,Ours,ImageNet,97.38,Ours,Expedia,97.38,yes
+Table 1,Table 1,Recall,Ours,ImageNet,95.08,Ours,Expedia,95.08,yes
+Table 1,Table 1,F1,Ours,ImageNet,93.71,Ours,Expedia,93.71,yes
+Table 1,Table 1,AUC,Ours,ImageNet,95.71,Ours,Expedia,95.71,yes
+Table 1,Table 1,Accuracy,Ours,Kinetics,96.88,Ours,Yelp,96.88,yes
+Table 1,Table 1,Recall,Ours,Kinetics,95.56,Ours,Yelp,95.56,yes
+Table 1,Table 1,F1,Ours,Kinetics,93.19,Ours,Yelp,93.19,yes
+Table 1,Table 1,AUC,Ours,Kinetics,95.22,Ours,Yelp,95.22,yes
+Table 1,Table 1,Accuracy,Ours,Sports-1M,97.71,Ours,Open Images,97.71,yes
+Table 1,Table 1,Recall,Ours,Sports-1M,95.52,Ours,Open Images,95.52,yes
+Table 1,Table 1,F1,Ours,Sports-1M,92.58,Ours,Open Images,92.58,yes
+Table 1,Table 1,AUC,Ours,Sports-1M,96.17,Ours,Open Images,96.17,yes
+Table 2,Table 2,Parameters (M),Wang et al.,Swimming Technique,388.10,Chen et al. (2021),TripAdvisor,388.10,yes
+Table 2,Table 2,FLOPs (G),Wang et al.,Swimming Technique,375.78,Chen et al. (2021),TripAdvisor,375.78,yes
+Table 2,Table 2,Inference time (ms),Wang et al.,Swimming Technique,316.33,Chen et al. (2021),TripAdvisor,316.33,yes
+Table 2,Table 2,Training time (s),Wang et al.,Swimming Technique,333.84,Chen et al. (2021),TripAdvisor,333.84,yes
+Table 2,Table 2,Parameters (M),Wang et al.,ImageNet,392.92,Chen et al. (2021),Expedia,392.92,yes
+Table 2,Table 2,FLOPs (G),Wang et al.,ImageNet,387.56,Chen et al. (2021),Expedia,387.56,yes
+Table 2,Table 2,Inference time (ms),Wang et al.,ImageNet,322.59,Chen et al. (2021),Expedia,322.59,yes
+Table 2,Table 2,Training time (s),Wang et al.,ImageNet,231.39,Chen et al. (2021),Expedia,231.39,yes
+Table 2,Table 2,Parameters (M),Wang et al.,Kinetics,319.72,Chen et al. (2021),Yelp,319.72,yes
+Table 2,Table 2,FLOPs (G),Wang et al.,Kinetics,254.78,Chen et al. (2021),Yelp,254.78,yes
+Table 2,Table 2,Inference time (ms),Wang et al.,Kinetics,205.01,Chen et al. (2021),Yelp,205.01,yes
+Table 2,Table 2,Training time (s),Wang et al.,Kinetics,370.22,Chen et al. (2021),Yelp,370.22,yes
+Table 2,Table 2,Parameters (M),Wang et al.,Sports-1M,316.82,Chen et al. (2021),Open Images,316.82,yes
+Table 2,Table 2,FLOPs (G),Wang et al.,Sports-1M,281.96,Chen et al. (2021),Open Images,281.96,yes
+Table 2,Table 2,Inference time (ms),Wang et al.,Sports-1M,240.08,Chen et al. (2021),Open Images,240.08,yes
+Table 2,Table 2,Training time (s),Wang et al.,Sports-1M,290.39,Chen et al. (2021),Open Images,390.39,NO
+Table 2,Table 2,Parameters (M),Aust et al.,Swimming Technique,389.89,Park and Liu (2022),TripAdvisor,389.89,yes
+Table 2,Table 2,FLOPs (G),Aust et al.,Swimming Technique,361.01,Park and Liu (2022),TripAdvisor,361.01,yes
+Table 2,Table 2,Inference time (ms),Aust et al.,Swimming Technique,249.66,Park and Liu (2022),TripAdvisor,249.66,yes
+Table 2,Table 2,Training time (s),Aust et al.,Swimming Technique,308.66,Park and Liu (2022),TripAdvisor,308.66,yes
+Table 2,Table 2,Parameters (M),Aust et al.,ImageNet,366.67,Park and Liu (2022),Expedia,366.67,yes
+Table 2,Table 2,FLOPs (G),Aust et al.,ImageNet,210.75,Park and Liu (2022),Expedia,210.75,yes
+Table 2,Table 2,Inference time (ms),Aust et al.,ImageNet,399.53,Park and Liu (2022),Expedia,399.53,yes
+Table 2,Table 2,Training time (s),Aust et al.,ImageNet,381.73,Park and Liu (2022),Expedia,381.73,yes
+Table 2,Table 2,Parameters (M),Aust et al.,Kinetics,312.27,Park and Liu (2022),Yelp,312.27,yes
+Table 2,Table 2,FLOPs (G),Aust et al.,Kinetics,339.02,Park and Liu (2022),Yelp,339.02,yes
+Table 2,Table 2,Inference time (ms),Aust et al.,Kinetics,223.11,Park and Liu (2022),Yelp,223.11,yes
+Table 2,Table 2,Training time (s),Aust et al.,Kinetics,210.46,Park and Liu (2022),Yelp,210.46,yes
+Table 2,Table 2,Parameters (M),Aust et al.,Sports-1M,317.75,Park and Liu (2022),Open Images,317.75,yes
+Table 2,Table 2,FLOPs (G),Aust et al.,Sports-1M,361.67,Park and Liu (2022),Open Images,361.67,yes
+Table 2,Table 2,Inference time (ms),Aust et al.,Sports-1M,223.75,Park and Liu (2022),Open Images,223.75,yes
+Table 2,Table 2,Training time (s),Aust et al.,Sports-1M,358.71,Park and Liu (2022),Open Images,358.71,yes
+Table 2,Table 2,Parameters (M),Biewe et al.,Swimming Technique,300.70,Duan et al. (2020),TripAdvisor,300.70,yes
+Table 2,Table 2,FLOPs (G),Biewe et al.,Swimming Technique,379.74,Duan et al. (2020),TripAdvisor,379.74,yes
+Table 2,Table 2,Inference time (ms),Biewe et al.,Swimming Technique,372.24,Duan et al. (2020),TripAdvisor,372.24,yes
+Table 2,Table 2,Training time (s),Biewe et al.,Swimming Technique,258.53,Duan et al. (2020),TripAdvisor,258.53,yes
+Table 2,Table 2,Parameters (M),Biewe et al.,ImageNet,351.51,Duan et al. (2020),Expedia,351.51,yes
+Table 2,Table 2,FLOPs (G),Biewe et al.,ImageNet,261.25,Duan et al. (2020),Expedia,261.25,yes
+Table 2,Table 2,Inference time (ms),Biewe et al.,ImageNet,242.28,Duan et al. (2020),Expedia,242.28,yes
+Table 2,Table 2,Training time (s),Biewe et al.,ImageNet,264.86,Duan et al. (2020),Expedia,264.86,yes
+Table 2,Table 2,Parameters (M),Biewe et al.,Kinetics,246.54,Duan et al. (2020),Yelp,246.54,yes
+Table 2,Table 2,FLOPs (G),Biewe et al.,Kinetics,379.88,Duan et al. (2020),Yelp,379.88,yes
+Table 2,Table 2,Inference time (ms),Biewe et al.,Kinetics,376.79,Duan et al. (2020),Yelp,376.79,yes
+Table 2,Table 2,Training time (s),Biewe et al.,Kinetics,225.63,Duan et al. (2020),Yelp,225.63,yes
+Table 2,Table 2,Parameters (M),Biewe et al.,Sports-1M,329.81,Duan et al. (2020),Open Images,329.81,yes
+Table 2,Table 2,FLOPs (G),Biewe et al.,Sports-1M,396.55,Duan et al. (2020),Open Images,396.55,yes
+Table 2,Table 2,Inference time (ms),Biewe et al.,Sports-1M,358.34,Duan et al. (2020),Open Images,358.34,yes
+Table 2,Table 2,Training time (s),Biewe et al.,Sports-1M,265.83,Duan et al. (2020),Open Images,365.83,NO
+Table 2,Table 2,Parameters (M),Sant et al.,Swimming Technique,349.32,Zhou et al. (2020),TripAdvisor,349.32,yes
+Table 2,Table 2,FLOPs (G),Sant et al.,Swimming Technique,283.54,Zhou et al. (2020),TripAdvisor,283.54,yes
+Table 2,Table 2,Inference time (ms),Sant et al.,Swimming Technique,274.55,Zhou et al. (2020),TripAdvisor,274.55,yes
+Table 2,Table 2,Training time (s),Sant et al.,Swimming Technique,305.18,Zhou et al. (2020),TripAdvisor,305.18,yes
+Table 2,Table 2,Parameters (M),Sant et al.,ImageNet,280.76,Zhou et al. (2020),Expedia,280.76,yes
+Table 2,Table 2,FLOPs (G),Sant et al.,ImageNet,229.60,Zhou et al. (2020),Expedia,229.60,yes
+Table 2,Table 2,Inference time (ms),Sant et al.,ImageNet,214.61,Zhou et al. (2020),Expedia,214.61,yes
+Table 2,Table 2,Training time (s),Sant et al.,ImageNet,349.32,Zhou et al. (2020),Expedia,349.32,yes
+Table 2,Table 2,Parameters (M),Sant et al.,Kinetics,298.49,Zhou et al. (2020),Yelp,298.49,yes
+Table 2,Table 2,FLOPs (G),Sant et al.,Kinetics,398.13,Zhou et al. (2020),Yelp,398.13,yes
+Table 2,Table 2,Inference time (ms),Sant et al.,Kinetics,358.91,Zhou et al. (2020),Yelp,358.91,yes
+Table 2,Table 2,Training time (s),Sant et al.,Kinetics,200.38,Zhou et al. (2020),Yelp,200.38,yes
+Table 2,Table 2,Parameters (M),Sant et al.,Sports-1M,203.88,Zhou et al. (2020),Open Images,203.88,yes
+Table 2,Table 2,FLOPs (G),Sant et al.,Sports-1M,395.75,Zhou et al. (2020),Open Images,395.75,yes
+Table 2,Table 2,Inference time (ms),Sant et al.,Sports-1M,311.97,Zhou et al. (2020),Open Images,311.97,yes
+Table 2,Table 2,Training time (s),Sant et al.,Sports-1M,302.91,Zhou et al. (2020),Open Images,302.91,yes
+Table 2,Table 2,Parameters (M),Cabr et al.,Swimming Technique,215.34,Hu et al. (2020),TripAdvisor,215.34,yes
+Table 2,Table 2,FLOPs (G),Cabr et al.,Swimming Technique,335.34,Hu et al. (2020),TripAdvisor,335.34,yes
+Table 2,Table 2,Inference time (ms),Cabr et al.,Swimming Technique,361.48,Hu et al. (2020),TripAdvisor,361.48,yes
+Table 2,Table 2,Training time (s),Cabr et al.,Swimming Technique,221.11,Hu et al. (2020),TripAdvisor,221.11,yes
+Table 2,Table 2,Parameters (M),Cabr et al.,ImageNet,339.58,Hu et al. (2020),Expedia,339.58,yes
+Table 2,Table 2,FLOPs (G),Cabr et al.,ImageNet,237.88,Hu et al. (2020),Expedia,237.88,yes
+Table 2,Table 2,Inference time (ms),Cabr et al.,ImageNet,200.41,Hu et al. (2020),Expedia,200.41,yes
+Table 2,Table 2,Training time (s),Cabr et al.,ImageNet,301.59,Hu et al. (2020),Expedia,301.59,yes
+Table 2,Table 2,Parameters (M),Cabr et al.,Kinetics,264.36,Hu et al. (2020),Yelp,264.36,yes
+Table 2,Table 2,FLOPs (G),Cabr et al.,Kinetics,233.56,Hu et al. (2020),Yelp,233.56,yes
+Table 2,Table 2,Inference time (ms),Cabr et al.,Kinetics,369.14,Hu et al. (2020),Yelp,369.14,yes
+Table 2,Table 2,Training time (s),Cabr et al.,Kinetics,235.64,Hu et al. (2020),Yelp,235.64,yes
+Table 2,Table 2,Parameters (M),Cabr et al.,Sports-1M,389.59,Hu et al. (2020),Open Images,389.59,yes
+Table 2,Table 2,FLOPs (G),Cabr et al.,Sports-1M,314.20,Hu et al. (2020),Open Images,314.20,yes
+Table 2,Table 2,Inference time (ms),Cabr et al.,Sports-1M,227.29,Hu et al. (2020),Open Images,227.29,yes
+Table 2,Table 2,Training time (s),Cabr et al.,Sports-1M,309.49,Hu et al. (2020),Open Images,309.49,yes
+Table 2,Table 2,Parameters (M),Ma et al.,Swimming Technique,326.29,Sharma (2024),TripAdvisor,326.29,yes
+Table 2,Table 2,FLOPs (G),Ma et al.,Swimming Technique,305.51,Sharma (2024),TripAdvisor,305.51,yes
+Table 2,Table 2,Inference time (ms),Ma et al.,Swimming Technique,303.25,Sharma (2024),TripAdvisor,303.25,yes
+Table 2,Table 2,Training time (s),Ma et al.,Swimming Technique,371.38,Sharma (2024),TripAdvisor,371.38,yes
+Table 2,Table 2,Parameters (M),Ma et al.,ImageNet,304.10,Sharma (2024),Expedia,304.10,yes
+Table 2,Table 2,FLOPs (G),Ma et al.,ImageNet,232.16,Sharma (2024),Expedia,232.16,yes
+Table 2,Table 2,Inference time (ms),Ma et al.,ImageNet,334.90,Sharma (2024),Expedia,334.90,yes
+Table 2,Table 2,Training time (s),Ma et al.,ImageNet,380.34,Sharma (2024),Expedia,380.34,yes
+Table 2,Table 2,Parameters (M),Ma et al.,Kinetics,227.60,Sharma (2024),Yelp,227.60,yes
+Table 2,Table 2,FLOPs (G),Ma et al.,Kinetics,335.66,Sharma (2024),Yelp,335.66,yes
+Table 2,Table 2,Inference time (ms),Ma et al.,Kinetics,215.48,Sharma (2024),Yelp,215.48,yes
+Table 2,Table 2,Training time (s),Ma et al.,Kinetics,390.91,Sharma (2024),Yelp,390.91,yes
+Table 2,Table 2,Parameters (M),Ma et al.,Sports-1M,395.46,Sharma (2024),Open Images,395.46,yes
+Table 2,Table 2,FLOPs (G),Ma et al.,Sports-1M,346.65,Sharma (2024),Open Images,346.65,yes
+Table 2,Table 2,Inference time (ms),Ma et al.,Sports-1M,209.33,Sharma (2024),Open Images,209.33,yes
+Table 2,Table 2,Training time (s),Ma et al.,Sports-1M,355.87,Sharma (2024),Open Images,355.87,yes
+Table 2,Table 2,Parameters (M),Ours,Swimming Technique,177.00,Ours,TripAdvisor,177.00,yes
+Table 2,Table 2,FLOPs (G),Ours,Swimming Technique,222.90,Ours,TripAdvisor,222.90,yes
+Table 2,Table 2,Inference time (ms),Ours,Swimming Technique,158.58,Ours,TripAdvisor,158.58,yes
+Table 2,Table 2,Training time (s),Ours,Swimming Technique,114.97,Ours,TripAdvisor,114.97,yes
+Table 2,Table 2,Parameters (M),Ours,ImageNet,192.73,Ours,Expedia,192.73,yes
+Table 2,Table 2,FLOPs (G),Ours,ImageNet,133.35,Ours,Expedia,133.35,yes
+Table 2,Table 2,Inference time (ms),Ours,ImageNet,108.83,Ours,Expedia,108.83,yes
+Table 2,Table 2,Training time (s),Ours,ImageNet,197.33,Ours,Expedia,197.33,yes
+Table 2,Table 2,Parameters (M),Ours,Kinetics,191.45,Ours,Yelp,191.45,yes
+Table 2,Table 2,FLOPs (G),Ours,Kinetics,122.30,Ours,Yelp,122.30,yes
+Table 2,Table 2,Inference time (ms),Ours,Kinetics,208.18,Ours,Yelp,208.18,yes
+Table 2,Table 2,Training time (s),Ours,Kinetics,128.27,Ours,Yelp,128.27,yes
+Table 2,Table 2,Parameters (M),Ours,Sports-1M,143.93,Ours,Open Images,143.93,yes
+Table 2,Table 2,FLOPs (G),Ours,Sports-1M,118.94,Ours,Open Images,118.94,yes
+Table 2,Table 2,Inference time (ms),Ours,Sports-1M,202.95,Ours,Open Images,202.95,yes
+Table 2,Table 2,Training time (s),Ours,Sports-1M,126.93,Ours,Open Images,126.93,yes
+Table 3,Table 3,Accuracy,MCNN,Swimming Technique,93.78,CNN,TripAdvisor,93.78,yes
+Table 3,Table 3,Recall,MCNN,Swimming Technique,85.76,CNN,TripAdvisor,85.76,yes
+Table 3,Table 3,F1,MCNN,Swimming Technique,85.36,CNN,TripAdvisor,85.36,yes
+Table 3,Table 3,AUC,MCNN,Swimming Technique,92.12,CNN,TripAdvisor,92.12,yes
+Table 3,Table 3,Accuracy,MCNN,ImageNet,92.14,CNN,Expedia,92.14,yes
+Table 3,Table 3,Recall,MCNN,ImageNet,89.02,CNN,Expedia,89.02,yes
+Table 3,Table 3,F1,MCNN,ImageNet,87.66,CNN,Expedia,87.66,yes
+Table 3,Table 3,AUC,MCNN,ImageNet,89.26,CNN,Expedia,89.26,yes
+Table 3,Table 3,Accuracy,MCNN,Kinetics,89.08,CNN,Yelp,89.08,yes
+Table 3,Table 3,Recall,MCNN,Kinetics,86.97,CNN,Yelp,86.97,yes
+Table 3,Table 3,F1,MCNN,Kinetics,87.83,CNN,Yelp,87.83,yes
+Table 3,Table 3,AUC,MCNN,Kinetics,88.38,CNN,Yelp,88.38,yes
+Table 3,Table 3,Accuracy,MCNN,Sports-1M,89.77,CNN,Open Images,89.77,yes
+Table 3,Table 3,Recall,MCNN,Sports-1M,85.81,CNN,Open Images,85.81,yes
+Table 3,Table 3,F1,MCNN,Sports-1M,87.25,CNN,Open Images,87.25,yes
+Table 3,Table 3,AUC,MCNN,Sports-1M,89.26,CNN,Open Images,89.26,yes
+Table 3,Table 3,Accuracy,MRNN,Swimming Technique,93.59,GRU,TripAdvisor,93.59,yes
+Table 3,Table 3,Recall,MRNN,Swimming Technique,92.35,GRU,TripAdvisor,92.35,yes
+Table 3,Table 3,F1,MRNN,Swimming Technique,88.26,GRU,TripAdvisor,88.26,yes
+Table 3,Table 3,AUC,MRNN,Swimming Technique,90.16,GRU,TripAdvisor,90.16,yes
+Table 3,Table 3,Accuracy,MRNN,ImageNet,94.56,GRU,Expedia,94.56,yes
+Table 3,Table 3,Recall,MRNN,ImageNet,88.1,GRU,Expedia,88.10,yes
+Table 3,Table 3,F1,MRNN,ImageNet,85.69,GRU,Expedia,85.69,yes
+Table 3,Table 3,AUC,MRNN,ImageNet,93.33,GRU,Expedia,93.33,yes
+Table 3,Table 3,Accuracy,MRNN,Kinetics,86.33,GRU,Yelp,86.33,yes
+Table 3,Table 3,Recall,MRNN,Kinetics,92.82,GRU,Yelp,92.82,yes
+Table 3,Table 3,F1,MRNN,Kinetics,90.81,GRU,Yelp,90.81,yes
+Table 3,Table 3,AUC,MRNN,Kinetics,93.12,GRU,Yelp,93.12,yes
+Table 3,Table 3,Accuracy,MRNN,Sports-1M,87.7,GRU,Open Images,87.70,yes
+Table 3,Table 3,Recall,MRNN,Sports-1M,91.6,GRU,Open Images,91.60,yes
+Table 3,Table 3,F1,MRNN,Sports-1M,88.6,GRU,Open Images,88.60,yes
+Table 3,Table 3,AUC,MRNN,Sports-1M,84.5,GRU,Open Images,84.50,yes
+Table 3,Table 3,Accuracy,MGAN,Swimming Technique,85.88,BiLSTM,TripAdvisor,85.88,yes
+Table 3,Table 3,Recall,MGAN,Swimming Technique,92.53,BiLSTM,TripAdvisor,92.53,yes
+Table 3,Table 3,F1,MGAN,Swimming Technique,89.46,BiLSTM,TripAdvisor,89.46,yes
+Table 3,Table 3,AUC,MGAN,Swimming Technique,85.35,BiLSTM,TripAdvisor,85.35,yes
+Table 3,Table 3,Accuracy,MGAN,ImageNet,88.1,BiLSTM,Expedia,88.10,yes
+Table 3,Table 3,Recall,MGAN,ImageNet,83.99,BiLSTM,Expedia,83.99,yes
+Table 3,Table 3,F1,MGAN,ImageNet,85.3,BiLSTM,Expedia,85.30,yes
+Table 3,Table 3,AUC,MGAN,ImageNet,88.99,BiLSTM,Expedia,88.99,yes
+Table 3,Table 3,Accuracy,MGAN,Kinetics,93.87,BiLSTM,Yelp,93.87,yes
+Table 3,Table 3,Recall,MGAN,Kinetics,87.49,BiLSTM,Yelp,87.49,yes
+Table 3,Table 3,F1,MGAN,Kinetics,86.98,BiLSTM,Yelp,86.98,yes
+Table 3,Table 3,AUC,MGAN,Kinetics,84.25,BiLSTM,Yelp,84.25,yes
+Table 3,Table 3,Accuracy,MGAN,Sports-1M,93.92,BiLSTM,Open Images,93.92,yes
+Table 3,Table 3,Recall,MGAN,Sports-1M,93.17,BiLSTM,Open Images,93.17,yes
+Table 3,Table 3,F1,MGAN,Sports-1M,85.31,BiLSTM,Open Images,85.31,yes
+Table 3,Table 3,AUC,MGAN,Sports-1M,89.49,BiLSTM,Open Images,89.49,yes
+Table 3,Table 3,Accuracy,Ours,Swimming Technique,98.16,SelfAM-Vtrans,TripAdvisor,98.16,yes
+Table 3,Table 3,Recall,Ours,Swimming Technique,94.9,SelfAM-Vtrans,TripAdvisor,94.90,yes
+Table 3,Table 3,F1,Ours,Swimming Technique,92.87,SelfAM-Vtrans,TripAdvisor,92.87,yes
+Table 3,Table 3,AUC,Ours,Swimming Technique,92.93,SelfAM-Vtrans,TripAdvisor,92.93,yes
+Table 3,Table 3,Accuracy,Ours,ImageNet,97.31,SelfAM-Vtrans,Expedia,97.31,yes
+Table 3,Table 3,Recall,Ours,ImageNet,95.08,SelfAM-Vtrans,Expedia,95.08,yes
+Table 3,Table 3,F1,Ours,ImageNet,92.62,SelfAM-Vtrans,Expedia,92.62,yes
+Table 3,Table 3,AUC,Ours,ImageNet,92.22,SelfAM-Vtrans,Expedia,92.22,yes
+Table 3,Table 3,Accuracy,Ours,Kinetics,98.45,SelfAM-Vtrans,Yelp,98.45,yes
+Table 3,Table 3,Recall,Ours,Kinetics,94.29,SelfAM-Vtrans,Yelp,94.29,yes
+Table 3,Table 3,F1,Ours,Kinetics,93.32,SelfAM-Vtrans,Yelp,93.32,yes
+Table 3,Table 3,AUC,Ours,Kinetics,91.34,SelfAM-Vtrans,Yelp,91.34,yes
+Table 3,Table 3,Accuracy,Ours,Sports-1M,98.18,SelfAM-Vtrans,Open Images,98.18,yes
+Table 3,Table 3,Recall,Ours,Sports-1M,94.33,SelfAM-Vtrans,Open Images,94.33,yes
+Table 3,Table 3,F1,Ours,Sports-1M,91.96,SelfAM-Vtrans,Open Images,91.96,yes
+Table 3,Table 3,AUC,Ours,Sports-1M,91.56,SelfAM-Vtrans,Open Images,91.56,yes
+Table 4,Table 4,Parameters (M),MCNN,Swimming Technique,328.21,Swin-transformer,TripAdvisor,328.21,yes
+Table 4,Table 4,FLOPs (G),MCNN,Swimming Technique,304.96,Swin-transformer,TripAdvisor,304.96,yes
+Table 4,Table 4,Inference time (ms),MCNN,Swimming Technique,249.11,Swin-transformer,TripAdvisor,249.11,yes
+Table 4,Table 4,Training time (s),MCNN,Swimming Technique,303.41,Swin-transformer,TripAdvisor,303.41,yes
+Table 4,Table 4,Parameters (M),MCNN,ImageNet,290.37,Swin-transformer,Expedia,290.37,yes
+Table 4,Table 4,FLOPs (G),MCNN,ImageNet,250.07,Swin-transformer,Expedia,250.07,yes
+Table 4,Table 4,Inference time (ms),MCNN,ImageNet,331.06,Swin-transformer,Expedia,331.06,yes
+Table 4,Table 4,Training time (s),MCNN,ImageNet,282.68,Swin-transformer,Expedia,282.68,yes
+Table 4,Table 4,Parameters (M),MCNN,Kinetics,341.81,Swin-transformer,Yelp,341.81,yes
+Table 4,Table 4,FLOPs (G),MCNN,Kinetics,257.36,Swin-transformer,Yelp,257.36,yes
+Table 4,Table 4,Inference time (ms),MCNN,Kinetics,318.86,Swin-transformer,Yelp,318.86,yes
+Table 4,Table 4,Training time (s),MCNN,Kinetics,284.97,Swin-transformer,Yelp,284.97,yes
+Table 4,Table 4,Parameters (M),MCNN,Sports-1M,296.08,Swin-transformer,Open Images,296.08,yes
+Table 4,Table 4,FLOPs (G),MCNN,Sports-1M,208.04,Swin-transformer,Open Images,208.04,yes
+Table 4,Table 4,Inference time (ms),MCNN,Sports-1M,249.22,Swin-transformer,Open Images,249.22,yes
+Table 4,Table 4,Training time (s),MCNN,Sports-1M,282.81,Swin-transformer,Open Images,282.81,yes
+Table 4,Table 4,Parameters (M),MRNN,Swimming Technique,259.14,Graph-transformer,TripAdvisor,259.14,yes
+Table 4,Table 4,FLOPs (G),MRNN,Swimming Technique,246.81,Graph-transformer,TripAdvisor,246.81,yes
+Table 4,Table 4,Inference time (ms),MRNN,Swimming Technique,275.01,Graph-transformer,TripAdvisor,275.01,yes
+Table 4,Table 4,Training time (s),MRNN,Swimming Technique,231.44,Graph-transformer,TripAdvisor,231.44,yes
+Table 4,Table 4,Parameters (M),MRNN,ImageNet,284.81,Graph-transformer,Expedia,284.81,yes
+Table 4,Table 4,FLOPs (G),MRNN,ImageNet,396.08,Graph-transformer,Expedia,396.08,yes
+Table 4,Table 4,Inference time (ms),MRNN,ImageNet,249.56,Graph-transformer,Expedia,249.56,yes
+Table 4,Table 4,Training time (s),MRNN,ImageNet,215.22,Graph-transformer,Expedia,215.22,yes
+Table 4,Table 4,Parameters (M),MRNN,Kinetics,399.37,Graph-transformer,Yelp,399.37,yes
+Table 4,Table 4,FLOPs (G),MRNN,Kinetics,306.77,Graph-transformer,Yelp,306.77,yes
+Table 4,Table 4,Inference time (ms),MRNN,Kinetics,335.97,Graph-transformer,Yelp,335.97,yes
+Table 4,Table 4,Training time (s),MRNN,Kinetics,330.68,Graph-transformer,Yelp,330.68,yes
+Table 4,Table 4,Parameters (M),MRNN,Sports-1M,399.67,Graph-transformer,Open Images,399.67,yes
+Table 4,Table 4,FLOPs (G),MRNN,Sports-1M,338.17,Graph-transformer,Open Images,338.17,yes
+Table 4,Table 4,Inference time (ms),MRNN,Sports-1M,287.30,Graph-transformer,Open Images,287.30,yes
+Table 4,Table 4,Training time (s),MRNN,Sports-1M,262.95,Graph-transformer,Open Images,262.95,yes
+Table 4,Table 4,Parameters (M),MGAN,Swimming Technique,269.87,Transformer,TripAdvisor,269.87,yes
+Table 4,Table 4,FLOPs (G),MGAN,Swimming Technique,338.84,Transformer,TripAdvisor,338.84,yes
+Table 4,Table 4,Inference time (ms),MGAN,Swimming Technique,376.72,Transformer,TripAdvisor,376.72,yes
+Table 4,Table 4,Training time (s),MGAN,Swimming Technique,389.20,Transformer,TripAdvisor,389.20,yes
+Table 4,Table 4,Parameters (M),MGAN,ImageNet,229.19,Transformer,Expedia,229.19,yes
+Table 4,Table 4,FLOPs (G),MGAN,ImageNet,360.81,Transformer,Expedia,360.81,yes
+Table 4,Table 4,Inference time (ms),MGAN,ImageNet,279.19,Transformer,Expedia,279.19,yes
+Table 4,Table 4,Training time (s),MGAN,ImageNet,305.23,Transformer,Expedia,305.23,yes
+Table 4,Table 4,Parameters (M),MGAN,Kinetics,255.55,Transformer,Yelp,255.55,yes
+Table 4,Table 4,FLOPs (G),MGAN,Kinetics,257.07,Transformer,Yelp,257.07,yes
+Table 4,Table 4,Inference time (ms),MGAN,Kinetics,341.24,Transformer,Yelp,341.24,yes
+Table 4,Table 4,Training time (s),MGAN,Kinetics,351.83,Transformer,Yelp,351.83,yes
+Table 4,Table 4,Parameters (M),MGAN,Sports-1M,379.39,Transformer,Open Images,379.39,yes
+Table 4,Table 4,FLOPs (G),MGAN,Sports-1M,391.93,Transformer,Open Images,391.93,yes
+Table 4,Table 4,Inference time (ms),MGAN,Sports-1M,335.80,Transformer,Open Images,335.80,yes
+Table 4,Table 4,Training time (s),MGAN,Sports-1M,370.03,Transformer,Open Images,370.03,yes
+Table 4,Table 4,Parameters (M),Ours,Swimming Technique,107.88,SelfAM-Vtrans,TripAdvisor,107.88,yes
+Table 4,Table 4,FLOPs (G),Ours,Swimming Technique,121.12,SelfAM-Vtrans,TripAdvisor,121.12,yes
+Table 4,Table 4,Inference time (ms),Ours,Swimming Technique,158.02,SelfAM-Vtrans,TripAdvisor,158.02,yes
+Table 4,Table 4,Training time (s),Ours,Swimming Technique,213.89,SelfAM-Vtrans,TripAdvisor,213.89,yes
+Table 4,Table 4,Parameters (M),Ours,ImageNet,137.65,SelfAM-Vtrans,Expedia,137.65,yes
+Table 4,Table 4,FLOPs (G),Ours,ImageNet,168.31,SelfAM-Vtrans,Expedia,168.31,yes
+Table 4,Table 4,Inference time (ms),Ours,ImageNet,222.03,SelfAM-Vtrans,Expedia,222.03,yes
+Table 4,Table 4,Training time (s),Ours,ImageNet,154.32,SelfAM-Vtrans,Expedia,154.32,yes
+Table 4,Table 4,Parameters (M),Ours,Kinetics,207.48,SelfAM-Vtrans,Yelp,207.48,yes
+Table 4,Table 4,FLOPs (G),Ours,Kinetics,103.57,SelfAM-Vtrans,Yelp,103.57,yes
+Table 4,Table 4,Inference time (ms),Ours,Kinetics,108.22,SelfAM-Vtrans,Yelp,108.22,yes
+Table 4,Table 4,Training time (s),Ours,Kinetics,157.11,SelfAM-Vtrans,Yelp,157.11,yes
+Table 4,Table 4,Parameters (M),Ours,Sports-1M,151.60,SelfAM-Vtrans,Open Images,151.60,yes
+Table 4,Table 4,FLOPs (G),Ours,Sports-1M,201.48,SelfAM-Vtrans,Open Images,201.48,yes
+Table 4,Table 4,Inference time (ms),Ours,Sports-1M,211.11,SelfAM-Vtrans,Open Images,211.11,yes
+Table 4,Table 4,Training time (s),Ours,Sports-1M,104.16,SelfAM-Vtrans,Open Images,104.16,yes

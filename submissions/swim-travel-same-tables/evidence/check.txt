@@ -1,0 +1,12 @@
+numbers.csv
+  Table 1  共 112 格，相同 112 格
+  Table 2  共 112 格，相同 110 格
+  Table 3  共 64 格，相同 64 格
+  Table 4  共 64 格，相同 64 格
+  合计 352 格，相同 350 格，不同 2 格
+    Table 2 Training time (s)  A Wang et al. / Sports-1M = 290.39  B Chen et al. (2021) / Open Images = 390.39  相差 100.00
+    Table 2 Training time (s)  A Biewe et al. / Sports-1M = 265.83  B Duan et al. (2020) / Open Images = 365.83  相差 100.00
+
+重新下载的原文
+  合计 352 格，相同 350 格，不同 2 格
+  与 numbers.csv 逐格核对，全部一致
