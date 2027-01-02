@@ -1,0 +1,6 @@
+固定来源 HTTP 核验（2026-12-31）
+
+200 https://arxiv.org/abs/2405.14616v1
+200 https://arxiv.org/pdf/2405.14616v1
+200 https://github.com/kwuking/TimeMixer/blob/d6acc2017a8b04b2c3d7e612d459c6c8bac20739/utils/metrics.py
+200 https://raw.githubusercontent.com/kwuking/TimeMixer/d6acc2017a8b04b2c3d7e612d459c6c8bac20739/utils/metrics.py

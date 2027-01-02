@@ -1,0 +1,6 @@
+PDF 版本与页码核对
+
+固定 PDF：https://arxiv.org/pdf/2405.14616v1
+第一页标出 arXiv:2405.14616v1、标题 TimeMixer: Decomposable Multiscale Mixing for Time Series Forecasting。
+用 pdftotext -f 13 -l 13 -layout 核对到第 13 页的 Metric details。该页将 PEMS 短期预测列为 MAE、MAPE、RMSE，并给出 MAPE 为 100/F 乘以各时间点绝对误差与真实值绝对值之比的总和。页面没有给出“误差大于 5 时置零”的规则。
+该摘要是页内短摘要，不复制 PDF 正文或整页。

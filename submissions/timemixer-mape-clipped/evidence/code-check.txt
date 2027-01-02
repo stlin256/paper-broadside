@@ -1,0 +1,6 @@
+固定代码核对
+
+代码：https://github.com/kwuking/TimeMixer/blob/d6acc2017a8b04b2c3d7e612d459c6c8bac20739/utils/metrics.py
+utils/metrics.py 第 26–29 行的 MAPE 函数先求相对误差，再对大于 5 的项调用 np.where 置为 0，最后直接取均值，没有乘以 100。
+同一提交的 exp/exp_long_term_forecasting.py 第 333–350 行在 PEMS 测试中调用 metric 并把 mape 写入结果字段。该入口属于长预测脚本，不能证明表 3 的短期实验使用此值。
+本文件只保留固定链接、行号、摘要和哈希，不粘贴上游源代码。

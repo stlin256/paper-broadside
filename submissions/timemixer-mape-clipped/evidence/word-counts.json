@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "一句话标题": {
+      "length": 37,
+      "limit": 50,
+      "passed": true
+    },
+    "一分钟读懂": {
+      "length": 111,
+      "limit": 240,
+      "passed": true
+    },
+    "原说法": {
+      "length": 102,
+      "limit": 180,
+      "passed": true
+    },
+    "动手核对": {
+      "length": 88,
+      "limit": 200,
+      "passed": true
+    },
+    "核对结果": {
+      "length": 80,
+      "limit": 180,
+      "passed": true
+    },
+    "证据边界": {
+      "length": 69,
+      "limit": 180,
+      "passed": true
+    },
+    "来源定位": {
+      "length": 329,
+      "limit": 400,
+      "passed": true
+    },
+    "调查记录": {
+      "length": 2458,
+      "limit": null,
+      "passed": true
+    }
+  },
+  "all_limited_sections_pass": true,
+  "count_rule": "len(body.strip()) in Python"
+}

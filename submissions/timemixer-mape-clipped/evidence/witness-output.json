@@ -1,0 +1,103 @@
+{
+  "two_point_control": {
+    "pred": [
+      2,
+      7
+    ],
+    "true": [
+      1,
+      1
+    ],
+    "relative_errors": [
+      1.0,
+      6.0
+    ],
+    "upstream_mean": 0.5,
+    "drop_mean": 1.0,
+    "unclipped_percent": 350.0
+  },
+  "upstream_file": "utils/metrics.py",
+  "upstream_sha256": "09e243e50baa6373286d3fe9954ab99075fa254e310b99769318b666ab92806a",
+  "function": "MAPE",
+  "source_lines": "26-29",
+  "paper_formula": "100/F * sum(abs(X_i - Xhat_i) / abs(X_i))",
+  "cases": [
+    {
+      "name": "exact_match",
+      "pred": 1.0,
+      "true": 1.0,
+      "relative_error": 0.0,
+      "upstream_return": 0.0,
+      "upstream_special": null,
+      "paper_mape_percent": 0.0,
+      "status": "defined"
+    },
+    {
+      "name": "ordinary_100_percent_error",
+      "pred": 2.0,
+      "true": 1.0,
+      "relative_error": 1.0,
+      "upstream_return": 1.0,
+      "upstream_special": null,
+      "paper_mape_percent": 100.0,
+      "status": "defined"
+    },
+    {
+      "name": "at_500_percent_relative_error_boundary",
+      "pred": 6.0,
+      "true": 1.0,
+      "relative_error": 5.0,
+      "upstream_return": 5.0,
+      "upstream_special": null,
+      "paper_mape_percent": 500.0,
+      "status": "defined"
+    },
+    {
+      "name": "above_500_percent_relative_error",
+      "pred": 7.0,
+      "true": 1.0,
+      "relative_error": 6.0,
+      "upstream_return": 0.0,
+      "upstream_special": null,
+      "paper_mape_percent": 600.0,
+      "status": "defined"
+    },
+    {
+      "name": "negative_ground_truth",
+      "pred": -2.0,
+      "true": -1.0,
+      "relative_error": 1.0,
+      "upstream_return": 1.0,
+      "upstream_special": null,
+      "paper_mape_percent": 100.0,
+      "status": "defined"
+    },
+    {
+      "name": "zero_ground_truth_zero_prediction",
+      "pred": 0.0,
+      "true": 0.0,
+      "relative_error": null,
+      "upstream_return": null,
+      "upstream_special": "nan",
+      "paper_mape_percent": null,
+      "status": "undefined_by_paper_denominator"
+    },
+    {
+      "name": "zero_ground_truth_nonzero_prediction",
+      "pred": 1.0,
+      "true": 0.0,
+      "relative_error": null,
+      "upstream_return": 0.0,
+      "upstream_special": null,
+      "paper_mape_percent": null,
+      "status": "undefined_by_paper_denominator"
+    }
+  ],
+  "checks": {
+    "exact_match_is_zero": true,
+    "boundary_is_retained": true,
+    "above_boundary_is_zeroed": true,
+    "paper_uses_percent_scale": true,
+    "zero_denominator_is_undefined": true
+  }
+}

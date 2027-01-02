@@ -1,0 +1,32 @@
+四重实时查重（候选关键词逐项核对；日期：2026-12-31）
+
+$ local term: TimeMixer
+
+$ local term: 2405.14616
+
+$ local term: kwuking
+
+$ local term: mape > 5
+
+$ local term: MAPE clipped
+
+$ local term: TimeMixer MAPE
+
+$ curl -L --fail --silent https://stlin256.github.io/paper-broadside/registry.json | python3 candidate-term scan
+TimeMixer [no output]
+2405.14616 [no output]
+kwuking [no output]
+mape > 5 [no output]
+MAPE clipped [no output]
+TimeMixer MAPE [no output]
+
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title' | candidate-term scan
+TimeMixer [no output]
+2405.14616 [no output]
+kwuking [no output]
+mape > 5 [no output]
+MAPE clipped [no output]
+TimeMixer MAPE [no output]
+
+All PR titles command used exactly: gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title'
+PR title count: 376
