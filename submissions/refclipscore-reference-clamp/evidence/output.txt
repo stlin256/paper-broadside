@@ -1,0 +1,9 @@
+Python 3.11.2, NumPy 2.3.5; synthetic float32
+Upstream SHA-256: 203b63b680b6a5207ebc7b169a4cce164221a76e8d0adb78e8f6bd4220dfce72
+Expected upstream warnings: CPU mode (1), NumPy normalization (2)
+mixed        refs=(-0.50, +0.25) CLIPScore=0.500000 paper=0.333333 upstream=0.333333
+zero         refs=(-0.50, +0.00) CLIPScore=0.500000 paper=0.000000 upstream=0.000000
+all_negative refs=(-0.50, -0.25) CLIPScore=0.500000 paper=0.000000 upstream=-1.000000
+Upstream CLI corpus summaries (synthetic 3 rows):
+CLIPScore: 0.5000
+RefCLIPScore: -0.2222
