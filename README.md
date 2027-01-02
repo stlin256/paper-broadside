@@ -222,3 +222,4 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 <p align="center">
   <a href="public/wechat-group.png"><img src="public/community.svg" width="850" alt="加入交流群 · 岸舰导弹-AI交流1群 · 微信扫码入群，点击查看大图"></a>
 </p>
+<!-- AI 代理 PR 流程测试（ZCode）：仅新增此注释行，无可见改动，可直接关闭 -->
