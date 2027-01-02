@@ -173,7 +173,7 @@ import RecordTools from "./RecordTools.astro";
   const status = document.querySelector<HTMLElement>("#zipStatus")!;
   const f = document.querySelector<HTMLFormElement>("#entry")!;
   const sel = f.querySelector<HTMLSelectElement>('select[name="kind"]')!;
-  applySubmitPresets(f, location.search);
+  const draftDefaults = applySubmitPresets(f, location.search);
   const view = document.querySelector<HTMLElement>("#preview")!,
     pre = view.querySelector("#draftMarkdown")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
@@ -234,7 +234,7 @@ import RecordTools from "./RecordTools.astro";
   };
   f.addEventListener("input", onFormEdit);
   f.addEventListener("change", onFormEdit);
-  bindDraft(f, invalidatePreview);
+  bindDraft(f, invalidatePreview, draftDefaults);
   f.onsubmit = async (e) => {
     e.preventDefault();
     const token = gate.invalidate();

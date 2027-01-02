@@ -57,7 +57,22 @@ export function parseSavedDraft(
   };
 }
 
-export function bindDraft(form: HTMLFormElement, changed: () => void) {
+export type DraftDefaults = {
+  kind?: string;
+  ref?: string;
+};
+
+function defaultKindValue(control: HTMLSelectElement): string {
+  const options = [...control.options];
+  const selected = options.find((o) => o.defaultSelected) ?? options[0];
+  return selected?.value ?? "";
+}
+
+export function bindDraft(
+  form: HTMLFormElement,
+  changed: () => void,
+  defaults?: DraftDefaults,
+) {
   const host = document.getElementById("draft-option")!;
   const enable = host.querySelector("input")!;
   const note = host.querySelector("[role=status]")!;
@@ -66,11 +81,11 @@ export function bindDraft(form: HTMLFormElement, changed: () => void) {
   const fields = [
     ...form.querySelectorAll<HTMLTextAreaElement>("textarea[name]"),
   ];
+  const initialKind = defaults?.kind ?? defaultKindValue(control);
+  const initialRef = defaults?.ref ?? ref.defaultValue ?? "";
   const key =
     "pb:tab-draft:v1:" +
-    JSON.stringify([location.pathname, control.value, ref.value]);
-  const initialKind = control.value,
-    initialRef = ref.value;
+    JSON.stringify([location.pathname, initialKind, initialRef]);
   function values() {
     return fields.map((field) => field.value);
   }
@@ -130,6 +145,7 @@ export function bindDraft(form: HTMLFormElement, changed: () => void) {
       unavailable();
     }
   });
+  enable.checked = false;
   const storage = getSessionStorage();
   if (!storage) {
     unavailable();
