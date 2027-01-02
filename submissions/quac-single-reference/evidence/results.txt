@@ -1,0 +1,9 @@
+control ['red', 'blue'] human F1 0.0
+control ['red'] human F1 1.0
+control ['red', 'red', 'red', 'red', 'red'] human F1 1.0
+dialogs 1000 questions 7354
+raw references -> questions [(1, 8), (2, 132), (3, 1175), (4, 2086), (5, 3953)]
+singletons by 1-based dialog {371: 8}
+singleton human F1 [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+above or at threshold 6573
+first reference replay: Model F1 >= Human F1 (Questions): 6562 / 6573, 99.8%
