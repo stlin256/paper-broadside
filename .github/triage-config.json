@@ -1,0 +1,11 @@
+{
+  "defaultMaxOpen": 5,
+  "allowlistMaxOpen": 10,
+  "allowlist": [],
+  "labels": {
+    "needsConfirm": "triage:needs-confirm",
+    "needsFix": "triage:needs-fix",
+    "quotaExceeded": "triage:quota",
+    "duplicateSuspect": "triage:duplicate-check"
+  }
+}
