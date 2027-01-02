@@ -1,0 +1,11 @@
+TFB 的 MASE 实现会在预测误差非零且剩余分母为正时漏掉首个季节差分
+TFB 用 MASE 比较预测误差与训练期的季节朴素误差。论文公式要求训练序列有 M−S 项差分，代码却从零基下标 S+1 开始，漏掉下标 S。标准库见证脚本直接加载固定提交的真实函数。在一个季节长度 3 的控制输入上，函数给 0.142857，按论文公式应为 0.111111。另一个季节长度 1 的反例也重现差异。输入是自设对照，不是论文原始数据，因此这里只确认口径缺陷，不推算榜单变化。标题所说的抬高仅指预测误差非零且剩余分母为正。
+原说法 · 论文第 7 个 PDF 页的 §4.3.2、式（14）把 MASE 定义为预测期平均绝对误差除以训练期全部 M−S 个季节差分的平均绝对误差。官方代码声称按给定季节性计算该指标。
+动手核对 · 取训练序列 `[0,10,30,60,100,150]`、季节长度 `S=3`，预测真值 `[20,20]`、预测 `[10,10]`。手工把训练差分从下标 3 到 5 全部相加，再与预测平均绝对误差相除。然后运行 `evidence/verify_mase.py`，看它是否一致。
+核对结果 · 实测函数返回 `0.14285714285714285`，完整差分公式返回 `0.1111111111111111`。函数只累加下标 4、5，遗漏下标 3。季节长度 1 的控制输入同样不一致，零误差对照仍为 0。
+证据边界 · 这证明固定提交的 MASE 局部实现与论文式（14）不等价，并会在遗漏差分非零时改变数值。没有重跑 TFB 全部数据，也没有把差异外推成论文表格、榜单或排名变化。需要作者说明历史结果实际调用的提交、季节性和修复后重算，才能判断发布数字受影响的范围。
+来源定位 · 论文 PDF `https://www.vldb.org/pvldb/vol17/p2363-hu.pdf`，PDF 第 7 页（印刷页 2369），§4.3.2，式（14）。代码固定提交 `https://github.com/decisionintelligence/TFB/commit/7adf118ddf8ebbdd5eee8210df31e7943649855b`，文件 `regression_metrics.py:51-72`，循环第 67 行。同期配置文件 `fixed_forecast_config_daily.json:24-40` 使用季节长度 7。哈希和状态见 `evidence/sources.json`、`evidence/source-status.txt`。
+原文 · 代码
+⟦    for i in range((seasonality + 1), len(hist_data)):⟧
+批注　循环从季节长度加一开始，跳过零基下标等于季节长度的首个季节差分。
+7adf118，regression_metrics.py 第 67–67 行　https://github.com/decisionintelligence/TFB/blob/7adf118ddf8ebbdd5eee8210df31e7943649855b/ts_benchmark/evaluation/metrics/regression_metrics.py#L67-L67

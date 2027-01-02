@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "access_date": "2026-12-31",
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0 (DATA-LICENSE.md)",
+    "third_party": "Fixed HTTPS links and SHA-256 only, no relicensing"
+  },
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "TFB: Towards Comprehensive and Fair Benchmarking of Time Series Forecasting Methods",
+      "url": "https://www.vldb.org/pvldb/vol17/p2363-hu.pdf",
+      "version_or_location": "PVLDB 17(9), 2024, PDF page 7 / printed page 2369, section 4.3.2, Equation 14",
+      "sha256": "416f444c667a05a036def96700449170e2442033b7542dd3825860f170f16c46",
+      "http_status": 200,
+      "license_note": "Third-party CC BY-NC-ND 4.0 publication, not relicensed here"
+    },
+    {
+      "kind": "upstream_code",
+      "title": "TFB regression metrics",
+      "url": "https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/ts_benchmark/evaluation/metrics/regression_metrics.py",
+      "version_or_location": "commit 7adf118ddf8ebbdd5eee8210df31e7943649855b, lines 51-72",
+      "sha256": "05a94a3852eb9a160a08fafd5f0acfe74558e3fa6d2533c906b21362f99a9405",
+      "http_status": 200,
+      "license_note": "Third-party MIT repository code, not relicensed here"
+    },
+    {
+      "kind": "upstream_config",
+      "title": "TFB daily fixed-forecast configuration",
+      "url": "https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/config/fixed_forecast_config_daily.json",
+      "version_or_location": "commit 7adf118ddf8ebbdd5eee8210df31e7943649855b, lines 24-40, seasonality 7",
+      "sha256": "d0dd7ca0fb7fc710b53c5ccad154d5354cdced71c0784f810077b410e15ade92",
+      "http_status": 200,
+      "license_note": "Third-party MIT repository metadata, not relicensed here"
+    },
+    {
+      "kind": "upstream_license",
+      "title": "TFB repository license",
+      "url": "https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/LICENSE",
+      "version_or_location": "commit 7adf118ddf8ebbdd5eee8210df31e7943649855b",
+      "sha256": "212e9147f810f6ca6d14f3f6b0182f141e69f1da7d2c429aaebf27e6c0ed25b6",
+      "http_status": 200,
+      "license_note": "Third-party license text, not copied into this package"
+    }
+  ]
+}

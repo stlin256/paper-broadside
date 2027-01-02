@@ -1,0 +1,16 @@
+固定提交：7adf118ddf8ebbdd5eee8210df31e7943649855b
+访问日期：2026-12-31
+
+$ curl -L -s -o /dev/null -w '%{http_code} %{url_effective}\n' https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/ts_benchmark/evaluation/metrics/regression_metrics.py
+200 https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/ts_benchmark/evaluation/metrics/regression_metrics.py
+
+$ curl -L -s -o /dev/null -w '%{http_code} %{url_effective}\n' https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/config/fixed_forecast_config_daily.json
+200 https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/config/fixed_forecast_config_daily.json
+
+$ curl -L -s -o /dev/null -w '%{http_code} %{url_effective}\n' https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/LICENSE
+200 https://raw.githubusercontent.com/decisionintelligence/TFB/7adf118ddf8ebbdd5eee8210df31e7943649855b/LICENSE
+
+$ curl -L -s -o /dev/null -w '%{http_code} %{url_effective}\n' https://www.vldb.org/pvldb/vol17/p2363-hu.pdf
+200 https://www.vldb.org/pvldb/vol17/p2363-hu.pdf
+
+第三方论文、代码与数据均只以固定 HTTPS 链接和 SHA-256 作为来源记录，未复制或重新授权。

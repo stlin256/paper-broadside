@@ -1,0 +1,101 @@
+{
+  "upstream_sha256": "05a94a3852eb9a160a08fafd5f0acfe74558e3fa6d2533c906b21362f99a9405",
+  "expected_sha256": "05a94a3852eb9a160a08fafd5f0acfe74558e3fa6d2533c906b21362f99a9405",
+  "cases": [
+    {
+      "name": "zero-forecast-error-control",
+      "status": "ok",
+      "observed": 0.0,
+      "expected": 0.0,
+      "difference": 0.0,
+      "seasonality": 3,
+      "hist_length": 6,
+      "full_seasonal_differences": [
+        60,
+        90,
+        120
+      ],
+      "full_difference_mean": 90.0,
+      "upstream_difference_indices_zero_based": [
+        4,
+        5
+      ],
+      "upstream_difference_values": [
+        90,
+        120
+      ]
+    },
+    {
+      "name": "valid-seasonality-3-counterexample",
+      "status": "ok",
+      "observed": 0.14285714285714285,
+      "expected": 0.1111111111111111,
+      "difference": 0.031746031746031744,
+      "seasonality": 3,
+      "hist_length": 6,
+      "full_seasonal_differences": [
+        60,
+        90,
+        120
+      ],
+      "full_difference_mean": 90.0,
+      "upstream_difference_indices_zero_based": [
+        4,
+        5
+      ],
+      "upstream_difference_values": [
+        90,
+        120
+      ]
+    },
+    {
+      "name": "valid-seasonality-1-counterexample",
+      "status": "ok",
+      "observed": 0.4444444444444444,
+      "expected": 0.4,
+      "difference": 0.0444444444444444,
+      "seasonality": 1,
+      "hist_length": 5,
+      "full_seasonal_differences": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "full_difference_mean": 2.5,
+      "upstream_difference_indices_zero_based": [
+        2,
+        3,
+        4
+      ],
+      "upstream_difference_values": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "documented-default-skip",
+      "status": "ok",
+      "observed": -1,
+      "expected": -1,
+      "difference": 0,
+      "seasonality": 2,
+      "hist_length": 4
+    },
+    {
+      "name": "short-history-boundary",
+      "status": "ok",
+      "exception_type": "ZeroDivisionError",
+      "exception": "float division by zero",
+      "expected_exception": "ZeroDivisionError",
+      "seasonality": 3,
+      "hist_length": 4
+    }
+  ],
+  "interpretation": {
+    "formula_start_index": "seasonality",
+    "upstream_start_index": "seasonality + 1",
+    "formula": "mean absolute forecast error divided by mean absolute seasonal-naive training difference"
+  }
+}
