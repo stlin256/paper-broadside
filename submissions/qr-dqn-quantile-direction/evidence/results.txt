@@ -1,0 +1,6 @@
+tau=0.5 estimate=9 Eq8=0.5 RLax=0.5 derivative=[-0.5, -0.5, -0.5]
+tau=0.5 estimate=11 Eq8=0.5 RLax=0.5 derivative=[0.5, 0.5, 0.5]
+tau=0.75 estimate=9 Eq8=0.75 RLax=0.75 derivative=[-0.75, -0.75, -0.75]
+tau=0.75 estimate=11 Eq8=0.25 RLax=0.25 derivative=[0.25, 0.25, 0.25]
+tau=0.75 risk_at_0_and_1=[0.375, 0.125]
+tau=0.25 risk_at_0_and_1=[0.125, 0.375]
