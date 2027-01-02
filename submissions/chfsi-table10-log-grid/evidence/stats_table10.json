@@ -1,0 +1,404 @@
+{
+  "table10_all": {
+    "hits": 17,
+    "total": 44
+  },
+  "table10_excl_chfsi": {
+    "hits": 17,
+    "total": 36
+  },
+  "suspicious_rows": {
+    "rows": [
+      4225,
+      5625,
+      8100,
+      10000
+    ],
+    "hits": 17,
+    "total": 17
+  },
+  "other_rows": {
+    "rows": [
+      2500,
+      3600,
+      4900,
+      6400
+    ],
+    "hits": 0,
+    "total": 19
+  },
+  "hit_exponents": [
+    1.85,
+    1.93,
+    1.95,
+    2.06,
+    2.18,
+    2.2,
+    2.27,
+    2.4,
+    2.67,
+    2.84,
+    2.85,
+    2.85,
+    3.15,
+    3.3,
+    3.4,
+    3.5,
+    3.55
+  ],
+  "exponents_multiple_of_0.10": [
+    5,
+    17
+  ],
+  "table2_L400_hits": [
+    0,
+    9
+  ],
+  "table9_hits": [
+    0,
+    27
+  ],
+  "null_model_log_uniform": {
+    "range": [
+      33.91,
+      3886.0
+    ],
+    "grid_points": 205,
+    "candidate_values": 385210,
+    "single_cell_hit_probability": 0.0005321772539653696,
+    "consecutive_hits": 17,
+    "probability_all_hits": 2.202709576383566e-56
+  },
+  "binomial_tail_exponents_multiple_of_0.10": {
+    "k": 5,
+    "n": 17,
+    "p": 0.1,
+    "tail_probability": 0.022144215841833716
+  },
+  "detail_table10_excl_chfsi": [
+    {
+      "row": 2500,
+      "col": "Eigsh",
+      "value": 36.86,
+      "log10": 1.566555,
+      "nearest_2dp_exp": 1.57,
+      "round(10^x,2)": 37.15,
+      "exact_hit": false
+    },
+    {
+      "row": 2500,
+      "col": "LOBPCG",
+      "value": 265.3,
+      "log10": 2.423737,
+      "nearest_2dp_exp": 2.42,
+      "round(10^x,2)": 263.03,
+      "exact_hit": false
+    },
+    {
+      "row": 2500,
+      "col": "KS",
+      "value": 72.32,
+      "log10": 1.859258,
+      "nearest_2dp_exp": 1.86,
+      "round(10^x,2)": 72.44,
+      "exact_hit": false
+    },
+    {
+      "row": 2500,
+      "col": "JD",
+      "value": 2691.0,
+      "log10": 3.429914,
+      "nearest_2dp_exp": 3.43,
+      "round(10^x,2)": 2691.53,
+      "exact_hit": false
+    },
+    {
+      "row": 2500,
+      "col": "SCSF(ours)",
+      "value": 33.91,
+      "log10": 1.530328,
+      "nearest_2dp_exp": 1.53,
+      "round(10^x,2)": 33.88,
+      "exact_hit": false
+    },
+    {
+      "row": 3600,
+      "col": "Eigsh",
+      "value": 66.41,
+      "log10": 1.822233,
+      "nearest_2dp_exp": 1.82,
+      "round(10^x,2)": 66.07,
+      "exact_hit": false
+    },
+    {
+      "row": 3600,
+      "col": "LOBPCG",
+      "value": 387.2,
+      "log10": 2.587935,
+      "nearest_2dp_exp": 2.59,
+      "round(10^x,2)": 389.05,
+      "exact_hit": false
+    },
+    {
+      "row": 3600,
+      "col": "KS",
+      "value": 116.5,
+      "log10": 2.066326,
+      "nearest_2dp_exp": 2.07,
+      "round(10^x,2)": 117.49,
+      "exact_hit": false
+    },
+    {
+      "row": 3600,
+      "col": "JD",
+      "value": 2990.0,
+      "log10": 3.475671,
+      "nearest_2dp_exp": 3.48,
+      "round(10^x,2)": 3019.95,
+      "exact_hit": false
+    },
+    {
+      "row": 3600,
+      "col": "SCSF(ours)",
+      "value": 65.41,
+      "log10": 1.815644,
+      "nearest_2dp_exp": 1.82,
+      "round(10^x,2)": 66.07,
+      "exact_hit": false
+    },
+    {
+      "row": 4225,
+      "col": "Eigsh",
+      "value": 89.13,
+      "log10": 1.950024,
+      "nearest_2dp_exp": 1.95,
+      "round(10^x,2)": 89.13,
+      "exact_hit": true
+    },
+    {
+      "row": 4225,
+      "col": "LOBPCG",
+      "value": 467.74,
+      "log10": 2.670005,
+      "nearest_2dp_exp": 2.67,
+      "round(10^x,2)": 467.74,
+      "exact_hit": true
+    },
+    {
+      "row": 4225,
+      "col": "KS",
+      "value": 151.36,
+      "log10": 2.180011,
+      "nearest_2dp_exp": 2.18,
+      "round(10^x,2)": 151.36,
+      "exact_hit": true
+    },
+    {
+      "row": 4225,
+      "col": "JD",
+      "value": 3548.13,
+      "log10": 3.55,
+      "nearest_2dp_exp": 3.55,
+      "round(10^x,2)": 3548.13,
+      "exact_hit": true
+    },
+    {
+      "row": 4225,
+      "col": "SCSF(ours)",
+      "value": 70.79,
+      "log10": 1.849972,
+      "nearest_2dp_exp": 1.85,
+      "round(10^x,2)": 70.79,
+      "exact_hit": true
+    },
+    {
+      "row": 4900,
+      "col": "Eigsh",
+      "value": 121.9,
+      "log10": 2.086004,
+      "nearest_2dp_exp": 2.09,
+      "round(10^x,2)": 123.03,
+      "exact_hit": false
+    },
+    {
+      "row": 4900,
+      "col": "LOBPCG",
+      "value": 546.2,
+      "log10": 2.737352,
+      "nearest_2dp_exp": 2.74,
+      "round(10^x,2)": 549.54,
+      "exact_hit": false
+    },
+    {
+      "row": 4900,
+      "col": "KS",
+      "value": 187.8,
+      "log10": 2.273696,
+      "nearest_2dp_exp": 2.27,
+      "round(10^x,2)": 186.21,
+      "exact_hit": false
+    },
+    {
+      "row": 4900,
+      "col": "JD",
+      "value": 3886.0,
+      "log10": 3.589503,
+      "nearest_2dp_exp": 3.59,
+      "round(10^x,2)": 3890.45,
+      "exact_hit": false
+    },
+    {
+      "row": 4900,
+      "col": "SCSF(ours)",
+      "value": 74.23,
+      "log10": 1.870579,
+      "nearest_2dp_exp": 1.87,
+      "round(10^x,2)": 74.13,
+      "exact_hit": false
+    },
+    {
+      "row": 5625,
+      "col": "Eigsh",
+      "value": 186.21,
+      "log10": 2.270003,
+      "nearest_2dp_exp": 2.27,
+      "round(10^x,2)": 186.21,
+      "exact_hit": true
+    },
+    {
+      "row": 5625,
+      "col": "LOBPCG",
+      "value": 691.83,
+      "log10": 2.839999,
+      "nearest_2dp_exp": 2.84,
+      "round(10^x,2)": 691.83,
+      "exact_hit": true
+    },
+    {
+      "row": 5625,
+      "col": "KS",
+      "value": 251.19,
+      "log10": 2.400002,
+      "nearest_2dp_exp": 2.4,
+      "round(10^x,2)": 251.19,
+      "exact_hit": true
+    },
+    {
+      "row": 5625,
+      "col": "SCSF(ours)",
+      "value": 85.11,
+      "log10": 1.929981,
+      "nearest_2dp_exp": 1.93,
+      "round(10^x,2)": 85.11,
+      "exact_hit": true
+    },
+    {
+      "row": 6400,
+      "col": "Eigsh",
+      "value": 282.8,
+      "log10": 2.451479,
+      "nearest_2dp_exp": 2.45,
+      "round(10^x,2)": 281.84,
+      "exact_hit": false
+    },
+    {
+      "row": 6400,
+      "col": "LOBPCG",
+      "value": 860.0,
+      "log10": 2.934498,
+      "nearest_2dp_exp": 2.93,
+      "round(10^x,2)": 851.14,
+      "exact_hit": false
+    },
+    {
+      "row": 6400,
+      "col": "KS",
+      "value": 337.7,
+      "log10": 2.528531,
+      "nearest_2dp_exp": 2.53,
+      "round(10^x,2)": 338.84,
+      "exact_hit": false
+    },
+    {
+      "row": 6400,
+      "col": "SCSF(ours)",
+      "value": 93.86,
+      "log10": 1.972481,
+      "nearest_2dp_exp": 1.97,
+      "round(10^x,2)": 93.33,
+      "exact_hit": false
+    },
+    {
+      "row": 8100,
+      "col": "Eigsh",
+      "value": 707.95,
+      "log10": 2.850003,
+      "nearest_2dp_exp": 2.85,
+      "round(10^x,2)": 707.95,
+      "exact_hit": true
+    },
+    {
+      "row": 8100,
+      "col": "LOBPCG",
+      "value": 1412.54,
+      "log10": 3.150001,
+      "nearest_2dp_exp": 3.15,
+      "round(10^x,2)": 1412.54,
+      "exact_hit": true
+    },
+    {
+      "row": 8100,
+      "col": "KS",
+      "value": 707.95,
+      "log10": 2.850003,
+      "nearest_2dp_exp": 2.85,
+      "round(10^x,2)": 707.95,
+      "exact_hit": true
+    },
+    {
+      "row": 8100,
+      "col": "SCSF(ours)",
+      "value": 114.82,
+      "log10": 2.060018,
+      "nearest_2dp_exp": 2.06,
+      "round(10^x,2)": 114.82,
+      "exact_hit": true
+    },
+    {
+      "row": 10000,
+      "col": "Eigsh",
+      "value": 3162.28,
+      "log10": 3.5,
+      "nearest_2dp_exp": 3.5,
+      "round(10^x,2)": 3162.28,
+      "exact_hit": true
+    },
+    {
+      "row": 10000,
+      "col": "LOBPCG",
+      "value": 2511.89,
+      "log10": 3.400001,
+      "nearest_2dp_exp": 3.4,
+      "round(10^x,2)": 2511.89,
+      "exact_hit": true
+    },
+    {
+      "row": 10000,
+      "col": "KS",
+      "value": 1995.26,
+      "log10": 3.299999,
+      "nearest_2dp_exp": 3.3,
+      "round(10^x,2)": 1995.26,
+      "exact_hit": true
+    },
+    {
+      "row": 10000,
+      "col": "SCSF(ours)",
+      "value": 158.49,
+      "log10": 2.200002,
+      "nearest_2dp_exp": 2.2,
+      "round(10^x,2)": 158.49,
+      "exact_hit": true
+    }
+  ]
+}
