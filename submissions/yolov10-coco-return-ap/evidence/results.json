@@ -1,0 +1,800 @@
+{
+  "revision": "453c6e38a51e9d1d5a2aa5fb7f1014a711913397",
+  "files_sha256": {
+    "model": [
+      "ultralytics/engine/model.py",
+      "b9e987dfe093c0a4cc6db8899c8aad45e08dcbee5310af550fbdfbbf7548ab18"
+    ],
+    "validator": [
+      "ultralytics/engine/validator.py",
+      "5575014e5d6af0c20548b8e78d7b1a250b8a555b0644a34f8305da612add5486"
+    ],
+    "ten": [
+      "ultralytics/models/yolov10/val.py",
+      "14291e2108d54cb96a920142332226425b83f0967b3040f4ae8edebb0616389c"
+    ],
+    "detect": [
+      "ultralytics/models/yolo/detect/val.py",
+      "3c8ad581ed9dc918d261f0af38ece97a90269dc6a663d48915b78ff2852856da"
+    ],
+    "metrics": [
+      "ultralytics/utils/metrics.py",
+      "539d0c8ad2fe7d05f5da613768938e5a03edace402971932c7c4174761243e03"
+    ],
+    "ops": [
+      "ultralytics/utils/ops.py",
+      "6d236078c9c052d222ae85bea4cd83a1254dcc2f054829caf44333db1e1973de"
+    ],
+    "converter": [
+      "ultralytics/data/converter.py",
+      "0c9e5a4a4ef0f9104aaabac0054a0e6a13ff2e071c9fbba3252995b9f3a4069b"
+    ]
+  },
+  "python": "3.12.16",
+  "packages": {
+    "torch": "2.8.0",
+    "numpy": "2.3.5",
+    "pycocotools": "2.0.10"
+  },
+  "scope": "Controlled detector head output. No real images, checkpoints, training or historical table replication.",
+  "rows": [
+    {
+      "case": "A",
+      "gt_classes": 1,
+      "gt_boxes": 2,
+      "predictions": 300,
+      "class0_matches": [
+        1
+      ],
+      "per_class_max_detections": 4,
+      "stdout_coco_ap": 0.505,
+      "validator_stats_ap": 0.5049504950495048,
+      "model_val_box_map": 0.75,
+      "independent_coco_ap": 0.504950495049505,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    },
+    {
+      "case": "B",
+      "gt_classes": 1,
+      "gt_boxes": 2,
+      "predictions": 300,
+      "class0_matches": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "per_class_max_detections": 5,
+      "stdout_coco_ap": 0.703,
+      "validator_stats_ap": 0.7029702970297029,
+      "model_val_box_map": 0.6950000000000001,
+      "independent_coco_ap": 0.7029702970297029,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    },
+    {
+      "case": "both_hits",
+      "gt_classes": 1,
+      "gt_boxes": 2,
+      "predictions": 300,
+      "class0_matches": [
+        1,
+        1
+      ],
+      "per_class_max_detections": 4,
+      "stdout_coco_ap": 1.0,
+      "validator_stats_ap": 1.0,
+      "model_val_box_map": 0.9949999999999999,
+      "independent_coco_ap": 1.0,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    },
+    {
+      "case": "miss_only",
+      "gt_classes": 1,
+      "gt_boxes": 2,
+      "predictions": 300,
+      "class0_matches": [
+        0
+      ],
+      "per_class_max_detections": 4,
+      "stdout_coco_ap": 0.0,
+      "validator_stats_ap": 0.0,
+      "model_val_box_map": 0.0,
+      "independent_coco_ap": 0.0,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    },
+    {
+      "case": "A",
+      "gt_classes": 80,
+      "gt_boxes": 81,
+      "predictions": 300,
+      "class0_matches": [
+        1
+      ],
+      "per_class_max_detections": 4,
+      "stdout_coco_ap": 0.994,
+      "validator_stats_ap": 0.9938118811881186,
+      "model_val_box_map": 0.9919374999999997,
+      "independent_coco_ap": 0.9938118811881187,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    },
+    {
+      "case": "B",
+      "gt_classes": 80,
+      "gt_boxes": 81,
+      "predictions": 300,
+      "class0_matches": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "per_class_max_detections": 5,
+      "stdout_coco_ap": 0.996,
+      "validator_stats_ap": 0.996287128712871,
+      "model_val_box_map": 0.9912499999999997,
+      "independent_coco_ap": 0.9962871287128714,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    },
+    {
+      "case": "both_hits",
+      "gt_classes": 80,
+      "gt_boxes": 81,
+      "predictions": 300,
+      "class0_matches": [
+        1,
+        1
+      ],
+      "per_class_max_detections": 4,
+      "stdout_coco_ap": 1.0,
+      "validator_stats_ap": 1.0,
+      "model_val_box_map": 0.9949999999999997,
+      "independent_coco_ap": 1.0,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    },
+    {
+      "case": "miss_only",
+      "gt_classes": 80,
+      "gt_boxes": 81,
+      "predictions": 300,
+      "class0_matches": [
+        0
+      ],
+      "per_class_max_detections": 4,
+      "stdout_coco_ap": 0.987,
+      "validator_stats_ap": 0.9874999999999998,
+      "model_val_box_map": 0.9825624999999997,
+      "independent_coco_ap": 0.9875,
+      "checks": "all labels, boxes, score order and matches at 10 thresholds"
+    }
+  ],
+  "equal_six_box_controls": [
+    {
+      "same_boxes_and_scores_verified": true,
+      "comparisons": 105,
+      "near_ties": 5,
+      "strict_reversals": [
+        [
+          "hits-1-6",
+          "hits-2-3"
+        ]
+      ],
+      "cases": [
+        {
+          "case": "hits-1-2",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 1.0,
+          "validator_stats_ap": 1.0,
+          "model_val_box_map": 0.9949999999999999,
+          "independent_coco_ap": 1.0,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-3",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.835,
+          "validator_stats_ap": 0.8349834983498348,
+          "model_val_box_map": 0.8283333333333331,
+          "independent_coco_ap": 0.834983498349835,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-4",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.752,
+          "validator_stats_ap": 0.7524752475247525,
+          "model_val_box_map": 0.7450000000000001,
+          "independent_coco_ap": 0.7524752475247525,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-5",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.703,
+          "validator_stats_ap": 0.7029702970297029,
+          "model_val_box_map": 0.6950000000000001,
+          "independent_coco_ap": 0.7029702970297029,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-6",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.67,
+          "validator_stats_ap": 0.66996699669967,
+          "model_val_box_map": 0.6616666666666668,
+          "independent_coco_ap": 0.6699669966996699,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-3",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.667,
+          "validator_stats_ap": 0.6666666666666666,
+          "model_val_box_map": 0.6633333333333333,
+          "independent_coco_ap": 0.6666666666666666,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-4",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.5,
+          "validator_stats_ap": 0.5,
+          "model_val_box_map": 0.49749999999999994,
+          "independent_coco_ap": 0.5,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-5",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.45,
+          "validator_stats_ap": 0.4504950495049505,
+          "model_val_box_map": 0.44749999999999995,
+          "independent_coco_ap": 0.4504950495049505,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-6",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.417,
+          "validator_stats_ap": 0.41749174917491744,
+          "model_val_box_map": 0.41416666666666657,
+          "independent_coco_ap": 0.4174917491749175,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-3-4",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.5,
+          "validator_stats_ap": 0.5,
+          "model_val_box_map": 0.49749999999999994,
+          "independent_coco_ap": 0.5,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-3-5",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.4,
+          "validator_stats_ap": 0.4000000000000001,
+          "model_val_box_map": 0.398,
+          "independent_coco_ap": 0.4000000000000001,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-3-6",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.333,
+          "validator_stats_ap": 0.3333333333333333,
+          "model_val_box_map": 0.33166666666666667,
+          "independent_coco_ap": 0.3333333333333333,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-4-5",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.4,
+          "validator_stats_ap": 0.4000000000000001,
+          "model_val_box_map": 0.398,
+          "independent_coco_ap": 0.4000000000000001,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-4-6",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.333,
+          "validator_stats_ap": 0.3333333333333333,
+          "model_val_box_map": 0.33166666666666667,
+          "independent_coco_ap": 0.3333333333333333,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-5-6",
+          "gt_classes": 1,
+          "gt_boxes": 2,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.333,
+          "validator_stats_ap": 0.3333333333333333,
+          "model_val_box_map": 0.33166666666666667,
+          "independent_coco_ap": 0.3333333333333333,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        }
+      ]
+    },
+    {
+      "same_boxes_and_scores_verified": true,
+      "comparisons": 105,
+      "near_ties": 5,
+      "strict_reversals": [
+        [
+          "hits-1-6",
+          "hits-2-3"
+        ]
+      ],
+      "cases": [
+        {
+          "case": "hits-1-2",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 1.0,
+          "validator_stats_ap": 1.0,
+          "model_val_box_map": 0.9949999999999997,
+          "independent_coco_ap": 1.0,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-3",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.998,
+          "validator_stats_ap": 0.9979372937293727,
+          "model_val_box_map": 0.9929166666666664,
+          "independent_coco_ap": 0.9979372937293729,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-4",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.997,
+          "validator_stats_ap": 0.9969059405940595,
+          "model_val_box_map": 0.9918749999999997,
+          "independent_coco_ap": 0.9969059405940595,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-5",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.996,
+          "validator_stats_ap": 0.996287128712871,
+          "model_val_box_map": 0.9912499999999997,
+          "independent_coco_ap": 0.9962871287128714,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-1-6",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.996,
+          "validator_stats_ap": 0.9958745874587458,
+          "model_val_box_map": 0.9908333333333331,
+          "independent_coco_ap": 0.9958745874587459,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-3",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.996,
+          "validator_stats_ap": 0.9958333333333331,
+          "model_val_box_map": 0.9908541666666665,
+          "independent_coco_ap": 0.9958333333333333,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-4",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.994,
+          "validator_stats_ap": 0.99375,
+          "model_val_box_map": 0.9887812499999998,
+          "independent_coco_ap": 0.99375,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-5",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.993,
+          "validator_stats_ap": 0.9931311881188115,
+          "model_val_box_map": 0.9881562499999998,
+          "independent_coco_ap": 0.9931311881188118,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-2-6",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.993,
+          "validator_stats_ap": 0.9927186468646864,
+          "model_val_box_map": 0.987739583333333,
+          "independent_coco_ap": 0.9927186468646865,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-3-4",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.994,
+          "validator_stats_ap": 0.99375,
+          "model_val_box_map": 0.9887812499999998,
+          "independent_coco_ap": 0.99375,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-3-5",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.992,
+          "validator_stats_ap": 0.9924999999999998,
+          "model_val_box_map": 0.9875374999999997,
+          "independent_coco_ap": 0.9925,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-3-6",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.992,
+          "validator_stats_ap": 0.9916666666666666,
+          "model_val_box_map": 0.9867083333333331,
+          "independent_coco_ap": 0.9916666666666666,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-4-5",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.992,
+          "validator_stats_ap": 0.9924999999999998,
+          "model_val_box_map": 0.9875374999999997,
+          "independent_coco_ap": 0.9925,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-4-6",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.992,
+          "validator_stats_ap": 0.9916666666666666,
+          "model_val_box_map": 0.9867083333333331,
+          "independent_coco_ap": 0.9916666666666666,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        },
+        {
+          "case": "hits-5-6",
+          "gt_classes": 80,
+          "gt_boxes": 81,
+          "predictions": 300,
+          "class0_matches": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "per_class_max_detections": 6,
+          "stdout_coco_ap": 0.992,
+          "validator_stats_ap": 0.9916666666666666,
+          "model_val_box_map": 0.9867083333333331,
+          "independent_coco_ap": 0.9916666666666666,
+          "checks": "all labels, boxes, score order and matches at 10 thresholds"
+        }
+      ]
+    }
+  ]
+}
