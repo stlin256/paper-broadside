@@ -1,0 +1,20 @@
+对象：VGGT Co3D camera-pose evaluation
+论文：VGGT: Visual Geometry Grounded Transformer
+论文固定文件：https://www.robots.ox.ac.uk/~vgg/publications/2025/Wang25/wang25.pdf
+论文文件 SHA-256：5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52
+核对位置：PDF 第 6 页（印刷页码 6），§4.1 Camera Pose Estimation。该页说明 RRA/RTA 按图像对计算角误差，并以各阈值的准确率曲线取 AUC。
+
+上游仓库：https://github.com/facebookresearch/vggt
+原始评测提交：https://github.com/facebookresearch/vggt/commit/a4deda5d2b2ca04a6e13c803f88740fcb8597262
+原始源码：https://raw.githubusercontent.com/facebookresearch/vggt/a4deda5d2b2ca04a6e13c803f88740fcb8597262/evaluation/test_co3d.py
+原始源码 SHA-256：0a206ed0ed86b46de7d35cafd40511d3758dafcff3cf8e3668ca411b8d493027
+原始函数位置：evaluation/test_co3d.py 第 163-194 行。第 179-184 行分别计算 inverse(T_i) @ T_j。
+
+上游修复提交：https://github.com/facebookresearch/vggt/commit/4b8be14b574b58c91ecd699122daf3d8004901d4
+修复源码：https://raw.githubusercontent.com/facebookresearch/vggt/4b8be14b574b58c91ecd699122daf3d8004901d4/evaluation/test_co3d.py
+修复源码 SHA-256：911c10b62f7abb533e453d344c2fbf95326b44e9b9838cff666294f0e26d9c49
+修复函数位置：evaluation/test_co3d.py 第 163-192 行。第 178-183 行改为 T_i @ inverse(T_j)，并删除首帧对齐调用。
+
+维护者确认：https://github.com/facebookresearch/vggt/issues/229
+直接确认评论：https://github.com/facebookresearch/vggt/issues/229#issuecomment-3049807117
+该讨论记录了公开实现的相对相机姿态方向错误，维护者给出修复提交 4b8be14b574b58c91ecd699122daf3d8004901d4，并报告 AUC@30 89.45→89.98、AUC@15 83.29→83.89、AUC@5 66.86→67.45、AUC@3 56.08→56.65。这里把这些数字作为上游讨论中的报告，不当作本见证脚本复算结果。

@@ -1,0 +1,10 @@
+四重查重记录（2026-12-31 UTC）
+
+检索词：VGGT、Visual Geometry Grounded、vggt
+
+1. 本地 data/cases 与 submissions：使用 rg -i 检索，0 行命中，退出状态 1。
+2. 在线登记库：https://stlin256.github.io/paper-broadside/registry.json，HTTP 成功获取，使用同组检索词，0 行命中。
+3. GitHub 全量 PR：执行 gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"，对标题与正文 JSON 使用同组检索词检索，0 行命中。
+4. 题目排除清单与本地投稿名：未发现 VGGT、Visual Geometry Grounded Transformer 或同一相对姿态方向问题条目。
+
+上述检索只判断重复登记，不把“没有命中”当作事实证据。源码、论文和维护者讨论另列于 hashes-and-locations.txt。

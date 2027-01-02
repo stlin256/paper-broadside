@@ -1,0 +1,45 @@
+{
+  "ast_executed": true,
+  "fixed_source_sha256": "911c10b62f7abb533e453d344c2fbf95326b44e9b9838cff666294f0e26d9c49",
+  "interpretation": "Original inverse(T_i)@T_j hides the translation-direction error in this w2c pair; fixed T_i@inverse(T_j) reports 90 degrees.",
+  "minimal_counterexample": {
+    "fixed": [
+      [
+        90.0
+      ],
+      [
+        90.0
+      ]
+    ],
+    "ground_truth_pose_1": "Rz(90 deg), t=(1,0,0)",
+    "original": [
+      [
+        90.0
+      ],
+      [
+        0.0
+      ]
+    ],
+    "prediction_pose_1": "Rz(0 deg), t=(1,0,0)"
+  },
+  "normal_control": {
+    "fixed": [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ],
+    "original": [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ]
+  },
+  "parent_source_sha256": "0a206ed0ed86b46de7d35cafd40511d3758dafcff3cf8e3668ca411b8d493027",
+  "stdlib_only": true
+}

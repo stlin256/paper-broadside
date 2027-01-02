@@ -1,0 +1,13 @@
+公开链接可达性核对（2026-12-31 UTC）
+
+200 https://www.robots.ox.ac.uk/~vgg/publications/2025/Wang25/wang25.pdf
+200 https://arxiv.org/abs/2503.11651
+200 https://github.com/facebookresearch/vggt
+200 https://github.com/facebookresearch/vggt/commit/a4deda5d2b2ca04a6e13c803f88740fcb8597262
+200 https://github.com/facebookresearch/vggt/blob/a4deda5d2b2ca04a6e13c803f88740fcb8597262/evaluation/test_co3d.py
+200 https://github.com/facebookresearch/vggt/commit/4b8be14b574b58c91ecd699122daf3d8004901d4
+200 https://github.com/facebookresearch/vggt/issues/229
+200 https://github.com/facebookresearch/vggt/issues/229#issuecomment-3049807117
+200 https://raw.githubusercontent.com/facebookresearch/vggt/a4deda5d2b2ca04a6e13c803f88740fcb8597262/evaluation/test_co3d.py
+200 https://raw.githubusercontent.com/facebookresearch/vggt/4b8be14b574b58c91ecd699122daf3d8004901d4/evaluation/test_co3d.py
+200 https://stlin256.github.io/paper-broadside/registry.json

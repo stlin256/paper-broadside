@@ -1,0 +1,13 @@
+VGGT 相对姿态评测把 w2c 变换方向写反了
+VGGT 用每对图像的相对旋转角和相对平移角算相机姿态 AUC。原评测把世界到相机的变换写成 `inverse(T_i) @ T_j`。两帧最小复算中，真值第二帧是 90° 旋转加向右平移，预测只错了旋转。原实现给平移角 0°，修复实现给 90°。这会让部分错误的姿态看起来更准。上游随后在评测分支修复并报告 AUC 上升。本文只证明局部函数差异，未重跑全 CO3D。
+原说法 · 论文第 6 页把 RRA、RTA 定义为图像对的相对角误差，并以二者较小值形成 AUC。评测代码的注释没有明确说明输入是 w2c，却按 `inverse(T_i) @ T_j` 组合。
+动手核对 · 取首帧为单位阵。真值第二帧为绕 z 轴 90°、平移 `(1,0,0)` 的 w2c 变换，预测第二帧为单位旋转、同样平移。分别按原提交和修复提交的相对姿态函数计算旋转角、平移角，先猜哪一版会报出 90° 平移误差。
+核对结果 · 纯标准库 AST 见证实跑显示，正常相同输入两版都是 `(0°,0°)`。最小反例原提交为 `(90°,0°)`，修复提交为 `(90°,90°)`。对 w2c 变换，求逆的平移为 `-Rᵀt`，两种组合得到的平移方向正交，所以出现 90° 差异。
+证据边界 · 这证明固定函数在合法 SE(3) 输入上稳定产生不同结果，并与上游修复一致。它没有证明论文主表每个场景都受同样幅度影响，也没有独立重跑模型或 CO3D。若实际输入不是 w2c，需再核对数据转换约定；论文和修复注释都把此处作为 w2c 评测处理。
+来源定位 · https://arxiv.org/abs/2503.11651 论文对应 CVPR 2025 版本，PDF 第 5–6 页 Coordinate Frame 与 §4.1 Camera Pose Estimation；https://github.com/facebookresearch/vggt/blob/a4deda5d2b2ca04a6e13c803f88740fcb8597262/evaluation/test_co3d.py 第 163–194 行；https://github.com/facebookresearch/vggt/commit/4b8be14b574b58c91ecd699122daf3d8004901d4 修复提交；https://github.com/facebookresearch/vggt/issues/229 维护者确认与报告数值。
+原文 · 代码
+⟦    relative_pose_gt = gt_se3[pair_idx_i1].bmm(
+        closed_form_inverse_se3(gt_se3[pair_idx_i2])
+    )⟧
+批注　修复版将真值相对姿态写为前帧 w2c 乘以后帧 w2c 的逆，明确了相对变换方向。
+4b8be14，test_co3d.py 第 178–179 行　https://github.com/facebookresearch/vggt/blob/4b8be14b574b58c91ecd699122daf3d8004901d4/evaluation/test_co3d.py#L178-L179
