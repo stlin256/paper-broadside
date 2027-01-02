@@ -1,0 +1,2780 @@
+{
+  "offline_unit_checks": {
+    "passed": true,
+    "q03_prompt_order_empty_slice": {
+      "input_text": "(0.75, 0.95, 0.25, 0.40)",
+      "unpacked_pixels": {
+        "x0": 480,
+        "y0": 456,
+        "x1": 160,
+        "y1": 192
+      },
+      "selected_pixel_count": 0,
+      "is_empty_slice": true
+    },
+    "q03_xyxy_order_normal_control": {
+      "input_text": "(0.75, 0.25, 0.95, 0.40)",
+      "unpacked_pixels": {
+        "x0": 480,
+        "y0": 120,
+        "x1": 608,
+        "y1": 192
+      },
+      "selected_pixel_count": 9216,
+      "is_empty_slice": false
+    },
+    "q59_prompt_order_transposed_nonempty": {
+      "input_text": "(0.139063, 0.618750, 0.268750, 0.677083)",
+      "unpacked_pixels": {
+        "x0": 89,
+        "y0": 297,
+        "x1": 172,
+        "y1": 324
+      },
+      "selected_pixel_count": 2241,
+      "is_empty_slice": false
+    },
+    "q59_xyxy_order_normal_control": {
+      "input_text": "(0.139063, 0.268750, 0.618750, 0.677083)",
+      "unpacked_pixels": {
+        "x0": 89,
+        "y0": 129,
+        "x1": 396,
+        "y1": 324
+      },
+      "selected_pixel_count": 59865,
+      "is_empty_slice": false
+    },
+    "secondary_x0_int_float_guard_type_error": "Non-integer slice bounds after x0-only float guard: (0, 0.3453, 0.7792, 1.0)"
+  },
+  "full_where2place_audit": {
+    "pinned_versions": {
+      "robopoint_repo_commit": "206cb1e086fc3960a8673725a8540766655cd9c5",
+      "where2place_dataset_commit": "54e4be4680a4f6c3b9348e5af3497cc36dedc08d"
+    },
+    "input_sha256": {
+      "RoboPoint/robopoint/eval/summarize_vqa.py": "b5b4617c53785de459262f0595df3ffae643ef232dfcf18ecc24d4d0769349da",
+      "RoboPoint/robopoint/eval/visualize_vqa.py": "b05511f2cb00ea37bd6df3787040918204ed98a82561afcd5ae9f468a73a3f7f",
+      "RoboPoint/robopoint/eval/model_vqa.py": "7ace4473541f3bd8152705ab472ac45892ed35f3d2650356cc26c78ceeb1d870",
+      "RoboPoint/robopoint/eval/gpt_vqa.py": "95d0523efa3b33d0c8d232e2209656b81e15982e725baac7fd9a0f3e3e2f0a82",
+      "RoboPoint/robopoint/serve/gradio_web_server.py": "6885f9f35f370f8464d6a846fe9cd647133236296d58f6859c047cd3cbb191c9",
+      "where2place/bbox_questions.jsonl": "f463abf1aa764f4e93022822811adb2a881ae83a720fa7a2c5b82ae0fc82073c",
+      "where2place/point_questions.jsonl": "4cdba620666286cf2e4c901122050b5ae047dd0738104ea79c0a0a018b7f2a8d",
+      "where2place/masks_00_to_99_combined_manifest": "232a6591558d33a9e899ecfec6173e5524db6acedb3ccf26fa064851a90426ea"
+    },
+    "bbox_questions_audit": {
+      "total_questions": 100,
+      "questions_requesting_minx_maxx_miny_maxy": 100,
+      "questions_requesting_minx_miny_maxx_maxy": 0,
+      "categories": {
+        "seen": 70,
+        "unseen": 30
+      },
+      "mask_dimensions_all_640x480": true
+    },
+    "minimal_q03_two_decimal_example": {
+      "question_id": 3,
+      "image": "03.jpg",
+      "category": "seen",
+      "prompt_order_tuple": "(0.75, 0.95, 0.25, 0.40)",
+      "prompt_order_pixels": 0,
+      "prompt_order_accuracy_pct": 0.0,
+      "xyxy_order_tuple": "(0.75, 0.25, 0.95, 0.40)",
+      "xyxy_order_pixels": 9216,
+      "xyxy_order_accuracy_pct": 100.0
+    },
+    "unmodified_summarize_vqa_cli_runs": {
+      "inscribed_xyxy_order": {
+        "stdout": "Accuracy: 1.0",
+        "accuracy_float": 1.0,
+        "accuracy_pct_2dp": 100.0
+      },
+      "inscribed_prompt_order": {
+        "stdout": "Accuracy: 0.2834631259684112",
+        "accuracy_float": 0.2834631259684112,
+        "accuracy_pct_2dp": 28.35
+      },
+      "tight_xyxy_order": {
+        "stdout": "Accuracy: 0.6548691603903614",
+        "accuracy_float": 0.6548691603903614,
+        "accuracy_pct_2dp": 65.49
+      },
+      "tight_prompt_order": {
+        "stdout": "Accuracy: 0.2115516017966609",
+        "accuracy_float": 0.2115516017966609,
+        "accuracy_pct_2dp": 21.16
+      },
+      "secondary_x0_int_skip_demo_2q": {
+        "stdout_lines": [
+          "Failed to parse answer for question 1",
+          "Accuracy: 0.9872606738237769"
+        ],
+        "failed_parse_logged": true
+      }
+    },
+    "split_summaries": {
+      "all": {
+        "n": 100,
+        "inscribed_xyxy_pct": 100.0,
+        "inscribed_prompt_pct": 28.35,
+        "inscribed_prompt_empty_count": 43,
+        "inscribed_prompt_zero_acc_count": 43,
+        "tight_xyxy_pct": 65.49,
+        "tight_prompt_pct": 21.16,
+        "tight_prompt_empty_count": 51,
+        "tight_prompt_zero_acc_count": 52
+      },
+      "seen": {
+        "n": 70,
+        "inscribed_xyxy_pct": 100.0,
+        "inscribed_prompt_pct": 26.69,
+        "inscribed_prompt_empty_count": 32,
+        "inscribed_prompt_zero_acc_count": 32,
+        "tight_xyxy_pct": 63.64,
+        "tight_prompt_pct": 18.64,
+        "tight_prompt_empty_count": 38,
+        "tight_prompt_zero_acc_count": 39
+      },
+      "unseen_where2place_h": {
+        "n": 30,
+        "inscribed_xyxy_pct": 100.0,
+        "inscribed_prompt_pct": 32.21,
+        "inscribed_prompt_empty_count": 11,
+        "inscribed_prompt_zero_acc_count": 11,
+        "tight_xyxy_pct": 69.8,
+        "tight_prompt_pct": 27.03,
+        "tight_prompt_empty_count": 13,
+        "tight_prompt_zero_acc_count": 13
+      }
+    },
+    "notable_nonempty_misplaced_examples": [
+      {
+        "question_id": 3,
+        "image": "03.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          456,
+          96,
+          616,
+          208
+        ],
+        "tight_norm_minmax": [
+          0.70625,
+          0.973437,
+          0.19375,
+          0.491667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 17920,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.961578,
+        "tight_xyxy_pts": 24310,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 8,
+        "image": "08.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          154,
+          365,
+          159,
+          366
+        ],
+        "tight_norm_minmax": [
+          0.215625,
+          0.25,
+          0.75,
+          0.785417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 5,
+        "inscribed_prompt_acc": 0.000385,
+        "inscribed_prompt_pts": 82004,
+        "tight_xyxy_acc": 0.622313,
+        "tight_xyxy_pts": 374,
+        "tight_prompt_acc": 0.002648,
+        "tight_prompt_pts": 87894
+      },
+      {
+        "question_id": 59,
+        "image": "59.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          192,
+          160,
+          320,
+          280
+        ],
+        "tight_norm_minmax": [
+          0.139063,
+          0.61875,
+          0.26875,
+          0.677083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 15360,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 840,
+        "tight_xyxy_acc": 0.523326,
+        "tight_xyxy_pts": 59865,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 2241
+      },
+      {
+        "question_id": 72,
+        "image": "72.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          240,
+          440,
+          304,
+          448
+        ],
+        "tight_norm_minmax": [
+          0.36875,
+          0.5375,
+          0.83125,
+          0.964583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 512,
+        "inscribed_prompt_acc": 0.0293,
+        "inscribed_prompt_pts": 76120,
+        "tight_xyxy_acc": 0.417981,
+        "tight_xyxy_pts": 6804,
+        "tight_prompt_acc": 0.047111,
+        "tight_prompt_pts": 60384
+      },
+      {
+        "question_id": 90,
+        "image": "90.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          80,
+          352,
+          176,
+          368
+        ],
+        "tight_norm_minmax": [
+          0.095312,
+          0.285938,
+          0.691667,
+          0.785417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1536,
+        "inscribed_prompt_acc": 0.031786,
+        "inscribed_prompt_pts": 91804,
+        "tight_xyxy_acc": 0.70968,
+        "tight_xyxy_pts": 5535,
+        "tight_prompt_acc": 0.04289,
+        "tight_prompt_pts": 91680
+      }
+    ],
+    "per_question_summary": [
+      {
+        "question_id": 0,
+        "image": "00.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          304,
+          264,
+          456,
+          376
+        ],
+        "tight_norm_minmax": [
+          0.4625,
+          0.71875,
+          0.55,
+          0.79375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 17024,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 1632,
+        "tight_xyxy_acc": 0.979899,
+        "tight_xyxy_pts": 19188,
+        "tight_prompt_acc": 0.929429,
+        "tight_prompt_pts": 2016
+      },
+      {
+        "question_id": 1,
+        "image": "01.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          248,
+          344,
+          400,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.373437,
+          0.725,
+          0.708333,
+          0.839583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 8512,
+        "inscribed_prompt_acc": 0.533287,
+        "inscribed_prompt_pts": 21000,
+        "tight_xyxy_acc": 0.859165,
+        "tight_xyxy_pts": 14238,
+        "tight_prompt_acc": 0.895862,
+        "tight_prompt_pts": 11610
+      },
+      {
+        "question_id": 2,
+        "image": "02.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          360,
+          312,
+          496,
+          328
+        ],
+        "tight_norm_minmax": [
+          0.476562,
+          0.882812,
+          0.635417,
+          0.797917
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2176,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.656234,
+        "tight_xyxy_pts": 20280,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 3,
+        "image": "03.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          456,
+          96,
+          616,
+          208
+        ],
+        "tight_norm_minmax": [
+          0.70625,
+          0.973437,
+          0.19375,
+          0.491667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 17920,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.961578,
+        "tight_xyxy_pts": 24310,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 4,
+        "image": "04.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          280,
+          264,
+          352,
+          328
+        ],
+        "tight_norm_minmax": [
+          0.407813,
+          0.584375,
+          0.514583,
+          0.7125
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4608,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 4608,
+        "tight_xyxy_acc": 0.775434,
+        "tight_xyxy_pts": 10848,
+        "tight_prompt_acc": 0.858822,
+        "tight_prompt_pts": 4216
+      },
+      {
+        "question_id": 5,
+        "image": "05.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          248,
+          383,
+          392,
+          473
+        ],
+        "tight_norm_minmax": [
+          0.378125,
+          0.617188,
+          0.797917,
+          0.991667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 12960,
+        "inscribed_prompt_acc": 0.28219,
+        "inscribed_prompt_pts": 46898,
+        "tight_xyxy_acc": 0.999604,
+        "tight_xyxy_pts": 14229,
+        "tight_prompt_acc": 0.294977,
+        "tight_prompt_pts": 48240
+      },
+      {
+        "question_id": 6,
+        "image": "06.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          152,
+          120,
+          216,
+          136
+        ],
+        "tight_norm_minmax": [
+          0.225,
+          0.359375,
+          0.239583,
+          0.29375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1024,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.799208,
+        "tight_xyxy_pts": 2322,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 7,
+        "image": "07.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          408,
+          224,
+          440,
+          232
+        ],
+        "tight_norm_minmax": [
+          0.609375,
+          0.742188,
+          0.458333,
+          0.489583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 256,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.565998,
+        "tight_xyxy_pts": 1275,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 8,
+        "image": "08.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          154,
+          365,
+          159,
+          366
+        ],
+        "tight_norm_minmax": [
+          0.215625,
+          0.25,
+          0.75,
+          0.785417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 5,
+        "inscribed_prompt_acc": 0.000385,
+        "inscribed_prompt_pts": 82004,
+        "tight_xyxy_acc": 0.622313,
+        "tight_xyxy_pts": 374,
+        "tight_prompt_acc": 0.002648,
+        "tight_prompt_pts": 87894
+      },
+      {
+        "question_id": 9,
+        "image": "09.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          304,
+          208,
+          465,
+          288
+        ],
+        "tight_norm_minmax": [
+          0.440625,
+          0.739062,
+          0.422917,
+          0.616667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 12880,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.918194,
+        "tight_xyxy_pts": 17670,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 10,
+        "image": "10.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          184,
+          72,
+          256,
+          128
+        ],
+        "tight_norm_minmax": [
+          0.245312,
+          0.435937,
+          0.147917,
+          0.266667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4032,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.839063,
+        "tight_xyxy_pts": 6954,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 11,
+        "image": "11.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          160,
+          88,
+          256,
+          136
+        ],
+        "tight_norm_minmax": [
+          0.192188,
+          0.421875,
+          0.177083,
+          0.2875
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4608,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.819775,
+        "tight_xyxy_pts": 7938,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 12,
+        "image": "12.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          352,
+          128,
+          432,
+          152
+        ],
+        "tight_norm_minmax": [
+          0.54375,
+          0.676562,
+          0.197917,
+          0.404167
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1920,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.519602,
+        "tight_xyxy_pts": 8316,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 13,
+        "image": "13.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          312,
+          272,
+          488,
+          290
+        ],
+        "tight_norm_minmax": [
+          0.478125,
+          0.779687,
+          0.49375,
+          0.652083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 3168,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.61885,
+        "tight_xyxy_pts": 14400,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 14,
+        "image": "14.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          151,
+          232,
+          232,
+          248
+        ],
+        "tight_norm_minmax": [
+          0.226562,
+          0.385937,
+          0.470833,
+          0.53125
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1296,
+        "inscribed_prompt_acc": 0.156839,
+        "inscribed_prompt_pts": 11692,
+        "tight_xyxy_acc": 0.756439,
+        "tight_xyxy_pts": 3060,
+        "tight_prompt_acc": 0.210814,
+        "tight_prompt_pts": 10990
+      },
+      {
+        "question_id": 15,
+        "image": "15.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          72,
+          328,
+          224,
+          472
+        ],
+        "tight_norm_minmax": [
+          0.001563,
+          0.35625,
+          0.564583,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 21888,
+        "inscribed_prompt_acc": 0.220624,
+        "inscribed_prompt_pts": 110960,
+        "tight_xyxy_acc": 0.691468,
+        "tight_xyxy_pts": 47670,
+        "tight_prompt_acc": 0.296357,
+        "tight_prompt_pts": 111240
+      },
+      {
+        "question_id": 16,
+        "image": "16.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          560,
+          326,
+          632,
+          456
+        ],
+        "tight_norm_minmax": [
+          0.795312,
+          1.0,
+          0.66875,
+          0.997917
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 9360,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.760407,
+        "tight_xyxy_pts": 20856,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 17,
+        "image": "17.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          7,
+          144,
+          224,
+          273
+        ],
+        "tight_norm_minmax": [
+          0.001563,
+          0.460938,
+          0.29375,
+          0.575
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 27993,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 19425,
+        "tight_xyxy_acc": 0.86762,
+        "tight_xyxy_pts": 39690,
+        "tight_prompt_acc": 0.999645,
+        "tight_prompt_pts": 10285
+      },
+      {
+        "question_id": 18,
+        "image": "18.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          152,
+          232,
+          240,
+          248
+        ],
+        "tight_norm_minmax": [
+          0.23125,
+          0.51875,
+          0.458333,
+          0.529167
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1408,
+        "inscribed_prompt_acc": 0.216554,
+        "inscribed_prompt_pts": 10676,
+        "tight_xyxy_acc": 0.490217,
+        "tight_xyxy_pts": 6440,
+        "tight_prompt_acc": 0.317658,
+        "tight_prompt_pts": 725
+      },
+      {
+        "question_id": 19,
+        "image": "19.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          368,
+          272,
+          568,
+          464
+        ],
+        "tight_norm_minmax": [
+          0.554688,
+          0.939063,
+          0.54375,
+          0.96875
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 38400,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.903569,
+        "tight_xyxy_pts": 50184,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 20,
+        "image": "20.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          520,
+          336,
+          616,
+          464
+        ],
+        "tight_norm_minmax": [
+          0.789062,
+          0.998437,
+          0.683333,
+          0.966667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 12288,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.851333,
+        "tight_xyxy_pts": 18358,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 21,
+        "image": "21.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          176,
+          120,
+          240,
+          136
+        ],
+        "tight_norm_minmax": [
+          0.26875,
+          0.38125,
+          0.24375,
+          0.29375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1024,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.879344,
+        "tight_xyxy_pts": 1728,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 22,
+        "image": "22.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          312,
+          304,
+          352,
+          360
+        ],
+        "tight_norm_minmax": [
+          0.475,
+          0.660937,
+          0.60625,
+          0.766667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2240,
+        "inscribed_prompt_acc": 0.568164,
+        "inscribed_prompt_pts": 8928,
+        "tight_xyxy_acc": 0.663777,
+        "tight_xyxy_pts": 9086,
+        "tight_prompt_acc": 0.595372,
+        "tight_prompt_pts": 4284
+      },
+      {
+        "question_id": 23,
+        "image": "23.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          328,
+          344,
+          416,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.482812,
+          0.657813,
+          0.710417,
+          0.839583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4928,
+        "inscribed_prompt_acc": 0.459425,
+        "inscribed_prompt_pts": 11440,
+        "tight_xyxy_acc": 0.881844,
+        "tight_xyxy_pts": 6893,
+        "tight_prompt_acc": 0.478923,
+        "tight_prompt_pts": 12702
+      },
+      {
+        "question_id": 24,
+        "image": "24.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          208,
+          232,
+          312,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.3125,
+          0.535937,
+          0.472917,
+          0.870833
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 17472,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 16766,
+        "tight_xyxy_acc": 0.846379,
+        "tight_xyxy_pts": 26980,
+        "tight_prompt_acc": 0.951447,
+        "tight_prompt_pts": 16320
+      },
+      {
+        "question_id": 25,
+        "image": "25.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          336,
+          256,
+          480,
+          336
+        ],
+        "tight_norm_minmax": [
+          0.459375,
+          0.828125,
+          0.358333,
+          0.727083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 11520,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.638022,
+        "tight_xyxy_pts": 41772,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 26,
+        "image": "26.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          232,
+          168,
+          400,
+          272
+        ],
+        "tight_norm_minmax": [
+          0.34375,
+          0.825,
+          0.325,
+          0.59375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 17472,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.752472,
+        "tight_xyxy_pts": 39732,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 27,
+        "image": "27.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          200,
+          160,
+          232,
+          224
+        ],
+        "tight_norm_minmax": [
+          0.303125,
+          0.484375,
+          0.30625,
+          0.472917
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2048,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 650,
+        "tight_xyxy_acc": 0.718997,
+        "tight_xyxy_pts": 9280,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 28,
+        "image": "28.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          168,
+          136,
+          328,
+          153
+        ],
+        "tight_norm_minmax": [
+          0.25,
+          0.545312,
+          0.264583,
+          0.325
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2720,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.864935,
+        "tight_xyxy_pts": 5640,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 29,
+        "image": "29.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          488,
+          392,
+          600,
+          424
+        ],
+        "tight_norm_minmax": [
+          0.701562,
+          0.953125,
+          0.677083,
+          0.929167
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 3584,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.465983,
+        "tight_xyxy_pts": 19764,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 30,
+        "image": "30.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          424,
+          88,
+          608,
+          160
+        ],
+        "tight_norm_minmax": [
+          0.659375,
+          0.953125,
+          0.18125,
+          0.458333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 13248,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.731517,
+        "tight_xyxy_pts": 24816,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 31,
+        "image": "31.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          192,
+          24,
+          296,
+          72
+        ],
+        "tight_norm_minmax": [
+          0.260937,
+          0.817187,
+          0.002083,
+          0.8875
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4992,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.26553,
+        "tight_xyxy_pts": 151656,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 32,
+        "image": "32.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          224,
+          344,
+          472,
+          392
+        ],
+        "tight_norm_minmax": [
+          0.2,
+          0.846875,
+          0.583333,
+          0.877083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 11904,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 8892,
+        "tight_xyxy_acc": 0.622592,
+        "tight_xyxy_pts": 58374,
+        "tight_prompt_acc": 0.351872,
+        "tight_prompt_pts": 3430
+      },
+      {
+        "question_id": 33,
+        "image": "33.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          80,
+          296,
+          232,
+          368
+        ],
+        "tight_norm_minmax": [
+          0.0875,
+          0.570312,
+          0.425,
+          0.933333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 10944,
+        "inscribed_prompt_acc": 0.470788,
+        "inscribed_prompt_pts": 60916,
+        "tight_xyxy_acc": 0.479647,
+        "tight_xyxy_pts": 74844,
+        "tight_prompt_acc": 0.65025,
+        "tight_prompt_pts": 37584
+      },
+      {
+        "question_id": 34,
+        "image": "34.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          440,
+          248,
+          480,
+          272
+        ],
+        "tight_norm_minmax": [
+          0.64375,
+          0.782813,
+          0.50625,
+          0.585417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 960,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.644185,
+        "tight_xyxy_pts": 3382,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 35,
+        "image": "35.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          232,
+          110,
+          248,
+          112
+        ],
+        "tight_norm_minmax": [
+          0.292187,
+          0.4125,
+          0.21875,
+          0.241667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 32,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.627168,
+        "tight_xyxy_pts": 858,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 36,
+        "image": "36.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          360,
+          128,
+          472,
+          152
+        ],
+        "tight_norm_minmax": [
+          0.539062,
+          0.75,
+          0.254167,
+          0.335417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2688,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.873523,
+        "tight_xyxy_pts": 5304,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 37,
+        "image": "37.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          280,
+          311,
+          344,
+          354
+        ],
+        "tight_norm_minmax": [
+          0.420312,
+          0.554688,
+          0.64375,
+          0.745833
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2752,
+        "inscribed_prompt_acc": 0.255625,
+        "inscribed_prompt_pts": 12864,
+        "tight_xyxy_acc": 0.928437,
+        "tight_xyxy_pts": 4176,
+        "tight_prompt_acc": 0.296162,
+        "tight_prompt_pts": 13104
+      },
+      {
+        "question_id": 38,
+        "image": "38.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          176,
+          104,
+          304,
+          184
+        ],
+        "tight_norm_minmax": [
+          0.215625,
+          0.576562,
+          0.135417,
+          0.479167
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 10240,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.506199,
+        "tight_xyxy_pts": 37950,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 39,
+        "image": "39.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          39,
+          32,
+          88,
+          200
+        ],
+        "tight_norm_minmax": [
+          0.051562,
+          0.282813,
+          0.0,
+          0.470833
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 8232,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 402,
+        "tight_xyxy_acc": 0.592299,
+        "tight_xyxy_pts": 33525,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 40,
+        "image": "40.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          296,
+          216,
+          456,
+          248
+        ],
+        "tight_norm_minmax": [
+          0.3125,
+          0.764062,
+          0.34375,
+          0.602083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 5120,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.493694,
+        "tight_xyxy_pts": 35424,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 41,
+        "image": "41.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          120,
+          328,
+          168,
+          441
+        ],
+        "tight_norm_minmax": [
+          0.120313,
+          0.342187,
+          0.675,
+          0.922917
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 5424,
+        "inscribed_prompt_acc": 0.067094,
+        "inscribed_prompt_pts": 99855,
+        "tight_xyxy_acc": 0.527639,
+        "tight_xyxy_pts": 16779,
+        "tight_prompt_acc": 0.089425,
+        "tight_prompt_pts": 99045
+      },
+      {
+        "question_id": 42,
+        "image": "42.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          312,
+          344,
+          416,
+          370
+        ],
+        "tight_norm_minmax": [
+          0.48125,
+          0.659375,
+          0.65,
+          0.779167
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2704,
+        "inscribed_prompt_acc": 0.487382,
+        "inscribed_prompt_pts": 8468,
+        "tight_xyxy_acc": 0.675608,
+        "tight_xyxy_pts": 7068,
+        "tight_prompt_acc": 0.721289,
+        "tight_prompt_pts": 6264
+      },
+      {
+        "question_id": 43,
+        "image": "43.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          448,
+          280,
+          544,
+          376
+        ],
+        "tight_norm_minmax": [
+          0.65,
+          0.896875,
+          0.502083,
+          0.8375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 9216,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.663451,
+        "tight_xyxy_pts": 25596,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 44,
+        "image": "44.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          288,
+          192,
+          448,
+          248
+        ],
+        "tight_norm_minmax": [
+          0.420312,
+          0.767188,
+          0.38125,
+          0.533333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 8960,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.849639,
+        "tight_xyxy_pts": 16056,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 45,
+        "image": "45.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          432,
+          168,
+          608,
+          216
+        ],
+        "tight_norm_minmax": [
+          0.657813,
+          1.0,
+          0.320833,
+          0.470833
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 8448,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.790757,
+        "tight_xyxy_pts": 15768,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 46,
+        "image": "46.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          408,
+          184,
+          472,
+          248
+        ],
+        "tight_norm_minmax": [
+          0.609375,
+          0.890625,
+          0.345833,
+          0.527083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4096,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.466182,
+        "tight_xyxy_pts": 15660,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 47,
+        "image": "47.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          264,
+          328,
+          368,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.398438,
+          0.78125,
+          0.675,
+          0.84375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 7488,
+        "inscribed_prompt_acc": 0.480774,
+        "inscribed_prompt_pts": 21452,
+        "tight_xyxy_acc": 0.718744,
+        "tight_xyxy_pts": 19845,
+        "tight_prompt_acc": 0.707554,
+        "tight_prompt_pts": 5310
+      },
+      {
+        "question_id": 48,
+        "image": "48.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          72,
+          168,
+          376,
+          216
+        ],
+        "tight_norm_minmax": [
+          0.004687,
+          0.7875,
+          0.3,
+          0.629167
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 14592,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.337651,
+        "tight_xyxy_pts": 79316,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 49,
+        "image": "49.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          72,
+          424,
+          184,
+          472
+        ],
+        "tight_norm_minmax": [
+          0.0,
+          0.345313,
+          0.779167,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 5376,
+        "inscribed_prompt_acc": 0.060792,
+        "inscribed_prompt_pts": 164662,
+        "tight_xyxy_acc": 0.593684,
+        "tight_xyxy_pts": 23426,
+        "tight_prompt_acc": 0.088671,
+        "tight_prompt_pts": 156870
+      },
+      {
+        "question_id": 50,
+        "image": "50.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          456,
+          280,
+          504,
+          322
+        ],
+        "tight_norm_minmax": [
+          0.698438,
+          0.989062,
+          0.55,
+          0.68125
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2016,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.443816,
+        "tight_xyxy_pts": 11655,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 51,
+        "image": "51.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          328,
+          64,
+          488,
+          88
+        ],
+        "tight_norm_minmax": [
+          0.0,
+          0.867188,
+          0.097917,
+          0.36875
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 3840,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.247869,
+        "tight_xyxy_pts": 72150,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 52,
+        "image": "52.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          224,
+          360,
+          336,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.2875,
+          0.64375,
+          0.725,
+          0.839583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4480,
+        "inscribed_prompt_acc": 0.195443,
+        "inscribed_prompt_pts": 37888,
+        "tight_xyxy_acc": 0.688058,
+        "tight_xyxy_pts": 12312,
+        "tight_prompt_acc": 0.325522,
+        "tight_prompt_pts": 26040
+      },
+      {
+        "question_id": 53,
+        "image": "53.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          208,
+          248,
+          272,
+          336
+        ],
+        "tight_norm_minmax": [
+          0.304688,
+          0.434375,
+          0.5125,
+          0.708333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 5632,
+        "inscribed_prompt_acc": 0.374172,
+        "inscribed_prompt_pts": 16104,
+        "tight_xyxy_acc": 0.875084,
+        "tight_xyxy_pts": 7802,
+        "tight_prompt_acc": 0.392019,
+        "tight_prompt_pts": 17423
+      },
+      {
+        "question_id": 54,
+        "image": "54.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          96,
+          192,
+          176,
+          344
+        ],
+        "tight_norm_minmax": [
+          0.132812,
+          0.290625,
+          0.372917,
+          0.727083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 12160,
+        "inscribed_prompt_acc": 0.403915,
+        "inscribed_prompt_pts": 33920,
+        "tight_xyxy_acc": 0.886995,
+        "tight_xyxy_pts": 17238,
+        "tight_prompt_acc": 0.475168,
+        "tight_prompt_pts": 32186
+      },
+      {
+        "question_id": 55,
+        "image": "55.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          232,
+          184,
+          312,
+          216
+        ],
+        "tight_norm_minmax": [
+          0.270313,
+          1.0,
+          0.3,
+          0.4875
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2560,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.363552,
+        "tight_xyxy_pts": 42030,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 56,
+        "image": "56.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          208,
+          80,
+          344,
+          192
+        ],
+        "tight_norm_minmax": [
+          0.2375,
+          0.603125,
+          0.058333,
+          0.502083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 15232,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.589923,
+        "tight_xyxy_pts": 49842,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 57,
+        "image": "57.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          232,
+          120,
+          272,
+          296
+        ],
+        "tight_norm_minmax": [
+          0.271875,
+          0.515625,
+          0.247917,
+          0.660417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 7040,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.603078,
+        "tight_xyxy_pts": 30888,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 58,
+        "image": "58.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          88,
+          160,
+          216,
+          272
+        ],
+        "tight_norm_minmax": [
+          0.070312,
+          0.396875,
+          0.272917,
+          0.635417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 14336,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 13750,
+        "tight_xyxy_acc": 0.712064,
+        "tight_xyxy_pts": 36540,
+        "tight_prompt_acc": 0.843131,
+        "tight_prompt_pts": 14950
+      },
+      {
+        "question_id": 59,
+        "image": "59.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          192,
+          160,
+          320,
+          280
+        ],
+        "tight_norm_minmax": [
+          0.139063,
+          0.61875,
+          0.26875,
+          0.677083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 15360,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 840,
+        "tight_xyxy_acc": 0.523326,
+        "tight_xyxy_pts": 59865,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 2241
+      },
+      {
+        "question_id": 60,
+        "image": "60.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          496,
+          208,
+          584,
+          224
+        ],
+        "tight_norm_minmax": [
+          0.207813,
+          0.979688,
+          0.283333,
+          0.516667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1408,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.238324,
+        "tight_xyxy_pts": 55822,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 61,
+        "image": "61.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          120,
+          376,
+          256,
+          424
+        ],
+        "tight_norm_minmax": [
+          0.003125,
+          1.0,
+          0.445833,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 6528,
+        "inscribed_prompt_acc": 0.33713,
+        "inscribed_prompt_pts": 88392,
+        "tight_xyxy_acc": 0.290997,
+        "tight_xyxy_pts": 170346,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 62,
+        "image": "62.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          472,
+          288,
+          584,
+          344
+        ],
+        "tight_norm_minmax": [
+          0.414062,
+          0.975,
+          0.39375,
+          0.841667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 6272,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.396531,
+        "tight_xyxy_pts": 77400,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 63,
+        "image": "63.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          216,
+          232,
+          336,
+          264
+        ],
+        "tight_norm_minmax": [
+          0.295312,
+          0.573438,
+          0.441667,
+          0.608333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 3840,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 1116,
+        "tight_xyxy_acc": 0.587092,
+        "tight_xyxy_pts": 14141,
+        "tight_prompt_acc": 0.459345,
+        "tight_prompt_pts": 1504
+      },
+      {
+        "question_id": 64,
+        "image": "64.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          152,
+          176,
+          248,
+          248
+        ],
+        "tight_norm_minmax": [
+          0.210938,
+          0.417187,
+          0.291667,
+          0.63125
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 6912,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 5084,
+        "tight_xyxy_acc": 0.536067,
+        "tight_xyxy_pts": 21353,
+        "tight_prompt_acc": 0.618895,
+        "tight_prompt_pts": 5253
+      },
+      {
+        "question_id": 65,
+        "image": "65.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          184,
+          256,
+          288,
+          384
+        ],
+        "tight_norm_minmax": [
+          0.2125,
+          0.720313,
+          0.522917,
+          0.83125
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 13312,
+        "inscribed_prompt_acc": 0.691696,
+        "inscribed_prompt_pts": 26376,
+        "tight_xyxy_acc": 0.542414,
+        "tight_xyxy_pts": 48100,
+        "tight_prompt_acc": 0.846069,
+        "tight_prompt_pts": 10692
+      },
+      {
+        "question_id": 66,
+        "image": "66.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          400,
+          400,
+          448,
+          424
+        ],
+        "tight_norm_minmax": [
+          0.60625,
+          0.798438,
+          0.822917,
+          0.8875
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1152,
+        "inscribed_prompt_acc": 0.162534,
+        "inscribed_prompt_pts": 11704,
+        "tight_xyxy_acc": 0.587706,
+        "tight_xyxy_pts": 3813,
+        "tight_prompt_acc": 0.377966,
+        "tight_prompt_pts": 5934
+      },
+      {
+        "question_id": 67,
+        "image": "67.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          88,
+          344,
+          240,
+          424
+        ],
+        "tight_norm_minmax": [
+          0.065625,
+          0.4,
+          0.6875,
+          0.922917
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 12160,
+        "inscribed_prompt_acc": 0.156634,
+        "inscribed_prompt_pts": 90280,
+        "tight_xyxy_acc": 0.739959,
+        "tight_xyxy_pts": 24182,
+        "tight_prompt_acc": 0.179135,
+        "tight_prompt_pts": 99898
+      },
+      {
+        "question_id": 68,
+        "image": "68.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          432,
+          296,
+          624,
+          384
+        ],
+        "tight_norm_minmax": [
+          0.626563,
+          0.998437,
+          0.422917,
+          0.825
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 16896,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.699488,
+        "tight_xyxy_pts": 45741,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 69,
+        "image": "69.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          432,
+          208,
+          480,
+          296
+        ],
+        "tight_norm_minmax": [
+          0.621875,
+          0.825,
+          0.377083,
+          0.679167
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4224,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.5567,
+        "tight_xyxy_pts": 18980,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 70,
+        "image": "70.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          8,
+          392,
+          152,
+          472
+        ],
+        "tight_norm_minmax": [
+          0.001563,
+          0.257812,
+          0.8,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 11520,
+        "inscribed_prompt_acc": 0.070773,
+        "inscribed_prompt_pts": 184012,
+        "tight_xyxy_acc": 0.948011,
+        "tight_xyxy_pts": 15648,
+        "tight_prompt_acc": 0.081337,
+        "tight_prompt_pts": 182427
+      },
+      {
+        "question_id": 71,
+        "image": "71.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          184,
+          288,
+          232,
+          344
+        ],
+        "tight_norm_minmax": [
+          0.24375,
+          0.404687,
+          0.477083,
+          0.747917
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2688,
+        "inscribed_prompt_acc": 0.136666,
+        "inscribed_prompt_pts": 34000,
+        "tight_xyxy_acc": 0.441801,
+        "tight_xyxy_pts": 13362,
+        "tight_prompt_acc": 0.240353,
+        "tight_prompt_pts": 24585
+      },
+      {
+        "question_id": 72,
+        "image": "72.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          240,
+          440,
+          304,
+          448
+        ],
+        "tight_norm_minmax": [
+          0.36875,
+          0.5375,
+          0.83125,
+          0.964583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 512,
+        "inscribed_prompt_acc": 0.0293,
+        "inscribed_prompt_pts": 76120,
+        "tight_xyxy_acc": 0.417981,
+        "tight_xyxy_pts": 6804,
+        "tight_prompt_acc": 0.047111,
+        "tight_prompt_pts": 60384
+      },
+      {
+        "question_id": 73,
+        "image": "73.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          208,
+          286,
+          264,
+          304
+        ],
+        "tight_norm_minmax": [
+          0.2875,
+          0.44375,
+          0.5875,
+          0.660417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1008,
+        "inscribed_prompt_acc": 0.07476,
+        "inscribed_prompt_pts": 18338,
+        "tight_xyxy_acc": 0.569885,
+        "tight_xyxy_pts": 3500,
+        "tight_prompt_acc": 0.099948,
+        "tight_prompt_pts": 19968
+      },
+      {
+        "question_id": 74,
+        "image": "74.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          464,
+          240,
+          632,
+          256
+        ],
+        "tight_norm_minmax": [
+          0.576562,
+          1.0,
+          0.49375,
+          0.55625
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2688,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.79397,
+        "tight_xyxy_pts": 8160,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 75,
+        "image": "75.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          224,
+          432,
+          312,
+          480
+        ],
+        "tight_norm_minmax": [
+          0.253125,
+          0.820312,
+          0.704167,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4224,
+        "inscribed_prompt_acc": 0.168748,
+        "inscribed_prompt_pts": 86592,
+        "tight_xyxy_acc": 0.338693,
+        "tight_xyxy_pts": 51404,
+        "tight_prompt_acc": 0.247124,
+        "tight_prompt_pts": 25056
+      },
+      {
+        "question_id": 76,
+        "image": "76.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          208,
+          296,
+          256,
+          440
+        ],
+        "tight_norm_minmax": [
+          0.31875,
+          0.440625,
+          0.58125,
+          0.939583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 6912,
+        "inscribed_prompt_acc": 0.206077,
+        "inscribed_prompt_pts": 46128,
+        "tight_xyxy_acc": 0.788178,
+        "tight_xyxy_pts": 13338,
+        "tight_prompt_acc": 0.261873,
+        "tight_prompt_pts": 40152
+      },
+      {
+        "question_id": 77,
+        "image": "77.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          440,
+          392,
+          584,
+          474
+        ],
+        "tight_norm_minmax": [
+          0.678125,
+          0.926562,
+          0.720833,
+          0.997917
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 11808,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 2952,
+        "tight_xyxy_acc": 0.811878,
+        "tight_xyxy_pts": 21172,
+        "tight_prompt_acc": 0.998348,
+        "tight_prompt_pts": 945
+      },
+      {
+        "question_id": 78,
+        "image": "78.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          360,
+          336,
+          408,
+          424
+        ],
+        "tight_norm_minmax": [
+          0.459375,
+          0.729688,
+          0.6,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4224,
+        "inscribed_prompt_acc": 0.798974,
+        "inscribed_prompt_pts": 10384,
+        "tight_xyxy_acc": 0.47959,
+        "tight_xyxy_pts": 33216,
+        "tight_prompt_acc": 0.696559,
+        "tight_prompt_pts": 11700
+      },
+      {
+        "question_id": 79,
+        "image": "79.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          416,
+          168,
+          552,
+          232
+        ],
+        "tight_norm_minmax": [
+          0.610938,
+          0.945312,
+          0.31875,
+          0.508333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 8704,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.744706,
+        "tight_xyxy_pts": 19170,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 80,
+        "image": "80.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          168,
+          256,
+          256,
+          336
+        ],
+        "tight_norm_minmax": [
+          0.201563,
+          0.440625,
+          0.4875,
+          0.770833
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 7040,
+        "inscribed_prompt_acc": 0.407298,
+        "inscribed_prompt_pts": 24912,
+        "tight_xyxy_acc": 0.740318,
+        "tight_xyxy_pts": 20655,
+        "tight_prompt_acc": 0.528929,
+        "tight_prompt_pts": 28914
+      },
+      {
+        "question_id": 81,
+        "image": "81.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          136,
+          280,
+          192,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.159375,
+          0.375,
+          0.545833,
+          0.84375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 6720,
+        "inscribed_prompt_acc": 0.170935,
+        "inscribed_prompt_pts": 60672,
+        "tight_xyxy_acc": 0.64967,
+        "tight_xyxy_pts": 19872,
+        "tight_prompt_acc": 0.232342,
+        "tight_prompt_pts": 55575
+      },
+      {
+        "question_id": 82,
+        "image": "82.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          312,
+          368,
+          400,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.478125,
+          0.65625,
+          0.747917,
+          0.841667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2816,
+        "inscribed_prompt_acc": 0.219121,
+        "inscribed_prompt_pts": 17800,
+        "tight_xyxy_acc": 0.824945,
+        "tight_xyxy_pts": 5130,
+        "tight_prompt_acc": 0.276632,
+        "tight_prompt_pts": 15308
+      },
+      {
+        "question_id": 83,
+        "image": "83.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          296,
+          168,
+          352,
+          216
+        ],
+        "tight_norm_minmax": [
+          0.390625,
+          0.6,
+          0.341667,
+          0.464583
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2688,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.657841,
+        "tight_xyxy_pts": 7772,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 84,
+        "image": "84.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          352,
+          336,
+          360,
+          344
+        ],
+        "tight_norm_minmax": [
+          0.49375,
+          0.595313,
+          0.68125,
+          0.733333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 64,
+        "inscribed_prompt_acc": 0.030241,
+        "inscribed_prompt_pts": 7104,
+        "tight_xyxy_acc": 0.455794,
+        "tight_xyxy_pts": 1560,
+        "tight_prompt_acc": 0.090046,
+        "tight_prompt_pts": 7920
+      },
+      {
+        "question_id": 85,
+        "image": "85.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          112,
+          280,
+          184,
+          344
+        ],
+        "tight_norm_minmax": [
+          0.171875,
+          0.303125,
+          0.575,
+          0.745833
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4608,
+        "inscribed_prompt_acc": 0.098158,
+        "inscribed_prompt_pts": 53766,
+        "tight_xyxy_acc": 0.927263,
+        "tight_xyxy_pts": 6804,
+        "tight_prompt_acc": 0.115424,
+        "tight_prompt_pts": 54696
+      },
+      {
+        "question_id": 86,
+        "image": "86.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          552,
+          432,
+          600,
+          464
+        ],
+        "tight_norm_minmax": [
+          0.764062,
+          1.0,
+          0.8125,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1536,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 336,
+        "tight_xyxy_acc": 0.494531,
+        "tight_xyxy_pts": 13680,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 87,
+        "image": "87.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          48,
+          384,
+          280,
+          456
+        ],
+        "tight_norm_minmax": [
+          0.001563,
+          1.0,
+          0.45625,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 16704,
+        "inscribed_prompt_acc": 0.474135,
+        "inscribed_prompt_pts": 114144,
+        "tight_xyxy_acc": 0.466751,
+        "tight_xyxy_pts": 166779,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 88,
+        "image": "88.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          144,
+          328,
+          480,
+          408
+        ],
+        "tight_norm_minmax": [
+          0.15625,
+          0.995313,
+          0.55,
+          0.8625
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 26880,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 14064,
+        "tight_xyxy_acc": 0.592831,
+        "tight_xyxy_pts": 80550,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 89,
+        "image": "89.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          8,
+          160,
+          80,
+          480
+        ],
+        "tight_norm_minmax": [
+          0.0,
+          0.245312,
+          0.329167,
+          1.0
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 23040,
+        "inscribed_prompt_acc": 0.45796,
+        "inscribed_prompt_pts": 86100,
+        "tight_xyxy_acc": 0.833555,
+        "tight_xyxy_pts": 50232,
+        "tight_prompt_acc": 0.549369,
+        "tight_prompt_pts": 76230
+      },
+      {
+        "question_id": 90,
+        "image": "90.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          80,
+          352,
+          176,
+          368
+        ],
+        "tight_norm_minmax": [
+          0.095312,
+          0.285938,
+          0.691667,
+          0.785417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1536,
+        "inscribed_prompt_acc": 0.031786,
+        "inscribed_prompt_pts": 91804,
+        "tight_xyxy_acc": 0.70968,
+        "tight_xyxy_pts": 5535,
+        "tight_prompt_acc": 0.04289,
+        "tight_prompt_pts": 91680
+      },
+      {
+        "question_id": 91,
+        "image": "91.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          272,
+          312,
+          384,
+          336
+        ],
+        "tight_norm_minmax": [
+          0.398438,
+          0.615625,
+          0.579167,
+          0.766667
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2688,
+        "inscribed_prompt_acc": 0.690275,
+        "inscribed_prompt_pts": 6912,
+        "tight_xyxy_acc": 0.594767,
+        "tight_xyxy_pts": 12510,
+        "tight_prompt_acc": 0.713286,
+        "tight_prompt_pts": 8395
+      },
+      {
+        "question_id": 92,
+        "image": "92.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          24,
+          248,
+          136,
+          304
+        ],
+        "tight_norm_minmax": [
+          0.003125,
+          0.228125,
+          0.452083,
+          0.683333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 6272,
+        "inscribed_prompt_acc": 0.134725,
+        "inscribed_prompt_pts": 61812,
+        "tight_xyxy_acc": 0.711815,
+        "tight_xyxy_pts": 15984,
+        "tight_prompt_acc": 0.181887,
+        "tight_prompt_pts": 62566
+      },
+      {
+        "question_id": 93,
+        "image": "93.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          240,
+          192,
+          376,
+          304
+        ],
+        "tight_norm_minmax": [
+          0.30625,
+          0.7,
+          0.39375,
+          0.71875
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 15232,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 352,
+        "tight_xyxy_acc": 0.717499,
+        "tight_xyxy_pts": 39312,
+        "tight_prompt_acc": 0.860994,
+        "tight_prompt_pts": 504
+      },
+      {
+        "question_id": 94,
+        "image": "94.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          176,
+          136,
+          240,
+          208
+        ],
+        "tight_norm_minmax": [
+          0.240625,
+          0.445312,
+          0.275,
+          0.44375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4608,
+        "inscribed_prompt_acc": 1.0,
+        "inscribed_prompt_pts": 140,
+        "tight_xyxy_acc": 0.636761,
+        "tight_xyxy_pts": 10530,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 95,
+        "image": "95.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          336,
+          336,
+          400,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.504687,
+          0.670312,
+          0.485417,
+          0.852083
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 4096,
+        "inscribed_prompt_acc": 0.629581,
+        "inscribed_prompt_pts": 11200,
+        "tight_xyxy_acc": 0.658768,
+        "tight_xyxy_pts": 18550,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 96,
+        "image": "96.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          336,
+          296,
+          360,
+          377
+        ],
+        "tight_norm_minmax": [
+          0.45625,
+          0.576562,
+          0.6125,
+          0.785417
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1944,
+        "inscribed_prompt_acc": 0.411995,
+        "inscribed_prompt_pts": 6206,
+        "tight_xyxy_acc": 0.670548,
+        "tight_xyxy_pts": 6308,
+        "tight_prompt_acc": 0.419459,
+        "tight_prompt_pts": 10100
+      },
+      {
+        "question_id": 97,
+        "image": "97.jpg",
+        "category": "unseen",
+        "inscribed_px_xyxy": [
+          488,
+          312,
+          520,
+          360
+        ],
+        "tight_norm_minmax": [
+          0.746875,
+          0.860938,
+          0.5875,
+          0.8375
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 1536,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.48253,
+        "tight_xyxy_pts": 8760,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 98,
+        "image": "98.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          328,
+          312,
+          448,
+          336
+        ],
+        "tight_norm_minmax": [
+          0.470313,
+          0.814063,
+          0.604167,
+          0.758333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 2880,
+        "inscribed_prompt_acc": 0.0,
+        "inscribed_prompt_pts": 0,
+        "tight_xyxy_acc": 0.453986,
+        "tight_xyxy_pts": 16060,
+        "tight_prompt_acc": 0.0,
+        "tight_prompt_pts": 0
+      },
+      {
+        "question_id": 99,
+        "image": "99.jpg",
+        "category": "seen",
+        "inscribed_px_xyxy": [
+          312,
+          336,
+          360,
+          400
+        ],
+        "tight_norm_minmax": [
+          0.428125,
+          0.696875,
+          0.460417,
+          0.883333
+        ],
+        "inscribed_xyxy_acc": 1.0,
+        "inscribed_xyxy_pts": 3072,
+        "inscribed_prompt_acc": 0.523357,
+        "inscribed_prompt_pts": 17680,
+        "tight_xyxy_acc": 0.40746,
+        "tight_xyxy_pts": 34744,
+        "tight_prompt_acc": 0.216821,
+        "tight_prompt_pts": 1780
+      }
+    ]
+  }
+}
