@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000268",
+    "caseId": "PIR-2027-000022",
+    "date": "2027-01-01",
+    "description": "登记 PR #530（23976990）的 EVID-000271。仅登记 Python 3 下的评测候选资格。旧版解释器行为不同，原始运行环境及成绩影响待核。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/530"
+  }
+]

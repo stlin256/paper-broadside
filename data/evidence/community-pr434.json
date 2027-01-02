@@ -1,0 +1,58 @@
+[
+  {
+    "id": "EVID-000251",
+    "caseId": "PIR-2027-000002",
+    "position": "支持",
+    "source": "https://github.com/bigcode-project/bigcodebench/blob/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/evaluate.py#L150-L265",
+    "description": "三道合成题中，全量对照实际覆盖三题、pass@1 为 0.333。先只评题 0/1 得 0.500 后，取消 selective 的全量运行仍只返回题 0/1、pass@1 为 0.500 并写 subset=full；换全新结果与缓存路径恢复三题和 0.333。按文档删除结果文件后，全量重跑因真值缓存缺少 BigCodeBench/2 抛 KeyError。",
+    "method": "核对论文 v5、ADVANCED_USAGE.md 第 83 和 278 行、evaluate.py 第 42–50、150–154、225–265、317、360–382 行，以及 analysis/get_results.py 第 72–73、207–208 行。投稿脚本从固定 git 对象执行未修改的缓存、结果加载、pass@k 和文件读写逻辑，只替换数据加载、判题与重型外部依赖，比较 CONTROL、CASE 1/2/3 和全新缓存对照。",
+    "limitations": "只使用三道合成任务和 local 执行分支，未运行真实 148/1140 题数据、模型样本、gradio/e2b 路径或完整榜单。缓存复用本身是文档设计，题数不足的文件也会被分析脚本跳过；不能据此判断论文成绩或公开榜单实际受影响。",
+    "group": "bigcodebench-selective-cache-09dd993",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #434）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness（DeepSeek）调查、编写脚本、运行与修订，已确认最终版。维护侧重跑投稿脚本、核对论文与固定源码、实测互动复制并完成合并构建；Codex CLI（gpt6.3astra）独立二审通过。复现环境除 Python、Git、NumPy 外还需 httpx；登记时将汇总代码第一处行号更正为 72–73。未作独立人工科学复核。",
+    "rights": "投稿人原创代码与文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图中引用的站点素材和第三方材料保留原许可。",
+    "independence": "脚本、输出和维护侧重跑共享同一合成输入、桩替换与调用路径，不计作独立团队印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/README.md",
+    "attachments": [
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_partial_eval_cache.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1cb3bde60d8ea20dd8aa6eefdc4a2dc90ab4ba3/submissions/bigcodebench-selective-cache/evidence/verify_partial_eval_cache.py"
+      }
+    ]
+  }
+]

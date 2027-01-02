@@ -1,0 +1,62 @@
+BigCodeBench partial-result reuse check
+repo: <repo> (path supplied with --repo; local paths normalized in this log)
+HEAD: 09dd993f46c3fbf3a799465bb96d524edcb0b199 (pinned commit: 09dd993f46c3fbf3a799465bb96d524edcb0b199)
+script license: MITNC-1.0; output license: CC BY 4.0
+source loaded from git objects at run time; no repository source embedded
+
+dataset: 3 synthetic tasks; 2 samples each; task 0 passes, tasks 1-2 fail
+expected full-set pass@1 by definition: 1/3 = 0.333
+
+=== CONTROL: full run, fresh result file and fresh ground-truth cache ===
+
+Asserting the groundtruth...
+Expected outputs computed in 0.00s
+Reading samples...
+BigCodeBench-Complete (Full)
+Groundtruth pass rate: 1.000
+pass@1:	0.333
+summary: {"eval_task_count": 3, "eval_task_ids": ["BigCodeBench/0", "BigCodeBench/1", "BigCodeBench/2"], "groundtruth_cache_keys": ["BigCodeBench/0", "BigCodeBench/1", "BigCodeBench/2"], "pass_at_k": {"calibrated": false, "failed_tasks": [], "gt_pass_rate": 1.0, "model": "control.jsonl", "pass@1": 0.3333333333333333, "split": "complete", "subset": "full"}}
+
+=== CASE 1: --selective_evaluate BigCodeBench/0,BigCodeBench/1 ===
+
+Asserting the groundtruth...
+Expected outputs computed in 0.00s
+Reading samples...
+BigCodeBench-Complete (Full)
+Groundtruth pass rate: 1.000
+pass@1:	0.500
+summary: {"eval_task_count": 2, "eval_task_ids": ["BigCodeBench/0", "BigCodeBench/1"], "groundtruth_cache_keys": ["BigCodeBench/0", "BigCodeBench/1"], "pass_at_k": {"calibrated": false, "failed_tasks": [], "gt_pass_rate": 1.0, "model": "samples.jsonl", "pass@1": 0.5, "split": "complete", "subset": "full"}}
+
+=== CASE 2: same samples file, NO --selective_evaluate (full run) ===
+Load from ground-truth from <tmp>\case\cache\synthetic-full.pkl
+Load from previous results from <tmp>\case\samples_eval_results.json
+BigCodeBench-Complete (Full)
+Groundtruth pass rate: 1.000
+pass@1:	0.500
+<tmp>\case\samples_eval_results.json already exists. Press [Y/N] to overwrite or exit...
+Backup <tmp>\case\samples_eval_results.json to <tmp>\case\samples_eval_results.json.bak
+Save pass@k to <tmp>\case\samples_pass_at_k.json? [Y/N]
+Backup <tmp>\case\samples_pass_at_k.json to <tmp>\case\samples_pass_at_k.json.bak
+summary: {"eval_task_count": 2, "eval_task_ids": ["BigCodeBench/0", "BigCodeBench/1"], "groundtruth_cache_keys": ["BigCodeBench/0", "BigCodeBench/1"], "pass_at_k": {"calibrated": false, "failed_tasks": [], "gt_pass_rate": 1.0, "model": "samples.jsonl", "pass@1": 0.5, "split": "complete", "subset": "full"}}
+
+=== CACHE-HIT CHECK: compare actual scored task-id sets ===
+CASE 1 actual scored task ids: BigCodeBench/0, BigCodeBench/1
+CASE 2 actual scored task ids: BigCodeBench/0, BigCodeBench/1
+FRESH RESULT+CACHE actual scored task ids: BigCodeBench/0, BigCodeBench/1, BigCodeBench/2
+FRESH RESULT+CACHE pass@1: 0.3333333333333333
+
+=== VERDICT ===
+full run reported pass@1 = 0.5
+expected over all 3 tasks   = 0.333333
+tasks actually scored       = 2 of 3
+metadata written            = split='complete', subset='full', groundtruth_pass_rate=1.0
+ground-truth cache keys after CASE 1: BigCodeBench/0, BigCodeBench/1
+ground-truth cache keys after CASE 2: BigCodeBench/0, BigCodeBench/1
+
+Please also review CASE 2 stdout above for the printed split/subset label.
+
+=== CASE 3 CACHE TARGET: restored original case_cache; assertion passed ===
+=== CASE 3: delete samples_eval_results.json (documented rerun remedy), then full run ===
+CASE 3 raised KeyError: 'BigCodeBench/2'
+ground-truth cache keys after CASE 3: BigCodeBench/0, BigCodeBench/1
+

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "EVT-000234",
+    "caseId": "PIR-2026-000209",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #487（6388e162，EVID-000238）。LIBERO 评测先重置环境再载入初始数组。数组恢复时间、关节位置和速度，未保存重置时写入模型的夹具基座位姿。固定版本和复算步骤可查，列为 E2、未评估。固定相同的初始行并多次重置后，夹具实际位姿和成功率如何变化？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/487"
+  },
+  {
+    "id": "EVT-000235",
+    "caseId": "PIR-2026-000210",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #489（a4e7ef42，EVID-000239）。ManiSkill 的 OpenCabinetDrawer 任务说明写明要拉开 90%，固定代码把位置门槛设为 75%，并另行检查速度。固定版本和复算步骤可查，列为 E2、未评估。预期门槛应是 75% 还是 90%，已有评测实际落在这两条线之间的回合有多少？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/489"
+  },
+  {
+    "id": "EVT-000236",
+    "caseId": "PIR-2026-000211",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #490（4ace0914，EVID-000240）。RoboCasa v0.2 的 SetBowlsForSoup 对交换配对使用逻辑或，可能把两碗同盘判为成功。v1.0 已使用逻辑与。固定版本和复算步骤可查，列为 E2、未评估。哪些历史运行使用 v0.2 的该项任务，是否保存了可供重新判分的终局状态？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/490"
+  },
+  {
+    "id": "EVT-000237",
+    "caseId": "PIR-2026-000212",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #491（d3b654cc，EVID-000241）。robosuite v1.5.2 双臂插销任务按相对位置和朝向判断成功，阈值不随销的长度变化，构造的短销尚未接触孔板也可通过。固定版本和复算步骤可查，列为 E2、未评估。使用不同长度的销时，成功标准是否应要求尖端达到特定深度？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/491"
+  },
+  {
+    "id": "EVT-000238",
+    "caseId": "PIR-2026-000213",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #492（7add5a62，EVID-000242）。VLABench 的 OrderCondition 对非排序轴使用单向差值比较。叉子高于盘子半米与低于盘子半米时，条件返回不同结果。固定版本和复算步骤可查，列为 E2、未评估。非排序轴的偏移预期是单向还是双向限制，物理落定后有多少回合会改变判定？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/492"
+  }
+]

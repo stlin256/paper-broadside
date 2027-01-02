@@ -1,0 +1,9 @@
+order	model	variant	tc_pct	spd	fail_min	spd_max	conflict	hits_at_1391
+printed	RConcat	no_text	24.48	7.26	0.75515	7.265	no	none
+printed	RConcat	no_image	35.68	0.22	0.64315	0.225	yes	none
+printed	GA	no_text	25.7	6.8	0.7425	6.85	no	357|358
+printed	GA	no_image	50.1	0.1	0.4985	0.15	yes	697
+swapped	RConcat	no_text	7.26	24.48	0.92735	24.485	no	101
+swapped	RConcat	no_image	0.22	35.68	0.99775	35.685	no	3
+swapped	GA	no_text	6.8	25.7	0.9315	25.75	no	94|95
+swapped	GA	no_image	0.1	50.1	0.9985	50.15	no	1|2

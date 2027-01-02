@@ -5,10 +5,16 @@ import { posix } from "node:path";
 import { existsSync, realpathSync } from "node:fs";
 import { material, registryPaths } from "./audit-registrations.mjs";
 import { parseFigures } from "../src/figures.mjs";
+import { baselineJson } from "./excerpt-policy.mjs";
+import { parseExcerpts } from "../src/excerpts.mjs";
 import { parseSubmission } from "../src/submission.mjs";
 
 export function auditReaders(root, ref = "HEAD") {
-  const env = { ...process.env, GIT_NO_LAZY_FETCH: "1" };
+  const env = {
+    ...process.env,
+    GIT_NO_LAZY_FETCH: "1",
+    GIT_NO_REPLACE_OBJECTS: "1",
+  };
   const bytes = (...args) =>
     execFileSync("git", ["-C", root, ...args], {
       maxBuffer: 32 * 1024 * 1024,
@@ -44,6 +50,9 @@ export function auditReaders(root, ref = "HEAD") {
   const mapping = read("data/reader-sources.json");
   if (!mapping || typeof mapping !== "object" || Array.isArray(mapping))
     throw Error("无效的读者卡映射");
+  let previous = {};
+  try { previous = baselineJson("data/reader-sources.json",root); }
+  catch { /* No verifiable baseline means no historical exception. */ }
   const verifiedImages = new Set();
   const rows = Object.entries(mapping).map(([id, path]) => {
     const e = evidence.get(id);
@@ -83,16 +92,20 @@ export function auditReaders(root, ref = "HEAD") {
       // Identical snapshots may both predate the current reader contract.
       const a = parseSubmission(before);
       oldImages = parseFigures(before);
+      const oldExcerpts = parseExcerpts(before, oldImages, {historical: previous[id] === path});
+      row.excerpts = oldExcerpts.length;
       newImages = identical ? oldImages : parseFigures(after);
       if (!identical) {
         const b = parseSubmission(after);
+        if (JSON.stringify(oldExcerpts) !== JSON.stringify(parseExcerpts(after, newImages, {historical: previous[id] === path})))
+          row.changes.push("证据摘抄");
         for (const k of Object.keys(a)) if (a[k] !== b[k]) row.changes.push(k);
         if (JSON.stringify(oldImages) !== JSON.stringify(newImages))
           row.changes.push("配图说明、步骤或路径");
         if (!row.changes.length) row.changes.push("其他 Markdown 差异");
       }
     } catch {
-      return unknown("无法按当前规约解析正文或配图");
+      return unknown("无法按当前规约解析正文、配图或必填摘抄");
     }
     // A figure can be replaced without a single byte changing in Markdown.
     const oldPaths = new Set(oldImages.map((f) => f.path));
@@ -139,7 +152,7 @@ export function auditReaders(root, ref = "HEAD") {
 }
 
 function plain(value) {
-  return String(value).replace(/[\p{Cc}\u2028\u2029]/gu, "?");
+  return String(value).replace(/[\p{Cc}\p{Bidi_Control}\u2028\u2029]/gu, "?");
 }
 
 if (
@@ -172,15 +185,18 @@ if (
       for (const r of report.rows)
         if (r.status !== "same")
           console.log(
-            plain(r.id),
-            plain(r.caseId ?? "—"),
-            plain(r.path),
-            r.pinned ?? "—",
-            plain([r.reason, ...r.changes].filter(Boolean).join("、")),
+            "%s",
+            [
+              plain(r.id),
+              plain(r.caseId ?? "—"),
+              plain(r.path),
+              r.pinned ?? "—",
+              plain([r.reason, ...r.changes].filter(Boolean).join("、")),
+            ].join(" "),
           );
     }
   } catch (error) {
-    console.error("读者卡对账失败", plain(error.message));
+    console.error("读者卡对账失败 %s", plain(error.message));
     process.exitCode = 1;
   }
 }

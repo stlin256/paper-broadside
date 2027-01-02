@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000022",
+    "title": "BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer",
+    "journal": "arXiv:1904.06690v2",
+    "published": "2019-08-21",
+    "doi": "10.48550/arxiv.1904.06690",
+    "paperUrl": "https://arxiv.org/abs/1904.06690v2",
+    "category": "评测口径",
+    "claim": "按指定洗牌顺序在 Python 3 下复用公开评测函数，MovieLens-1M 的 604,000 个负样本中有 28,675 个来自用户窗口外的既往交互。完整遍历历史后为零。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "原实验用的 Python 版本、评测顺序与逐人候选清单能否确认？在相同权重和可对照的抽样条件下，过滤完整历史对排名指标有多大影响？",
+        "resolved": false
+      }
+    ]
+  }
+]

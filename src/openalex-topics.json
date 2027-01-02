@@ -1,0 +1,1531 @@
+{
+  "source": "https://api.openalex.org/works",
+  "retrieved": "2027-01-01",
+  "topics": {
+    "T10028": {
+      "name": "Topic Modeling",
+      "subfield": "1702"
+    },
+    "T10035": {
+      "name": "Phytochemicals and Antioxidant Activities",
+      "subfield": "2704"
+    },
+    "T10036": {
+      "name": "Advanced Neural Network Applications",
+      "subfield": "1707"
+    },
+    "T10054": {
+      "name": "Parallel Computing and Optimization Techniques",
+      "subfield": "1708"
+    },
+    "T10066": {
+      "name": "Gut microbiota and health",
+      "subfield": "1312"
+    },
+    "T10085": {
+      "name": "Parkinson's Disease Mechanisms and Treatments",
+      "subfield": "2728"
+    },
+    "T10106": {
+      "name": "Autism Spectrum Disorder Research",
+      "subfield": "2805"
+    },
+    "T10158": {
+      "name": "Cancer Immunotherapy and Biomarkers",
+      "subfield": "2730"
+    },
+    "T10181": {
+      "name": "Natural Language Processing Techniques",
+      "subfield": "1702"
+    },
+    "T10231": {
+      "name": "Pancreatic and Hepatic Oncology Research",
+      "subfield": "2730"
+    },
+    "T10257": {
+      "name": "Oral microbiology and periodontitis research",
+      "subfield": "3506"
+    },
+    "T10260": {
+      "name": "Software Engineering Research",
+      "subfield": "1710"
+    },
+    "T10279": {
+      "name": "Urinary Bladder and Prostate Research",
+      "subfield": "2748"
+    },
+    "T10296": {
+      "name": "Vector-borne infectious diseases",
+      "subfield": "2405"
+    },
+    "T10345": {
+      "name": "Hematopoietic Stem Cell Transplantation",
+      "subfield": "2720"
+    },
+    "T10393": {
+      "name": "Economic Growth and Productivity",
+      "subfield": "2002"
+    },
+    "T10438": {
+      "name": "Energy, Environment, Economic Growth",
+      "subfield": "2002"
+    },
+    "T10462": {
+      "name": "Reinforcement Learning in Robotics",
+      "subfield": "1702"
+    },
+    "T10466": {
+      "name": "Meteorological Phenomena and Simulations",
+      "subfield": "1902"
+    },
+    "T10470": {
+      "name": "Usability and User Interface Design",
+      "subfield": "1709"
+    },
+    "T10528": {
+      "name": "Adipokines, Inflammation, and Metabolic Diseases",
+      "subfield": "2712"
+    },
+    "T10601": {
+      "name": "Handwritten Text Recognition Techniques",
+      "subfield": "1707"
+    },
+    "T10631": {
+      "name": "Cancer, Hypoxia, and Metabolism",
+      "subfield": "1306"
+    },
+    "T10653": {
+      "name": "Robot Manipulation and Learning",
+      "subfield": "2207"
+    },
+    "T10743": {
+      "name": "Software Testing and Debugging Techniques",
+      "subfield": "1712"
+    },
+    "T10775": {
+      "name": "Generative Adversarial Networks and Image Synthesis",
+      "subfield": "1707"
+    },
+    "T10860": {
+      "name": "Speech and Audio Processing",
+      "subfield": "1711"
+    },
+    "T10880": {
+      "name": "Environmental Sustainability in Business",
+      "subfield": "1406"
+    },
+    "T10883": {
+      "name": "Ethics and Social Impacts of AI",
+      "subfield": "1702"
+    },
+    "T10904": {
+      "name": "Embedded Systems Design Techniques",
+      "subfield": "1708"
+    },
+    "T10906": {
+      "name": "AI-based Problem Solving and Planning",
+      "subfield": "1702"
+    },
+    "T10952": {
+      "name": "PI3K/AKT/mTOR signaling in cancer",
+      "subfield": "1312"
+    },
+    "T10964": {
+      "name": "Wireless Communication Security Techniques",
+      "subfield": "2208"
+    },
+    "T11017": {
+      "name": "Chaos-based Image/Signal Encryption",
+      "subfield": "1707"
+    },
+    "T11021": {
+      "name": "ECG Monitoring and Analysis",
+      "subfield": "2705"
+    },
+    "T11047": {
+      "name": "Gender Diversity and Inequality",
+      "subfield": "3318"
+    },
+    "T11051": {
+      "name": "Sirtuins and Resveratrol in Medicine",
+      "subfield": "1312"
+    },
+    "T11147": {
+      "name": "Misinformation and Its Impacts",
+      "subfield": "3312"
+    },
+    "T11273": {
+      "name": "Advanced Graph Neural Networks",
+      "subfield": "1702"
+    },
+    "T11288": {
+      "name": "Clostridium difficile and Clostridium perfringens research",
+      "subfield": "2725"
+    },
+    "T11307": {
+      "name": "Domain Adaptation and Few-Shot Learning",
+      "subfield": "1702"
+    },
+    "T11309": {
+      "name": "Music and Audio Processing",
+      "subfield": "1711"
+    },
+    "T11335": {
+      "name": "Prion Diseases and Protein Misfolding",
+      "subfield": "1312"
+    },
+    "T11512": {
+      "name": "Anomaly Detection Techniques and Applications",
+      "subfield": "1702"
+    },
+    "T11674": {
+      "name": "Sports Analytics and Performance",
+      "subfield": "2002"
+    },
+    "T11714": {
+      "name": "Multimodal Machine Learning Applications",
+      "subfield": "1707"
+    },
+    "T11775": {
+      "name": "COVID-19 diagnosis using AI",
+      "subfield": "2741"
+    },
+    "T12031": {
+      "name": "Speech and dialogue systems",
+      "subfield": "1702"
+    },
+    "T12116": {
+      "name": "Dermatological diseases and infestations",
+      "subfield": "2725"
+    },
+    "T12205": {
+      "name": "Time Series Analysis and Forecasting",
+      "subfield": "1711"
+    },
+    "T13629": {
+      "name": "Text Readability and Simplification",
+      "subfield": "3310"
+    },
+    "T13949": {
+      "name": "Belt and Road Initiative",
+      "subfield": "2002"
+    }
+  },
+  "works": {
+    "W1968753845": {
+      "ids": [
+        "10.1371/journal.pone.0069583"
+      ],
+      "title": "PrPST, a Soluble, Protease Resistant and Truncated PrP Form Features in the Pathogenesis of a Genetic Prion Disease",
+      "topic": "T11335"
+    },
+    "W1969999498": {
+      "ids": [
+        "10.1371/journal.pone.0096177"
+      ],
+      "title": "Chinese Herbal Medicine Suppresses Invasion-Promoting Capacity of Cancer-Associated Fibroblasts in Pancreatic Cancer",
+      "topic": "T10231"
+    },
+    "W1975640406": {
+      "ids": [
+        "10.1371/journal.pone.0097888"
+      ],
+      "title": "Pemetrexed Induces S-Phase Arrest and Apoptosis via a Deregulated Activation of Akt Signaling Pathway",
+      "topic": "T10952"
+    },
+    "W1999700641": {
+      "ids": [
+        "10.1371/journal.pone.0053834"
+      ],
+      "title": "Tim-3 Expression in Cervical Cancer Promotes Tumor Metastasis",
+      "topic": "T10158"
+    },
+    "W2013964310": {
+      "ids": [
+        "10.1371/journal.pone.0057818"
+      ],
+      "title": "Net Expression Inhibits the Growth of Pancreatic Ductal Adenocarcinoma Cell PL45 In Vitro and In Vivo",
+      "topic": "T10231"
+    },
+    "W2022160988": {
+      "ids": [
+        "10.1371/journal.pone.0014020"
+      ],
+      "title": "Alterations in mGluR5 Expression and Signaling in Lewy Body Disease and in Transgenic Models of Alpha-Synucleinopathy – Implications for Excitotoxicity",
+      "topic": "T10085"
+    },
+    "W2022485220": {
+      "ids": [
+        "10.1371/journal.pone.0054679"
+      ],
+      "title": "Molecular Evidence for the Presence of Rickettsia Felis in the Feces of Wild-living African Apes",
+      "topic": "T10296"
+    },
+    "W2029378486": {
+      "ids": [
+        "10.1371/journal.pone.0061343"
+      ],
+      "title": "Effect of Adiponectin on Kidney Crystal Formation in Metabolic Syndrome Model Mice via Inhibition of Inflammation and Apoptosis",
+      "topic": "T10528"
+    },
+    "W2055969761": {
+      "ids": [
+        "10.1371/journal.pone.0019194"
+      ],
+      "title": "Age Related Changes in NAD+ Metabolism Oxidative Stress and Sirt1 Activity in Wistar Rats",
+      "topic": "T11051"
+    },
+    "W2056339475": {
+      "ids": [
+        "10.1371/journal.pone.0084033"
+      ],
+      "title": "Development and Validation of a Microarray for the Investigation of the CAZymes Encoded by the Human Gut Microbiome",
+      "topic": "T10066"
+    },
+    "W2059383458": {
+      "ids": [
+        "10.1371/journal.pone.0011241"
+      ],
+      "title": "Endothelin-1 Inhibits Prolyl Hydroxylase Domain 2 to Activate Hypoxia-Inducible Factor-1α in Melanoma Cells",
+      "topic": "T10631"
+    },
+    "W2070830202": {
+      "ids": [
+        "10.1371/journal.pone.0045903"
+      ],
+      "title": "Evidence That Head and Body Lice on Homeless Persons Have the Same Genotype",
+      "topic": "T12116"
+    },
+    "W2078207717": {
+      "ids": [
+        "10.1371/journal.pone.0009313"
+      ],
+      "title": "Selective Molecular Alterations in the Autophagy Pathway in Patients with Lewy Body Disease and in Models of α-Synucleinopathy",
+      "topic": "T10085"
+    },
+    "W2098069894": {
+      "ids": [
+        "10.1371/journal.pone.0019338"
+      ],
+      "title": "Passive Immunization Reduces Behavioral and Neuropathological Deficits in an Alpha-Synuclein Transgenic Model of Lewy Body Disease",
+      "topic": "T10085"
+    },
+    "W2153579005": {
+      "ids": [
+        "10.48550/arxiv.1310.4546"
+      ],
+      "title": "Distributed Representations of Words and Phrases and their Compositionality",
+      "topic": "T10028"
+    },
+    "W2517611341": {
+      "ids": [
+        "10.1371/journal.pone.0161468"
+      ],
+      "title": "Arid3b Is Critical for B Lymphocyte Development",
+      "topic": "T10345"
+    },
+    "W2534253848": {
+      "ids": [
+        "10.1162/tacl_a_00107"
+      ],
+      "title": "Optimizing Statistical Machine Translation for Text Simplification",
+      "topic": "T13629"
+    },
+    "W2563399268": {
+      "ids": [
+        "10.48550/arxiv.1505.00468"
+      ],
+      "title": "VQA: Visual Question Answering",
+      "topic": "T11714"
+    },
+    "W2593431673": {
+      "ids": [
+        "10.1371/journal.pone.0173335"
+      ],
+      "title": "Metformin inhibits the proliferation of benign prostatic epithelial cells",
+      "topic": "T10279"
+    },
+    "W2890431379": {
+      "ids": [
+        "10.18653/v1/d18-1425"
+      ],
+      "title": "Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task",
+      "topic": "T10181"
+    },
+    "W2912755977": {
+      "ids": [
+        "10.1371/journal.pone.0210016"
+      ],
+      "title": "Fecal microbiota transplantation for treatment of recurrent C. difficile infection: An updated randomized controlled trial meta-analysis",
+      "topic": "T11288"
+    },
+    "W2919420119": {
+      "ids": [
+        "10.18653/v1/n19-1246"
+      ],
+      "title": "DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs",
+      "topic": "T10028"
+    },
+    "W2922082629": {
+      "ids": [
+        "10.1371/journal.pone.0213338"
+      ],
+      "title": "Specific clones of Trichomonas tenax are associated with periodontitis",
+      "topic": "T10257"
+    },
+    "W2936695845": {
+      "ids": [
+        "10.48550/arxiv.1904.09675"
+      ],
+      "title": "BERTScore: Evaluating Text Generation with BERT",
+      "topic": "T10028"
+    },
+    "W2947555604": {
+      "ids": [
+        "10.1109/iccv.2019.00439",
+        "10.48550/arxiv.1905.13648"
+      ],
+      "title": "Scene Text Visual Question Answering",
+      "topic": "T11714"
+    },
+    "W2951365061": {
+      "ids": [
+        "10.48550/arxiv.1903.00161"
+      ],
+      "title": "DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs",
+      "topic": "T10028"
+    },
+    "W2952228917": {
+      "ids": [
+        "10.48550/arxiv.1612.00837"
+      ],
+      "title": "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering",
+      "topic": "T11714"
+    },
+    "W2952380375": {
+      "ids": [
+        "10.48550/arxiv.1809.08887"
+      ],
+      "title": "Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task",
+      "topic": "T10181"
+    },
+    "W2963323070": {
+      "ids": [
+        "10.18653/v1/p18-2124",
+        "10.48550/arxiv.1806.03822"
+      ],
+      "title": "Know What You Don’t Know: Unanswerable Questions for SQuAD",
+      "topic": "T10028"
+    },
+    "W2963341956": {
+      "ids": [
+        "10.18653/v1/n19-1423",
+        "10.48550/arxiv.1810.04805"
+      ],
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "topic": "T10028"
+    },
+    "W2981344907": {
+      "ids": [
+        "10.48550/arxiv.1910.10897"
+      ],
+      "title": "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning",
+      "topic": "T10462"
+    },
+    "W2993086250": {
+      "ids": [
+        "10.48550/arxiv.1912.01734"
+      ],
+      "title": "ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks",
+      "topic": "T11714"
+    },
+    "W2995509042": {
+      "ids": [
+        "10.48550/arxiv.2002.05287"
+      ],
+      "title": "Geom-GCN: Geometric Graph Convolutional Networks",
+      "topic": "T11273"
+    },
+    "W2999766319": {
+      "ids": [
+        "10.1371/journal.pone.0227626"
+      ],
+      "title": "Preliminary evaluation of a novel nine-biomarker profile for the prediction of autism spectrum disorder",
+      "topic": "T10106"
+    },
+    "W3005680577": {
+      "ids": [
+        "10.48550/arxiv.2002.05709"
+      ],
+      "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+      "topic": "T11307"
+    },
+    "W3007769740": {
+      "ids": [
+        "10.48550/arxiv.1909.12271"
+      ],
+      "title": "RLBench: The Robot Learning Benchmark & Learning Environment",
+      "topic": "T10653"
+    },
+    "W3016525976": {
+      "ids": [
+        "10.48550/arxiv.2004.07219"
+      ],
+      "title": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning",
+      "topic": "T10462"
+    },
+    "W3033324992": {
+      "ids": [
+        "10.48550/arxiv.2006.04779"
+      ],
+      "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+      "topic": "T10462"
+    },
+    "W3034457116": {
+      "ids": [
+        "10.24963/ijcai.2020/501",
+        "10.48550/arxiv.2007.08124"
+      ],
+      "title": "LogiQA: A Challenge Dataset for Machine Reading Comprehension with Logical Reasoning",
+      "topic": "T10028"
+    },
+    "W3080793707": {
+      "ids": [
+        "10.1371/journal.pone.0237597"
+      ],
+      "title": "Social and economic factors responsible for environmental performance: A global analysis",
+      "topic": "T10438"
+    },
+    "W3083410900": {
+      "ids": [
+        "10.48550/arxiv.2009.03300"
+      ],
+      "title": "Measuring Massive Multitask Language Understanding",
+      "topic": "T10028"
+    },
+    "W3088304681": {
+      "ids": [
+        "10.48550/arxiv.2009.12293"
+      ],
+      "title": "robosuite: A Modular Simulation Framework and Benchmark for Robot Learning",
+      "topic": "T10462"
+    },
+    "W3089307846": {
+      "ids": [
+        "10.48550/arxiv.2009.10297"
+      ],
+      "title": "CodeBLEU: a Method for Automatic Evaluation of Code Synthesis",
+      "topic": "T10260"
+    },
+    "W3134642945": {
+      "ids": [
+        "10.48550/arxiv.2103.03874"
+      ],
+      "title": "Measuring Mathematical Problem Solving With the MATH Dataset",
+      "topic": "T10028"
+    },
+    "W3168867926": {
+      "ids": [
+        "10.48550/arxiv.2106.09685"
+      ],
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "topic": "T11307"
+    },
+    "W3173539742": {
+      "ids": [
+        "10.48550/arxiv.2106.13008"
+      ],
+      "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+      "topic": "T12205"
+    },
+    "W3174986053": {
+      "ids": [
+        "10.18653/v1/2021.acl-long.254",
+        "10.48550/arxiv.2105.07624"
+      ],
+      "title": "TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance",
+      "topic": "T10028"
+    },
+    "W3177813494": {
+      "ids": [
+        "10.48550/arxiv.2107.03374"
+      ],
+      "title": "Evaluating Large Language Models Trained on Code",
+      "topic": "T10260"
+    },
+    "W3187722890": {
+      "ids": [
+        "10.48550/arxiv.2108.03298"
+      ],
+      "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+      "topic": "T10462"
+    },
+    "W3195140297": {
+      "ids": [
+        "10.48550/arxiv.2108.07732"
+      ],
+      "title": "Program Synthesis with Large Language Models",
+      "topic": "T10260"
+    },
+    "W3201174429": {
+      "ids": [
+        "10.18653/v1/2022.acl-long.229",
+        "10.48550/arxiv.2109.07958"
+      ],
+      "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "topic": "T11147"
+    },
+    "W3203511201": {
+      "ids": [
+        "10.48550/arxiv.2109.12098"
+      ],
+      "title": "CLIPort: What and Where Pathways for Robotic Manipulation",
+      "topic": "T10653"
+    },
+    "W3203710364": {
+      "ids": [
+        "10.1371/journal.pone.0257631"
+      ],
+      "title": "The impact of economic and political reforms on environmental performance in developing countries",
+      "topic": "T10438"
+    },
+    "W3204263062": {
+      "ids": [
+        "10.48550/arxiv.2110.02642"
+      ],
+      "title": "Anomaly Transformer: Time Series Anomaly Detection with Association Discrepancy",
+      "topic": "T11512"
+    },
+    "W3210904070": {
+      "ids": [
+        "10.48550/arxiv.2110.14168"
+      ],
+      "title": "Socratic guiding questions in synthetic arithmetic data: matched LoRA runs (revision v2)",
+      "topic": "T10028"
+    },
+    "W3214251933": {
+      "ids": [
+        "10.48550/arxiv.2106.06860"
+      ],
+      "title": "A Minimalist Approach to Offline Reinforcement Learning",
+      "topic": "T10462"
+    },
+    "W4214888730": {
+      "ids": [
+        "10.1007/s10278-022-00594-y"
+      ],
+      "title": "Effect of Training Data Volume on Performance of Convolutional Neural Network Pneumothorax Classifiers",
+      "topic": "T11775"
+    },
+    "W4226073959": {
+      "ids": [
+        "10.1109/lra.2022.3180108",
+        "10.48550/arxiv.2112.03227"
+      ],
+      "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "topic": "T10653"
+    },
+    "W4280541522": {
+      "ids": [
+        "10.1371/journal.pone.0265566"
+      ],
+      "title": "Nutritional status, antioxidant activity and total phenolic content of different fruits and vegetables’ peels",
+      "topic": "T10035"
+    },
+    "W4283318673": {
+      "ids": [
+        "10.48550/arxiv.2201.07284"
+      ],
+      "title": "TranAD: deep transformer networks for anomaly detection in multivariate time series data",
+      "topic": "T11512"
+    },
+    "W4283397221": {
+      "ids": [
+        "10.1371/journal.pone.0269025"
+      ],
+      "title": "Cross border project in China-Pakistan economic corridor and its influence on women empowerment perspectives",
+      "topic": "T13949"
+    },
+    "W4291960900": {
+      "ids": [
+        "10.48550/arxiv.2208.06193"
+      ],
+      "title": "Diffusion Policies as an Expressive Policy Class for Offline Reinforcement Learning",
+      "topic": "T10462"
+    },
+    "W4297812239": {
+      "ids": [
+        "10.48550/arxiv.2209.05451"
+      ],
+      "title": "Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation",
+      "topic": "T10653"
+    },
+    "W4298184221": {
+      "ids": [
+        "10.48550/arxiv.2209.14610"
+      ],
+      "title": "Dynamic Prompt Learning via Policy Gradient for Semi-structured Mathematical Reasoning",
+      "topic": "T10028"
+    },
+    "W4303648003": {
+      "ids": [
+        "10.48550/arxiv.2210.01936"
+      ],
+      "title": "When and why vision-language models behave like bags-of-words, and what to do about it?",
+      "topic": "T11714"
+    },
+    "W4304014690": {
+      "ids": [
+        "10.48550/arxiv.2207.07285"
+      ],
+      "title": "X-CLIP: End-to-End Multi-grained Contrastive Learning for Video-Text Retrieval",
+      "topic": "T11714"
+    },
+    "W4312846625": {
+      "ids": [
+        "10.1007/978-3-031-20074-8_9",
+        "10.48550/arxiv.2206.01718"
+      ],
+      "title": "A-OKVQA: A Benchmark for Visual Question Answering Using World Knowledge",
+      "topic": "T11714"
+    },
+    "W4366208220": {
+      "ids": [
+        "10.48550/arxiv.2304.07193"
+      ],
+      "title": "DINOv2: Learning Robust Visual Features without Supervision",
+      "topic": "T11307"
+    },
+    "W4381802186": {
+      "ids": [
+        "10.1162/tacl_a_00566",
+        "10.48550/arxiv.2205.00363"
+      ],
+      "title": "Visual Spatial Reasoning",
+      "topic": "T11714"
+    },
+    "W4382203079": {
+      "ids": [
+        "10.1609/aaai.v37i9.26317",
+        "10.48550/arxiv.2205.13504"
+      ],
+      "title": "Are Transformers Effective for Time Series Forecasting?",
+      "topic": "T12205"
+    },
+    "W4385327683": {
+      "ids": [
+        "10.48550/arxiv.2307.13854"
+      ],
+      "title": "Autonomous Tester Agent Benchmark",
+      "topic": "T10743"
+    },
+    "W4385403811": {
+      "ids": [
+        "10.48550/arxiv.2303.04137"
+      ],
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "topic": "T10462"
+    },
+    "W4385430674": {
+      "ids": [
+        "10.15607/rss.2023.xix.016",
+        "10.48550/arxiv.2304.13705"
+      ],
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "topic": "T10653"
+    },
+    "W4385474529": {
+      "ids": [
+        "10.48550/arxiv.2307.16789"
+      ],
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "topic": "T10028"
+    },
+    "W4385541896": {
+      "ids": [
+        "10.1371/journal.pone.0289251"
+      ],
+      "title": "Secure transmission for IoT wireless energy-carrying communication systems",
+      "topic": "T10964"
+    },
+    "W4385562572": {
+      "ids": [
+        "10.1145/3580305.3599295",
+        "10.48550/arxiv.2306.10347"
+      ],
+      "title": "DCdetector: Dual Attention Contrastive Representation Learning for Time Series Anomaly Detection",
+      "topic": "T11512"
+    },
+    "W4385571157": {
+      "ids": [
+        "10.18653/v1/2023.findings-acl.824",
+        "10.48550/arxiv.2210.09261"
+      ],
+      "title": "Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them",
+      "topic": "T10028"
+    },
+    "W4385682136": {
+      "ids": [
+        "10.48550/arxiv.2308.03688"
+      ],
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "topic": "T10181"
+    },
+    "W4386435778": {
+      "ids": [
+        "10.48550/arxiv.2309.00071"
+      ],
+      "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+      "topic": "T10028"
+    },
+    "W4386555477": {
+      "ids": [
+        "10.48550/arxiv.2309.03883"
+      ],
+      "title": "DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models",
+      "topic": "T10028"
+    },
+    "W4387130784": {
+      "ids": [
+        "10.1371/journal.pone.0291759"
+      ],
+      "title": "Double graph correlation encryption based on hyperchaos",
+      "topic": "T11017"
+    },
+    "W4387356472": {
+      "ids": [
+        "10.48550/arxiv.2310.02255"
+      ],
+      "title": "MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts",
+      "topic": "T11714"
+    },
+    "W4387561453": {
+      "ids": [
+        "10.48550/arxiv.2310.06770"
+      ],
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "topic": "T10260"
+    },
+    "W4388718089": {
+      "ids": [
+        "10.48550/arxiv.2311.07911"
+      ],
+      "title": "Instruction-Following Evaluation for Large Language Models",
+      "topic": "T10028"
+    },
+    "W4388820412": {
+      "ids": [
+        "10.48550/arxiv.2309.07458"
+      ],
+      "title": "Analysis of Speech Separation Performance Degradation on Emotional Speech Mixtures",
+      "topic": "T10860"
+    },
+    "W4388964408": {
+      "ids": [
+        "10.48550/arxiv.2311.12871"
+      ],
+      "title": "An Embodied Generalist Agent in 3D World",
+      "topic": "T11714"
+    },
+    "W4389077221": {
+      "ids": [
+        "10.1371/journal.pone.0294967"
+      ],
+      "title": "Greening the BRI countries through economic and political reforms",
+      "topic": "T10438"
+    },
+    "W4389523832": {
+      "ids": [
+        "10.18653/v1/2023.emnlp-main.20",
+        "10.48550/arxiv.2305.10355"
+      ],
+      "title": "Evaluating Object Hallucination in Large Vision-Language Models",
+      "topic": "T11714"
+    },
+    "W4390047035": {
+      "ids": [
+        "10.1371/journal.pone.0296099"
+      ],
+      "title": "Factors affecting the green investment and assessing sustainable performance of firms in China",
+      "topic": "T10880"
+    },
+    "W4390722772": {
+      "ids": [
+        "10.48550/arxiv.2401.03065"
+      ],
+      "title": "CRUXEval: A Benchmark for Code Reasoning, Understanding and Execution",
+      "topic": "T10260"
+    },
+    "W4390874566": {
+      "ids": [
+        "10.48550/arxiv.2303.11897"
+      ],
+      "title": "TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering",
+      "topic": "T10775"
+    },
+    "W4391591592": {
+      "ids": [
+        "10.48550/arxiv.2402.01622"
+      ],
+      "title": "TravelPlanner: A Benchmark for Real-World Planning with Language Agents",
+      "topic": "T10906"
+    },
+    "W4391808343": {
+      "ids": [
+        "10.1371/journal.pone.0296121"
+      ],
+      "title": "The gender and culture effect on the CO2 emission empirical analysis",
+      "topic": "T11047"
+    },
+    "W4391835988": {
+      "ids": [
+        "10.48550/arxiv.2402.09262"
+      ],
+      "title": "MultiMedEval: A Benchmark and a Toolkit for Evaluating Medical Vision-Language Models",
+      "topic": "T11714"
+    },
+    "W4393063320": {
+      "ids": [
+        "10.1371/journal.pone.0297350"
+      ],
+      "title": "Encirclement of productive capacities and institutions in context of sustainable development",
+      "topic": "T10393"
+    },
+    "W4394778349": {
+      "ids": [
+        "10.48550/arxiv.2404.06654",
+        "10.52202/087200-0102"
+      ],
+      "title": "RULER: What’s the Real Context Size of Your Long-Context Language Models?",
+      "topic": "T10028"
+    },
+    "W4396566271": {
+      "ids": [
+        "10.48550/arxiv.2404.18532"
+      ],
+      "title": "MileBench: Benchmarking MLLMs in Long Context",
+      "topic": "T11714"
+    },
+    "W4396822572": {
+      "ids": [
+        "10.48550/arxiv.2405.05941"
+      ],
+      "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+      "topic": "T10653"
+    },
+    "W4398836283": {
+      "ids": [
+        "10.48550/arxiv.2405.14573"
+      ],
+      "title": "AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents",
+      "topic": "T10470"
+    },
+    "W4399779937": {
+      "ids": [
+        "10.48550/arxiv.2308.15560"
+      ],
+      "title": "WeatherBench 2: A Benchmark for the Next Generation of Data‐Driven Global Weather Models",
+      "topic": "T10466"
+    },
+    "W4399836817": {
+      "ids": [
+        "10.48550/arxiv.2406.12045"
+      ],
+      "title": "$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "topic": "T12031"
+    },
+    "W4401042689": {
+      "ids": [
+        "10.48550/arxiv.2304.06364"
+      ],
+      "title": "AGIEval: A Human-Centric Benchmark for Evaluating Foundation Models",
+      "topic": "T10028"
+    },
+    "W4402353985": {
+      "ids": [
+        "10.48550/arxiv.2405.12213"
+      ],
+      "title": "Octo: An Open-Source Generalist Robot Policy",
+      "topic": "T10653"
+    },
+    "W4402354126": {
+      "ids": [
+        "10.48550/arxiv.2406.02523"
+      ],
+      "title": "RoboCasa: Large-Scale Simulation of Household Tasks for Generalist Robots",
+      "topic": "T10653"
+    },
+    "W4402354138": {
+      "ids": [
+        "10.15607/rss.2024.xx.061",
+        "10.48550/arxiv.2403.10506"
+      ],
+      "title": "HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation",
+      "topic": "T10462"
+    },
+    "W4402476034": {
+      "ids": [
+        "10.1371/journal.pone.0310131"
+      ],
+      "title": "Unveiling the economic potential of sports industry in China: A data driven analysis",
+      "topic": "T11674"
+    },
+    "W4402667024": {
+      "ids": [
+        "10.18653/v1/2024.acl-long.50",
+        "10.48550/arxiv.2401.13649"
+      ],
+      "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+      "topic": "T11714"
+    },
+    "W4402670320": {
+      "ids": [
+        "10.18653/v1/2024.findings-acl.517",
+        "10.48550/arxiv.2403.00476"
+      ],
+      "title": "TempCompass: Do Video LLMs Really Understand Videos?",
+      "topic": "T11714"
+    },
+    "W4402671334": {
+      "ids": [
+        "10.48550/arxiv.2402.13718"
+      ],
+      "title": "∞Bench: Extending Long Context Evaluation Beyond 100K Tokens",
+      "topic": "T10028"
+    },
+    "W4402671548": {
+      "ids": [
+        "10.48550/arxiv.2306.05424"
+      ],
+      "title": "Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models",
+      "topic": "T11714"
+    },
+    "W4402671952": {
+      "ids": [
+        "10.48550/arxiv.2402.14008"
+      ],
+      "title": "OlympiadBench: A Challenging Benchmark for Promoting AGI with Olympiad-Level Bilingual Multimodal Scientific Problems",
+      "topic": "T11714"
+    },
+    "W4402684150": {
+      "ids": [
+        "10.48550/arxiv.2402.17753"
+      ],
+      "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+      "topic": "T12031"
+    },
+    "W4402716477": {
+      "ids": [
+        "10.48550/arxiv.2311.16502"
+      ],
+      "title": "MMMU: A Massive Multi-Discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI",
+      "topic": "T11714"
+    },
+    "W4402726948": {
+      "ids": [
+        "10.48550/arxiv.2310.14566"
+      ],
+      "title": "Hallusionbench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models",
+      "topic": "T11714"
+    },
+    "W4402727142": {
+      "ids": [
+        "10.1109/cvpr52733.2024.02095",
+        "10.48550/arxiv.2311.17005"
+      ],
+      "title": "MVBench: A Comprehensive Multi-modal Video Understanding Benchmark",
+      "topic": "T11714"
+    },
+    "W4402754023": {
+      "ids": [
+        "10.1109/cvpr52733.2024.00914",
+        "10.48550/arxiv.2401.06209"
+      ],
+      "title": "Eyes Wide Shut? Exploring the Visual Shortcomings of Multimodal LLMs",
+      "topic": "T11714"
+    },
+    "W4403322180": {
+      "ids": [
+        "10.48550/arxiv.2410.03859"
+      ],
+      "title": "SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?",
+      "topic": "T10260"
+    },
+    "W4403364995": {
+      "ids": [
+        "10.48550/arxiv.2410.07864"
+      ],
+      "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+      "topic": "T10653"
+    },
+    "W4403585460": {
+      "ids": [
+        "10.48550/arxiv.2408.14840"
+      ],
+      "title": "CL4KGE: A Curriculum Learning Method for Knowledge Graph Embedding",
+      "topic": "T11273"
+    },
+    "W4403819516": {
+      "ids": [
+        "10.48550/arxiv.2410.00425"
+      ],
+      "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+      "topic": "T10462"
+    },
+    "W4403923795": {
+      "ids": [
+        "10.1007/978-3-031-73337-6_9",
+        "10.48550/arxiv.2404.12390"
+      ],
+      "title": "BLINK: Multimodal Large Language Models Can See but Not Perceive",
+      "topic": "T11714"
+    },
+    "W4404311027": {
+      "ids": [
+        "10.48550/arxiv.2410.19168"
+      ],
+      "title": "MMAU: A Massive Multi-Task Audio Understanding and Reasoning Benchmark",
+      "topic": "T11309"
+    },
+    "W4404351602": {
+      "ids": [
+        "10.48550/arxiv.2401.13223"
+      ],
+      "title": "TAT-LLM: A Specialized Language Model for Discrete Reasoning over Financial Tabular and Textual Data",
+      "topic": "T10028"
+    },
+    "W4404782534": {
+      "ids": [
+        "10.48550/arxiv.2402.03583"
+      ],
+      "title": "MQuinE: a Cure for “Z-paradox” in Knowledge Graph Embedding",
+      "topic": "T11273"
+    },
+    "W4404782689": {
+      "ids": [
+        "10.18653/v1/2024.emnlp-main.626",
+        "10.48550/arxiv.2403.07691"
+      ],
+      "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+      "topic": "T10028"
+    },
+    "W4405562544": {
+      "ids": [
+        "10.48550/arxiv.2412.12953"
+      ],
+      "title": "Efficient Diffusion Transformer Policies with Mixture of Expert Denoisers for Multitask Learning",
+      "topic": "T10462"
+    },
+    "W4405783861": {
+      "ids": [
+        "10.48550/arxiv.2412.18194"
+      ],
+      "title": "VLABench: A Large-Scale Benchmark for Language-Conditioned Robotics Manipulation with Long-Horizon Reasoning Tasks",
+      "topic": "T10653"
+    },
+    "W4407091669": {
+      "ids": [
+        "10.48550/arxiv.2501.19252"
+      ],
+      "title": "Inference-Time Text-to-Video Alignment with Diffusion Latent Beam Search",
+      "topic": "T10775"
+    },
+    "W4407590542": {
+      "ids": [
+        "10.48550/arxiv.2502.09560"
+      ],
+      "title": "EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents",
+      "topic": "T11714"
+    },
+    "W4407683692": {
+      "ids": [
+        "10.48550/arxiv.2502.10517"
+      ],
+      "title": "KernelBench: Can LLMs Write Efficient GPU Kernels?",
+      "topic": "T10054"
+    },
+    "W4409147637": {
+      "ids": [
+        "10.1038/s41586-025-08744-2",
+        "10.48550/arxiv.2301.04104"
+      ],
+      "title": "Mastering diverse control tasks through world models",
+      "topic": "T10462"
+    },
+    "W4412945260": {
+      "ids": [
+        "10.18653/v1/2025.acl-long.736",
+        "10.48550/arxiv.2409.02813"
+      ],
+      "title": "MMMU-Pro: A More Robust Multi-discipline Multimodal Understanding Benchmark",
+      "topic": "T11714"
+    },
+    "W4413144646": {
+      "ids": [
+        "10.48550/arxiv.2412.14171"
+      ],
+      "title": "Thinking in Space: How Multimodal Large Language Models See, Remember, and Recall Spaces",
+      "topic": "T11714"
+    },
+    "W4413144845": {
+      "ids": [
+        "10.48550/arxiv.2406.04264"
+      ],
+      "title": "MLVU: Benchmarking Multi-task Long Video Understanding",
+      "topic": "T11714"
+    },
+    "W4413145482": {
+      "ids": [
+        "10.48550/arxiv.2504.04907"
+      ],
+      "title": "Video-Bench: Human-Aligned Video Generation Benchmark",
+      "topic": "T10775"
+    },
+    "W4413146669": {
+      "ids": [
+        "10.48550/arxiv.2405.21075"
+      ],
+      "title": "Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis",
+      "topic": "T11714"
+    },
+    "W4414079054": {
+      "ids": [
+        "10.48550/arxiv.2410.24164"
+      ],
+      "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+      "topic": "T10653"
+    },
+    "W4414801956": {
+      "ids": [
+        "10.48550/arxiv.2506.05744"
+      ],
+      "title": "Topology of Reasoning: Understanding Large Reasoning Models through Reasoning Graph Properties",
+      "topic": "T10028"
+    },
+    "W4415276858": {
+      "ids": [
+        "10.48550/arxiv.2510.13626"
+      ],
+      "title": "LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models",
+      "topic": "T10653"
+    },
+    "W4415433582": {
+      "ids": [
+        "10.48550/arxiv.2507.19040"
+      ],
+      "title": "FD-Bench: A Full-Duplex Benchmarking Pipeline Designed for Full Duplex Spoken Dialogue Systems",
+      "topic": "T12031"
+    },
+    "W4415796190": {
+      "ids": [
+        "10.48550/arxiv.2410.07166",
+        "10.52202/079017-3188"
+      ],
+      "title": "Embodied Agent Interface: Benchmarking LLMs for Embodied Decision Making",
+      "topic": "T10906"
+    },
+    "W4415796274": {
+      "ids": [
+        "10.48550/arxiv.2406.01574"
+      ],
+      "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+      "topic": "T10028"
+    },
+    "W4415796658": {
+      "ids": [
+        "10.48550/arxiv.2406.16860"
+      ],
+      "title": "Cambrian-1: A Fully Open, Vision-Centric Exploration of Multimodal LLMs",
+      "topic": "T11714"
+    },
+    "W4415797693": {
+      "ids": [
+        "10.48550/arxiv.2404.07972"
+      ],
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "topic": "T11714"
+    },
+    "W4415798388": {
+      "ids": [
+        "10.48550/arxiv.2407.13168"
+      ],
+      "title": "SciCode: A Research Coding Benchmark Curated by Scientists",
+      "topic": "T10260"
+    },
+    "W4415798926": {
+      "ids": [
+        "10.48550/arxiv.2407.05291"
+      ],
+      "title": "WorkArena++: Towards Compositional Planning and Reasoning-based Common Knowledge Work Tasks",
+      "topic": "T10906"
+    },
+    "W4416054573": {
+      "ids": [
+        "10.48550/arxiv.2506.02672"
+      ],
+      "title": "EvaLearn: Quantifying the Learning Capability and Efficiency of LLMs via Sequential Problem Solving",
+      "topic": "T10028"
+    },
+    "W4416390161": {
+      "ids": [
+        "10.3390/biomimetics10110783"
+      ],
+      "title": "A Two-Stage Reinforcement Learning Framework for Humanoid Robot Sitting and Standing-Up",
+      "topic": "T10462"
+    },
+    "W4417093031": {
+      "ids": [
+        "10.48550/arxiv.2505.10793"
+      ],
+      "title": "SongEval: A Benchmark Dataset for Song Aesthetics Evaluation",
+      "topic": "T11309"
+    },
+    "W4417094040": {
+      "ids": [
+        "10.48550/arxiv.2505.11289"
+      ],
+      "title": "Meta-World+: An Improved, Standardized, RL Benchmark",
+      "topic": "T10462"
+    },
+    "W4417350496": {
+      "ids": [
+        "10.48550/arxiv.2506.10351"
+      ],
+      "title": "PhysioWave: A Multi-Scale Wavelet-Transformer for Physiological Signal Representation",
+      "topic": "T11021"
+    },
+    "W4417515824": {
+      "ids": [
+        "10.48550/arxiv.2505.07235"
+      ],
+      "title": "Multi-band Frequency Reconstruction for Neural Psychoacoustic Coding",
+      "topic": "T10860"
+    },
+    "W4417521208": {
+      "ids": [
+        "10.48550/arxiv.2504.18428"
+      ],
+      "title": "PolyMath: Evaluating Mathematical Reasoning in Multilingual Contexts",
+      "topic": "T10028"
+    },
+    "W7133185086": {
+      "ids": [
+        "10.48550/arxiv.2306.14610"
+      ],
+      "title": "SugarCrepe: Fixing Hackable Benchmarks for Vision-Language Compositionality",
+      "topic": "T11714"
+    },
+    "W7133197571": {
+      "ids": [
+        "10.48550/arxiv.2206.06994"
+      ],
+      "title": "ProcTHOR: Large-Scale Embodied AI Using Procedural Generation",
+      "topic": "T10462"
+    },
+    "W7133206817": {
+      "ids": [
+        "10.48550/arxiv.2305.10037"
+      ],
+      "title": "Can Language Models Solve Graph Problems in Natural Language?",
+      "topic": "T10028"
+    },
+    "W7133208802": {
+      "ids": [
+        "10.48550/arxiv.2306.03552"
+      ],
+      "title": "State Regularized Policy Optimization on Data with Dynamics Shift",
+      "topic": "T10462"
+    },
+    "W7133215398": {
+      "ids": [
+        "10.48550/arxiv.2302.11939"
+      ],
+      "title": "One Fits All: Power General Time Series Analysis by Pretrained LM",
+      "topic": "T12205"
+    },
+    "W7133220882": {
+      "ids": [
+        "10.48550/arxiv.2306.03310"
+      ],
+      "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+      "topic": "T10462"
+    },
+    "W7133223072": {
+      "ids": [
+        "10.48550/arxiv.2209.09513"
+      ],
+      "title": "Learn to Explain: Multimodal Reasoning Via Thought Chains for Science Question Answering",
+      "topic": "T11714"
+    },
+    "W7133233895": {
+      "ids": [
+        "10.48550/arxiv.2310.11513"
+      ],
+      "title": "GenEval: An object-focused framework for evaluating text-to-image alignment",
+      "topic": "T10775"
+    },
+    "W7133239970": {
+      "ids": [
+        "10.48550/arxiv.2306.05685"
+      ],
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "topic": "T10028"
+    },
+    "W7133954504": {
+      "ids": [
+        "10.48550/arxiv.2603.04356"
+      ],
+      "title": "RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots",
+      "topic": "T10653"
+    },
+    "W7134062012": {
+      "ids": [
+        "10.48550/arxiv.2502.13595"
+      ],
+      "title": "MMTEB: Massive Multilingual Text Embedding Benchmark",
+      "topic": "T10028"
+    },
+    "W7137806403": {
+      "ids": [
+        "10.1609/aaai.v40i27.39430",
+        "10.48550/arxiv.2508.13992"
+      ],
+      "title": "MMAU-Pro: A Challenging and Comprehensive Benchmark for Holistic Evaluation of Audio General Intelligence",
+      "topic": "T11309"
+    },
+    "W7140328093": {
+      "ids": [
+        "10.48550/arxiv.2603.22435"
+      ],
+      "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+      "topic": "T10653"
+    },
+    "W7151757339": {
+      "ids": [
+        "10.48550/arxiv.2604.05014"
+      ],
+      "title": "StarVLA: A Lego-like Codebase for Vision-Language-Action Model Developing",
+      "topic": "T10653"
+    },
+    "W7154270010": {
+      "ids": [
+        "10.48550/arxiv.2604.09860"
+      ],
+      "title": "RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies",
+      "topic": "T10653"
+    },
+    "W7157269566": {
+      "ids": [
+        "10.48550/arxiv.2604.24300"
+      ],
+      "title": "ReVSI: Rebuilding Visual Spatial Intelligence Evaluation for Accurate Assessment of VLM 3D Reasoning",
+      "topic": "T11714"
+    },
+    "W7165126567": {
+      "ids": [
+        "10.1109/iscas66217.2026.11562843"
+      ],
+      "title": "InfiNAS: Architecture Search of Infinite-Dimensional Neural Networks",
+      "topic": "T10036"
+    },
+    "W7166132482": {
+      "ids": [
+        "10.48550/arxiv.2606.27079"
+      ],
+      "title": "ForesightSafety-VLA: A Unified Diagnostic Safety Benchmark for Vision-Language-Action Models",
+      "topic": "T10653"
+    },
+    "W7166843918": {
+      "ids": [
+        "10.48550/arxiv.2510.26768"
+      ],
+      "title": "AMO-Bench: Large Language Models Still Struggle in High School Math Competitions",
+      "topic": "T10028"
+    },
+    "W7167607154": {
+      "ids": [
+        "10.48550/arxiv.2607.04884"
+      ],
+      "title": "HunyuanOCR-1.5: Making Lightweight OCR VLMs Faster and Better",
+      "topic": "T10601"
+    },
+    "W7168269548": {
+      "ids": [
+        "10.48550/arxiv.2607.10110"
+      ],
+      "title": "CHASE: Cache-Hole-Adapted Skip Exit for Looped State-Space Language Models",
+      "topic": "T10028"
+    },
+    "W7197001548": {
+      "ids": [
+        "10.48550/arxiv.2502.10138"
+      ],
+      "title": "Provably Efficient RL under Episode-Wise Safety in Constrained MDPs with Linear Function Approximation",
+      "topic": "T10462"
+    },
+    "W7203591993": {
+      "ids": [
+        "10.48550/arxiv.2410.07752"
+      ],
+      "title": "Lost in Time: A New Temporal Benchmark for VideoLLMs",
+      "topic": "T11714"
+    },
+    "W7204098119": {
+      "ids": [
+        "10.48550/arxiv.2608.20823"
+      ],
+      "title": "Natural Sit-to-Stand Motion Synthesis For Humanoids via Guided Assistance Curricula and Staged Rewards",
+      "topic": "T10462"
+    },
+    "W7213372238": {
+      "ids": [
+        "10.48550/arxiv.2609.14643"
+      ],
+      "title": "BigMoMo: Efficient Inference of Large-Scale MoE with Speculative Decoding on Mobile Devices",
+      "topic": "T10054"
+    },
+    "W7214792479": {
+      "ids": [
+        "10.48550/arxiv.2609.32635"
+      ],
+      "title": "Trust the Brand, Lose Control: How Identity Hijacks LLM Agent Orchestration",
+      "topic": "T10883"
+    },
+    "W7221052321": {
+      "ids": [
+        "10.48550/arxiv.2610.10409"
+      ],
+      "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+      "topic": "T10653"
+    },
+    "W7223243512": {
+      "ids": [
+        "10.1145/3770743.3804310",
+        "10.48550/arxiv.2603.01661"
+      ],
+      "title": "HeRo: Adaptive Orchestration of Retrieval-Augmented Generation on Heterogeneous Mobile SoC",
+      "topic": "T10904"
+    },
+    "W7225407579": {
+      "ids": [
+        "10.48550/arxiv.2611.08209"
+      ],
+      "title": "RoboARCade: Benchmarking Agentic Robot Control",
+      "topic": "T10653"
+    },
+    "W7225709629": {
+      "ids": [
+        "10.48550/arxiv.2611.11062"
+      ],
+      "title": "What Does Multiple Choice Actually Measure? Disentangling Video Understanding from Option Exploitation",
+      "topic": "T11714"
+    },
+    "W7250251201": {
+      "ids": [
+        "10.48550/arxiv.2612.15352"
+      ],
+      "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "topic": "T10653"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+robosuite: fixed commit 5ce6643f3092639d08f7b0f90ed1c6a84f50552c
+access date recorded by investigation: 2026-12-31
+source path: robosuite/environments/manipulation/two_arm_peg_in_hole.py
+git blob sha256: 597d7359136128529b18612d682190593b73293bc7cf3d8bbb7347ca4da569a3
+extracted TwoArmPegInHole._check_success: lines 488-497
+extracted TwoArmPegInHole._compute_orientation: lines 499-533
+stub: body 0 = peg (local +z = world -z), body 1 = hole board (Rz 90 deg), hole root at z=0.8
+default peg_length (mujoco cylinder half-length) = 0.13
+plate half-thickness = 0.01 ; true hole centre = hole root + Rz @ [0.11,0,0]
+
+case                           h(m)          t       d      cos  tip-top(m)  success
+------------------------------------------------------------------------------------
+inserted h=0.050             0.0500   0.050000  0.0100 1.000000    -0.09000     True
+inserted h=0.100             0.1000   0.100000  0.0100 1.000000    -0.04000     True
+barely-in h=0.1399           0.1399   0.139900  0.0100 1.000000    -0.00010     True
+zero-insert h=0.140          0.1400   0.140000  0.0100 1.000000     0.00000     True
+above-plate h=0.145          0.1450   0.145000  0.0100 1.000000     0.00500    False
+far-above h=0.200            0.2000   0.200000  0.0100 1.000000     0.06000    False
+
+tip-top(m): peg tip z minus plate top-face z (+ means tip is above the top face, i.e. no insertion).
+
+bisection on the real _check_success (peg aligned with true hole centre):
+  largest admitted h = 0.140000000000000 m (first rejected h = 0.140000000000000 m)
+  at that h: t=0.140000000000, d=0.010000, cos=1.000000, success=True
+  peg tip z - mid-plane z = 0.010000000000 m
+  peg tip z - plate top face z = 0.000000000000 m
+  insertion past the top face = 0.000000000000 m
+
+same real function, stub env only annotated with peg_length=0.05 (a 10 cm peg):
+  h=0.1399: success=True, t=0.139900, d=0.0100, cos=1.000000
+  its tip is 0.0799 m above the plate top face, yet success=True
+
+attributes read by the real _check_success: ['_compute_orientation']
+names referenced by the real _check_success: ['cos', 'd', 'self', 't']
+'peg_length' anywhere in _check_success AST: False
+
+sign check via static FK of Panda right_hand at default init_qpos (real robot.xml + panda_robot.py):
+  init_qpos = [0.0, 0.19635, 0.0, -2.617994, 0.0, 2.941593, 0.785398]
+  right_hand (same orientation as eef: gripper eef adds +z 0.097, identity quat) local +z in world = [0.126906, -0.0, -0.991915]
+  => a vertical peg aligned with the hole has v = peg local +z pointing down (toward its tip); t = h
+
+ALL ASSERTIONS PASSED

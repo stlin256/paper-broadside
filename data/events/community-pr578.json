@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000270",
+    "caseId": "PIR-2027-000024",
+    "date": "2027-01-01",
+    "description": "登记 PR #578（05bc281a）的 EVID-000273。仅排除两行以相同非负权重平均六项的解释。保留能解释单格的条件对照，实际制表规则待核。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/578"
+  }
+]

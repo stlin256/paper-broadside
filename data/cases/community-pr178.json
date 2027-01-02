@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000008",
+    "title": "From Crowdsourced Data to High-quality Benchmarks: Arena-Hard and Benchbuilder Pipeline",
+    "journal": "ICML 2025 · PMLR 267 · arXiv:2406.11939v2（修订日）",
+    "published": "2024-10-14",
+    "paperUrl": "https://proceedings.mlr.press/v267/li25h.html",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "固定 Arena-Hard v0.1 风格控制评分器仅读模型系数等价于平均风格差而非原始零差；同判决、权重及拟合参数下按同风格条件读数，高于50%候选由25变20。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "旧榜按平均风格差还是原始同风格条件读分？可否提供原重抽日志与读分条件说明？",
+        "resolved": false
+      }
+    ]
+  }
+]

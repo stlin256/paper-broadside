@@ -1,12 +1,14 @@
 ---
+import { identifiers } from "../find.mjs";
 import Layout from "../Layout.astro";
 import { tasks, cases, base, repo } from "../lib";
+const byId = new Map(cases.map((c) => [c.id, c]));
 ---
 
 <Layout title="调查任务">
   <code>02 / COMMUNITY REVIEW</code>
   <h1 class="mascot">
-    <img src={base + "lookout.webp"} width="72" height="67" alt="" />
+    <img src={base + "ui/lookout.webp"} width="72" height="67" alt="" />
     开放调查 · {tasks.length}
   </h1>
   <p>
@@ -16,17 +18,57 @@ import { tasks, cases, base, repo } from "../lib";
     <a href={base + "progress/?kind=open"}>按进展筛选 →</a>{" "}
     <a href={base + "tasks.json"}>下载任务 ↓</a>
   </p>
+  <input type="search" id="taskQuery" aria-label="搜索任务" placeholder="搜索任务、论文或编号" />
+  <small id="taskCount" role="status"></small>
   <div class="taskGrid grid md:grid-cols-2 gap-4 mt-6">
-    {tasks.map((t) => (
-      <article>
-        <code>{t.caseId}</code>
-        <h2>{cases.find((c) => c.id === t.caseId).claim}</h2>
-        <p>{t.task}</p>
-        <div class="taskActions">
-          <a href={t.url}>查看案件</a>
-          <a href={t.claim}>认领任务 ↗</a>
-        </div>
-      </article>
-    ))}
+    {tasks.map((t) => {
+      const c = byId.get(t.caseId);
+      return (
+        <article data-ids={identifiers(c)}>
+          <code>{t.caseId}</code>
+          <small data-task-field>{c.title}</small>
+          <h2 data-task-field>{c.claim}</h2>
+          <p data-task-field>{t.task}</p>
+          <div class="taskActions">
+            <a href={t.url}>查看案件</a>
+            <a href={t.claim}>认领任务 ↗</a>
+          </div>
+        </article>
+      );
+    })}
   </div>
 </Layout>
+
+<script>
+  import { normalize, queryFor, matches } from "../find.mjs";
+  const q = document.querySelector<HTMLInputElement>("#taskQuery")!;
+  q.value = new URLSearchParams(location.search).get("q") || "";
+  // Index the visible research fields once. Action labels repeat on every card.
+  const indexTasks = () => Array.from(
+    document.querySelectorAll<HTMLElement>(".taskGrid article"),
+    (row) => ({
+      row,
+      ids: row.dataset.ids!,
+      text: normalize(
+        Array.from(
+          row.querySelectorAll("[data-task-field]"),
+          (field) => field.textContent,
+        ).join(" "),
+      ),
+    }),
+  );
+  let entries: ReturnType<typeof indexTasks> | undefined;
+  function filterTasks() {
+    entries ??= indexTasks();
+    const query = queryFor(q.value);
+    let count = 0;
+    for (const { row, ids, text } of entries) {
+      row.hidden = !matches(query, ids, text);
+      if (!row.hidden) count++;
+    }
+    document.querySelector("#taskCount")!.textContent = q.value ? "匹配 " + count + " 项任务" : "";
+    history.replaceState(null, "", location.pathname + (q.value ? "?q=" + encodeURIComponent(q.value) : "") + location.hash);
+  }
+  q.oninput = filterTasks;
+  if (q.value) filterTasks();
+</script>

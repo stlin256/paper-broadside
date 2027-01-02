@@ -1,0 +1,9 @@
+selection,question,items,path_label_matches,uniform_expected_hits,always_A,min_or_yes,accuracy_pct,max_or_no,zero_labels,positive_items,min_correct_positive
+all,right,500,500,125,114,403,80.6000,1,290,210,113
+all,total,500,500,125,109,327,65.4000,3,164,336,163
+all,relative,500,500,250,333,333,66.6000,167,0,0,0
+all,pooled,1500,1500,500,556,1063,70.8667,171,454,546,276
+first_per_grid,right,459,459,459/4,103,368,80.1743,1,262,197,106
+first_per_grid,total,459,459,459/4,100,296,64.4880,2,142,317,154
+first_per_grid,relative,459,459,459/2,300,300,65.3595,159,0,0,0
+first_per_grid,pooled,1377,1377,459,503,964,70.0073,162,404,514,260

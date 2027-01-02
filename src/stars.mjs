@@ -1,6 +1,22 @@
 export const STARS_CACHE_KEY = "pb:stars:stlin256/paper-broadside";
 export const STARS_CACHE_TTL_MS = 5 * 60 * 1000;
 
+const thousands = new Intl.NumberFormat("en-US", {
+  useGrouping: false,
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+// Compact only the visible label so the cache and tooltip keep the source value.
+export function formatStarCount(text) {
+  const value = /k$/i.test(text)
+    ? Number(text.slice(0, -1))
+    : Number(text.replaceAll(",", "")) / 1000;
+  return Number.isFinite(value) && value >= 1
+    ? `${thousands.format(value)}k`
+    : text;
+}
+
 export function parseStarText(value) {
   if (typeof value === "number") {
     return Number.isSafeInteger(value) && value >= 0

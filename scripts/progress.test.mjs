@@ -125,7 +125,27 @@ test("对照登记库校验完整 RSS，拒绝错误的 XML、站点、GUID 和�
     evidence: paper.evidence.map(withCase),
   };
   assert.equal(verifyFeed(feed, data, base).length, 3);
+  assert.equal(verifyFeed(Buffer.from(feed, "utf8"), data, base).length, 3);
+  assert.equal(
+    verifyFeed(Buffer.from("\ufeff" + feed, "utf8"), data, base).length,
+    3,
+  );
+  assert.equal(
+    verifyFeed(
+      "\ufeff" + feed.replace('encoding="UTF-8"', 'encoding="utf-8"'),
+      data,
+      base,
+    ).length,
+    3,
+  );
+  const badUtf8 = Buffer.from(feed, "utf8");
+  badUtf8[badUtf8.indexOf("<title>") + 7] = 0xff;
   for (const invalid of [
+    null,
+    123,
+    badUtf8,
+    "\ufeff\ufeff" + feed,
+    Buffer.from("\ufeff\ufeff" + feed, "utf8"),
     feed.replace("原始回应", "原始\u000b回应"),
     feed.replace("&lt;", "&unknown;"),
     feed.replace("</rss>", ""),
@@ -137,6 +157,21 @@ test("对照登记库校验完整 RSS，拒绝错误的 XML、站点、GUID 和�
     ),
     feed.replace("01 Jan", "08 Jan"),
     feed.replaceAll(reply.id, first.id),
+    feed.replace("<title>", "<title>\ud800X"),
+    feed.replace("<title>", "<title>\udfffX"),
+    feed.replace("</guid>", "<![CDATA[extra]]></guid>"),
+    feed.replace("<channel>", "<channel><?pi x?>"),
+    feed.replace('<?xml version="1.0" encoding="UTF-8"?>', ""),
+    feed.replace('encoding="UTF-8"', 'encoding="ISO-8859-1"'),
+    feed.replace('encoding="UTF-8"', 'encoding="UTF-8" standalone="x"'),
+    feed.replace("<guid>", '<guid isPermaLink="invalid">'),
+    feed.replace(
+      '<rss version="2.0">',
+      '<rss version="2.0" xmlns="https://x.test">',
+    ),
+    feed.replace("<channel>", '<channel extra="1">'),
+    feed.replace("<item>", '<item extra="1">'),
+    feed.replace("<channel>", "\u00a0<channel>"),
   ])
     assert.throws(() => verifyFeed(invalid, data, base));
 });

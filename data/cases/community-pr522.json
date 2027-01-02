@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000017",
+    "title": "Optimizing Statistical Machine Translation for Text Simplification",
+    "journal": "Transactions of the Association for Computational Linguistics",
+    "published": "2016-12-01",
+    "doi": "10.1162/tacl_a_00107",
+    "paperUrl": "https://aclanthology.org/Q16-1029/",
+    "category": "评测口径",
+    "claim": "SARI 论文表 5 称用八份参考按 BLEU 调参时输出与原句相同。按图示精度配对，在四份公开输出和两份维基文本中，图 2、3 同一批 362 个点里有 93 个只匹配 bleu30it 改写。将该文件换成原句后只能匹配 269 个点。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "表 2、4、5 与图 2、3 各用哪轮模型和几份调参参考？能否提供输出文件校验值、逐句评分日志以及人评抽样与去重记录？",
+        "resolved": false
+      }
+    ]
+  }
+]

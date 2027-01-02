@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000012",
+    "title": "SonicBench: Dissecting the Physical Perception Bottleneck in Large Audio Language Models",
+    "journal": "arXiv:2601.11039v1",
+    "published": "2026-01-16",
+    "paperUrl": "https://arxiv.org/abs/2601.11039v1",
+    "category": "评测口径",
+    "claim": "按附录 I 的规则取首个匹配项复算 86,400 条回答，157 条末尾明确选 B 的回复先匹配到英文词前的小写 a。只改这批回答，Gemini 的答对数由 1,597 变为 1,608，超过 Kimi-Audio 的 1,605。表 3 中两者原本都显示 0.67。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "原判分脚本怎样处理同一规则的多处匹配？逐题提取日志中，Gemini 计数比较第 77、84 行及其余冲突项各取了哪个字母？",
+        "resolved": false
+      }
+    ]
+  }
+]

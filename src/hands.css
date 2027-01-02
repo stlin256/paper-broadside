@@ -1,0 +1,340 @@
+/* Folder, paper and illustrations adapted from #340, scoped to the home lab. */
+#hands {
+  --leaf: #f4f5ea;
+  --edge: #d8dbc9;
+  --stamp: #526241;
+  --success: #176553;
+  isolation: isolate;
+  margin: 22px 0 0;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+#hands[data-slide="position"] { --leaf: #edf5f4; --edge: #d4e3e2; --stamp: #2e625d; }
+#hands[data-slide="average"] { --leaf: #fcf2df; --edge: #ebe1cd; --stamp: #78512b; }
+#hands[data-slide="vote"] { --leaf: #f5f0f8; --edge: #e4dceb; --stamp: #765882; }
+#hands[data-slide="order"] { --leaf: #fbefe8; --edge: #e8d7ce; --stamp: #844e35; }
+#hands[data-slide="mean"] { --leaf: #edf3f9; --edge: #d7e2e9; --stamp: #346183; }
+[data-theme="dark"] #hands {
+  --leaf: #272e24;
+  --edge: #434d3c;
+  --stamp: #c2d7b3;
+  --success: #83d2b5;
+}
+#hands:not([data-ready]) :is(.recalculate, .make-choice),
+#hands[data-running] .play, #hands:not([data-running]) .pause,
+#hands [data-value="1"] .model, #hands .scene:not([data-value="1"]) .calculated { display: none; }
+#hands :is(.chapter-bar, h2, .reel, button, output, .explain-action, .make-choice, .story-label) {
+  display: flex;
+  align-items: center;
+}
+#hands .chapter-bar { position: relative; align-items: end; z-index: 2; gap: 20px; }
+#hands h2 {
+  position: relative;
+  background: var(--leaf);
+  border: 1px solid var(--edge);
+  border-bottom-color: var(--leaf);
+  border-radius: 17px 22px 0 0;
+  margin: 0;
+  padding: 12px 24px 10px 20px;
+  white-space: nowrap;
+  font-size: clamp(19px, 1.6vw, 22px);
+}
+#hands h2::after {
+  content: "";
+  position: absolute;
+  inset: -1px -14px -1px auto;
+  width: 29px;
+  border: 1px solid var(--edge);
+  border-width: 1px 1px 0 0;
+  background: var(--leaf);
+  transform: skew(24deg);
+  border-radius: 0 12px 0 0;
+}
+#hands .all-lessons { margin: 0 0 14px auto; font-size: 14px; }
+#hands .reel { padding-bottom: 8px; gap: 4px; }
+#hands .reel button {
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  min-width: 38px;
+  min-height: 38px;
+  justify-content: center;
+}
+#hands .reel .which {
+  gap: 4px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 68px;
+  white-space: nowrap;
+}
+#hands .reel .rotation { border: 0; color: var(--muted); position: relative; }
+#hands .rotation::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+#hands .chooser { position: relative; }
+#all-lessons {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: -42px;
+  width: min(370px, 90vw);
+  background: var(--card);
+  box-shadow: 0 8px 24px #20261b25;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+#hands #all-lessons button {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  justify-content: start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 12px;
+  text-align: left;
+}
+#all-lessons span { color: var(--muted); font-weight: 450; }
+#hands #all-lessons [aria-pressed="true"] { color: var(--sea); background: var(--wash); }
+#all-lessons a { display: block; padding: 10px 12px; font-size: 14px; }
+#hands .scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  align-content: center;
+  column-gap: 6%;
+  padding: 24px 5% 24px 4%;
+  background: var(--leaf);
+  border: 1px solid var(--edge);
+  border-radius: 0 18px 18px 18px;
+  margin-top: -1px;
+  min-height: clamp(350px, 29vw, 375px);
+}
+#hands :is(.intro, .answers) { grid-column: 2; }
+#hands .story-label { gap: 12px; color: var(--stamp); font-weight: 700; }
+#hands .story-label span { font-size: 13px; font-weight: 500; border-left: 1px solid var(--edge); line-height: 1; padding-left: 12px; }
+#hands h3 { font-size: clamp(21px, 2.02vw, 28px); margin: 5px 0 8px; letter-spacing: -.02em; }
+#hands p { color: var(--muted); margin: 0; }
+#hands output { margin-top: 15px; gap: 20px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+#hands output span { display: grid; gap: 3px; }
+#hands output span + span { padding-left: 20px; border-left: 1px solid var(--edge); }
+#hands output b { font-size: clamp(18px, 1.7vw, 22px); color: var(--ink); white-space: nowrap; }
+#hands output span:last-child:not(:first-child) b { color: var(--success); }
+#hands [data-lesson="starvla"] output b { font-size: clamp(25px, 2.45vw, 34px); letter-spacing: -.03em; }
+#hands output svg { margin-top: 20px; }
+#hands [data-lesson="starvla"][data-value="1"] output span:first-child b {
+  text-decoration: line-through #c45234 3px;
+}
+#hands .explain-action { gap: 22px; font-size: 15px; margin-top: 10px; }
+#hands .explain-action a { display: inline-flex; align-items: center; min-height: 40px; }
+#hands .recalculate { gap: 6px; padding: 9px 16px; min-height: 44px; }
+#hands .make-choice { gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+#hands .make-choice button {
+  min-height: 42px;
+  padding: 7px 14px;
+  border: 1px solid var(--action);
+  white-space: nowrap;
+}
+#hands .make-choice [aria-pressed="false"] {
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--edge);
+}
+#hands .workbench {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.66;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  color: #29373c;
+}
+#hands .leaf {
+  position: relative;
+  width: 93%;
+  height: 95%;
+  transform: translateX(1.5%) rotate(1.3deg);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+#hands [data-lesson="starvla"] .leaf { transform: translateX(1.5%); }
+#hands .leaf::before {
+  content: "";
+  position: absolute;
+  inset: 1% 1% 3% -2%;
+  transform: rotate(-5deg);
+  z-index: -2;
+  background: #e1d6b7;
+  border: 1px solid #bbaa816b;
+  box-shadow: 1px 5px 14px #172e4012;
+}
+#hands .paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(1px 5px 4px #192d3517);
+  z-index: -1;
+}
+#hands .leaf::after {
+  content: "";
+  position: absolute;
+  width: 23%;
+  height: 11%;
+  top: -4%;
+  left: 38%;
+  background: #f9cf62c9;
+  transform: rotate(-3deg);
+  clip-path: polygon(0 0,100% 0,98% 11%,100% 20%,98% 35%,100% 50%,98% 66%,99% 77%,97% 90%,99% 100%,0 99%,2% 85%,0 71%,1% 57%,0 50%,1% 33%,0 20%,2% 13%);
+}
+#hands .trial-viz { width: 87%; margin-top: 3%; font-size: clamp(12px, 3.3cqw, 17px); line-height: 1.4; display: grid; gap: 2cqw; }
+#hands .sheet-caption { display: flex; justify-content: space-between; }
+#hands .trial-viz ol { display: grid; grid-template-columns: repeat(4, 1fr); padding: 2.7cqw 0 2cqw; border-block: 1px solid #c9c4b7; gap: 1.4cqw; }
+#hands .trial-viz li { display: grid; justify-items: center; gap: .35cqw; }
+#hands .trial-viz img { width: 14cqw; height: 11.5cqw; object-fit: contain; margin-bottom: .9cqw; }
+#hands .trial-viz li span { font-size: .92em; color: #4b5454; }
+#hands .trial-viz strong { font-size: 1.19em; color: #172e40; }
+#hands .sum-line { text-align: right; min-height: 6.4cqw; padding-right: 3cqw; white-space: nowrap; }
+#hands .sum-line b { font-size: 1.16em; color: #176553; margin-left: 1cqw; }
+#hands .model { font-size: .92em; color: #575d50; }
+#hands .plate { position: absolute; width: 68%; aspect-ratio: 1.5; pointer-events: none; }
+#hands :is([data-lesson="position"], [data-lesson="average"], [data-lesson="mean"]) .plate {
+  width: 63%;
+  top: 9%;
+}
+#hands .plate :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#hands [data-lesson="starvla"] .plate, #hands .pencil {
+  position: absolute;
+  bottom: -5%;
+  left: -6%;
+  width: 31%;
+  filter: drop-shadow(0 4px 2px #2c34261f);
+}
+#hands .pencil { width: 23%; left: -3%; }
+#hands .chart-label {
+  position: absolute;
+  bottom: 4%;
+  right: 9%;
+  z-index: 1;
+  color: #593d13;
+  background: #fff1c9;
+  transform: rotate(-2deg);
+  padding: .5cqw 1.5cqw;
+  font-weight: 600;
+  font-size: clamp(12px, 3cqw, 16px);
+}
+#hands [data-lesson="vote"] .plate { width: 46%; left: 4%; }
+#hands .vote-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1cqw; width: 44%; margin-left: 44%; }
+#hands .vote-grid i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid #c6c8c1;
+  border-radius: 50%;
+  font: 560 clamp(12px, 3cqw, 17px)/1 system-ui;
+}
+#hands .vote-grid .yes { background: #2b684e; color: white; border-color: #2b684e; }
+#hands .order-visual { display: grid; justify-items: center; gap: 2cqw; font-size: clamp(13px, 4cqw, 22px); }
+#hands .order-visual div { display: flex; align-items: center; gap: 2cqw; }
+#hands .order-visual span { min-width: 5em; }
+#hands .order-visual b {
+  display: grid;
+  place-items: center;
+  font-size: 1.2em;
+  width: 2.1em;
+  height: 1.9em;
+  background: #fff;
+  border: 1px solid #989991;
+  box-shadow: 0 3px #a9a28d;
+  border-radius: 8px;
+}
+#hands .order-visual div + div b { background: #fff0b7; }
+#hands .order-visual small { font-size: .85em; color: #465e63; margin-top: 2cqw; }
+@media (hover: hover) {
+  #hands .reel button:hover { background: var(--wash); }
+  #hands .make-choice button:hover { border-color: var(--ink); }
+}
+@property --hands-progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hands[data-advancing] .rotation::after {
+    border: 0;
+    background: conic-gradient(var(--stamp) var(--hands-progress), var(--line) 0deg);
+    mask: radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px));
+    animation: hands-time 12.5s linear infinite;
+  }
+  @keyframes hands-time { to { --hands-progress: 360deg; } }
+  #hands .leaf { animation: hands-unfold .33s ease-out; }
+  #hands .trial-viz img, #hands .calculated {
+    animation: hands-stamp .34s ease-out both;
+    animation-delay: calc(var(--i, 0) * .09s);
+  }
+  @keyframes hands-stamp { from { opacity: 0; transform: translateY(-6px) rotate(-6deg); } }
+  @keyframes hands-unfold { from { opacity: .55; transform: translate(5%, 3px) rotate(3deg); } }
+}
+@media (max-width: 1090px) {
+  #hands .scene { padding-inline: 3%; column-gap: 4%; }
+  #hands .make-choice { gap: 5px; }
+  #hands .make-choice button { font-size: 14px; padding-inline: 9px; }
+  #hands p { font-size: 15px; }
+  #hands output { gap: 12px; }
+  #hands output span + span { padding-left: 12px; }
+}
+@media (max-width: 760px) {
+  #hands .chapter-bar { gap: 4px; justify-content: space-between; }
+  #hands h2 { font-size: 18px; padding: 12px 15px 9px 16px; border-radius: 13px 15px 0 0; }
+  #hands .reel { gap: 1px; padding-bottom: 6px; }
+  #hands .reel button { min-width: 35px; min-height: 35px; }
+  #hands .reel .which { min-width: 57px; }
+  #all-lessons { right: -36px; }
+  /* Reserve space for the two-line prompt so auto-advance won't move the feed. */
+  #hands .scene {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 17px 5%;
+    min-height: clamp(480px, 310px + 53vw, 545px);
+  }
+  #hands :is(.intro, .answers) { grid-column: 1; }
+  #hands .story-label { font-size: 14px; }
+  #hands h3 { font-size: clamp(18px, 5.1vw, 23px); margin: 5px 0; }
+  #hands .workbench { grid-row: 2; width: min(98%, 390px); justify-self: center; margin: 15px 0 8px; }
+  #hands :is(output, .make-choice, .explain-action) { justify-content: center; }
+  #hands .make-choice { margin-top: 10px; }
+  #hands output { margin-top: 10px; }
+  #hands output svg { width: 34px; }
+  #hands .explain-action { margin-top: 6px; gap: 16px; }
+  #hands .trial-viz { font-size: clamp(12px, 3.65cqw, 16px); }
+  #hands .sum-line b { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  #hands[data-ready] .all-lessons { display: none; }
+  #hands .make-choice button { padding-inline: 8px; }
+}
+@media (max-width: 390px) {
+  #hands p { font-size: 14px; }
+  #hands .make-choice button { padding-inline: 6px; font-size: 13px; }
+  #hands output { gap: 9px; }
+  #hands output span + span { padding-left: 9px; }
+  #hands [data-lesson="starvla"] output b { font-size: 22px; }
+}
+@media (max-width: 355px) {
+  #hands h2 { font-size: 16px; padding: 11px 8px 10px 10px; }
+  #hands .reel button { min-width: 31px; min-height: 34px; }
+  #hands .reel .which { font-size: 13px; min-width: 54px; }
+  #hands .make-choice button { padding-inline: 4px; }
+  #hands .leaf { width: 98%; }
+  #hands output svg { width: 24px; }
+  #hands .explain-action { gap: 12px; }
+}

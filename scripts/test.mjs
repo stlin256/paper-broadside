@@ -1680,11 +1680,42 @@ test("案件按更新时间倒序、同日按编号倒序排列，不依赖输�
 import {
   STARS_CACHE_TTL_MS,
   extractStarDisplay,
+  formatStarCount,
   parseStarText,
   readStarCache,
   writeStarCache,
 } from "../src/stars.mjs";
-test("GitHub 与 Shields.io 星数解析支持千星以上缩写并拒绝异常值", () => {
+test("Star 数从一千起按千显示一位小数，构建、GitHub 和备用来源格式一致", () => {
+  for (const [count, expected] of [
+    [0, "0"],
+    [999, "999"],
+    [1000, "1.0k"],
+    [1049, "1.0k"],
+    [1050, "1.1k"],
+    [1150, "1.2k"],
+    [1200, "1.2k"],
+    [1234, "1.2k"],
+    [9999, "10.0k"],
+  ]) {
+    const github = extractStarDisplay({ stargazers_count: count }, false);
+    assert.equal(formatStarCount(github), expected);
+    assert.equal(formatStarCount(parseStarText(String(count))), expected);
+  }
+  for (const [message, expected] of [
+    ["1,234", "1.2k"],
+    ["1k", "1.0k"],
+    ["1.2k", "1.2k"],
+    ["12.55K", "12.6k"],
+    ["1.5M", "1.5M"],
+  ]) {
+    assert.equal(
+      formatStarCount(extractStarDisplay({ message }, true)),
+      expected,
+    );
+  }
+});
+
+test("GitHub 与 Shields.io 星数解析保留来源精度并拒绝异常值", () => {
   assert.equal(extractStarDisplay({ stargazers_count: 0 }, false), "0");
   assert.equal(extractStarDisplay({ stargazers_count: 205 }, false), "205");
   assert.equal(extractStarDisplay({ stargazers_count: 1234 }, false), "1,234");

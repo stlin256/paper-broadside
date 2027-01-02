@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000247",
+    "caseId": "PIR-2027-000002",
+    "date": "2027-01-01",
+    "description": "首次登记 PR #434（f1cb3bde，EVID-000251）。固定提交的缓存复用、CASE 3 KeyError 与全新缓存对照可复核，列为 E2、未评估。登记时更正分析脚本行号并补充 httpx 依赖；论文或榜单是否触发仍待核实。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/434"
+  }
+]

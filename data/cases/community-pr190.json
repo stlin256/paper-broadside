@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000009",
+    "title": "MINT: Evaluating LLMs in Multi-turn Interaction with Tools and Language Feedback",
+    "journal": "ICLR 2024 · arXiv:2309.10691v3（修订日）",
+    "published": "2024-03-12",
+    "paperUrl": "https://arxiv.org/abs/2309.10691v3",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "固定 MINT 公开旧回答，仅采用作者已修订的选择题解析，Llama 2 70B 基础版与对话版的反馈净增由52比51变51比53；允许未终止回合继续则区间重叠。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "历史评测采用哪版解析？有没有修订后重新作答记录和表3对照？",
+        "resolved": false
+      }
+    ]
+  }
+]

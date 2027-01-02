@@ -1,0 +1,22 @@
+Autoformer 官方仓库固定提交
+commit: 51c7d416ae120b805fd5beef2f4ccf7de496a6ff
+commit URL: https://github.com/thuml/Autoformer/tree/51c7d416ae120b805fd5beef2f4ccf7de496a6ff
+GitHub main 当前提交查询结果：51c7d416ae120b805fd5beef2f4ccf7de496a6ff（与固定提交一致）。
+
+文件 SHA-256（仅记录哈希，不随包复制上游源码）
+60ec12b07d018830675d186f462f310eb3da831e2ec3d9d3160b319e4e6b3421  run.py
+  https://raw.githubusercontent.com/thuml/Autoformer/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/run.py
+f18e9e82844ed8c4dc26e00c3c2f0b7c278ac8ea8427c4fab7331939bf69829d  models/Autoformer.py
+  https://raw.githubusercontent.com/thuml/Autoformer/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/models/Autoformer.py
+512a01144804da2a64ade5c1e687b624a0257238da18ea02af0720479ea216e2  layers/Autoformer_EncDec.py
+  https://raw.githubusercontent.com/thuml/Autoformer/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/layers/Autoformer_EncDec.py
+
+调用链定位
+- run.py#L50 接受任意整数 moving_avg，仅给出默认值 25，没有奇数约束。
+- models/Autoformer.py#L21-L22 将 configs.moving_avg 传给 series_decomp，#L42 与 #L64 又传给编码器和解码器的分解层。
+- layers/Autoformer_EncDec.py#L20-L36 的 moving_avg 用两端各 floor((k-1)/2) 个端值填充，再做 AvgPool1d(k, stride=1)。
+- layers/Autoformer_EncDec.py#L39-L50 的 series_decomp 直接计算原输入减去 moving_mean，因此长度差一会在 #L49 触发形状错误。
+
+见证脚本边界修订
+- `evidence/witness.py` 现测试 k=20 的 L=1、2、3、96 与 k=25 的 L=96。
+- 模拟器拦截池化输出长度 `<=0`，并按右对齐 PyTorch 广播规则处理相减；错误文本标注为标准库模拟器输出，不是实采 PyTorch 日志。

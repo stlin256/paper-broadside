@@ -1,0 +1,127 @@
+{
+  "paper": "https://ise.thss.tsinghua.edu.cn/~mlong/doc/anomaly-transformer-iclr22.pdf",
+  "paper_sha256": "b3308d4695dd8f5f8d874ad24076b0ac92e938bf4e5c6b582b2ae585a820029f",
+  "source_commit": "b0ee470c8012bff857fb600462aec6209c4a18d9",
+  "inputs": {
+    "solver.py": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/solver.py",
+      "sha256": "a0a98395ed144908dcb9d5f28db7e7de3240f9f640e3135d6b24c0ea563c1d99",
+      "bytes": 17998
+    },
+    "data_factory/data_loader.py": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/data_factory/data_loader.py",
+      "sha256": "4d301d24e8b999a6b6cb4ea0c88f5b613dba4792071582142fa32da7a442f090",
+      "bytes": 9099
+    },
+    "scripts/MSL.sh": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/scripts/MSL.sh",
+      "sha256": "b67019a2e86038de15aedeeff321e7c0242b25186264edc45ee0c8d7ef5c8268",
+      "bytes": 370
+    },
+    "scripts/SMAP.sh": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/scripts/SMAP.sh",
+      "sha256": "b905ec30e12a6dfc1e23f4f49345a5168855949fec89ac1f75aba500d1b61c5f",
+      "bytes": 376
+    },
+    "main.py": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/main.py",
+      "sha256": "b4ccc8d4efed57482525240ef5816d0c071a6da51e96f3751ceeb3983c8cc44e",
+      "bytes": 1662
+    },
+    "model/AnomalyTransformer.py": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/model/AnomalyTransformer.py",
+      "sha256": "d494f05348e5edc38c60d82ce48f34d28b35fa0c24f39aa2a26173c743097f5f",
+      "bytes": 3185
+    },
+    "model/attn.py": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/model/attn.py",
+      "sha256": "4caef08919b29c0b930458da67e570ffacfee921cb41f3009d50dabc6cc9aaf6",
+      "bytes": 3799
+    },
+    "model/embed.py": {
+      "url": "https://raw.githubusercontent.com/thuml/Anomaly-Transformer/b0ee470c8012bff857fb600462aec6209c4a18d9/model/embed.py",
+      "sha256": "5c77a56aa84f175cd4b3a25aac71d19ed06276f4ee17e75970b08efc5731578b",
+      "bytes": 1884
+    },
+    "SMAP.zip": {
+      "url": "https://drive.usercontent.google.com/download?id=1DRj6A4wFGx7SNEalGkEPzRi8Td8RdEK1&export=download&confirm=t",
+      "sha256": "a8a0424c981f163edc9a2468d22126f5657c150ae9143705f1395993ecc70fbb",
+      "bytes": 1658090
+    },
+    "MSL.zip": {
+      "url": "https://drive.usercontent.google.com/download?id=1BGeu0yiV4T_nsI1G2ayuGfLjIKw9ArZ_&export=download&confirm=t",
+      "sha256": "521f7b575d67791933c16a97f3b99b99db6bcffb94a541bbf41213dcd93b129c",
+      "bytes": 767059
+    }
+  },
+  "inventory": {
+    "MSL": {
+      "raw_train": 58317,
+      "raw_test": 73729,
+      "training_windows": 58218,
+      "test_windows_for_threshold_and_evaluation": 737,
+      "full_test_not_used_in_final_partial_window": 29,
+      "train_entries": 5821800,
+      "test_entries": 73700,
+      "pooled_entries": 5895500,
+      "interior_training_points_with_multiplicity_100": 58119,
+      "train_fraction_percent": 98.74989399,
+      "train_fraction_if_each_included_timestamp_counted_once_percent": 44.1738564,
+      "validation_loader_values_equal_test_values": true,
+      "all_loader_windows_match": true
+    },
+    "SMAP": {
+      "raw_train": 135183,
+      "raw_test": 427617,
+      "training_windows": 135084,
+      "test_windows_for_threshold_and_evaluation": 4276,
+      "full_test_not_used_in_final_partial_window": 17,
+      "train_entries": 13508400,
+      "test_entries": 427600,
+      "pooled_entries": 13936000,
+      "interior_training_points_with_multiplicity_100": 134985,
+      "train_fraction_percent": 96.93168772,
+      "train_fraction_if_each_included_timestamp_counted_once_percent": 24.02044838,
+      "validation_loader_values_equal_test_values": true,
+      "all_loader_windows_match": true
+    }
+  },
+  "protocol": "Window 100. Training stride 1, threshold and final evaluation stride 100. All window values checked. Model-independent multiplicities.",
+  "rights": "Original aggregate statistics CC BY 4.0. No network weights or third-party archives redistributed.",
+  "sensitivity": {
+    "data": "MSL",
+    "diagnostic_only": true,
+    "epochs": 1,
+    "d_model": 16,
+    "d_ff": 32,
+    "heads": 1,
+    "layers": 1,
+    "seed": 23,
+    "batch_size": 256,
+    "window": 100,
+    "score_vector_count": 5895500,
+    "equal_time_control": {
+      "quantile_rule_both_sides": "0.99 inverse empirical CDF, strict greater-than for alarms",
+      "training_weight_before": 5821800,
+      "training_weight_after": 58317,
+      "test_weight_unchanged": 73700,
+      "ordinary_cdf_threshold": 0.08271459490060806,
+      "equal_timestamp_mass_threshold": 0.0837053433060646,
+      "ordinary_cdf_flags": 740,
+      "equal_mass_flags": 739,
+      "different_flags": 1,
+      "new_flags": 0,
+      "removed_flags": 1,
+      "unit_mass_per_retained_time_verified": true,
+      "limits": "Artificial weighting control on identical scores, not the paper's validation protocol."
+    },
+    "two_identical_test_score_vectors": true,
+    "published_pool_threshold": 0.08271459490060806,
+    "training_scores_only_threshold": 0.08268582075834274,
+    "flags_before_adjustment_pool": 740,
+    "flags_before_adjustment_training_only": 740,
+    "flags_different_on_same_test_scores": 0,
+    "scope": "One new small CPU run on real data. No author weights. Only the source of the percentile changes between these two classifications. Label-based interval adjustment is excluded from the alarm counts."
+  },
+  "all_assertions_passed": true
+}

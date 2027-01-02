@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000014",
+    "title": "MMVU: Measuring Expert-Level Multi-Discipline Video Understanding",
+    "journal": "arXiv:2501.12380v1",
+    "published": "2025-01-21",
+    "paperUrl": "https://arxiv.org/abs/2501.12380v1",
+    "category": "评测口径",
+    "claim": "MMVU 公开验证集的 28 份完整直接作答文件中，10,631 条选择题回答严格为单个选项字母。67 条原回答与标准答案相同，存档提取值却是其他字母，且均判错。按原字母重算，答对数从 5,580 增至 5,647，反向变化为零。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "能否按请求编号对齐 validation_145 等记录当时送判的完整输入、原始返回和导出结果，区分提取差异、后处理和存档错配？",
+        "resolved": false
+      }
+    ]
+  }
+]

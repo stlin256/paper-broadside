@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000006",
+    "title": "General Evaluation for Instruction Conditioned Navigation using Dynamic Time Warping",
+    "journal": "ViGIL 2019 · arXiv:1907.05446v2（修订日）",
+    "published": "2019-11-28",
+    "paperUrl": "https://arxiv.org/abs/1907.05446v2",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "若 nDTW 表2 的 SED 与 SR 对同一批路线、同一成功判据及同一权重汇总，则 SED≤SR；放宽舍入后 R4R、R2R 随机行仍分别超出至少2.7与0.6个百分点。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "两列的路线、成功判据、分母及权重是否相同？能否提供历史逐条数值和汇总脚本？",
+        "resolved": false
+      }
+    ]
+  }
+]

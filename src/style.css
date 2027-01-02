@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
 :root {
   color-scheme: light;
   --paper: #f8f7f4;
@@ -17,7 +17,7 @@
     sans-serif;
   background: var(--paper);
   color: var(--ink);
-  scroll-padding-top: 20px;
+  scroll-padding-top: calc(var(--nav-height, 61px) + 16px);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -37,6 +37,11 @@
 .wrap {
   width: min(1160px, 92%);
   margin: auto;
+}
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 header {
   background: var(--card);
@@ -885,25 +890,6 @@ header {
   flex-wrap: wrap;
   gap: 8px;
 }
-.filters {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 8px;
-  padding: 12px;
-}
-.filters :is(button, input, select) {
-  padding: 9px 12px;
-}
-.filters button[type="reset"] {
-  background: var(--wash);
-  color: var(--ink);
-}
-#options {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
-  gap: 8px;
-}
 .mascot {
   margin: 0 0 6px;
   font-size: 30px;
@@ -976,21 +962,6 @@ header {
     flex: 1;
     min-height: 40px;
   }
-  .filters {
-    padding: 8px;
-    gap: 5px;
-  }
-  .filters :is(input, select, button) {
-    padding: 8px;
-    font-size: 14px;
-    min-height: 44px;
-  }
-  .filters input {
-    font-size: 16px;
-  }
-  #options {
-    grid-template-columns: 1fr 1fr;
-  }
   .row {
     padding: 12px;
   }
@@ -1017,23 +988,11 @@ header {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.registryIntro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
-}
-.registryIntro a {
-  white-space: nowrap;
-}
 @media (max-width: 840px) {
   nav a {
     display: flex;
     align-items: center;
     min-height: 40px;
-  }
-  .registryIntro span {
-    width: 100%;
   }
   .row > div:nth-child(3) {
     font-size: 13px;
@@ -1080,6 +1039,8 @@ header {
 nav .ui-icon {
   width: 1.1em;
   height: 1.1em;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
 }
 @media (max-width: 1080px) {
   nav .ui-icon {
@@ -1151,6 +1112,17 @@ footer.wrap {
   width: 100%;
   height: auto;
   border-radius: 10px;
+}
+/* Reserve a typical row while the browser skips layout below the fold.
+   Once measured, retain the real height for scrolling and back navigation. */
+.taskGrid article, #rows article, article[data-flags], .library-results .row {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 230px;
+}
+@media (max-width: 650px) {
+  article[data-flags], .library-results .row {
+    contain-intrinsic-block-size: auto 370px;
+  }
 }
 @media (max-width: 900px) {
   footer.wrap { grid-template-columns: 1fr; gap: 18px; }

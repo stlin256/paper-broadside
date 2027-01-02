@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000250",
+    "caseId": "PIR-2027-000004",
+    "date": "2027-01-01",
+    "description": "登记 PR #537（68494fa6）的 EVID-000253。历史轨迹可复算，记为 E2、未评估。上游已修复该代码分支，榜单使用的版本及重算范围仍待核对。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/537"
+  }
+]

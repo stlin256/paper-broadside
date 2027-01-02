@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000259",
+    "caseId": "PIR-2027-000013",
+    "date": "2027-01-01",
+    "description": "登记 PR #539（567dec1f）的 EVID-000262。可复算固定路线的单局成功率，真实模型是否利用适应记录仍待核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/539"
+  }
+]

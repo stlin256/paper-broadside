@@ -14,7 +14,8 @@ const options = (key) => [...new Set(cases.map((c) => c[key]))].sort();
   <p>
     按案件更新时间排列，事件日期以来源记录为准。展开更早的记录可查看评估说明。
   </p>
-  <form class="panel" id="timelineFilters" hidden>
+  <noscript><style is:inline>#timelineFilters { display: none; }</style></noscript>
+  <form class="panel" id="timelineFilters" inert>
     <label>
       进展
       <select name="kind">
@@ -240,12 +241,12 @@ const options = (key) => [...new Set(cases.map((c) => c[key]))].sort();
     if (field instanceof HTMLSelectElement && field.selectedIndex < 0)
       field.selectedIndex = 0;
   }
-  form.hidden = false;
+  form.inert = false;
   form.onchange = apply;
   form.onreset = () => setTimeout(apply);
   form.onsubmit = (e) => {
     e.preventDefault();
     apply();
   };
-  apply();
+  if (controls.some((field) => field.value)) apply();
 </script>

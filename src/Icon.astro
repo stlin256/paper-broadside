@@ -1,33 +1,24 @@
 ---
 import { base } from "./lib";
+import { navIcons, type sectionIcons } from "./ui-assets";
 interface Props {
-  name:
-    | "document"
-    | "chart"
-    | "database"
-    | "microscope"
-    | "settings"
-    | "book"
-    | "news"
-    | "download"
-    | "home"
-    | "search"
-    | "layers"
-    | "list"
-    | "github"
-    | "heart"
-    | "link"
-    | "time"
-    | "user";
+  name: (typeof navIcons)[number] | (typeof sectionIcons)[number];
 }
 const { name } = Astro.props;
+const tile = navIcons.findIndex((icon) => icon === name);
 ---
 
-<img
+{tile >= 0 ? (
+  <span
+    class="ui-icon"
+    aria-hidden="true"
+    style={`background-image:url(${base}ui/nav.webp);background-position:${tile * 100 / (navIcons.length - 1)}% center`}
+  ></span>
+) : <img
   class="ui-icon"
   loading="lazy" fetchpriority="low"
-  src={base + "icons/" + name + ".webp"}
+  src={base + "ui/icons/" + name + ".webp"}
   width="32"
   height="32"
   alt=""
-/>
+/>}

@@ -1,0 +1,241 @@
+{
+  "bleu30it": {
+    "edits_mean_low350_high350": [
+      9.88579387,
+      9.53428571,
+      10.09428571
+    ],
+    "same_letters_as_any_source": 0,
+    "unchanged": 0
+  },
+  "bleu30it_perfect_meaning_count": 0,
+  "bleu30it_plot_means_sari_bleu_grammar_meaning_simplicity": [
+    0.2704108602150537,
+    0.3108795698924731,
+    2.5295698924731185,
+    2.118279569892473,
+    0.43647311827956986
+  ],
+  "bleu30it_positive_simplicity_count": 72,
+  "bleu_mean_low350_high350": {
+    "bleu": [
+      31.49799548,
+      30.31282928,
+      32.11128046
+    ],
+    "glbleu": [
+      74.48010569,
+      73.82387984,
+      75.8251521
+    ],
+    "moses": [
+      63.12313818,
+      62.17487602,
+      64.41686192
+    ],
+    "norm": [
+      99.05180463,
+      99.02742247,
+      99.63490472
+    ],
+    "sari": [
+      72.3609452,
+      71.65022665,
+      73.72731674
+    ],
+    "simp": [
+      66.74782167,
+      65.89276566,
+      68.11740444
+    ]
+  },
+  "first": "195697a34b0d284862371d48b44608e8e8ca8c8d",
+  "joint": {
+    "ambiguous_text_markers_1based": [
+      36,
+      37
+    ],
+    "bleu_unique_even_with_two_baselines": 93,
+    "exact_shared_text": 10,
+    "first100_omissions": [
+      11,
+      21,
+      32,
+      56,
+      57,
+      66,
+      76
+    ],
+    "joint_pairs_distinct": 361,
+    "last_row": 100,
+    "multiplicity": {
+      "1": 350,
+      "2": 12
+    },
+    "n_matches": {
+      "java": 362
+    },
+    "no_extra_bleu_tokenization": 343,
+    "placebo_min_median_max": [
+      0,
+      1,
+      6
+    ],
+    "source_rows": 93
+  },
+  "joshua": "7e2aeb0d0d78a26e53c7f3d3f84bd2200b996626",
+  "largest_bleu_for_93": 0.7973,
+  "leave_93_out_sari_rho": {
+    "bleu": [
+      [
+        0.10239463,
+        0.10614716,
+        0.35535951
+      ]
+    ],
+    "glbleu": [
+      [
+        0.43217664,
+        0.55652003,
+        0.31210627
+      ],
+      [
+        0.43229431,
+        0.55618409,
+        0.31304178
+      ]
+    ],
+    "moses": [
+      [
+        0.39937893,
+        0.41706201,
+        0.3527967
+      ]
+    ],
+    "sari": [
+      [
+        0.36960041,
+        0.46796023,
+        0.32070532
+      ],
+      [
+        0.3692307,
+        0.46810194,
+        0.3226881
+      ]
+    ]
+  },
+  "max_figure2_vs_figure3_error": [
+    5.130737001923791e-08,
+    2.2394110210655072e-07
+  ],
+  "pdf": "593459547e8175c068dd5e76eb0b23440fa279b7f6d49a214337b3c9b7419c6d",
+  "plot_points": 362,
+  "points_match_if_replace_bleu_by_copy": 269,
+  "rho_grammar_meaning_simplicity": {
+    "all": {
+      "fig_bleu": [
+        0.58922212,
+        0.70132013,
+        0.11149798
+      ],
+      "fig_sari": [
+        0.3424958,
+        0.39745996,
+        0.34376778
+      ],
+      "java": [
+        0.3424958,
+        0.39745996,
+        0.34376778
+      ],
+      "n": 362
+    },
+    "bleu30it_alone": {
+      "fig_bleu": [
+        0.38684979,
+        0.47535182,
+        0.24231829
+      ],
+      "fig_sari": [
+        0.24441003,
+        0.4210208,
+        0.24981198
+      ],
+      "java": [
+        0.24441003,
+        0.4210208,
+        0.24981198
+      ],
+      "n": 93
+    },
+    "unique_only": {
+      "fig_bleu": [
+        0.57655218,
+        0.68767704,
+        0.13805363
+      ],
+      "fig_sari": [
+        0.37049686,
+        0.44485143,
+        0.32828321
+      ],
+      "java": [
+        0.37049686,
+        0.44485143,
+        0.32828321
+      ],
+      "n": 350
+    },
+    "without_bleu30it": {
+      "fig_bleu": [
+        0.4400009,
+        0.57518768,
+        -0.01258774
+      ],
+      "fig_sari": [
+        0.10239463,
+        0.10614716,
+        0.35535951
+      ],
+      "java": [
+        0.10239463,
+        0.10614716,
+        0.35535951
+      ],
+      "n": 269
+    }
+  },
+  "within_source": {
+    "others": {
+      "grammar": {
+        "agree": 135,
+        "non_ties": 222
+      },
+      "meaning": {
+        "agree": 140,
+        "non_ties": 223
+      },
+      "simplicity": {
+        "agree": 142,
+        "non_ties": 219
+      },
+      "total": 259
+    },
+    "with_bleu": {
+      "grammar": {
+        "agree": 198,
+        "non_ties": 246
+      },
+      "meaning": {
+        "agree": 213,
+        "non_ties": 248
+      },
+      "simplicity": {
+        "agree": 152,
+        "non_ties": 225
+      },
+      "total": 269
+    }
+  }
+}

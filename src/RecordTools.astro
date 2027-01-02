@@ -1,0 +1,50 @@
+---
+import { tones } from "./record.mjs";
+import "./record.css";
+---
+<div id="recordTools" role="group" aria-label="调查记录文字样式">
+  <button type="button">加粗</button>
+  <button type="button" class="ink-yellow">高亮</button>
+  {Object.entries(tones).map(([name, color])=><button type="button" class={"ink-"+color}>{name}</button>)}
+  <button type="button">清除</button>
+  <small role="status">选中一行内的文字设置样式。表达式建议用行内代码，代码和链接地址保留原样。</small>
+</div>
+<div id="recordLive" class="recordText" hidden></div>
+<script>
+  import { formatRecordRange } from "./record.mjs";
+  import { renderRecord } from "./preview.mjs";
+  const input = document.querySelector<HTMLTextAreaElement>('textarea[name="调查记录"]')!;
+  const bar = document.querySelector<HTMLElement>("#recordTools")!;
+  const status = bar.querySelector("small")!;
+  const live = document.querySelector<HTMLElement>("#recordLive")!;
+  for (const button of bar.querySelectorAll("button")) {
+    button.onpointerdown = (e) => e.preventDefault();
+    button.onclick = async () => {
+      const {selectionStart:start,selectionEnd:end} = input;
+      input.focus();
+      try {
+        const source = input.value;
+        const replacement = await formatRecordRange(source, start, end, button.textContent);
+        if (input.value !== source || input.selectionStart !== start || input.selectionEnd !== end) return;
+        input.setRangeText(replacement, start, end, "select");
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+        status.textContent = "已更新。下方显示排版效果。";
+      } catch(e) { status.textContent = (e as Error).message; }
+    };
+  }
+  let version = 0;
+  function update() {
+    const token = ++version;
+    live.hidden = !input.value.trim();
+    if (!live.hidden) setTimeout(async()=>{
+      if (token!==version) return;
+      try {
+        const html = await renderRecord(input.value);
+        if(token===version) live.innerHTML=html;
+      } catch { if(token===version) live.textContent="预览未加载，请检查 Markdown 原文。"; }
+    },180);
+  }
+  input.addEventListener("input",update);
+  window.addEventListener("pageshow",update);
+  update();
+</script>

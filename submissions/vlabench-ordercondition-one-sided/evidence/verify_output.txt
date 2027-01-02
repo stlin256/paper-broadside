@@ -1,0 +1,48 @@
+commit: cf588fe60c0c7282174fe979f5913170cfe69017
+commit info: 2025-11-10T18:18:37-08:00 Merge pull request #72 from OpenMOSS/dev_joey
+sha256 VLABench/tasks/condition.py cefcb2e4a06ba636c1c252529b1af8753aa3f1c4039c251f1aee906a8634d877
+sha256 VLABench/tasks/hierarchical_tasks/composite/set_dining_table_series.py d8c3cdef1ee81361907daff83d296f3db9e5950ce0542377711695ed5dc710b3
+sha256 VLABench/tasks/hierarchical_tasks/composite/rearrange_book_series.py 9c1bb047662503b59542d5a29603d231258d552ea039d5e60d1289c09fcc6056
+sha256 VLABench/tasks/hierarchical_tasks/composite/play_math_game.py b293edcbcbce4bac67009c662cfe5ec96120975ecc1628b7515ab46693f44427
+sha256 VLABench/tasks/config_manager.py 5bfd2aeca968becd1cfb1598ae14f181a6ee1ef8016d5d98e8ca5cba10dcaced
+sha256 VLABench/tasks/dm_task.py cd5f21173cbf5267f3a5a93ba1c336d60b850d74b933d1db967a6154b2f38977
+
+=== set_dining_chopstick: initial OrderCondition true 501/1000 (50.10%) ===
+  condition spec: {'order': {'entities': ['plate', 'chopstick'], 'axis': [0], 'offset': 0.1}}
+  first true seed: 0
+  first true positions: {'plate': [-0.0482, -0.0489, 0.84], 'knife': [-0.3, 0.2702, 0.95], 'fork': [-0.15, 0.2892, 0.95], 'chopstick': [0.0, 0.2652, 0.95], 'spoon': [0.15, 0.2738, 0.95]}
+  first false seed: 3
+  first false positions: {'plate': [0.0832, -0.0526, 0.84], 'knife': [-0.3, 0.279, 0.95], 'fork': [-0.15, 0.2803, 0.95], 'chopstick': [0.0, 0.2954, 0.95], 'spoon': [0.15, 0.2735, 0.95]}
+
+=== set_dining_table: initial OrderCondition true 0/1000 (0.00%) ===
+  condition spec: {'order': {'entities': ['knife', 'plate', 'fork'], 'axis': [0], 'offset': 0.1}}
+  first true seed: None
+  first false seed: 0
+  first false positions: {'plate': [-0.0482, -0.0489, 0.84], 'knife': [-0.3, 0.2702, 0.95], 'fork': [-0.15, 0.2892, 0.95], 'chopstick': [0.0, 0.2652, 0.95], 'spoon': [0.15, 0.2738, 0.95]}
+
+seed 0 set_dining_chopstick positions: {'plate': [-0.0482, -0.0489, 0.84], 'knife': [-0.3, 0.2702, 0.95], 'fork': [-0.15, 0.2892, 0.95], 'chopstick': [0.0, 0.2652, 0.95], 'spoon': [0.15, 0.2738, 0.95]}
+seed 0 conditions: {"order": {"entities": ["plate", "chopstick"], "axis": [0], "offset": 0.1}}
+
+=== set_dining_table OrderCondition with stub coordinates (offset=0.1, axis=[0]) ===
+  normal_all_on_table: success=True positions={'knife': [-0.2, 0.0, 0.84], 'plate': [0.0, 0.0, 0.84], 'fork': [0.2, 0.0, 0.84]}
+  fork_0.5m_above: success=True positions={'knife': [-0.2, 0.0, 0.84], 'plate': [0.0, 0.0, 0.84], 'fork': [0.2, 0.0, 1.34]}
+  fork_0.5m_below: success=False positions={'knife': [-0.2, 0.0, 0.84], 'plate': [0.0, 0.0, 0.84], 'fork': [0.2, 0.0, 0.34]}
+  fork_0.5m_behind: success=True positions={'knife': [-0.2, 0.0, 0.84], 'plate': [0.0, 0.0, 0.84], 'fork': [0.2, 0.5, 0.84]}
+  fork_0.5m_in_front: success=False positions={'knife': [-0.2, 0.0, 0.84], 'plate': [0.0, 0.0, 0.84], 'fork': [0.2, -0.5, 0.84]}
+  knife_0.5m_in_front: success=True positions={'knife': [-0.2, -0.5, 0.84], 'plate': [0.0, 0.0, 0.84], 'fork': [0.2, 0.0, 0.84]}
+  knife_0.5m_behind: success=False positions={'knife': [-0.2, 0.5, 0.84], 'plate': [0.0, 0.0, 0.84], 'fork': [0.2, 0.0, 0.84]}
+
+=== book_rearrange / play_math_game order-only initial check ===
+(both also have a `contain` condition; container key-site geometry is not in the repo assets,
+ so the full initial condition cannot be evaluated without downloading assets)
+--- book_rearrange: order-only true 162/1000 (16.20%) ---
+  conditions keys: ['contain', 'order']
+  order spec: {'entities': ['century17_don_quixote_book', 'century18_pride_and_prejudice_book', 'century20_the_metamorphosis_book'], 'axis': [0]}
+  note: target entities are substrings? example positions: {'shelf_seen': [-0.019, 0.389, 0.78], 'century17_don_quixote_book': [-0.214, -0.011, 0.85], 'century20_the_metamorphosis_book': [-0.028, -0.086, 0.85], 'century18_pride_and_prejudice_book': [0.164, -0.091, 0.85]}
+--- play_math_game: order-only true 515/1000 (51.50%) ---
+  conditions keys: ['contain', 'order']
+  order spec: {'entities': ['4', '0'], 'axis': [0]}
+  example target names: ['4', '0']
+
+=== initial-condition summary ===
+{"set_dining_chopstick": {"true": 501, "n": 1000}, "set_dining_table": {"true": 0, "n": 1000}}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000001",
+    "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+    "journal": "NeurIPS 2024 · arXiv:2401.13178v2",
+    "published": "2024-12-23",
+    "paperUrl": "https://arxiv.org/abs/2401.13178v2",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "在 AgentBoard 固定提交 bb7255e 中，已记录任务走续跑分支时，日志函数的简单题成功率参数误接收困难题成功率；若组内任务齐全且缺少组汇总，错误内存值可写入新增组均值。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "公开 AgentBoard 评测是否曾用已有任务记录的目录续跑，并在缺少组汇总时追加错误的 web_summary？能否提供对应的 all_results.txt 和运行命令？",
+        "resolved": false
+      }
+    ]
+  }
+]

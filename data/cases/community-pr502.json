@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000026",
+    "title": "Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion",
+    "journal": "NeurIPS 2024",
+    "published": "2024-12-10",
+    "doi": "10.48550/arXiv.2407.01392",
+    "paperUrl": "https://arxiv.org/abs/2407.01392v4",
+    "category": "公式与实现",
+    "claim": "附录 D.1 将截断归一化信噪比限制在 [0,1] 后按概率并集合成融合信噪比。固定视频代码却把未截断的 SNR/5 也代入同一公式，SNR>5 时前帧越干净，pred_v 权重反而升高。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "论文所写的截断融合公式是否应作用于未截断的 SNR/5？在固定视频配置下修正截断或定义后，训练损失与 FVD 会怎样变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

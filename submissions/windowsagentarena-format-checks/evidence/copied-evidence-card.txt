@@ -1,0 +1,7 @@
+WindowsAgentArena 四道写作格式题未改对也能判成功
+WindowsAgentArena 用 154 个 Windows 操作任务测电脑智能体。以第 72b810ef 题为例，它要求给最后一段加删除线；评分代码先要求全文文字与参考一致，再检查最后一段的每条文字是否都有删除线。只要保持文字不变并在文末追加一个不含文字的空段，待检查的文字变成零条，它反而返回满分。另外三题也放过未完成或遗漏的格式修改。这说明任务成功判定可能偏高；但没有重跑原实验，不能证明论文报告的 19.5% 已受影响。
+原说法 · 论文称 WindowsAgentArena 含 154 个真实 Windows 任务，并按执行后的文件或状态判定成功（§3.1.3、附录 A.3）。表 7 列出四道写作题：给末段加删除线、把斜体字改成 14 号、把全文改为 Times New Roman、把 H₂O 的 2 改成下标。公开任务配置用 docs.py 的四个函数分别检查这些结果。
+动手核对 · 运行附件 audit.py 的 strike 案例（或给 72b810ef 原始 docx 末尾加一个空段落），再把修改稿和 Gold 交给仓库的 evaluate_strike_through_last_paragraph。猜一猜：全文没有加任何删除线，它会返回 0 还是 1？
+核对结果 · 实测返回 1：修改稿与 Gold 的文字比较通过，但最后一段是不含文字片段的空段，runs 数为 0，删除线条数为 0；原稿返回 0。另三题也实测返回 1：取消全部斜体、只改正文不改表格字体（空白文档也返回 1）、只给 8 处 H₂O 中的 1 处加下标。四题都缺了要求的格式修改。
+证据边界 · 合成 docx 代码实测，未跑虚拟机、智能体或附录 A.5 单人操作（一人操作，成功仍按任务终态评分，非人工判分），也无逐题日志，不能判断 19.5%/74.5% 是否含这四题误判。4/154≈2.60 个百分点只是四题等权全误计的条件上界，不能据此调整总成绩。作者可能有意只查部分格式；若表格文字不算 text，字体题表格例可争议，但空白文档仍返回 1。
+来源定位 · https://arxiv.org/abs/2409.08264v2 论文 v2 摘要、§3.1.3、附录 A.3、表 7；代码 https://github.com/microsoft/WindowsAgentArena/tree/eb220c4dcf64babefc1bfc287edda91ab04132ed/src/win-arena-container/client 的 docs.py 第 73、315、335、533、603 行与 libreoffice_writer 四份 JSON；文档 https://github.com/rogeriobonatti/winarenafiles/tree/2b8a27c3b561381e6f25cada0f97a8fd5ed95a75/task_files/writer 。

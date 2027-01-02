@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000268",
+    "caseId": "PIR-2027-000019",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2303.04137v5#page=7",
+    "code": "https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/dataset/pusht_dataset.py#L29-L64",
+    "description": "三份配置均先按 2% 留出 4 条，从其余 202 条中抽 90 条训练，再取训练集的补集作验证。低维卷积的 90 条示范有 11,356 步，每条窗口数比步数少 7，共 10,726 个窗口，每批 256 个，末批保留，共 42 批。",
+    "method": "比对预印本与期刊版表 3，解码公开包的 206 个终点。核对 5ba07ac6 的两种数据类和抽样器，按三份配置逐窗复算。九份日志各取开头 131,072 字节，低维卷积、低维 Transformer 和图像卷积每轮分别为 42、45、168 批，去掉上限则为 93、98、372 批。互换两条等长示范，批数不变。",
+    "limitations": "表 3 可能仅概述数据规模，训练上限可能是有意设计。标准化可读整包，日志批数无法唯一确定历史示范编号。未重训、未测成功率，不涉及真机任务。",
+    "group": "arxiv-2303.04137v5",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与核查、复算、写作和自查。本人已在 PR #527 确认当前正文、两个附件、互动、分享卡及许可，声明无相关利益冲突。维护侧用 Codex 复跑附件并另算划分、窗口和日志批数，复查互动与复制文案。未作独立人工科学复核。",
+    "independence": "配置、数据与日志来自同一项目。上游议题 #128 已提出上限问题。与 PIR-2026-000091 共用论文和实验档案，此处检查训练抽样，日志不构成独立实验。",
+    "parents": [],
+    "credit": "@daemonx666 核查并投稿（PR #527）",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/a0d1990bbc9f8c21730d173166d583e9b24ae98c/submissions/pusht-data-split/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a0d1990bbc9f8c21730d173166d583e9b24ae98c/submissions/pusht-data-split/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a0d1990bbc9f8c21730d173166d583e9b24ae98c/submissions/pusht-data-split/evidence/results.json"
+      }
+    ]
+  }
+]

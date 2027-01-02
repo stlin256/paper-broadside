@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000015",
+    "title": "WildBench: Benchmarking LLMs with Challenging Tasks from Real Users in the Wild",
+    "journal": "arXiv:2406.04770v2",
+    "published": "2024-10-05",
+    "paperUrl": "https://arxiv.org/abs/2406.04770v2",
+    "category": "评测口径",
+    "claim": "WildBench 在 d6b8dcaf 的归档表中给缺少全部三份两两比较记录的模型填入零奖励，按合并顺序给同分项分配不同名次。8 种设置共 488 条模型记录，其中 292 条缺三份输入。4 种设置下 61 个模型奖励全为零，仍分列第 1 至 61 名。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "这 292 条记录的原始比较结果是否另有存档？能否提供生成这些表格时的输入清单，并说明哪些视图使用了默认零值和奖励名次？",
+        "resolved": false
+      }
+    ]
+  }
+]

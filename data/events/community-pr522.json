@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000263",
+    "caseId": "PIR-2027-000017",
+    "date": "2027-01-01",
+    "description": "登记 PR #522（1f1b4d0f）的 EVID-000266。与分母案区分，登记候选文件替换及删组对照。历史运行与抽样方式仍待核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/522"
+  }
+]

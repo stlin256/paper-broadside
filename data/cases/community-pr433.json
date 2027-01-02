@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000215",
+    "title": "WorkArena++: Towards Compositional Planning and Reasoning-based Common Knowledge Work Tasks",
+    "journal": "arXiv v2",
+    "published": "2025-02-05",
+    "paperUrl": "https://arxiv.org/abs/2407.05291v2",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "WorkArena++ 中 8 个 tight priority 排程任务的说明、协议与论文图 25 均要求相邻变更请求不超过 1 小时，但固定提交验证器第 195 行仅对 goal_type == \"tight\" 采用 1 小时上限，tight priority 落入 24 小时分支。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "tight priority 排程的 24 小时上限是编码疏漏还是刻意设计，真实 ServiceNow 实例与历史评测轨迹中有多少回合落在 1 小时至 24 小时间隔之间？",
+        "resolved": false
+      }
+    ]
+  }
+]

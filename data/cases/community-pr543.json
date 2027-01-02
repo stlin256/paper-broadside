@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000011",
+    "title": "GRACE: A Language Model Framework for Explainable Inverse Reinforcement Learning",
+    "journal": "ICLR 2026 · arXiv:2510.02180v2（修订日）",
+    "published": "2026-01-28",
+    "paperUrl": "https://arxiv.org/abs/2510.02180v2",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "在 MiniGrid 3.0.0 和 3.4.0 的 BabyAI-OpenDoorColor-v0 中，指令指定的门总在东墙。对同一批 500 张地图，固定开东门和按颜色选门都能首次开对。单凭这关的成功率无法区分两种策略。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "GRACE 原实验采用了哪个关卡版本和哪些地图？在同一张图上改指令和核验目标后，原策略能否首次打开指定颜色的门？",
+        "resolved": false
+      }
+    ]
+  }
+]

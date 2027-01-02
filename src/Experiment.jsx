@@ -84,10 +84,6 @@ function Diagram({ type, props }) {
     </div>
   );
 }
-export function Preview({ spec }) {
-  const { type, props } = spec.elements.figure;
-  return <Diagram type={type} props={{ ...props, value: spec.state.value }} />;
-}
 function Range({ props, bindings }) {
   const [value, setValue] = useBoundProp(props.value, bindings.value);
   const format = (n) => (props.scale === 10 ? (n / 10).toFixed(1) : String(n));

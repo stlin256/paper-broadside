@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000267",
+    "caseId": "PIR-2027-000021",
+    "date": "2027-01-01",
+    "description": "登记 PR #532（6be980d4）的 EVID-000270。登记训练窗口读取的起始时间及换序对照，原训练回放和策略影响仍待核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/532"
+  }
+]

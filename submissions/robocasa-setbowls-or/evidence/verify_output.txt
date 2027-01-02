@@ -1,0 +1,26 @@
+python 3.11.9; numpy 2.4.2
+
+== v0.2 ==
+commit 756598a5be52e052339bb2d957426e39015c2afb
+task   robocasa/environments/kitchen/multi_stage/setting_the_table/set_bowls_for_soup.py sha256 dac7bc323fa2600c91b52584eb2a0da564aa7bfc5e732e6af1383584770b3506
+utils  robocasa/utils/object_utils.py sha256 744f8429d88cee5f47b21ed6c89a103141c475ac4f887b6ee27439a1648a28f1
+condition: bowls_set = (bowl1_on_plate1 and bowl2_on_plate2) or (bowl1_on_plate2 or bowl2_on_plate1)
+truth table (bowl1, bowl2, actual_success, intended_two_plates)
+  cab    cab    actual=False intended=False
+  cab    plate1 actual=True  intended=False  <-- mismatch
+  cab    plate2 actual=False intended=False
+  plate1 cab    actual=False intended=False
+  plate1 plate1 actual=True  intended=False  <-- mismatch
+  plate1 plate2 actual=True  intended=True 
+  plate2 cab    actual=True  intended=False  <-- mismatch
+  plate2 plate1 actual=True  intended=True 
+  plate2 plate2 actual=True  intended=False  <-- mismatch
+actual true 6/9; intended true 2/9; false positives 4; false negatives 0
+specific counterexample: bowl1=plate1, bowl2=plate1 (both bowls on one plate, plate2 empty) -> actual=True, intended=False
+
+== fixed ==
+commit 8471065f52d088a0070d310c0d6ed599d099089e
+task   robocasa/environments/kitchen/composite/setting_the_table/set_bowls_for_soup.py sha256 a4bb8f848ea4975253c7bb5eb881c6778261e75e79c5912c48abc5dfa52ec4e0
+utils  robocasa/utils/object_utils.py sha256 3a7ddb8ba503c5f397baa1513b7b5f370c3c3b2a6a67fa723e83c9472c58af4a
+condition: bowls_set = (bowl1_on_plate1 and bowl2_on_plate2) or (bowl1_on_plate2 and bowl2_on_plate1)
+truth-table mismatches vs intended: 0/9; actual true 2/9; intended true 2/9

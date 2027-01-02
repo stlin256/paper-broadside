@@ -1,6 +1,5 @@
 ---
-import { Preview } from "../Experiment.jsx";
-import cards from "../../data/genui.json";
+import Hands from "../Hands.astro";
 import Sponsor from "../Sponsor.astro";
 import Star from "../Star.astro";
 import Icon from "../Icon.astro";
@@ -8,11 +7,11 @@ import Agent from "../Agent.astro";
 import Layout from "../Layout.astro";
 import Row from "../Row.astro";
 import { cases, base, data, tasks, link } from "../lib";
-import { updates, featured, calculators, feeds, pool } from "../home";
+import { updates, feeds, pool } from "../home";
 // The artwork is 3:2 and constrained to 175px / 320px tall by object-fit.
 const heroSizes = "(max-width: 720px) 263px, (max-width: 900px) 42vw, min(46vw, 480px)";
-const avifSet = [360, 540, 810, 960].map(w => `${base}hero${w}.avif ${w}w`).join(", ");
-const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", ");
+const avifSet = [360, 540, 810, 960].map(w => `${base}battleship-${w}.avif ${w}w`).join(", ");
+const heroSet = [420, 720, 960].map(w => `${base}battleship-${w}.webp ${w}w`).join(", ");
 ---
 
 <Layout title="科研证据登记库">
@@ -24,12 +23,13 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
         <img
           width="1536"
           height="1024"
-          src={base + "hero720.webp"}
+          src={base + "battleship-720.webp"}
           srcset={heroSet}
           sizes={heroSizes}
           fetchpriority="high"
           decoding="async"
-          alt="陆军企鹅在岸上向海军企鹅的战舰开炮"
+          draggable="false"
+          alt="岸上的大炮向海上战舰开火"
         />
       </picture>
     </div>
@@ -43,8 +43,13 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
       </h1>
       <p>大模型、智能体、具身智能。把论文里的结论，一条条拿出来核对。</p>
       <form action={base + "cases/"} class="flex">
-        <input name="q" aria-label="搜索案件" placeholder="标题、DOI、arXiv" />
-        <button>搜索案件　→</button>
+        <select hidden id="scope" aria-label="搜索范围" style="flex:none;width:4.5em;padding:5px;border:none">
+          <option value="cases/">论文</option>
+          <option value="queue/">任务</option>
+          <option value="authors/">作者</option>
+        </select>
+        <input name="q" aria-label="搜索内容" style="min-width:0" placeholder="标题、DOI、arXiv" />
+        <button>搜索 →</button>
       </form>
       <div class="actions">
         <a href={base + "progress/"}>核查进展 →</a>
@@ -54,22 +59,7 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
       </div>
     </div>
   </div>
-  <div class="sectionHead">
-    <h2>本期精选 · 动手试试</h2>
-    <a href={base + "cases/"}>浏览全部 →</a>
-  </div>
-  <div class="grid md:grid-cols-3 gap-4">
-    {featured.map((c) => (
-        <a class="pick" href={link(c.id) + "#story"}>
-          <Preview spec={cards[c.explanation.demo].spec} />
-          <small>{c.title.split(":")[0]}</small>
-          <h3>{c.explanation.headline}</h3>
-          <span>
-            {cards[c.explanation.demo].spec.elements.control.props.label} →
-          </span>
-        </a>
-      ))}
-  </div>
+  <Hands />
   <div class="discovery" id="discoveries">
     <section>
       <div class="sectionHead">
@@ -118,17 +108,6 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
         </a>
       ))}
     </aside>
-  </div>
-  <div class="sectionHead">
-    <h2>再算一遍</h2>
-  </div>
-  <div class="grid md:grid-cols-2 gap-4">
-    {calculators.map((c) => (
-        <a class="pick" href={link(c.id) + "#story"}>
-          <h3>{c.explanation.headline}</h3>
-          <span>打开计算器 →</span>
-        </a>
-      ))}
   </div>
   <section class="belowFeed">
     <div class="sectionHead">
@@ -223,6 +202,8 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
   <Star placement="home" />
 </Layout>
 <script>
+  import { createSampler } from "../sampling.mjs";
+
   const feeds = document.querySelectorAll<HTMLElement>(".feed");
   const tabs = document.querySelectorAll<HTMLButtonElement>("#latest,#added");
   function show(i: number) {
@@ -252,35 +233,51 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
     }, { rootMargin: "800px" });
     observer.observe(sample);
 
-    function setup(sample: HTMLElement, shuffle: HTMLButtonElement, items: Item[]) {
+    function setup(
+      sample: HTMLElement,
+      shuffle: HTMLButtonElement,
+      items: Item[],
+    ) {
+      if (!Array.isArray(items)) return;
       const slots = [...sample.querySelectorAll("a")];
-      let remaining = [...items];
-      function draw() {
-        const previous = new Set(slots.map((a) => a.getAttribute("href")));
-        if (remaining.length < slots.length) {
-          remaining = items.filter((item) => !previous.has(item.url));
-        }
-        const categories = new Set<string>();
-        for (const slot of slots) {
-          const fresh = remaining.filter((item) => !categories.has(item.category));
-          const options = fresh.length ? fresh : remaining;
-          const item = options[Math.floor(Math.random() * options.length)];
-          remaining.splice(remaining.indexOf(item), 1);
-          categories.add(item.category);
-          slot.href = item.url;
-          slot.querySelector("small")!.textContent = item.category;
-          slot.querySelector("h3")!.textContent = item.headline;
-          slot.querySelector("p")!.textContent = item.summary;
-        }
+      const sampler = createSampler(items, slots.length);
+      const section = sample.closest<HTMLElement>(".sampling");
+
+      function render() {
+        const batch: Item[] = sampler.draw();
+        if (section) section.hidden = batch.length === 0;
+        slots.forEach((slot, i) => {
+          const item = batch[i];
+          const small = slot.querySelector("small");
+          const heading = slot.querySelector("h3");
+          const summary = slot.querySelector("p");
+          if (!item) {
+            slot.hidden = true;
+            slot.removeAttribute("href");
+            if (small) small.textContent = "";
+            if (heading) heading.textContent = "";
+            if (summary) summary.textContent = "";
+            return;
+          }
+          slot.hidden = false;
+          slot.href = item.url ?? "";
+          if (small) small.textContent = item.category ?? "";
+          if (heading) heading.textContent = item.headline ?? "";
+          if (summary) summary.textContent = item.summary ?? "";
+        });
       }
-      draw();
-      shuffle.hidden = items.length < slots.length * 2;
-      shuffle.addEventListener("click", draw);
+
+      render();
+      shuffle.hidden = !sampler.canShuffle;
+      if (sampler.canShuffle) shuffle.addEventListener("click", render);
     }
   }
 </script>
 
 <style>
+  .hero { overflow: clip; }
+  .art { display: grid; }
+  .art picture { min-width: 0; }
   .sampling { container-type: inline-size; }
   #sample { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   #shuffle .single { display: none; }
@@ -414,3 +411,18 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
     }
   }
 </style>
+
+<script>
+  const scope = document.querySelector<HTMLSelectElement>("#scope")!;
+  const form = scope.form!;
+  const root = new URL("../", form.action);
+  function switchSearch() {
+    form.action = new URL(scope.value, root).href;
+    form.querySelector("input")!.placeholder =
+      ["标题、DOI、arXiv", "任务关键词或编号", "姓名或作者 ID"][scope.selectedIndex];
+  }
+  scope.hidden = false;
+  scope.onchange = switchSearch;
+  window.addEventListener("pageshow", switchSearch);
+  switchSearch();
+</script>

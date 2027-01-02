@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000275",
+    "caseId": "PIR-2027-000026",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2407.01392v4",
+    "code": "https://github.com/buoyancy99/diffusion-forcing/blob/475e0bcab87545e48b24b39fb46a81fe59d80594/algorithms/diffusion_forcing/models/diffusion.py#L233-L269",
+    "description": "附录把 S_t 和历史项定义在 [0,1]。固定 main 提交同时保留 clipped 与未 clipped 量，并将后一量代入 fused_snr。sigmoid 第 100 步 SNR=24.0003 时，前帧从全噪换成干净使 fused_snr×5 从 24.0003 降到 6.4896，pred_v 权重从 0.199998 升到 0.66759，约 3.338 倍。",
+    "method": "核对 arXiv v1–v4、NeurIPS 附录 D.1/D.3/D.4、官方 main/paper 固定提交及 DFoT 延续实现。按代码路径独立推导并运行投稿方零依赖 Python 复算，覆盖 sigmoid/cosine、float64/float32、正常对照和 SNR>5 反例。未运行上游 PyTorch 训练或 FVD。",
+    "limitations": "观察稳定复现公式定义域与实现的代数不一致；这不判定作者意图、论文成绩或学术不端。训练净影响未知，可能中性或有益，需固定种子和预算做配对消融。",
+    "group": "diffusion-forcing-fused-snr-475e0bc",
+    "model": "投稿人披露 Antigravity（Google Gemini 系列模型）辅助论文检索、代码静态追踪、数学推导、编写与运行纯 Python 离线复算脚本及起草正文。本人确认当前正文、两件附件、互动与分享卡、无利益关系、许可与公开授权。维护侧另行核对原文、公式、固定代码、附件复算、互动复制和构建；未运行上游训练。",
+    "independence": "复算与对照均共享同一论文、公开代码和固定提交，检验的是同一实现路径，不计独立团队印证。",
+    "parents": [],
+    "credit": "@rainbowechoes 核查并投稿（PR #502）",
+    "contributor": "@rainbowechoes",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/ec08e6c510da2ce08a442d71300944bb2a08b945/submissions/diffusion-forcing-fused-snr/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ec08e6c510da2ce08a442d71300944bb2a08b945/submissions/diffusion-forcing-fused-snr/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ec08e6c510da2ce08a442d71300944bb2a08b945/submissions/diffusion-forcing-fused-snr/evidence/results.json"
+      }
+    ]
+  }
+]

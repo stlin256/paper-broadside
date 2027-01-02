@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000277",
+    "caseId": "PIR-2027-000031",
+    "date": "2027-01-01",
+    "description": "登记 PR #610（947376c1）的 EVID-000280。仅登记固定评分函数在合成表格上的判分结果。原始模型评测中的发生次数与总分影响待查。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/610"
+  }
+]

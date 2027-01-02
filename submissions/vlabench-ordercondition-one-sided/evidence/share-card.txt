@@ -1,0 +1,7 @@
+VLABench 顺序条件只罚一个方向，餐具悬空半米也判成功
+布置餐桌是家庭机器人任务。VLABench 用顺序条件要求盘子与餐具按左右顺序摆放，同时用 0.1 米容差限制上下、前后偏差。固定提交的代码只检查“前一个减后一个小于 0.1 米”，不取绝对值：叉子比盘子高 0.5 米仍通过，低 0.5 米却失败。实测真实条件函数：把叉子抬到盘子上方 0.5 米返回成功；在 set_dining_chopstick 配置中，501/1000 个初始种子还没动手就已满足唯一成功条件。测试只用配置坐标和桩物理，未跑 MuJoCo，也未重算榜单。
+原说法 · VLABench 论文表 6 把 Set Dining Table 列为餐具摆放任务。固定提交 condition.py 第 23 行称 offset 为“其他轴上实体间可接受的偏移”，第 39 行用于非排序轴；set_dining_table 与 set_dining_chopstick 配置都设 axis=[0]、offset=0.1。
+动手核对 · 打开固定提交 condition.py 第 30–41 行。设刀、盘、叉的 x 坐标分别为 −0.2、0、0.2 米，三点等高、y 都为 0；再把叉子的高度从 0.84 改成 1.34 米。按文档，0.5 米应超过 0.1 米容差。先判断第 39 行在“叉子高 0.5 米”和“叉子低 0.5 米”时各返回什么。
+核对结果 · 执行真实 OrderCondition（坐标为桩）：等高 True；叉子高 0.5 米仍 True，低 0.5 米 False；靠后 0.5 米 True，靠前 0.5 米 False。set_dining_chopstick 配置的 1000 个种子中，501 个初始 order 已为 True；set_dining_table 为 0/1000。
+证据边界 · set_dining_chopstick 的“初始即成功”按配置坐标算，未让物体在 MuJoCo 中落定；实际静置后是否仍成立未测。示例的刀叉坐标是假设。若作者认为 offset 只限制一个方向，代码可自洽，但与“可接受偏移”的文档不符；该配置是否进入论文主表未核实，不能推算分数或排名。
+来源定位 · https://github.com/OpenMOSS/VLABench/blob/cf588fe60c0c7282174fe979f5913170cfe69017/VLABench/tasks/condition.py#L30-L41 固定提交 cf588fe（2025-11-10）：OrderCondition 第 19–41 行；同提交 set_dining_table_series.py 第 33–45、67–81、99–125 行；论文 arXiv:2412.18194v1 附录表 6 第 33 页 Set Dining Table。

@@ -1,0 +1,14 @@
+论文原件核对
+
+论文：Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting
+版本：arXiv:2106.13008v5（2022-01-07 更新）
+PDF：https://arxiv.org/pdf/2106.13008v5
+PDF SHA-256：6ec6743b8d3df87a91ecd7b17d83123c0132f5ab87dffeb6318c05e2cb13f11b
+页数：20
+
+逐页核对结果
+- 第 3 页，§3.1 “Decomposition Architecture”，公式 (1) 写 X_t = AvgPool(Padding(X))，并声明 X_s、X_t 属于 R^(L×d)。
+- 同页明确说明 AvgPool 加 padding 的目的为保持 series length unchanged。
+- 因而对长度 L=96 的输入，公开命令行允许的偶数窗口 k=20 也必须返回长度 96。固定提交的实现实际返回 95，随后在 X - X_t 处失败。
+
+核对方法：先下载固定 v5 PDF，使用 pdftotext -f 3 -l 3 -layout 逐页读取并人工核对公式、章节和页码；核对后未将 PDF 放入交付目录。

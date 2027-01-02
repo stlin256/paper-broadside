@@ -1,9 +1,12 @@
 import {
+  arxivFromDoi,
+  arxivVersion,
   doiUrl,
   identities,
   normalizeDoi,
   publisherDois,
 } from "../skills/author-paper-review/scripts/identity.mjs";
+import { indexRegistryCases, matchRegistryCases } from "./library.mjs";
 
 export function independentCount(evidence) {
   return new Set(
@@ -13,11 +16,32 @@ export function independentCount(evidence) {
   ).size;
 }
 
+const compareText = (a, b) => String(a ?? "").localeCompare(String(b ?? ""));
+
 export function compareCases(a, b) {
-  return b.updated.localeCompare(a.updated) || b.id.localeCompare(a.id);
+  return compareText(b.updated, a.updated) || compareText(b.id, a.id);
 }
 
-function paperIdentity(c) {
+export function compareEvents(a, b) {
+  return compareText(a.date, b.date) || compareText(a.id, b.id);
+}
+
+export function compareLatest(a, b) {
+  return compareText(b.date, a.date) || compareText(b.id, a.id);
+}
+
+export function selectHomeUpdates(cases, limit = 3) {
+  return cases
+    .flatMap((c) =>
+      (c.evidence ?? [])
+        .filter((e) => e.response || e.position === "反证")
+        .map((e) => ({ c, e })),
+    )
+    .sort((a, b) => compareLatest(a.e, b.e) || compareText(b.c?.id, a.c?.id))
+    .slice(0, limit);
+}
+
+export function paperIdentity(c) {
   const ids = identities({ doi: c.doi, url: c.paperUrl });
   const pubDois = publisherDois(ids.doi, ids.arxiv);
   return {
@@ -27,21 +51,42 @@ function paperIdentity(c) {
   };
 }
 
-export function otherCasesForPaper(cases, current) {
-  const cur = paperIdentity(current);
-  if (cur.conflicted) return [];
-  return cases.filter((c) => {
-    if (c.id === current.id) return false;
-    const other = paperIdentity(c);
-    if (other.conflicted) return false;
-    if (cur.pubDoi && other.pubDoi) {
-      if (cur.pubDoi !== other.pubDoi) return false;
-      if (cur.arxiv && other.arxiv && cur.arxiv !== other.arxiv) return false;
-      return true;
+// The bibliography index supplies candidates, never a transitive paper identity.
+// Build once per getStaticPaths call, preserving the registry's display order.
+export function indexPaperCases(cases) {
+  const index = indexRegistryCases(cases);
+  const papers = new Map(cases.map((c) => [c, paperIdentity(c)]));
+  return (current) => {
+    const result = { related: [], candidates: [] };
+    const a = papers.get(current) ?? paperIdentity(current);
+    if (a.conflicted) return result;
+    const { doi, paperUrl: url, title } = current;
+    for (const record of matchRegistryCases(index, { doi, url, title })) {
+      if (record.id === current.id) continue;
+      const b = papers.get(record);
+      if (b.conflicted) continue;
+      if (a.pubDoi && b.pubDoi && a.pubDoi !== b.pubDoi) continue;
+      if (a.arxiv && b.arxiv && a.arxiv !== b.arxiv) continue;
+      let reason;
+      if (a.pubDoi && b.pubDoi) reason = "出版 DOI 相同";
+      else if (a.arxiv && b.arxiv) reason = "arXiv 编号相同";
+      else if (url && url === record.paperUrl) reason = "原文链接相同";
+      if (reason) result.related.push({ record, reason });
+      else if (
+        title?.trim() &&
+        title.trim() === record.title?.trim() &&
+        ((a.arxiv && b.pubDoi) || (a.pubDoi && b.arxiv))
+      ) {
+        // The only remaining pairing is arXiv-only vs publisher-DOI-only.
+        result.candidates.push({ record });
+      }
     }
-    if (cur.arxiv && other.arxiv) return cur.arxiv === other.arxiv;
-    return Boolean(current.paperUrl) && current.paperUrl === c.paperUrl;
-  });
+    return result;
+  };
+}
+
+export function otherCasesForPaper(cases, current) {
+  return indexPaperCases(cases)(current).related.map(({ record }) => record);
 }
 
 export function primaryPaperUrl(c) {
@@ -68,6 +113,35 @@ export function paperLinks(c) {
   return links;
 }
 
+function revision(href) {
+  const id = arxivVersion(href) ?? arxivFromDoi(href);
+  const version = id?.match(/v\d+$/)?.[0];
+  if (version) return { work: id.slice(0, -version.length), version, href };
+}
+
+export function registeredRevision(c) {
+  const pins = paperLinks(c)
+    .map(({ href }) => revision(href))
+    .filter(Boolean);
+  if (!pins.length || paperIdentity(c).conflicted) return;
+  if (pins.every((p) => p.version === pins[0].version)) return pins[0];
+}
+
+// Use the exact pinned links, including any source fragment. An unversioned
+// URL cannot tell us which revision a reader or contributor saw.
+export function revisionComparison(c) {
+  const registered = registeredRevision(c);
+  if (!registered) return;
+  const { work, version, href } = registered;
+  const cited = [];
+  for (const e of c.evidence) {
+    const pin = revision(e.source);
+    if (pin?.work === work && pin.version !== version)
+      cited.push({ id: e.id, version: pin.version, href: pin.href });
+  }
+  if (cited.length) return { registered: { version, href }, cited };
+}
+
 export function correctionIssueUrl(repoUrl, caseId) {
   const base = repoUrl + "/issues/new?template=correction.md";
   return typeof caseId === "string" && /^PIR-\d{4}-\d{6}$/.test(caseId)
@@ -81,7 +155,7 @@ export function buildCases(data, explain = () => undefined) {
       const evidence = data.evidence.filter((e) => e.caseId === c.id);
       const events = data.events
         .filter((e) => e.caseId === c.id)
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .sort(compareEvents);
       const open = c.questions.filter((q) => !q.resolved);
       return {
         ...c,

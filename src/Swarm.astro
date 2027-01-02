@@ -1,0 +1,407 @@
+---
+import { base, cases } from "./lib";
+import SwarmJourney from "./SwarmJourney.astro";
+import MotionControl from "./MotionControl.astro";
+import CaseSearch from "./CaseSearch.astro";
+const { library = false } = Astro.props;
+const Container = library ? "section" : "dialog";
+---
+
+<Container id="swarm" aria-label="探索案件" data-library={library || undefined} data-url={base + "swarm.json"}>
+  <slot name="heading" />
+  {library && (
+    <div class="library-loading">
+      <span role="status">正在载入案件图谱…</span>
+      <button class="retry-search" hidden>重试</button>
+      <a href="#case-rows">查看静态列表</a>
+    </div>
+    <noscript>
+      <style is:inline>
+        #swarm .library-loading { display: none; }
+        #swarm #case-rows { display: block; }
+      </style>
+    </noscript>
+  )}
+  <CaseSearch />
+  <div class="bar">
+    {!library && <b>探索案件</b>}
+    <div class="switch" role="group" aria-label="案件视图">
+      <button data-mode="fields" aria-pressed="true">全部学科</button>
+      <button data-mode="arxiv" aria-pressed="false">arXiv 专题</button>
+      <button data-mode="cases" aria-pressed="false">问题类型</button>
+      {library && <button data-mode="list" aria-pressed="false">列表</button>}
+    </div>
+    <div class="window-actions">
+      <MotionControl />
+      {!library && <button class="close-view" aria-label="关闭，返回首页" autofocus>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="m4 4 12 12M4 16 16 4"></path>
+      </svg>
+      </button>}
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="gallery" hidden aria-label="按学科浏览">
+      <div class="atlas"></div>
+    </div>
+    <template>
+      <button class="field">
+        <canvas width="560" height="376" aria-hidden="true"></canvas>
+        <strong></strong>
+        <small></small>
+        <span class="satellites" aria-hidden="true"></span>
+      </button>
+    </template>
+    <aside aria-label="案件分组">
+      <div class="overview-list">
+        <h2>{cases.length} 条案件</h2>
+        <p>按问题类型分组，列表保留原始类别。</p>
+        <div class="groups">正在载入案件…</div>
+      </div>
+    </aside>
+    <div class="stage">
+      <canvas class="viewport" tabindex="0" aria-label="散点图，方向键平移，加减键缩放，数字 0 复位"></canvas>
+      <div class="unavailable" hidden>
+        <p>案件蜂群暂时无法载入。</p>
+        <button class="retry">重试</button>
+        <a href={base + "cases/"}>浏览案件库 →</a>
+      </div>
+    </div>
+    <div class="empty" hidden>
+      <h2>暂未找到相关记录</h2>
+      <p>可以换个关键词、清除筛选条件，或<a href={base + "contribute/"}>提交发现</a>。</p>
+    </div>
+  </div>
+  <div class="field-summary" hidden>
+    <span></span>
+    <span class="instruction">指向学科，向下滚动放大进入 · 也可直接点击</span>
+    <button class="fit-fields" hidden>还原视图</button>
+    <span class="provenance"></span>
+  </div>
+  <div class="tools">
+    <span class="hint">指向分组，向下滚动或点击进入 · 数量以标注为准</span>
+    <div role="group" aria-label="缩放">
+      <button class="minus" aria-label="缩小">−</button>
+      <button class="reset" aria-label="复位" title="复位">100%</button>
+      <button class="plus" aria-label="放大">+</button>
+    </div>
+    <span>拖动平移 · 双指缩放</span>
+  </div>
+  {library && <div id="case-rows" class="library-results"><slot /></div>}
+  <SwarmJourney library={library} />
+</Container>
+
+<script>
+  import { heroParticles } from "./hero-particles";
+  import { swarm } from "./swarm";
+  import { motionControls } from "./particle-motion";
+
+  const container = document.getElementById("swarm");
+  if (container) {
+    motionControls();
+    const viewer = swarm(container);
+    if (container instanceof HTMLDialogElement)
+      heroParticles(document.querySelector<HTMLElement>(".hero .art")!, viewer);
+  }
+</script>
+
+<style>
+  :global(html:has(#swarm[open], #swarm .journey:not([hidden]))) { overflow: hidden; }
+  #swarm {
+    --focus: #e39720;
+  }
+  dialog {
+    position: fixed;
+    inset: var(--nav-height,61px) 0 0;
+    overflow: hidden;
+    z-index: 30;
+    margin: 0;
+    width: 100%;
+    height: calc(100% - var(--nav-height,61px));
+    max-width: none;
+    max-height: none;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 clamp(16px, 3.5vw, 64px);
+    border: 0;
+    overscroll-behavior: contain;
+  }
+  :global([data-theme="dark"]) #swarm { --focus: #ffb84d; }
+  :global(#swarm :focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  /* The search shell already supplies its focus treatment. Avoid a second
+     native ring inside it, and keep managed scroll surfaces from becoming a
+     large frame when they receive programmatic focus during a transition. */
+  :global(#swarm .case-search) { --active: var(--focus); }
+  :global(#swarm .case-search input:focus-visible),
+  :global(#swarm .journey-stage:focus-visible),
+  :global(#swarm .records:focus-visible),
+  :global(#swarm .viewport:focus-visible) {
+    outline: none;
+  }
+  :global(#swarm .field:focus-visible) {
+    outline-offset: -4px;
+    border-radius: 14px;
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .tools, .field-summary { grid-row: 4; }
+  dialog .bar { grid-row: 1; }
+  dialog > :global(.case-search) { padding-top: 12px; }
+  .empty { text-align: center; color: var(--muted); align-self: center; }
+  [data-empty] .workspace { display: grid; grid-template: 1fr / 1fr; }
+  [data-empty] .stage, [data-empty] aside, [data-empty] .tools { display: none; }
+  .bar, .tools {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .bar { border-bottom: 1px solid var(--line); padding-block: 10px; }
+  .bar b { font-size: 17px; font-weight: 600; }
+  button, .groups :global(button) {
+    color: inherit;
+    background: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0;
+  }
+  .switch, .tools div, .close-view {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    padding: 3px;
+  }
+  .switch button { padding: 5px 16px; border-radius: 999px; }
+  .switch [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .window-actions { display: flex; justify-self: end; gap: 10px; align-items: center; }
+  .window-actions :global(button[data-motion]) { width: 42px; height: 42px; }
+  .close-view {
+    justify-self: end;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+  }
+  .workspace {
+    grid-row: 3;
+    display: grid;
+    gap: 3vw;
+    grid-template-columns: clamp(255px, 23vw, 365px) minmax(0,1fr);
+    min-height: 0;
+    padding: clamp(12px, 3vh, 40px) 0;
+  }
+  [data-overview] .workspace { display: block; padding: 8px 0; }
+  [data-overview] .stage, [data-overview] aside, [data-overview] .tools { display: none; }
+  .gallery {
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .atlas {
+    display: grid;
+    height: 100%;
+    grid-template-columns: repeat(min(var(--cols, 5), var(--n, 5)), minmax(0, 1fr));
+    grid-auto-rows: minmax(122px, 1fr);
+    transform-origin: 0 0;
+  }
+  .gallery[data-zoom] { overflow: clip; touch-action: none; cursor: grab; }
+  .gallery[data-pan] .field { cursor: grabbing; }
+  .field {
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+    justify-items: center;
+    padding: 6px 4px 12px;
+    outline-offset: -4px;
+    cursor: zoom-in;
+  }
+  .gallery .field:hover, .gallery .field:active { transform: none; }
+  .field canvas {
+    transform: scale(var(--size,1));
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .field strong { font-size: 16px; line-height: 1.5; font-weight: 600; text-wrap: balance; }
+  .field canvas { max-height: 34vh; align-self: end; }
+  .atlas[data-few] {
+    place-content: center;
+    grid-template-columns: repeat(var(--n), minmax(0, 430px));
+    grid-auto-rows: min(100%, 44vh, 346px, calc(62vw / var(--n) + 65px));
+  }
+  .field small { font: 12px/1.6 ui-monospace, monospace; color: var(--muted); }
+  .field strong, .field small { transform: scale(var(--text,1)); }
+  .field strong { transform-origin: center bottom; }
+  .field small { transform-origin: center top; }
+  .satellites {
+    pointer-events: none;
+    overflow: clip;
+    position: absolute;
+    inset: 4% 0 25%;
+  }
+  .satellites :global(span) {
+    position: absolute;
+    top: 18%;
+    left: 22%;
+    white-space: nowrap;
+    font: 500 12px/1.5 system-ui, sans-serif;
+    color: var(--tone);
+    transform: translate(-50%, -50%) scale(var(--text, 1));
+    opacity: var(--pair1, 0);
+  }
+  .satellites :global(span:nth-child(even)) { left: 78%; }
+  .satellites :global(span:nth-child(n+3)) { top: 52%; left: 15%; opacity: var(--pair2,0); }
+  .satellites :global(span:nth-child(4)) { left: 85%; }
+  .satellites :global(span:nth-child(n+5)) { top: 89%; left: 22%; opacity: var(--pair3,0); }
+  .satellites :global(span:nth-child(6)) { left: 78%; }
+  .field:hover strong { color: var(--tone); }
+  .field-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 max(14px, env(safe-area-inset-bottom));
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .field-summary button { font-size: inherit; color: var(--sea); }
+  aside {
+    min-height: 0;
+    overflow: auto;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+  h2 { font-size: 24px; letter-spacing: -0.03em; margin: 4px 8px 6px; }
+  p { color: var(--muted); font-size: 13px; margin: 0 8px 18px; }
+  .groups :global(button) {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    gap: 12px;
+    text-align: left;
+    font-size: 15px;
+    border-radius: 9px;
+  }
+  .groups :global(button::before) {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  .groups :global(small) { margin-left: auto; color: var(--tone); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .groups :global(button:is(.active,:hover,:focus-visible)) {
+    background: color-mix(in srgb, var(--tone) 10%, transparent);
+    color: var(--tone);
+  }
+  .close-view:hover, .tools button:hover {
+    background: var(--wash);
+    color: var(--focus);
+  }
+  .stage { position: relative; min-height: 0; min-width: 0; overflow: hidden; }
+  .unavailable { position: absolute; inset: 0; align-content: center; text-align: center; }
+  .unavailable p { display: block; margin-bottom: 8px; }
+  .unavailable button { margin-right: 16px; text-decoration: underline; }
+  .viewport { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .viewport:active { cursor: grabbing; }
+  .viewport:focus-visible { outline-offset: -3px; }
+  .tools { border-top: 1px solid var(--line); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .tools span { font-size: 13px; color: var(--muted); }
+  .tools span:last-child { justify-self: end; }
+  .tools button { width: 38px; height: 36px; font: 24px/1 system-ui; border-radius: 22px; }
+  .tools .reset { font-size: 14px; width: 68px; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[data-opening] { animation: cover .5s ease both; }
+    [data-opening] :is(.bar,.field-summary) { animation: reveal .55s .23s ease both; }
+    @keyframes cover { from { background-color: transparent; } }
+    @keyframes reveal { from { opacity: 0; } }
+  }
+  @media (max-width: 850px) {
+    .instruction { display: none; }
+    .atlas { grid-template-columns: repeat(min(3, var(--n)), minmax(0, 1fr)); grid-auto-rows: minmax(180px, 1fr); }
+    .switch button { padding: 6px 11px; font-size: 13px; }
+    .bar b, .tools .hint { display: none; }
+    .bar, .tools { grid-template-columns: auto 1fr; padding-top: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+    .tools span { font-size: 12px; text-align: right; }
+    .workspace { padding: 10px 0; grid-template-columns: minmax(0,1fr); grid-template-rows: 1fr minmax(110px,24%); gap: 12px; }
+    .stage { grid-row: 1; }
+    aside { padding: 8px; border-radius: 12px; }
+    h2 { font-size: 17px; display: inline; }
+    p { display: inline; margin: 0; font-size: 12px; }
+    .groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .groups :global(button) { gap: 6px; padding: 7px; font-size: 13px; }
+    .groups :global(small) { font-size: 12px; }
+  }
+  @media (max-width: 550px) {
+    .window-actions { gap: 5px; }
+    .close-view, .window-actions :global(button[data-motion]) { width: 34px; height: 34px; }
+    .atlas { grid-template-columns: repeat(min(2, var(--n)), minmax(0,1fr)); grid-auto-rows: 170px; }
+    .field strong { font-size: 14px; }
+    .switch button { padding: 6px 8px; }
+    .field-summary { font-size: 12px; }
+    .field-summary button { flex: none; }
+  }
+  @media (max-width: 365px) {
+    .switch button { padding: 6px 4px; font-size: 12px; }
+    .bar { gap: 4px; }
+  }
+  @media (max-height: 570px) and (orientation: landscape) {
+    .workspace { grid-template-columns: 200px minmax(0,1fr); grid-template-rows: 1fr; }
+    .stage { grid-column: 2; }
+    .groups { grid-template-columns: 1fr; }
+    .bar, .tools { padding: 4px 0; }
+  }
+  [data-library] .bar { grid-template-columns: 1fr auto; padding-block: 14px; }
+  [data-library] .gallery { overscroll-behavior-y: auto; }
+  [data-library][data-query] .instruction, [data-library][data-query] .tools .hint { visibility: hidden; }
+  [data-library] .workspace { height: clamp(420px, calc(100dvh - var(--nav-height, 61px) - 258px), 840px); }
+  [data-library][data-query] .workspace { height: clamp(190px, 31dvh, 330px); }
+  [data-library][data-query]:not([data-overview]) .workspace { height: clamp(340px, 46dvh, 480px); }
+  [data-library][data-empty] .workspace { height: 220px; }
+  [data-library] .switch { justify-self: start; }
+  [data-library] .library-results { margin-top: 16px; }
+  .library-loading {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 12px;
+    min-height: 56svh;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  [data-ready] .library-loading,
+  [data-library]:has(.library-results:target) .library-loading,
+  [data-library]:not([data-ready]) .library-results:not(:target),
+  [data-library]:not([data-ready]) > :is(.workspace,.bar,.tools,:global(.case-search)),
+  [data-list-only]:not([data-empty]) .workspace,
+  [data-list-only] :is(.tools,.window-actions,.field-summary) { display: none; }
+  @media (max-width: 550px) {
+    [data-library] .bar { gap: 4px; padding-block: 10px; }
+    [data-library] .switch button { padding-inline: clamp(4px, 1.8vw, 10px); }
+    [data-library] .workspace { height: max(440px, calc(100svh - var(--nav-height, 110px) - 226px)); }
+    [data-library][data-query] .workspace { height: 192px; }
+  }
+</style>

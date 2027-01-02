@@ -1,0 +1,25 @@
+[
+  {
+    "id": "EVID-000259",
+    "caseId": "PIR-2027-000010",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2012.07436v3#page=12",
+    "description": "五对种子等权平均，ETTh1 24h MSE 0.51303→0.49426，ETTh2 0.48406→0.51499；ETTh1 720h七列平均下降但油温单列五对均上升；互换采样系数后方向仍相反。",
+    "method": "核对v3附录E、固定Informer2020及ETDataset。投稿分别重训原版及均值版（固定划分每组5对种子）；维护侧独立聚合25份逐窗口表和变量表并核查61份附件摘要。",
+    "limitations": "该简化已公开披露；只有两个站、少量种子、重叠滑窗及早停随机采样，非历史论文配置；维护侧未独立重训。不得据此认定缺陷或改写排名。",
+    "group": "informer-probattn-2012-07436",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #222）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "model": "投稿披露 Google Antigravity、Gemini、OpenAI Codex（GPT-6），AMD Radeon 8060S/ROCm7.2/PyTorch2.9.1，CPU小输入核查。 投稿人已确认当前SHA及附件、无相关利益关系。维护侧 OpenAI GPT Astra 多代理辅助复算、来源核对及 GenUI DOM 交互测试，未作独立人工科学复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0，原创数据按 CC BY 4.0；第三方材料保留原许可。Informer 源码 Apache-2.0、ETDataset CC BY-ND 4.0，原始数据及第三方材料保留其许可；附件是自写代码和独立统计，不分发原始时间序列、预测数组、上游代码或权重。 确认：https://github.com/stlin256/paper-broadside/pull/222#issuecomment-8270112370",
+    "independence": "共享固定代码、数据与实验表；数值复算不计独立实验或人工复核。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/072614a0f7805a8ad6591b0a347a3a84fce29790/submissions/informer-probattn-causal-cumsum/README.md",
+    "attachments": []
+  }
+]

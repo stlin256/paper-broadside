@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000265",
+    "caseId": "PIR-2027-000016",
+    "position": "支持",
+    "source": "https://papers.nips.cc/paper_files/paper/2024/file/89cc5e613d34f90de90c21e996e60b30-Paper-Conference.pdf#page=6",
+    "code": "https://huggingface.co/datasets/MilaWang/SpatialEval/tree/59ce0450bf65ae8dfa3590062442cf642474d7fe/tqa",
+    "description": "第 5 页称每题有四个选项，图 15 中两道转弯计数题各列四个数，出口方向题只列 Yes 和 No。只猜列出的选项，三题答对的概率分别为 1/4、1/4、1/2。若每次都从四个字母中猜，期望仍为 25%。",
+    "method": "核对会议版图 5、图 15、表 7 和第 4.3 节，按标记路径及端点重算 1,500 个答案，全部与标注一致。只选最小数字或 Yes，三类分别答对 403、327、333 题。相同字符迷宫只留一组后为 964/1,377。三种输入的选项与答案相符，早期文本存档也一致。后续同源抽样 400 题中有 135 道二选一，按列出的选项均匀猜测，期望为 33.4375%。",
+    "limitations": "规则在查看数据后提出，不能说明模型使用过它。未重跑模型、核对原始请求或做显著性检验。维护侧对含图文件只按固定版本读取题目、答案等相关列，未逐图或整文件校验。",
+    "group": "spatialeval-mazenav-59ce0450",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、规则设计、编程、复算、撰稿和页面检查，已确认本版正文、两份附件、互动和分享卡，无相关利益冲突。维护侧用 Codex 复算并自查导读、互动和复制文案。未作独立人工科学复核。",
+    "independence": "不同输入和旧版存档对应相同的迷宫。Mind the Gap 的导航题抽自这套题库，不能视作独立印证。",
+    "parents": [],
+    "credit": "@stvlynn 核查并投稿（PR #540）",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/5e840ca1b38e869a51d63831e8e2de2493aa6cec/submissions/spatialeval-maze-options/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5e840ca1b38e869a51d63831e8e2de2493aa6cec/submissions/spatialeval-maze-options/evidence/audit.py"
+      },
+      {
+        "label": "results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5e840ca1b38e869a51d63831e8e2de2493aa6cec/submissions/spatialeval-maze-options/evidence/results.csv"
+      }
+    ]
+  }
+]

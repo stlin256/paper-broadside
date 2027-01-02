@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000010",
+    "title": "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting",
+    "journal": "AAAI 2021 · arXiv:2012.07436v3（附录E）",
+    "published": "2021-05-18",
+    "paperUrl": "https://arxiv.org/abs/2012.07436v3",
+    "scope": "泛 AI",
+    "category": "实验敏感性",
+    "claim": "Informer 附录E已披露将前缀均值简化为和；投稿按固定公开脚本改为均值重训，两站24小时预测平均误差变化方向相反。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "历史论文使用的完整配置与权重是什么？更多站点和变量的比较能否重复这一方向差别？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1609/aaai.v35i12.17325"
+  }
+]

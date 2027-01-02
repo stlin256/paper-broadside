@@ -1,0 +1,34 @@
+[
+  {
+    "id": "EVID-000254",
+    "caseId": "PIR-2027-000005",
+    "position": "支持",
+    "source": "https://github.com/princeton-nlp/ALCE/blob/246c476a4edfc564266b7346b6e29ef4861ae937/human_eval/analyze.py#L5-L85",
+    "description": "表内六组 1612/2031（79.4%），全八组 2246/2896（77.6%）。全八组重现八项汇总指标，表8、9的24项分数也一致。",
+    "method": "核对正式版 §6、表8/9、附录F与G.5；固定作者代码与标注文件，维护侧独立复算八组、255种组合、混淆矩阵及表内指标。",
+    "limitations": "论文未限定仅汇总表内设置，作者可能有意扩大检验范围。额外组共享同一批题；未取得历史命令、重生成答案或重标注，不改写论文分数和排名。",
+    "group": "alce-public-human-eval-246c476",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #176）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "model": "投稿披露 OpenAI Codex（GPT-6）参与调查、复算、写作及互动自查。 投稿人已确认当前SHA及附件、无相关利益关系。维护侧 OpenAI GPT Astra 多代理辅助复算、来源核对及 GenUI DOM 交互测试，未作独立人工科学复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0，原创数据按 CC BY 4.0；第三方材料保留原许可。原论文和原数据只链接。 确认：https://github.com/stlin256/paper-broadside/pull/176#issuecomment-8270103356",
+    "independence": "共享同一公开标注和题目；独立实现不等于独立数据或人工科学复核。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/92108a6775155c0ce88670cf0aae4011061f4bc5/submissions/alce-citation-pool/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/92108a6775155c0ce88670cf0aae4011061f4bc5/submissions/alce-citation-pool/evidence/check.py"
+      },
+      {
+        "label": "results.tsv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/92108a6775155c0ce88670cf0aae4011061f4bc5/submissions/alce-citation-pool/evidence/results.tsv"
+      }
+    ]
+  }
+]

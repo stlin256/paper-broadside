@@ -1,0 +1,3 @@
+task,nodes,max_node_distance_m,half_diagonal_m,max_path_deviation_m,sum_m
+reach-v3,43911,0.042040003,0.004330127,0.000000000,0.046370130
+reach-wall-v3,11781,0.035470272,0.004330127,0.000000000,0.039800399

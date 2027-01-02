@@ -1,0 +1,25 @@
+[
+  {
+    "id": "EVID-000257",
+    "caseId": "PIR-2027-000008",
+    "position": "支持",
+    "source": "https://github.com/Arena-OSS/arena-hard-auto/blob/ff46f0acdc00f8f4d904716bd725d878f9f9332f/utils_math.py#L119-L198",
+    "description": "旧榜72行分数与平均长度全部对齐；原始零差读数下 glm-4-air 50.6%→39.6%，基线名次26→21；v2 两榜本地中位差2.233、3.633个百分点，但各仅7/28显示分与发布值一致。",
+    "method": "核对正式版附录B式(5)–(7)、固定评分代码与旧榜，维护侧独立复算旧榜72行及拟合参数、100轮数表和零差偏移。",
+    "limitations": "未逐行复现旧榜置信区间，跨线不是显著性结论；平均差可能是预定目标，v2 本地拟合不能改正发布值。未重判答案或推翻论文表5。",
+    "group": "arena-hard-style-control-ff46f0a",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #178）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "model": "投稿披露 投稿披露 Google Antigravity、Gemini、OpenAI Codex（GPT-6），CPU复算。 投稿人已确认当前SHA及附件、无相关利益关系。维护侧 OpenAI GPT Astra 多代理辅助复算、来源核对及 GenUI DOM 交互测试，未作独立人工科学复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0，原创数据按 CC BY 4.0；第三方材料保留原许可。上游 Arena-Hard-Auto 代码和作者数据 Apache-2.0，保留归属及许可：https://github.com/Arena-OSS/arena-hard-auto/blob/ff46f0acdc00f8f4d904716bd725d878f9f9332f/LICENSE 与 https://huggingface.co/datasets/lmarena-ai/arena-hard-auto 。不附原始问答或裁判文本。 确认：https://github.com/stlin256/paper-broadside/pull/178#issuecomment-8269870795",
+    "independence": "论文、代码、榜单及拟合数表同源，未做独立采集或人工科学复核。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/ca7adb9baba5e48c69ce836bcbb53aca23acd2a8/submissions/arena-hard-style-control-offset/README.md",
+    "attachments": []
+  }
+]

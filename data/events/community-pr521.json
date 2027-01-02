@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000245",
+    "caseId": "PIR-2026-000214",
+    "date": "2026-12-31",
+    "description": "追加登记 PR #521（514abadd，EVID-000249）作为同源支持证据。BLEU 单轴定位的 194 个图点中，早期 Java 分母版本吻合 194/194，印刷下标版本仅 82/194；保留表 5 样本和历史评分器待核问题。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/521"
+  },
+  {
+    "id": "EVT-000248",
+    "caseId": "PIR-2026-000214",
+    "date": "2027-01-01",
+    "description": "更正 PR #569 对 EVID-000249 的复核记录。原登记混写了合入前的自查、社区复算和合入后的补核。补核重现了 194/194 与 82/194 的对照。因共享论文和数据，将该证据与 EVID-000243 归入同一依赖组。分母下标和表 5 样本分列为两项开放问题，保留 E2 和未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/569"
+  }
+]

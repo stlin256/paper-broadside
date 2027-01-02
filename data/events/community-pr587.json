@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000274",
+    "caseId": "PIR-2027-000028",
+    "date": "2027-01-01",
+    "description": "登记 PR #587（dfa50bee）的 EVID-000277。原题选项对照可复算，历史模型利用视频的程度待核。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/587"
+  }
+]

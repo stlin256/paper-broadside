@@ -1,0 +1,7 @@
+TwoArmPegInHole 判定不读 peg 长度，尖端未真正插入也判成功
+robosuite 的 TwoArmPegInHole 是双臂插销入孔任务。默认 peg 半长 0.13 米。peg 竖直、中心在孔中面上方 0.1399 米时，尖端仅入上表面 0.1 毫米，真实成功函数仍为 True；高 0.145 米 False。把半长改成 0.05 米、中心仍在 h=0.1399 米时，尖端悬空 8 厘米仍 True。判定不读 peg 长度。只运行真实函数与桩位姿，未跑 MuJoCo/策略，影响未测。
+原说法 · robosuite 文档把 TwoArmPegInHole 的目标写成“insert the peg into the hole”，即把 peg 插入孔中；reward 说明称 peg 在孔内才给 5.0 稀疏奖励；_check_success 说明称检查 peg 是否已对齐并放入孔内。固定提交的该文件第488–497行实现了该判定。
+动手核对 · 默认 peg_length=0.13 是圆柱 geom 的 size[1]（半长），所以 peg 总长 0.26 米；孔板厚 0.02 米，中面到上表面 0.01 米。让 peg 竖直、轴线穿过孔心（代码参考点偏 1 厘米，d≈0.01），中心在孔中面上方 0.1399 米。先算尖端相对上表面的位置，再判第 497 行的 t、d、cos 是否成立，以及 _check_success() 的返回值。
+核对结果 · 实测真实 _check_success 与 _compute_orientation（桩）：已插入 True；中心高 0.1399 米、尖端仅入上表面 0.1 毫米时 True；高 0.14 米、尖端贴板面（零插入）True；高 0.145 米 False；上界约 0.14 米。半长 0.05 米、h=0.1399 米时 True，尖端高出板面 8 厘米。
+证据边界 · 本次只从固定提交加载并运行两个真实函数，sim 位姿是手工构造的桩；未运行 MuJoCo、机器人或策略，因此不知道真实回合中该状态出现多频繁，也不能推算某个模型或批次成功率的变化。若作者把成功定义为 peg 尖端到达板面即可，上限可解释为容差；但判定完全不读 peg_length，短 peg 在板上方近 8 厘米仍成功，这一点难以用该解释涵盖。
+来源定位 · https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/environments/manipulation/two_arm_peg_in_hole.py#L488-L497 提交 5ce6643（v1.5.2）；_check_success 第488–497行、_compute_orientation 第499–533行；peg_length 默认第176行、传参第348–356行、挂载第374行；半长定义见 primitive/cylinder.py 第12行；孔板见 plate-with-hole.xml 第9–12行；目标见 docs/modules/environments.md 第251–257行。访问 2026-12-31。

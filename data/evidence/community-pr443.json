@@ -1,0 +1,54 @@
+[
+  {
+    "id": "EVID-000245",
+    "caseId": "PIR-2026-000216",
+    "position": "支持",
+    "source": "https://github.com/thuml/Autoformer/blob/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/layers/Autoformer_EncDec.py#L20-L50",
+    "description": "对正偶数窗口 k=20，两端各补 floor((20-1)/2)=9 后总补长为 18：L=1 时池化输出长度为 0 而失败；L=2 时趋势形状为 (1,1,1)，按右对齐广播规则可与 (1,2,1) 相减但趋势长度违背 R^(L×d)；L=3 与 L=96 时池化输出分别为 2 与 95，在 series_decomp 相减处形状不兼容。默认奇数 k=25、L=96 时返回 (1,96,1)。",
+    "method": "对照论文 arXiv:2106.13008v5 第 3 页 §3.1 公式 (1) 及 thuml/Autoformer@51c7d416 的 run.py#L50、models/Autoformer.py#L21-L22,L42,L64、layers/Autoformer_EncDec.py#L20-L50，校验 SHA-256 后以 AST 提取真实 moving_avg 与 series_decomp 类，配合右对齐广播的标准库形状替身核验 k=20（L=1,2,3,96）与 k=25（L=96）。",
+    "limitations": "默认配置为奇数窗口 25，不能排除实现默认假设调用方仅使用正奇数窗口且论文实验未涉及偶数窗口；分段结论基于标准库形状模拟与 PyTorch 广播规则（异常文本由模拟器生成，非实采 PyTorch 日志），未重跑真实模型训练，不能据此推断论文已发表表格数值有误。",
+    "group": "autoformer-even-moving-avg-51c7d41",
+    "parents": [],
+    "credit": "@ledondev520 核查并投稿（PR #443）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex（GPT-6.3 Astra）与 Antigravity。维护侧使用 Gemini Carbon 独立核验上游源码哈希、代数推导与标准库见证并在本地实操三步互动与复制卡，经 Codex CLI 只读二审复核；不构成独立人工科学复核。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创核查数据按 CC BY 4.0 授权；第三方论文与代码仅作固定链接、行号与哈希引用并保留原许可。",
+    "independence": "与投稿共用上游公开代码与论文版本，属来源核对与形状算术复算，不计作独立重跑论文训练实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/README.md",
+    "attachments": [
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "paper-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/evidence/paper-check.txt"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/evidence/share-card.txt"
+      },
+      {
+        "label": "source-hashes.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/evidence/source-hashes.txt"
+      },
+      {
+        "label": "witness-output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/evidence/witness-output.txt"
+      },
+      {
+        "label": "witness.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/651eaa1abf9508ccabb6c054d5f5c765ffe8070a/submissions/autoformer-even-moving-avg/evidence/witness.py"
+      }
+    ]
+  }
+]

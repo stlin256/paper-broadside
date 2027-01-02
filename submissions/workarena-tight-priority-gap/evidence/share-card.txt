@@ -1,0 +1,7 @@
+WorkArena 的「紧凑优先级」排程任务把 1 小时间隔判定成 24 小时
+WorkArena 是 ServiceNow 上的网页智能体基准。一类任务要排变更请求日程：相邻两条最多隔 1 小时。默认生成器给两条请求抽风险 2、3（各持续 3、2 天），任务说明和协议都要求 1 小时；代码却只对 goal_type 恰为 tight 时按 1 小时查，tight priority 按 24 小时。种子 0 默认风险实测：隔 1 小时 1 秒，tight priority 通过、tight 拒绝；8 类可生成 48 组风险序列，均如此。未连实例或跑模型。
+原说法 · WorkArena++（arXiv:2407.05291v2）用多步企业工作流评测网页智能体。论文图 25（第 29 页）和仓库协议规定 tight 日程相邻请求不超过 1 小时；任务文案也约束 tight priority。代码第 98–105 行以 `"tight" in goal_type` 声明该变体采用 tight 设置。
+动手核对 · 用默认生成器种子 0 得到两条变更请求：风险 2、3，各持续 3 天、2 天，影响均 2。将第二条开始设为第一条结束后 1 小时 1 秒；调用固定提交的 validate，再把同一数据 goal_type 改为 tight。还可试 24 小时、多 1 秒。脚本枚举 8 个类可生成的全部 48 组风险序列。猜哪组通过？
+核对结果 · 实测种子 0 默认风险 [2,3]：tight priority 对 1 小时 1 秒返回 reward=1、stop=True，改 tight 返回 0。24 小时仍返回 1，多 1 秒才 0；48 组类—风险序列中同样 48/48。该比较在 2024-10-02 提交 d79032d 已存在。
+证据边界 · 替代解释是 24 小时上限本就为 tight priority 设计；但同一输入仅改成 tight 就拒绝，且图 25、协议和文案都要求 1 小时，故难成立。实测是固定提交的函数级、未连服务、浏览器或模型；风险 4 不在默认类，影响幅度未测。
+来源定位 · https://github.com/ServiceNow/WorkArena/blob/e885130962f61fb64ac305497996a46cfc7d18f0/src/browsergym/workarena/tasks/compositional/manage_change_request_schedule.py#L195-L260 提交 e885130（main，2026-09-28）第 195、252 行；同提交 form.py 第 1575–1576 行、protocols.json 协议；论文 arXiv:2407.05291v2 图 25 第 29 页；2024-10-02 提交 d79032d 第 195 行。

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000003",
+    "title": "CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks",
+    "journal": "arXiv 预印本 v1",
+    "published": "2026-11-19",
+    "paperUrl": "https://arxiv.org/abs/2611.25673v1",
+    "doi": "10.48550/arXiv.2611.25673",
+    "scope": "泛 AI",
+    "category": "数值与统计",
+    "claim": "表 13 中 DeepSeek V4 Pro（Max）的编程成绩为 62.1%、72.6%、82.8%，汇总为 72.4%。按表 11 的题数和式（6）每题三次二元成败、各题等权且全部计入的口径，四个显示值都没有相应的整数成功次数。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "表 13 的 96 道编程题逐题有多少次有效续跑和成功？分组与汇总各采用了什么排除规则、分母和权重？",
+        "resolved": false
+      }
+    ]
+  }
+]

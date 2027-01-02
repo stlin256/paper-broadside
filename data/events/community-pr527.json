@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000265",
+    "caseId": "PIR-2027-000019",
+    "date": "2027-01-01",
+    "description": "登记 PR #527（a0d1990b）的 EVID-000268。三个配置的训练批数可以复算，历史运行选用的具体示范仍待核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/527"
+  }
+]

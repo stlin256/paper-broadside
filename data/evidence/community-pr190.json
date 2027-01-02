@@ -1,0 +1,25 @@
+[
+  {
+    "id": "EVID-000258",
+    "caseId": "PIR-2027-000009",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2309.10691v3#page=8",
+    "description": "23,940条记录中958条改判，410条符合明确错选窄条件；表3对应3192条中101条改判、29条符合窄条件。",
+    "method": "核对正式版与v3表3，固定主分支及作者修订8eda598。维护侧独立读取四组原始70B MMLU日志304条并复算逐题标记及全部统计，验证16份附件摘要。",
+    "limitations": "固定旧动作重评非模型重跑。基础版可能增益50–53、对话版52–54，区间重叠，不能归因为训练方式；历史分数未确认更正。",
+    "group": "mint-mmlu-2309-10691",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #190）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "model": "投稿披露 Google Antigravity、Gemini、OpenAI Codex（GPT-6）协助，CPU复算。 投稿人已确认当前SHA及附件、无相关利益关系。维护侧 OpenAI GPT Astra 多代理辅助复算、来源核对及 GenUI DOM 交互测试，未作独立人工科学复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0，原创数据按 CC BY 4.0；第三方材料保留原许可。MINT 源码 Apache-2.0、MMLU 官方分发 MIT；其他材料保留各自许可。附件只含编号、数值、成功标记及摘要，不转载原题或模型回答。 确认：https://github.com/stlin256/paper-broadside/pull/190#issuecomment-8270105889",
+    "independence": "同一评测日志与评分代码、部分来源重叠；AI辅助复算不计独立人工复核。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/4d487a5d303e07901116889848f4116ec3f8ee63/submissions/mint-mmlu-extract-answer-indent/README.md",
+    "attachments": []
+  }
+]

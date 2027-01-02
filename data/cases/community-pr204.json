@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000007",
+    "title": "Touchdown: Natural Language Navigation and Spatial Reasoning in Visual Street Environments",
+    "journal": "CVPR 2019 · arXiv:1811.12354v7（修订日）",
+    "published": "2020-05-16",
+    "paperUrl": "https://arxiv.org/abs/1811.12354v7",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "若图距离按边计、精确到达必成功、TC与SPD同批同权，Touchdown v7 表8 两行 NO-IMAGE 的 SPD 即使放宽舍入仍低于 1−TC/100 的保守下限。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "表8的两行模型终点、距离单位、成功判据及汇总权重是什么？能否提供原始表格来源？",
+        "resolved": false
+      }
+    ]
+  }
+]

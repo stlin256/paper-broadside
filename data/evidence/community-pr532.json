@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000270",
+    "caseId": "PIR-2027-000021",
+    "position": "支持",
+    "source": "https://proceedings.neurips.cc/paper/2021/file/7f489f642a0ddb10272b5c31057f0663-Paper.pdf#page=4",
+    "code": "https://github.com/kzl/decision-transformer/blob/e2d82e68f330c00f763507b3b01d774740bee53f/atari/create_dataset.py#L52-L102",
+    "description": "训练代码记录的终止位置 i 是下一局首行。剩余回报算到 i 之前，时间编号却写到 i，再从 i+1 归零。交换打砖块第 0、2 局后，第 1 局首窗 30 步的动作与剩余回报不变，起始时间却从 2,363 变为 1,663。",
+    "method": "核对 NeurIPS 2021 定稿第 3 节、补充表 7、固定代码 e2d82e6 的窗口回移、全局时间查表和评测首步。按 Minari 9bb759a7 的四组各十局重算。每组首局正常。78,343 个索引请求中有 70,330 个读到的时间与本局步数不同。按实际起点去重后为 69,242/77,119。",
+    "limitations": "维护侧分段读取动作、奖励、终止和截断字段，未校验整个 HDF5 文件。后续回放与原训练数据的策略和回合边界可能不同。模型还叠加窗口内位置，未运行策略、重训或重算论文成绩。",
+    "group": "decision-transformer-atari-e2d82e68",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与源码核对、运行、统计、撰稿及预览自查，本人确认本版正文、两件附件、互动及分享卡，无相关利益冲突。维护侧使用 Codex 另写索引计算并自查互动复制。",
+    "independence": "与 PR #408 共用论文，本项核查 Atari 回合计时。换序与去重均基于同一套代码和回放，不能视作独立团队复现。",
+    "parents": [],
+    "credit": "@daemonx666 核查并投稿（PR #532）",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6be980d4edbf82cea9549646f0daace472179983/submissions/decision-transformer-atari-timestep/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6be980d4edbf82cea9549646f0daace472179983/submissions/decision-transformer-atari-timestep/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6be980d4edbf82cea9549646f0daace472179983/submissions/decision-transformer-atari-timestep/evidence/results.json"
+      }
+    ]
+  }
+]

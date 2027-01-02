@@ -6,11 +6,9 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { readMergedHistory } from "./audit-pr-history.mjs";
 
 const repo = "stlin256/paper-broadside";
-const fields =
-  "number,url,author,files,changedFiles,headRefOid,mergeCommit,mergedAt";
-const defaultLimit = 200;
 const maxBuffer = 32 * 1024 * 1024;
 const oidPattern = /^[a-f0-9]{40}$/i;
 const documentPattern = /^submissions\/(?:[^/]+\.md|[^/]+\/README\.md)$/;
@@ -199,9 +197,14 @@ export function reconcile(prs, snapshot, observations) {
           : null;
       const rawId = String(pr.author?.databaseId ?? "");
       const id = /^\d+$/.test(rawId) ? rawId : "";
-      const bot =
-        pr.author?.is_bot || pr.author?.isBot || login?.endsWith("[bot]");
-      if (!login) {
+      // GraphQL Actors can also be migration placeholders or other
+      // non-user identities. Only legacy input may use the login/bot heuristic.
+      const typed = pr.author && Object.hasOwn(pr.author, "__typename");
+      const actorType = pr.author?.__typename;
+      const bot = typed
+        ? actorType === "Bot"
+        : pr.author?.is_bot || pr.author?.isBot || login?.endsWith("[bot]");
+      if (!login || (typed && actorType !== "User" && actorType !== "Bot")) {
         add("uncertain", "unknown-author", "投稿人账号不可确认");
       } else if (!bot) {
         const conflict = wall.some(
@@ -403,29 +406,87 @@ export function reconcile(prs, snapshot, observations) {
 }
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const gitEnv = {
+  ...process.env,
+  GIT_NO_LAZY_FETCH: "1",
+  GIT_NO_REPLACE_OBJECTS: "1",
+};
 const git = (...args) =>
-  execFileSync("git", ["-C", root, ...args], { encoding: "utf8", maxBuffer });
-const readAt = (head, path) => JSON.parse(git("show", head + ":" + path));
-function loadRecords(head, paths, dir) {
-  return registryPaths(paths, dir).flatMap((f) => readAt(head, f));
-}
+  execFileSync("git", ["-C", root, ...args], {
+    encoding: "utf8",
+    maxBuffer,
+    env: gitEnv,
+  });
 
 function quietGit(...args) {
   const r = spawnSync("git", ["-C", root, ...args], {
     encoding: "utf8",
     maxBuffer,
+    env: gitEnv,
   });
   if (r.error) throw r.error;
   return r.status === 0 ? r.stdout : null;
 }
 
-function observe(pr, head, byPath) {
+function createInspector() {
+  const commits = new Map();
+  const blobs = new Map();
+  const verifiedBlobs = new Set();
+
+  const isCommit = (oid) => {
+    if (!oidPattern.test(oid ?? "")) return false;
+    const key = oid.toLowerCase();
+    if (commits.has(key)) return commits.get(key);
+    // Reject trees, blobs, annotated tags, missing objects, and 40-hex ref names
+    // pointing to a different commit.
+    const ok =
+      quietGit("cat-file", "-t", oid)?.trim() === "commit" &&
+      quietGit(
+        "rev-parse",
+        "--verify",
+        "--end-of-options",
+        oid + "^{commit}",
+      )?.trim() === key;
+    commits.set(key, ok);
+    return ok;
+  };
+
+  const regularBlob = (commit, path) => {
+    if (!isCommit(commit)) return null;
+    const key = commit.toLowerCase();
+    const cacheKey = key + "\0" + path;
+    if (blobs.has(cacheKey)) return blobs.get(cacheKey);
+    const out = quietGit(
+      "--literal-pathspecs",
+      "ls-tree",
+      "-z",
+      key,
+      "--",
+      path,
+    );
+    const match = out
+      ? /^100(?:644|755) blob ([a-f0-9]{40})\t([^\0]+)\0$/.exec(out)
+      : null;
+    let blob = match && match[2] === path ? match[1] : null;
+    if (blob && !verifiedBlobs.has(blob)) {
+      // ls-tree can report a blob OID even when the blob object itself is absent.
+      if (quietGit("cat-file", "-t", blob)?.trim() === "blob")
+        verifiedBlobs.add(blob);
+      else blob = null;
+    }
+    blobs.set(cacheKey, blob);
+    return blob;
+  };
+
+  return { isCommit, regularBlob };
+}
+
+function observe(pr, head, byPath, inspector = createInspector()) {
   const oid = pr.mergeCommit?.oid;
-  if (!oidPattern.test(oid ?? "")) return { included: false };
+  if (!inspector.isCommit(oid)) return { included: false };
+  const commit = oid.toLowerCase();
   const included =
-    spawnSync("git", ["-C", root, "merge-base", "--is-ancestor", oid, head], {
-      stdio: "ignore",
-    }).status === 0;
+    quietGit("merge-base", "--is-ancestor", commit, head) !== null;
   if (!included) return { included };
   const diff = quietGit(
     "diff",
@@ -435,8 +496,8 @@ function observe(pr, head, byPath) {
     "--diff-filter=A",
     "--find-renames",
     "-z",
-    oid + "^",
-    oid,
+    commit + "^",
+    commit,
     "--",
     "submissions/",
   );
@@ -450,19 +511,12 @@ function observe(pr, head, byPath) {
   for (const path of docs) {
     const candidates = byPath.get(path);
     if (!candidates?.length) continue;
-    const mergedBlob = quietGit(
-      "rev-parse",
-      "--verify",
-      oid + ":" + path,
-    )?.trim();
+    const mergedBlob = inspector.regularBlob(commit, path);
     if (!mergedBlob) continue;
     for (const e of candidates) {
       const m = material(e.materials);
-      const sourceBlob = quietGit(
-        "rev-parse",
-        "--verify",
-        m.oid + ":" + path,
-      )?.trim();
+      if (!m) continue;
+      const sourceBlob = inspector.regularBlob(m.oid, path);
       if (sourceBlob && sourceBlob === mergedBlob) matches.add(e.id);
     }
   }
@@ -474,7 +528,7 @@ function main() {
     options: {
       input: { type: "string" },
       ref: { type: "string", default: "HEAD" },
-      limit: { type: "string", default: String(defaultLimit) },
+      limit: { type: "string" },
       json: { type: "boolean" },
       all: { type: "boolean" },
       help: { type: "boolean" },
@@ -482,79 +536,90 @@ function main() {
   });
   if (args.help) {
     console.log(
-      "npm run audit:registrations -- [--limit 200 | --input prs.json] [--ref HEAD] [--all] [--json]",
+      "npm run audit:registrations -- [--limit N | --input prs.json] [--ref HEAD] [--all] [--json]（默认扫描完整历史）",
     );
     return;
   }
-  const limit = Number(args.limit);
-  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 1000)
-    throw Error("--limit 须为 1–1000");
+  if (args.input !== undefined && args.limit !== undefined)
+    throw Error("--input 与 --limit 不能同时使用");
+  const limit = args.limit === undefined ? undefined : Number(args.limit);
+  if (
+    limit !== undefined &&
+    (!/^[1-9]\d*$/.test(args.limit) || !Number.isSafeInteger(limit))
+  )
+    throw Error("--limit 须为正整数");
   const head = git(
     "rev-parse",
     "--verify",
     "--end-of-options",
     args.ref + "^{commit}",
   ).trim();
-  const paths = git("ls-tree", "-r", "--name-only", "-z", head)
-    .split("\0")
-    .filter(Boolean);
-  const prs = JSON.parse(
-    args.input
-      ? readFileSync(args.input, "utf8")
-      : execFileSync(
-          "gh",
-          [
-            "pr",
-            "list",
-            "--repo",
-            repo,
-            "--base",
-            "main",
-            "--state",
-            "merged",
-            "--limit",
-            String(limit),
-            "--json",
-            fields,
-          ],
-          { encoding: "utf8", maxBuffer },
-        ),
-  );
+  const headFiles = new Map();
+  for (const entry of git("ls-tree", "-r", "-z", head).split("\0")) {
+    const match = /^100(?:644|755) blob ([a-f0-9]{40})\t([^\0]+)$/.exec(entry);
+    if (match) headFiles.set(match[2], match[1]);
+  }
+  const paths = [...headFiles.keys()];
+  const readBlob = (path) => git("cat-file", "blob", headFiles.get(path));
+  const readAt = (path) => JSON.parse(readBlob(path));
+  const loadRecords = (dir) => registryPaths(paths, dir).flatMap(readAt);
+  if (!headFiles.has("README.md")) throw Error("当前快照缺少 README.md");
+  const { prs, scope } =
+    args.input !== undefined
+      ? {
+          prs: JSON.parse(readFileSync(args.input, "utf8")),
+          scope: { source: "input" },
+        }
+      : readMergedHistory(repo, limit);
   if (!Array.isArray(prs)) throw Error("PR 输入须为 JSON 数组");
   const snapshot = {
-    readme: git("show", head + ":README.md"),
-    cases: loadRecords(head, paths, "cases"),
-    evidence: loadRecords(head, paths, "evidence"),
-    events: loadRecords(head, paths, "events"),
+    readme: readBlob("README.md"),
+    cases: loadRecords("cases"),
+    evidence: loadRecords("evidence"),
+    events: loadRecords("events"),
     readerMappingRequired: readerPolicy(paths),
-    readers: paths.includes("data/reader-sources.json")
-      ? readAt(head, "data/reader-sources.json")
+    readers: headFiles.has("data/reader-sources.json")
+      ? readAt("data/reader-sources.json")
       : {},
-    legacy: paths.includes("scripts/legacy-readers.json")
-      ? readAt(head, "scripts/legacy-readers.json")
+    legacy: headFiles.has("scripts/legacy-readers.json")
+      ? readAt("scripts/legacy-readers.json")
       : { files: [], evidence: [] },
     files: paths,
   };
   const byPath = indexMaterials(snapshot.evidence);
+  const inspector = createInspector();
   const observations = new Map(
-    prs.map((p) => [p.number, observe(p, head, byPath)]),
+    prs.map((p) => [p.number, observe(p, head, byPath, inspector)]),
   );
   const rows = reconcile(prs, snapshot, observations);
   const counts = { ok: 0, attention: 0, uncertain: 0 };
   for (const { status } of rows) counts[status]++;
-  const scope = args.input
-    ? { source: "input" }
-    : { source: "gh", limit, limitReached: rows.length >= limit };
-  const result = { snapshot: head, scope, scanned: rows.length, counts, rows };
+  const incompleteFiles = prs.filter((p) => !completeFiles(p)).length;
+  const result = {
+    snapshot: head,
+    scope,
+    scanned: rows.length,
+    incompleteFiles,
+    counts,
+    rows,
+  };
   if (args.json) console.log(JSON.stringify(result, null, 2));
   else {
     console.log(
       `快照 ${head.slice(0, 12)} · 扫描 ${rows.length} · 正常 ${counts.ok} · 待处理 ${counts.attention} · 待确认 ${counts.uncertain}`,
     );
     if (scope.source === "input") console.log("范围：输入样本，不能推断全仓库");
-    else if (scope.limitReached)
+    else if (scope.complete)
       console.log(
-        "范围：已达到查询上限，可能遗漏较早创建的 PR；可增大 --limit",
+        `范围：完整枚举本次查询的 ${scope.total} 个已合并 PR（main）`,
+      );
+    else
+      console.log(
+        `范围：仅扫描 ${rows.length}/${scope.total} 个已合并 PR（按创建时间倒序）；${scope.omitted} 个未检查，去掉 --limit 可全量扫描`,
+      );
+    if (incompleteFiles)
+      console.log(
+        `文件列表不完整：${incompleteFiles} 个 PR（需人工核对，不影响 PR 枚举范围）`,
       );
     for (const r of rows) {
       if (!args.all && r.status === "ok") continue;

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000260",
+    "caseId": "PIR-2027-000014",
+    "date": "2027-01-01",
+    "description": "登记 PR #542（9d317cd0）的 EVID-000263。验证集存档中有 67 条原回答与答案相同却判错的单字母记录，差异产生环节待查。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/542"
+  }
+]

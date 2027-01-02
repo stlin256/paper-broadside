@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000002",
+    "title": "BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions",
+    "journal": "ICLR 2025 · arXiv:2406.15877v5",
+    "published": "2026-11-13",
+    "paperUrl": "https://arxiv.org/abs/2406.15877v5",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "在 BigCodeBench 固定提交 09dd993 的本地评测中，selective 子集与全量运行共用结果缓存和真值缓存；先评子集再取消筛选会直接复用不完整结果并标注 full，删除结果文件后又可能因真值缓存缺键而报错。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "公开论文或榜单结果是否曾先用 selective 模式、再用同一样本路径进行全量运行？能否提供结果文件、真值缓存和命令记录来证明完整覆盖？",
+        "resolved": false
+      }
+    ]
+  }
+]

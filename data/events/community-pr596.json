@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000276",
+    "caseId": "PIR-2027-000030",
+    "date": "2027-01-01",
+    "description": "登记 PR #596（2c3b4048）的 EVID-000279。仅登记固定函数在合成文件上的判分结果。原始评测中的发生次数和影响待查。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/596"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000274",
+    "caseId": "PIR-2027-000025",
+    "position": "支持",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ecd92623ac899357312aaa8915853699-Paper-Conference.pdf#page=20",
+    "code": "https://github.com/seohongpark/ogbench/blob/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/impls/utils/datasets.py#L232-L281",
+    "description": "迷宫训练集首条轨迹第 996 步有三个不同目标。投稿人调用原批次接口抽取 24 万次，第 997、998、999 步分别出现 59,959、120,126、59,915 次。按整数等概率抽取的对照为 80,287、79,795、79,918 次。只剩两个候选时两种规则均约各半。",
+    "method": "核对附录 F 脚注 8、式（1）及固定提交 6eda2740 的配置、加载、取整与损失。按有效源行等权，逐行复算迷宫训练、迷宫验证和单方块验证。迷宫训练 100 万行中，目标与下一观察完全相同的平均概率按整数均匀规则约为 0.74872%，按取整规则约为 0.47445%。只保留 999,316 个起点观察唯一的源行，仍有 996,316 行的条件概率改变。",
+    "limitations": "连续插值再取整可能是近似写法。分布差异限定在所查状态输入和非几何抽样路径，不能把单步的 50% 外推到整条轨迹。维护侧核读会议版所引页的正文数据及预印本 v2，未校验整本 PDF 摘要。未核实历史运行或重训策略，任务成功率与排名影响未知。",
+    "group": "ogbench-gcbc-6eda2740",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与调查、运行、撰稿和自查，gpt-6.1-terra 协助准备预览脚本。投稿人在 PR #473 确认当前正文、两件附件、互动、分享卡和许可，声明无相关利益冲突。维护侧用 Codex 另写 NumPy 程序复算并自查互动与复制，未执行投稿或上游脚本，未作独立人工科学复核。",
+    "independence": "三份数据共用抽样逻辑及种子，两个验证集的索引序列相同。对照与复算不计作独立实验。",
+    "parents": [],
+    "credit": "@daemonx666 核查并投稿（PR #473）",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/93655f0deddf424b79804801d5dfae1ba1dc6df7/submissions/ogbench-uniform-future/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/93655f0deddf424b79804801d5dfae1ba1dc6df7/submissions/ogbench-uniform-future/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/93655f0deddf424b79804801d5dfae1ba1dc6df7/submissions/ogbench-uniform-future/evidence/results.json"
+      }
+    ]
+  }
+]

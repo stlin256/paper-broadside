@@ -1,0 +1,107 @@
+[
+  {
+    "id": "PIR-2026-000209",
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "journal": "arXiv v2",
+    "published": "2023-10-14",
+    "paperUrl": "https://arxiv.org/abs/2306.03310v2",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "LIBERO 评测先重置环境再载入初始数组。数组恢复时间、关节位置和速度，未保存重置时写入模型的夹具基座位姿。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "固定相同的初始行并多次重置后，夹具实际位姿和成功率如何变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000210",
+    "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+    "journal": "arXiv v2",
+    "published": "2025-05-30",
+    "paperUrl": "https://arxiv.org/abs/2410.00425v2",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "ManiSkill 的 OpenCabinetDrawer 任务说明写明要拉开 90%，固定代码把位置门槛设为 75%，并另行检查速度。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "预期门槛应是 75% 还是 90%，已有评测实际落在这两条线之间的回合有多少？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000211",
+    "title": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots",
+    "journal": "arXiv v1",
+    "published": "2024-06-04",
+    "paperUrl": "https://arxiv.org/abs/2406.02523v1",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "RoboCasa v0.2 的 SetBowlsForSoup 对交换配对使用逻辑或，可能把两碗同盘判为成功。v1.0 已使用逻辑与。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "哪些历史运行使用 v0.2 的该项任务，是否保存了可供重新判分的终局状态？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000212",
+    "title": "robosuite: A Modular Simulation Framework and Benchmark for Robot Learning",
+    "journal": "arXiv v3",
+    "published": "2025-01-18",
+    "paperUrl": "https://arxiv.org/abs/2009.12293v3",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "robosuite v1.5.2 双臂插销任务按相对位置和朝向判断成功，阈值不随销的长度变化，构造的短销尚未接触孔板也可通过。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "使用不同长度的销时，成功标准是否应要求尖端达到特定深度？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000213",
+    "title": "VLABench: A Large-Scale Benchmark for Language-Conditioned Robotics Manipulation with Long-Horizon Reasoning Tasks",
+    "journal": "arXiv v1",
+    "published": "2024-12-24",
+    "paperUrl": "https://arxiv.org/abs/2412.18194v1",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "VLABench 的 OrderCondition 对非排序轴使用单向差值比较。叉子高于盘子半米与低于盘子半米时，条件返回不同结果。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "非排序轴的偏移预期是单向还是双向限制，物理落定后有多少回合会改变判定？",
+        "resolved": false
+      }
+    ]
+  }
+]

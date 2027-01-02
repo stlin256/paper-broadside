@@ -1,0 +1,10 @@
+minigrid,condition,goal_wall,policy,trials,successes,steps,distinct_initial_directions,distinct_east_cells,distinct_original_goal_colors
+3.4.0,original,E,east,500,500,4043,4,6,6
+3.4.0,original,E,text,500,500,4043,4,6,6
+3.4.0,original,E,bot,500,500,4033,4,6,6
+3.4.0,rebound,S,east,500,0,4043,4,6,6
+3.4.0,rebound,S,text,500,500,3684,4,6,6
+3.4.0,rebound,W,east,500,0,4043,4,6,6
+3.4.0,rebound,W,text,500,500,3998,4,6,6
+3.4.0,rebound,N,east,500,0,4043,4,6,6
+3.4.0,rebound,N,text,500,500,3572,4,6,6

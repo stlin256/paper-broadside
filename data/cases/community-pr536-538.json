@@ -1,0 +1,46 @@
+[
+  {
+    "id": "PIR-2026-000218",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "journal": "ICLR 2023",
+    "published": "2023-03-01",
+    "paperUrl": "https://arxiv.org/abs/2210.03629v3",
+    "doi": "10.48550/arXiv.2210.03629",
+    "scope": "泛 AI",
+    "category": "数值与统计",
+    "claim": "论文表 2 把 ReAct 错误组的四类比例写成 47%、23%、0% 和 29%。若每种方法各抽取 50 条错误轨迹且每条只归一个类别，47% 不能由整数计数得到。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "错误类别是否允许重叠、加权或剔除样本？实际分母和原始计数分别是多少？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000219",
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "journal": "NeurIPS 2023",
+    "published": "2023-05-17",
+    "paperUrl": "https://arxiv.org/abs/2305.10601",
+    "doi": "10.48550/arXiv.2305.10601",
+    "scope": "泛 AI",
+    "category": "基准与数据质量",
+    "claim": "固定公开批次的 Game of 24 第 1000 题同时出现在标准提示示例和测试集。直接作答日志该题 100 次中有 99 次成功，去掉该题后批次得分由 734/10000 变为 635/9900。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "换用不重叠的示范题后，直接作答与 Tree of Thoughts 的同批次结果如何变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "EVID-000246",
+    "caseId": "PIR-2026-000217",
+    "position": "支持",
+    "source": "https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/runner/main.py#L44-L56",
+    "description": "四条合成用例中，旧结果只有 q1/0 有效。无论 q1/1 缺行还是输出列表为空，续跑都只补 q2/0 和 q2/1。合并后只有三条，投稿人另将四条样本与三组模拟答案交给原评分函数，得到 IndexError。",
+    "method": "核对论文 v2 第 2 节、数据卡及固定版本说明。沿 main.py 第 44–89、159–160 行追踪普通续跑，再核对 scenario_router.py 和评分函数的下标。另写五组对照复算，题号各异、同题已完整和旧输出全空时均未漏项。",
+    "limitations": "只核对合成输入和程序路径。投稿人替换了模型生成与指标入口，单独调用原评分函数。未重跑 442 条真实用例，未核实部分文件的成因，不能推断论文成绩或代码执行任务的实际影响。",
+    "group": "livecodebench-resume-28fef95",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #435）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness（DeepSeek）调查、编写脚本、运行与修订，已确认最终版。维护侧使用 OpenAI Codex（GPT Astra 6.3）核对来源、复算过滤与索引、切换互动并比对复制卡。未执行投稿脚本或上游代码，未作独立人工科学复核。",
+    "rights": "投稿人原创代码与文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图中引用的站点素材和第三方材料保留原许可。",
+    "independence": "脚本、日志、演示和维护侧复算共享同一版本的过滤逻辑与合成输入，不计作独立团队印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/README.md",
+    "attachments": [
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_resume_testoutput.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f77262310e9c2170c0675fab99ff29af0c02827d/submissions/livecodebench-resume-test-id/evidence/verify_resume_testoutput.py"
+      }
+    ]
+  }
+]

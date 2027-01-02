@@ -1,0 +1,5 @@
+task,controller,trials,by50,by100,by200,by300,by400,by500,at500,any20consecutive,min_first,max_first,worst_closest_m
+reach-v3,fixed,250,10,45,105,158,231,250,5,31,23,474,0.038671002
+reach-v3,given,250,214,250,250,250,250,250,250,250,22,59,0.024070111
+reach-wall-v3,fixed,250,0,40,100,160,230,250,0,0,58,469,0.033399940
+reach-wall-v3,given,250,198,250,250,250,250,250,250,250,27,59,0.022123130

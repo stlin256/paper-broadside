@@ -1,0 +1,51 @@
+---
+import Layout from "../Layout.astro";
+import { lab } from "../lab";
+import { outcome, explanation } from "../labStories.mjs";
+import { editions } from "../revisions.mjs";
+const chapter = editions["EVT-000160"];
+---
+<Layout title="互动核查">
+  <h1>互动核查</h1>
+  <p>选一个条件，看计算结果怎么变。除 StarVLA 的表格复算外，以下均为规则演示或对照试算，不能当作模型实测成绩。</p>
+  <div class="grid md:grid-cols-2 gap-4 my-3">
+    {lab.map(({id,project,topic,title,setup,choices,initial,href}) => {
+      return <section class="panel" id={id}>
+        <small>{project} · {topic}</small>
+        <h2>{title}</h2>
+        <p>{setup}</p>
+        <div class="flex gap-2 flex-wrap my-3">
+          {choices.map(([n,label], i) => <button type="button" aria-pressed={n === (initial ?? choices[0][0])} aria-controls={id+"-"+i}>{label}</button>)}
+        </div>
+        <div aria-live="polite">
+          {choices.map(([n], i) => <div id={id+"-"+i} hidden={n !== (initial ?? choices[0][0])}>
+            <div class="flex gap-4 flex-wrap">
+              {outcome(id,n).map(([k,v]) => <div><small>{k}</small><br/><strong>{v}</strong></div>)}
+            </div>
+            <p>{explanation(id,n)}</p>
+          </div>)}
+        </div>
+        <a href={href}>查看案件与证据 →</a>
+        {id === "starvla" && <>　<a href={chapter.url1}>原表 ↗</a>　<a href={chapter.url2}>修订表 ↗</a></>}
+      </section>
+    })}
+  </div>
+</Layout>
+<style>
+  section {min-width:0}
+  h2 {font-size:1.25rem}
+  button {font-size:.9rem;padding:.5rem .7rem}
+  button[aria-pressed=false] {background:var(--card);color:var(--sea);box-shadow:inset 0 0 0 1px var(--line)}
+  strong {font-size:1.2rem}
+</style>
+<script>
+  for (const group of document.querySelectorAll("section.panel")) {
+    const buttons = group.querySelectorAll("button[aria-controls]");
+    for (const button of buttons) button.addEventListener("click", () => {
+      for (const b of buttons) {
+        b.setAttribute("aria-pressed", String(b === button));
+        document.getElementById(b.getAttribute("aria-controls")!)!.hidden = b !== button;
+      }
+    });
+  }
+</script>

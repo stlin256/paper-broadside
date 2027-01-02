@@ -1,0 +1,99 @@
+---
+import {
+  primaryPaperUrl,
+  registeredRevision,
+  revisionComparison,
+} from "./cases.mjs";
+import { link } from "./lib";
+
+const { c, related, candidates } = Astro.props;
+const comparison = revisionComparison(c);
+const sections = [
+  { id: "same-paper", title: "同一篇论文的其他调查", rows: related },
+  { id: "same-title", title: "同题待核对", rows: candidates },
+];
+---
+
+{comparison && (
+  <aside id="paper-versions">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <strong>核对引用版本</strong>
+      {c.status === "更正" && <a href="#history">更正记录 ↓</a>}
+    </div>
+    <ul class="mt-2">
+      <li>
+        本案登记的原文是{" "}
+        <a href={comparison.registered.href}>
+          arXiv {comparison.registered.version} ↗
+        </a>
+      </li>
+      {comparison.cited.map(({ id, version, href }) => (
+        <li>
+          <a href={"#" + id}>{id}</a> 引用的是{" "}
+          <a href={href}>arXiv {version} ↗</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+{sections
+  .filter(({ rows }) => rows.length)
+  .map(({ id, title, rows }) => (
+    <details id={id}>
+      <summary>
+        {title}（{rows.length}）
+      </summary>
+      {id === "same-title" && (
+        <p class="muted">
+          一条记录有 arXiv 编号，另一条有出版
+          DOI。仅凭题名相同，无法确认是否为同一篇论文。请对照两份原文。
+        </p>
+      )}
+      <ul>
+        {rows.map(({ record, reason }) => {
+          const pin = registeredRevision(record);
+          return (
+            <li>
+              <a href={link(record.id)}>
+                {record.explanation?.headline ?? record.claim}
+              </a>
+              <small class="flex flex-wrap gap-x-4">
+                <span>
+                  {record.id}
+                  {reason && " · " + reason}
+                </span>
+                <span>
+                  <a href={pin?.href ?? primaryPaperUrl(record)}>
+                    {pin ? "arXiv " + pin.work + pin.version : record.journal} ↗
+                  </a>
+                  {" · "}
+                  {record.published}
+                </span>
+              </small>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  ))}
+
+<style>
+  aside,
+  details {
+    margin-top: 16px;
+    border-radius: 10px;
+    background: var(--wash);
+    padding: 12px 16px;
+  }
+  summary {
+    font-weight: 650;
+  }
+  details li {
+    margin-top: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  small {
+    margin-top: 3px;
+  }
+</style>

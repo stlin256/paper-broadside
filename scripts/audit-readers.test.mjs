@@ -54,7 +54,7 @@ function fixture(t) {
           "\n\n" +
           (k === "来源定位" ? "https://example.org/ 表一" : k + "内容"),
       )
-      .join("\n\n") + "\n\n## 互动配图\n\n![原说法 · 图一](evidence/a.png)";
+      .join("\n\n") + "\n\n## 证据摘抄\n\n### 原文 · 文本\n来源 https://example.org/paper\n定位 v1 表 1\n批注 核对两轮的分母\n~~~\n两轮⟦平均⟧\n~~~\n\n" + "\n\n## 互动配图\n\n![原说法 · 图一](evidence/a.png)";
   write(doc, md);
   write(image, "one");
   const pinned = commit();
@@ -211,13 +211,46 @@ test("配图对象头可读但内容截断时，不能凭相同的 OID 判为一
   assert.match(row.reason, /无法读取配图对象/);
 });
 
+test("忽略本地 git replace 替换对象，避免伪造固定快照一致", (t) => {
+  const { dir, git, doc, md, image, pinned, write, commit } = fixture(t);
+  const envWithReplace = { ...process.env };
+  delete envWithReplace.GIT_NO_REPLACE_OBJECTS;
+  const gitWithReplace = (...args) =>
+    execFileSync("git", ["-C", dir, ...args], {
+      encoding: "utf8",
+      env: envWithReplace,
+    }).trim();
+  const oldDocBlob = git("rev-parse", pinned + ":" + doc);
+  write(doc, md.replace("原说法内容", "已修改内容"));
+  write(image, "two");
+  const current = commit();
+  const newDocBlob = git("rev-parse", current + ":" + doc);
+  git("replace", oldDocBlob, newDocBlob);
+  assert.match(gitWithReplace("cat-file", "blob", oldDocBlob), /已修改内容/);
+  assert.deepEqual(auditReaders(dir).rows[0].changes, [
+    "原说法",
+    "配图内容 evidence/a.png",
+  ]);
+  git("replace", "-d", oldDocBlob);
+  git("replace", pinned, current);
+  // Without GIT_NO_REPLACE_OBJECTS=1, Git reads the replaced commit instead.
+  assert.equal(gitWithReplace("cat-file", "blob", pinned + ":" + image), "two");
+  assert.deepEqual(auditReaders(dir).rows[0].changes, [
+    "原说法",
+    "配图内容 evidence/a.png",
+  ]);
+});
+
 test("符号链接 CLI 与 JSON 使用同一快照，缺登记表、错误 ref 和无效参数返回 1", (t) => {
   const { dir, doc, md, initial, register, git, commit, write, pinned } =
     fixture(t);
   write(doc, md.replace("原说法内容", "新说法").replace("a.png", "b.png"));
   write(
     "data/reader-sources.json",
-    JSON.stringify({ "EVID-000001": doc, "EVID-000002": "one\ntwo" }),
+    JSON.stringify({
+      "EVID-000001": doc,
+      "%s %c": "one\ntwo\u202Ethree",
+    }),
   );
   const partial = commit();
   const uncertain = register("a".repeat(40));
@@ -230,8 +263,11 @@ test("符号链接 CLI 与 JSON 使用同一快照，缺登记表、错误 ref �
   for (const file of [
     "scripts/audit-readers.mjs",
     "scripts/audit-registrations.mjs",
+    "scripts/audit-pr-history.mjs",
     "src/submission.mjs",
     "src/figures.mjs",
+    "src/excerpts.mjs",
+    "scripts/excerpt-policy.mjs",
   ])
     copyFileSync(join(import.meta.dirname, "..", file), join(dir, file));
   const link = join(dir, "..", "linked checkout");
@@ -251,7 +287,7 @@ test("符号链接 CLI 与 JSON 使用同一快照，缺登记表、错误 ref �
   assert.equal(lines.length, 3);
   assert.match(lines[1], /配图缺失/);
   assert.match(lines[1], /原说法/);
-  assert.match(lines[2], /one\?two/);
+  assert.match(lines[2], /^%s %c — one\?two\?three /);
   const report = run("--ref", uncertain, "--json");
   assert.equal(report.status, 0, report.stderr);
   assert.equal(report.stderr, "");

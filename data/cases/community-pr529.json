@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000018",
+    "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+    "journal": "Robotics: Science and Systems XIX",
+    "published": "2023-07-10",
+    "doi": "10.15607/RSS.2023.XIX.016",
+    "paperUrl": "https://www.roboticsproceedings.org/rss19/p016.html",
+    "category": "具身与机器人",
+    "claim": "ACT 的公开程序把每组 50 个模拟回合划为训练 40 个、验证 10 个，却用全部回合计算标准化所需的均值和标准差。改为只用训练回合估计时，四组公开示范的 68,000 个训练时间步中，每步都至少有一个动作分量的绝对变化超过 0.00001。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "保持训练划分和种子一致，只改用训练回合估计标准化参数，验证损失选出的模型及其模拟任务成功率有何变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

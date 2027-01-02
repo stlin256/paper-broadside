@@ -1,11 +1,12 @@
 ---
 import { base, repo } from "./lib";
 import Icon from "./Icon.astro";
+import { formatStarCount, parseStarText } from "./stars.mjs";
 interface Props {
   placement: "header" | "home" | "case";
 }
 const { placement } = Astro.props;
-const snapshot = Number(import.meta.env.PUBLIC_REPO_STARS || NaN);
+const snapshot = parseStarText(import.meta.env.PUBLIC_REPO_STARS);
 const compact = placement === "header";
 ---
 
@@ -14,7 +15,7 @@ const compact = placement === "header";
     <>
       <img
         class="jumper"
-        src={base + "star-penguin.webp"}
+        src={base + "ui/star-penguin.webp"}
         width="480"
         height="320"
         loading="lazy"
@@ -57,16 +58,17 @@ const compact = placement === "header";
     <span>{compact ? "Star" : "GitHub Star"}</span>
     <span
       data-stars
-      title="构建时的 GitHub Star 数"
-      hidden={!Number.isSafeInteger(snapshot)}
+      title={snapshot ? `构建时的 GitHub Star 数 · ${snapshot}` : undefined}
+      hidden={!snapshot}
     >
-      {Number.isSafeInteger(snapshot) ? snapshot.toLocaleString("en-US") : ""}
+      {snapshot ? formatStarCount(snapshot) : ""}
     </span>
   </a>
 </div>
 <script>
   import {
     extractStarDisplay,
+    formatStarCount,
     readStarCache,
     writeStarCache,
   } from "./stars.mjs";
@@ -87,8 +89,8 @@ const compact = placement === "header";
   function renderStars(text: string, source: string, at: number) {
     const time = new Date(at).toLocaleTimeString();
     document.querySelectorAll<HTMLElement>("[data-stars]").forEach((el) => {
-      el.textContent = text;
-      el.title = source + " · " + time + " 获取";
+      el.textContent = formatStarCount(text);
+      el.title = `${source} · ${text} · ${time} 获取`;
       el.hidden = false;
     });
   }
@@ -144,7 +146,9 @@ const compact = placement === "header";
       pending = false;
     }
   }
-  refreshStars();
+  // Keep the build snapshot usable while critical resources load.
+  if (document.readyState === "complete") refreshStars();
+  else window.addEventListener("load", refreshStars, { once: true });
   document.addEventListener("visibilitychange", refreshStars);
 </script>
 <style>

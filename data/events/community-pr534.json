@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000266",
+    "caseId": "PIR-2027-000020",
+    "date": "2027-01-01",
+    "description": "登记 PR #534（8c74aa9a）的 EVID-000269。单列公开程序的分位数输入及窗口计数，保留不同上下文的解释。主表所用阈值仍待核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/534"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000004",
+    "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "journal": "arXiv:2406.12045v1",
+    "published": "2024-06-17",
+    "paperUrl": "https://arxiv.org/abs/2406.12045v1",
+    "doi": "10.48550/arxiv.2406.12045",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "τ-bench 在 b581e61 的评分程序遇到指定回复时只查文字。保留四份公开轨迹的对话与工具调用，再按论文要求核对数据库终态，1,980 条记录中有 110 条由通过变为失败，其中 14 条没有发起写操作。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "历史榜单各项成绩对应哪个判分版本？哪些成绩已按同时检查回复和数据库的规则重新计算？",
+        "resolved": false
+      }
+    ]
+  }
+]

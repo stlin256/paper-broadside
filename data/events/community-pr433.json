@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000240",
+    "caseId": "PIR-2026-000215",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #433（de78a5ca，EVID-000244）。WorkArena++ 中 8 个 tight priority 排程任务的说明、协议与论文图 25 均要求相邻变更请求不超过 1 小时，但固定提交验证器第 195 行仅对 goal_type == \"tight\" 采用 1 小时上限，tight priority 落入 24 小时分支。固定版本和函数级对照步骤可查，列为 E2、未评估。tight priority 排程的 24 小时上限是编码疏漏还是刻意设计，真实 ServiceNow 实例与历史评测轨迹中有多少回合落在 1 小时至 24 小时间隔之间？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/433"
+  }
+]

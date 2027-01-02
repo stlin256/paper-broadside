@@ -1,0 +1,11 @@
+四重实时查重（访问日期 2026-12-31）
+
+候选唯一键：autoformer-even-moving-avg；仓库：thuml/Autoformer；关键实现词：Autoformer 与 moving_avg 同句、series_decomp 与 even 同句、偶数与 moving_avg 同句。
+查询采用不区分大小写的正则，要求四个来源均无命中。
+
+1. 本地 data/cases：0 命中。
+2. 本地 submissions：0 命中。
+3. 在线 registry.json（根路径 /registry.json）：0 命中。
+4. GitHub 全量 PR 标题与正文：0 命中。使用 gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" 重新读取，未只看最近页面。
+
+以上结果只说明本候选的唯一键与组合主张未在四个登记来源出现，不把 incidental 的 Autoformer 数据目录提及当作重复案件。

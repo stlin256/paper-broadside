@@ -31,3 +31,13 @@ https://arxiv.org/abs/1912.01734v2 论文 v2 第 5.1 节和 eval_task.py 汇总�
 ## 调查记录
 
 这是 AI 根据已有登记编写的格式示例，仅做算术演示，未重新运行任务。正式投稿需列出原始来源、版本、计算过程、反证、授权与利益关系。
+
+## 证据摘抄
+
+### 对照 · 代码
+来源 https://github.com/askforalfred/alfred/blob/f91f4c0c96c7a29f33d0557f86b0a21035379b3b/models/eval/eval_task.py#L180-L187
+定位 ALFRED f91f4c0，eval_task.py 第 180–187 行，摘取第 187 行
+批注 分母是全部目标条件的总数。例子中有 5 个条件，只有 2 个回合。
+~~~
+pc = completed_goal_conditions / float(⟦total_goal_conditions⟧)
+~~~

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "EVID-000264",
+    "caseId": "PIR-2027-000015",
+    "position": "支持",
+    "source": "https://github.com/allenai/WildBench/blob/d6b8dcaf377d173d031980f97c16e1a82618c03d/leaderboard/data_dir/all_stat_wildbench.-1.json",
+    "code": "https://github.com/allenai/WildBench/blob/d6b8dcaf377d173d031980f97c16e1a82618c03d/leaderboard/data_dir/_merge_results.py#L24-L143",
+    "description": "单次对比打成平手可得零分。合并程序也给缺失输入填零，按奖励降序排列后逐项编号。K=-1 时，12 个模型在三份输入中都没有记录，奖励均为零，分列第 25 至 36 名。综合均分也用到了这些零值。",
+    "method": "核对 README 的五档分值、合并程序和 show_table.py 的排序字段。用固定版本文件重跑合并，8 组各 61 条记录的全部字段与归档相符。只反转 score.json 的键顺序，K=-1 下有 8 个奖励名次变化，Mistral-Large-2 从第 30 变为第 34，gemma-2-2b-it 从第 36 变为第 28。两者奖励仍为零，所有模型的奖励和 WB_Elo 均未变。",
+    "limitations": "缺少汇总输入不能证明模型未参评，填零可能只是为处理缺项。主榜视图按 WB_Elo 排序。未补跑模型或操作线上 Space，不能推断论文表 1 或主榜名次有误。",
+    "group": "wildbench-d6b8dcaf-pairwise-merge",
+    "model": "投稿人披露 Gemini Helium XHigh 和 GPT/Codex 参与筛查、编程、核验、撰稿与预审，已确认当前稿件、四份附件、互动和分享卡，无已知利益冲突。维护侧用 Codex 重跑上游合并脚本和反转顺序对照，检查卡片与复制内容。未作独立人工科学复核。",
+    "independence": "上游 allenai/WildBench 的 Issue #26 已披露缺项填零和全零配置。本稿补查八组配置及输入顺序。两者依赖同一仓库归档，重复运行不计作独立印证。",
+    "parents": [],
+    "credit": "@vero-void 核查并投稿（PR #525）",
+    "contributor": "@vero-void",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6aa6e422b827558768e07ea64a27d75dee7b2f0f/submissions/wildbench-missing-pairwise-tie/README.md",
+    "attachments": [
+      {
+        "label": "check_wildbench_missing_pairwise.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6aa6e422b827558768e07ea64a27d75dee7b2f0f/submissions/wildbench-missing-pairwise-tie/evidence/check_wildbench_missing_pairwise.py"
+      },
+      {
+        "label": "k_coverage.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6aa6e422b827558768e07ea64a27d75dee7b2f0f/submissions/wildbench-missing-pairwise-tie/evidence/k_coverage.csv"
+      },
+      {
+        "label": "unjudged_models.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6aa6e422b827558768e07ea64a27d75dee7b2f0f/submissions/wildbench-missing-pairwise-tie/evidence/unjudged_models.csv"
+      },
+      {
+        "label": "sources.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6aa6e422b827558768e07ea64a27d75dee7b2f0f/submissions/wildbench-missing-pairwise-tie/evidence/sources.md"
+      }
+    ]
+  }
+]

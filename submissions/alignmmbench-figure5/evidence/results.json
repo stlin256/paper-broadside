@@ -1,0 +1,692 @@
+{
+  "pypdf": "6.21.4",
+  "acl_sha256": "2705a7f976bf0ba8a174b6ef584cdb9ab714bc2f15c117dd28767346924478eb",
+  "geometry": {
+    "center": [
+      262.765003,
+      241.256
+    ],
+    "rings": [
+      48.6,
+      97.2,
+      145.8
+    ],
+    "units_per_point": 32.4,
+    "max_perp_pdf_units": 7.757e-07,
+    "max_residual_to_two_decimals": 1.74e-08,
+    "legend_RGB": {
+      "GPT4o": [
+        244,
+        164,
+        96
+      ],
+      "CogVLM2": [
+        135,
+        206,
+        250
+      ],
+      "InterVL-Chat-V1.5": [
+        60,
+        179,
+        113
+      ],
+      "MiniCPM-V2.5": [
+        255,
+        215,
+        0
+      ],
+      "Qwen-VL-Chat": [
+        205,
+        92,
+        92
+      ],
+      "Xcomposer2V": [
+        221,
+        160,
+        221
+      ],
+      "DeepSeek-VL": [
+        255,
+        99,
+        71
+      ],
+      "Monkey-Chat": [
+        100,
+        149,
+        237
+      ],
+      "Yi-VL": [
+        255,
+        140,
+        0
+      ],
+      "Phi-3-vision": [
+        148,
+        0,
+        211
+      ]
+    },
+    "axes": [
+      "Description",
+      "Recognition",
+      "Counting",
+      "OCR",
+      "Meme",
+      "Knowledge",
+      "Reasoning",
+      "Chart",
+      "Problem",
+      "Comparison",
+      "Writing",
+      "Coherence",
+      "Incoherence"
+    ]
+  },
+  "figure5": {
+    "n_models": 10,
+    "first_counts": {
+      "GPT-4o": 12,
+      "CogVLM2": 0,
+      "InternVL-Chat": 1,
+      "MiniCPM": 0,
+      "Qwen-VL-Chat": 0,
+      "InternLM-XC2-VL": 0,
+      "DeepSeek-VL": 0,
+      "Monkey-Chat": 0,
+      "Yi-VL": 0,
+      "Phi-3-Vision": 0
+    },
+    "details": {
+      "GPT-4o": {
+        "rank_by_task": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "first": 12,
+        "second": 1
+      },
+      "CogVLM2": {
+        "rank_by_task": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          4,
+          2,
+          3,
+          2
+        ],
+        "first": 0,
+        "second": 9
+      }
+    }
+  },
+  "acl_same_ten": {
+    "n_models": 10,
+    "first_counts": {
+      "GPT-4o": 10,
+      "CogVLM2": 2,
+      "InternVL-Chat": 0,
+      "MiniCPM": 1,
+      "Qwen-VL-Chat": 0,
+      "InternLM-XC2-VL": 0,
+      "DeepSeek-VL": 0,
+      "Monkey-Chat": 0,
+      "Yi-VL": 0,
+      "Phi-3-Vision": 0
+    },
+    "details": {
+      "GPT-4o": {
+        "rank_by_task": [
+          1,
+          1,
+          7,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          6
+        ],
+        "first": 10,
+        "second": 1
+      },
+      "CogVLM2": {
+        "rank_by_task": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          2,
+          4,
+          3,
+          2,
+          6
+        ],
+        "first": 2,
+        "second": 7
+      }
+    }
+  },
+  "acl_full": {
+    "n_models": 16,
+    "first_counts": {
+      "Qwen2-VL": 3,
+      "Claude": 5,
+      "GPT-4o": 5,
+      "CogVLM2": 0,
+      "InternVL-Chat": 0,
+      "InternVL2": 0,
+      "MiniCPM": 0,
+      "Qwen-VL-Chat": 0,
+      "InternLM-XC2-VL": 0,
+      "DeepSeek-VL": 0,
+      "Monkey-Chat": 0,
+      "ShareGPT4V": 0,
+      "LLava-v1.5": 0,
+      "Yi-VL": 0,
+      "Phi-3-Vision": 0,
+      "InstructBLIP": 0
+    },
+    "details": {
+      "GPT-4o": {
+        "rank_by_task": [
+          1,
+          3,
+          10,
+          4,
+          1,
+          3,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          8
+        ],
+        "first": 5,
+        "second": 3
+      },
+      "CogVLM2": {
+        "rank_by_task": [
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          5,
+          6,
+          5,
+          7,
+          5,
+          4,
+          8
+        ],
+        "first": 0,
+        "second": 0
+      }
+    }
+  },
+  "figure5_vs_table3": {
+    "n": 130,
+    "different": 123,
+    "different_by_model": {
+      "GPT-4o": 13,
+      "CogVLM2": 12,
+      "InternVL-Chat": 13,
+      "MiniCPM": 13,
+      "Qwen-VL-Chat": 12,
+      "InternLM-XC2-VL": 12,
+      "DeepSeek-VL": 12,
+      "Monkey-Chat": 12,
+      "Yi-VL": 11,
+      "Phi-3-Vision": 13
+    },
+    "different_over_0p01": 105,
+    "different_at_least_0p1": 40,
+    "different_at_least_0p5": 6,
+    "examples": [
+      [
+        "GPT-4o",
+        "Incoherence",
+        5.5,
+        4.43
+      ],
+      [
+        "GPT-4o",
+        "Counting",
+        6.18,
+        5.2
+      ],
+      [
+        "Yi-VL",
+        "OCR",
+        4.28,
+        3.33
+      ],
+      [
+        "CogVLM2",
+        "Incoherence",
+        5.22,
+        4.43
+      ],
+      [
+        "Phi-3-Vision",
+        "Writing",
+        4.78,
+        5.51
+      ]
+    ]
+  },
+  "overall_rank": {
+    "Qwen2-VL": 1,
+    "Claude": 1,
+    "GPT-4o": 3,
+    "CogVLM2": 4,
+    "InternVL-Chat": 5,
+    "InternVL2": 6,
+    "MiniCPM": 7,
+    "Qwen-VL-Chat": 8,
+    "InternLM-XC2-VL": 9,
+    "DeepSeek-VL": 10,
+    "Monkey-Chat": 10,
+    "ShareGPT4V": 12,
+    "LLava-v1.5": 13,
+    "Yi-VL": 14,
+    "Phi-3-Vision": 15,
+    "InstructBLIP": 16
+  },
+  "v2_sha256": "38a645e6b8786ab8f4a282afed548e1c5005f5444615be8f8974363a37edec79",
+  "v2": {
+    "n_models": 10,
+    "first_counts": {
+      "GPT-4o": 12,
+      "CogVLM2": 0,
+      "InternVL-Chat": 1,
+      "MiniCPM": 0,
+      "Qwen-VL-Chat": 0,
+      "InternLM-XC2-VL": 0,
+      "DeepSeek-VL": 0,
+      "Monkey-Chat": 0,
+      "Yi-VL": 0,
+      "Phi-3-Vision": 0
+    },
+    "details": {
+      "GPT-4o": {
+        "rank_by_task": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "first": 12,
+        "second": 1
+      },
+      "CogVLM2": {
+        "rank_by_task": [
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          4,
+          2,
+          3,
+          2
+        ],
+        "first": 0,
+        "second": 9
+      }
+    }
+  },
+  "figure5_vs_v2": {
+    "n": 130,
+    "different": 2,
+    "different_by_model": {
+      "GPT-4o": 0,
+      "CogVLM2": 0,
+      "InternVL-Chat": 0,
+      "MiniCPM": 0,
+      "Qwen-VL-Chat": 0,
+      "InternLM-XC2-VL": 0,
+      "DeepSeek-VL": 0,
+      "Monkey-Chat": 1,
+      "Yi-VL": 1,
+      "Phi-3-Vision": 0
+    },
+    "different_over_0p01": 2,
+    "different_at_least_0p1": 2,
+    "different_at_least_0p5": 1,
+    "examples": [
+      [
+        "Yi-VL",
+        "OCR",
+        4.28,
+        3.28
+      ],
+      [
+        "Monkey-Chat",
+        "Coherence",
+        6.37,
+        6.17
+      ]
+    ]
+  },
+  "v2_figure4_vs_acl_figure5": {
+    "identical_decoded_vector_streams": true,
+    "acl_bytes": 96805,
+    "v2_bytes": 96805,
+    "acl_sha256": "8b15820a8fa830252aa0394f3f1190fdd8ef7e89f839e5aff43d571dbbcc549d",
+    "v2_sha256": "8b15820a8fa830252aa0394f3f1190fdd8ef7e89f839e5aff43d571dbbcc549d"
+  },
+  "counting_scores": {
+    "GPT-4o": {
+      "figure": 6.18,
+      "table3": 5.2
+    },
+    "CogVLM2": {
+      "figure": 5.81,
+      "table3": 5.75
+    }
+  },
+  "coherence_table3": {
+    "GPT-4o": 6.41,
+    "Claude": 7.02
+  },
+  "same_ten": {
+    "Description": {
+      "figure": [
+        "GPT-4o",
+        7.69,
+        "InternVL-Chat",
+        7.21
+      ],
+      "table": [
+        "GPT-4o",
+        7.75,
+        "CogVLM2",
+        7.2
+      ]
+    },
+    "Recognition": {
+      "figure": [
+        "GPT-4o",
+        6.56,
+        "CogVLM2",
+        6.11
+      ],
+      "table": [
+        "GPT-4o",
+        6.41,
+        "CogVLM2",
+        6.12
+      ]
+    },
+    "Counting": {
+      "figure": [
+        "GPT-4o",
+        6.18,
+        "CogVLM2",
+        5.81
+      ],
+      "table": [
+        "CogVLM2",
+        5.75,
+        "Monkey-Chat",
+        5.57
+      ]
+    },
+    "OCR": {
+      "figure": [
+        "GPT-4o",
+        7.4,
+        "CogVLM2",
+        7.03
+      ],
+      "table": [
+        "CogVLM2",
+        7.21,
+        "GPT-4o",
+        7.17
+      ]
+    },
+    "Meme": {
+      "figure": [
+        "GPT-4o",
+        7.02,
+        "CogVLM2",
+        5.83
+      ],
+      "table": [
+        "GPT-4o",
+        7.28,
+        "CogVLM2",
+        6.07
+      ]
+    },
+    "Knowledge": {
+      "figure": [
+        "GPT-4o",
+        6.58,
+        "CogVLM2",
+        5.82
+      ],
+      "table": [
+        "GPT-4o",
+        6.16,
+        "CogVLM2",
+        5.69
+      ]
+    },
+    "Reasoning": {
+      "figure": [
+        "GPT-4o",
+        4.13,
+        "CogVLM2",
+        3.57
+      ],
+      "table": [
+        "GPT-4o",
+        4.44,
+        "CogVLM2",
+        3.43
+      ]
+    },
+    "Chart": {
+      "figure": [
+        "GPT-4o",
+        6.94,
+        "InternVL-Chat",
+        6.02
+      ],
+      "table": [
+        "GPT-4o",
+        7.23,
+        "InternVL-Chat",
+        5.98
+      ]
+    },
+    "Problem": {
+      "figure": [
+        "GPT-4o",
+        5.85,
+        "CogVLM2",
+        4.44
+      ],
+      "table": [
+        "GPT-4o",
+        5.81,
+        "CogVLM2",
+        4.37
+      ]
+    },
+    "Comparison": {
+      "figure": [
+        "GPT-4o",
+        7.09,
+        "InternVL-Chat",
+        6.41
+      ],
+      "table": [
+        "GPT-4o",
+        7.19,
+        "InternVL-Chat",
+        6.33
+      ]
+    },
+    "Writing": {
+      "figure": [
+        "GPT-4o",
+        7.81,
+        "CogVLM2",
+        7.38
+      ],
+      "table": [
+        "GPT-4o",
+        7.85,
+        "MiniCPM",
+        7.35
+      ]
+    },
+    "Coherence": {
+      "figure": [
+        "InternVL-Chat",
+        6.7,
+        "GPT-4o",
+        6.63
+      ],
+      "table": [
+        "GPT-4o",
+        6.41,
+        "CogVLM2",
+        6.33
+      ]
+    },
+    "Incoherence": {
+      "figure": [
+        "GPT-4o",
+        5.5,
+        "CogVLM2",
+        5.22
+      ],
+      "table": [
+        "MiniCPM",
+        4.97,
+        "InternLM-XC2-VL",
+        4.56
+      ]
+    }
+  },
+  "winner_changes_same_ten": [
+    "Counting",
+    "OCR",
+    "Coherence",
+    "Incoherence"
+  ],
+  "focus_scores": {
+    "GPT-4o": {
+      "figure": [
+        7.69,
+        6.56,
+        6.18,
+        7.4,
+        7.02,
+        6.58,
+        4.13,
+        6.94,
+        5.85,
+        7.09,
+        7.81,
+        6.63,
+        5.5
+      ],
+      "table": [
+        7.75,
+        6.41,
+        5.2,
+        7.17,
+        7.28,
+        6.16,
+        4.44,
+        7.23,
+        5.81,
+        7.19,
+        7.85,
+        6.41,
+        4.43
+      ]
+    },
+    "CogVLM2": {
+      "figure": [
+        7.19,
+        6.11,
+        5.81,
+        7.03,
+        5.83,
+        5.82,
+        3.57,
+        5.79,
+        4.44,
+        5.65,
+        7.38,
+        6.38,
+        5.22
+      ],
+      "table": [
+        7.2,
+        6.12,
+        5.75,
+        7.21,
+        6.07,
+        5.69,
+        3.43,
+        5.92,
+        4.37,
+        5.65,
+        7.34,
+        6.33,
+        4.43
+      ]
+    }
+  },
+  "focus_two_differences": 25
+}

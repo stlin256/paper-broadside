@@ -1,0 +1,7 @@
+续跑测试输出预测时，一条旧结果会跳过同题其余用例
+LiveCodeBench 测试输出预测集有 442 条用例，仅来自 185 道 LeetCode 题，同一 question_id 有多条 test_id。续跑参数 --continue_existing 只按 question_id 判重：该题只要有一条旧结果，其余 test_id 用例就不再生成。4 条合成用例中，旧结果只有 q1/0，预期还差 3 条，实际只再跑 2 条；真实评测因样本 4、生成 3 组报 IndexError。
+原说法 · README 称可用 --continue_existing 或 --continue_existing_with_eval 复用旧计算；论文第 2 节说每个问题提供一组固定测试输入，模型逐个预测对应输出。runner 按 (question_id, test_id) 排序测试输出预测样本。因此续跑应只跳过已完成的用例，其余仍会生成。
+动手核对 · 运行 evidence/verify_resume_testoutput.py --repo /path/to/LiveCodeBench。输入 4 条用例（q1/0、q1/1、q2/0、q2/1），旧结果含非空 q1/0 与空 output_list 的 q1/1。对照中 4 条问题号各不相同；反例中旧题号仍含 q1，但 q1/1 尚未生成。核对剩余列表、保存行数及评测报错。
+核对结果 · 对照：4 条唯一问题号，续跑 3 条，保存 4 条，真实评测 pass@1=1.0。反例：预期续跑 q1/1、q2/0、q2/1 共 3 条，实际只跑 q2/0、q2/1，q1/1 被跳过，保存 3 条；main() 给出样本 4 条、生成 3 组，真实 test_output_metrics 报 IndexError。
+证据边界 · 只在 Python 3.11.9 上实测 4 条合成数据；缺失依赖用空壳，runner 与 get_metrics 用假记录器，真实 test_output_metrics 单独复核。不推断这类旧文件如何产生，只证明过滤会跳过未完成的同题用例；代码执行场景仅静态推断。不影响单次完整评测。
+来源定位 · https://github.com/LiveCodeBench/LiveCodeBench/tree/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24 lcb_runner/runner/main.py:44-59；README.md:102,112-118；lcb_runner/runner/scenario_router.py:62-65；lcb_runner/evaluation/compute_test_output_prediction_metrics.py:83-94；论文 https://arxiv.org/html/2403.07974v2 第 2 节、第 3.3 节；数据卡 https://huggingface.co/datasets/livecodebench/test_generation。

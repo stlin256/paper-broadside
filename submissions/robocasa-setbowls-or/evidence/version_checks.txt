@@ -1,0 +1,95 @@
+RoboCasa SetBowlsForSoup 版本与来源核查记录（2026-12-31，Asia/Shanghai）
+====================================================================
+
+环境：Windows；git 2.55.0.windows.3；Python 3.11.9；NumPy 2.4.2；gh 2.87.3。
+克隆位置：
+  robocasa-repo       (v0.2 checkout)
+  robocasa-repo-main  (main checkout)
+本机 git 需 -c http.sslBackend=openssl 才能访问远端（schannel 报 SEC_E_NO_CREDENTIALS）。
+
+一、远端引用（git -c http.sslBackend=openssl ls-remote --tags --heads）
+  refs/heads/main  8471065f52d088a0070d310c0d6ed599d099089e
+  refs/tags/v0.2   756598a5be52e052339bb2d957426e39015c2afb
+  refs/tags/v1.0   8f3c96ec8d1bfcd8126cad2bca887da98d30e997
+
+二、克隆 HEAD
+  v0.2: 756598a5be52e052339bb2d957426e39015c2afb  (2025-12-18 08:27:51 -0800, "Update README.md")
+  main: 8471065f52d088a0070d310c0d6ed599d099089e  (2026-12-03 14:44:04 -0500, "update readme")
+
+三、GitHub Release（gh api repos/robocasa/robocasa/releases）
+  v0.2 "v0.2 (Original RoboCasa Release)": created 2025-12-18T16:27:51Z, published 2026-02-17T22:13:06Z
+  v1.0 "v1.0 (RoboCasa365 Release)":       created 2026-02-18T18:09:52Z, published 2026-02-18T18:13:50Z
+
+四、首次公开提交
+  be5d99ceae2b9ba4e0511e6edbae87b481b86ae9  ("public release", 2024-05-30T04:14:55Z, parent f16a8218211d019146ba9e3f25655a7a79bdb6d7)
+  该提交中 robocasa/environments/kitchen/multi_stage/setting_the_table/set_bowls_for_soup.py：
+    bowls_set = (bowl1_on_plate1 and bowl2_on_plate2) or (bowl1_on_plate2 or bowl2_on_plate1)
+    SHA-256 = 7f3cd3666db2a073375a28c912a6714a154a8b8541c2d9ee0d8058a99c68994c
+
+五、修复提交
+  0c81ff9c39b771afc330349cbbe50be9776a74fa  ("RoboCasa365 release", 2026-02-17T09:39:56Z)
+  parent = 3f5723029b0ecc8dc9793562c6fa129aa74d6e76 ("update gitignore", 2026-02-17T02:51:42Z)
+  git diff -M <parent> <fix> -- <task paths>：
+    rename from robocasa/environments/kitchen/multi_stage/setting_the_table/set_bowls_for_soup.py
+    rename to   robocasa/environments/kitchen/composite/setting_the_table/set_bowls_for_soup.py
+    -            bowl1_on_plate2 or bowl2_on_plate1
+    +            bowl1_on_plate2 and bowl2_on_plate1
+  父提交为 multi_stage 路径，表达式含 or；修复提交为 composite 路径，表达式为 and。
+
+六、v1.0 内容（git show v1.0:robocasa/environments/kitchen/composite/setting_the_table/set_bowls_for_soup.py）
+  bowls_set = (bowl1_on_plate1 and bowl2_on_plate2) or (
+      bowl1_on_plate2 and bowl2_on_plate1
+  )
+
+七、SHA-256（脚本通过 git show 字节核对，2026-12-31 重跑退出码 0）
+  v0.2 task  robocasa/environments/kitchen/multi_stage/setting_the_table/set_bowls_for_soup.py
+       dac7bc323fa2600c91b52584eb2a0da564aa7bfc5e732e6af1383584770b3506
+  v0.2 utils robocasa/utils/object_utils.py
+       744f8429d88cee5f47b21ed6c89a103141c475ac4f887b6ee27439a1648a28f1
+  main task  robocasa/environments/kitchen/composite/setting_the_table/set_bowls_for_soup.py
+       a4bb8f848ea4975253c7bb5eb881c6778261e75e79c5912c48abc5dfa52ec4e0
+  main utils robocasa/utils/object_utils.py
+       3a7ddb8ba503c5f397baa1513b7b5f370c3c3b2a6a67fa723e83c9472c58af4a
+
+八、v0.2 任务文件行号（robocasa-repo 工作树）
+  10–11   docstring: "Move the bowls from the cabinet to the plates on the dining table."
+  37–42   get_ep_meta 的 lang 同一句
+  117–129 _check_success
+  118–119 OU.gripper_obj_far(..., "bowl1"/"bowl2")
+  120–123 四次 OU.check_obj_in_receptacle
+  125–127 bowls_set（bowl1_on_plate2 or bowl2_on_plate1）
+  129     return gripper_bowl1_far and gripper_bowl2_far and bowls_set
+
+九、object_utils.py（v0.2）
+  323–337 check_obj_in_receptacle：contact 且水平距离 < recep.horizontal_radius * 0.7
+  349–356 gripper_obj_far：夹爪 site 到物体 body 距离 > 0.25（默认 th）
+
+十、相邻任务写入方式（v0.2）
+  multi_stage/serving_food/place_food_in_bowls.py 143–145：
+      food_in_bowls = (food1_in_receptacle1 and food2_in_receptacle2) or (
+          food1_in_receptacle2 and food2_in_receptacle1
+      )
+  multi_stage/baking/pastry_display.py 132–134：
+      pastrys_placed = (pastry1_in_receptacle1 and pastry2_in_receptacle2) or (
+          pastry1_in_receptacle2 and pastry2_in_receptacle1
+      )
+
+十一、文档与登记
+  docs/tasks_scenes_assets/composite_tasks.md 第153行：SetBowlsForSoup 与同一句任务说明
+  robocasa/__init__.py 第180行：SetBowlsForSoup
+
+十二、论文 v1（arXiv:2406.02523v1，本地保存的 HTML 共 65,349 字符文本）
+  页眉：arXiv:2406.02523v1 [cs.RO] 04 Jun 2024；License: CC BY 4.0
+  目录：IV-B Creating Composite Tasks with Large Language Models
+        V-B Imitation Learning for Composite Tasks
+        VIII-B Composite Tasks（附录）
+  §IV-C/摘要口径：100 tasks = 25 atomic + 75 composite
+  §V-B 原文："We independently train models for the following five tasks:"
+        ArrangeVegetables, MicrowaveThawing, RestockPantry, PreSoakPan, PrepareCoffee
+  全文文本检索 "SetBowlsForSoup"：0 次。
+  结论：论文 v1 的复合任务实验只报告上述五项，不含本任务；本稿不声称论文逐项列出了本任务。
+
+十三、paper-broadside 许可与附件
+  本稿正文、verify_setbowls.py、CANDIDATE_NOTES.md 为本次原创，按 MITNC-1.0 提供；
+  verify_output.txt、本文件为运行/核查记录，按 CC BY 4.0 提供。
+  不转载 RoboCasa 源码或资产；仓库 LICENSE 为 MIT。

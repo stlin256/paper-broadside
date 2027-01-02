@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000013",
+    "title": "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning",
+    "journal": "PMLR 100 · Conference on Robot Learning",
+    "published": "2020-05-12",
+    "paperUrl": "https://proceedings.mlr.press/v100/yu20a.html",
+    "category": "具身与机器人",
+    "claim": "在 Meta-World 3.1.2 的两项 ML1 伸手模拟中，隐藏目标后，同一套预排动作在 500 步内通过了全部 500 个测试目标。按回合内曾到达一次计分，单看成功率无法判断策略是否通过试错适应了目标。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "改变初始手位或缩短时限后，固定动作还能到达多少目标？对同一个受测模型，保留、清空和调换适应记录会怎样影响成绩？",
+        "resolved": false
+      }
+    ]
+  }
+]

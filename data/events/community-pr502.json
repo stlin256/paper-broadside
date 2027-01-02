@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000272",
+    "caseId": "PIR-2027-000026",
+    "date": "2027-01-01",
+    "description": "登记 PR #502（ec08e6c5）的 EVID-000275。观察到未截断 SNR/5 进入概率并集，在 SNR>5 时反向降低 fused_snr 并提高 pred_v 权重；未重训，训练影响待测。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/502"
+  }
+]

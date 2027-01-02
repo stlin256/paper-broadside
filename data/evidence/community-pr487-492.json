@@ -1,0 +1,290 @@
+[
+  {
+    "id": "EVID-000238",
+    "caseId": "PIR-2026-000209",
+    "position": "支持",
+    "source": "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/lifelong/metric.py#L103-L117",
+    "description": "酒瓶上架任务的 50 行数组每行 79 个数，酒架基座不占其中的关节位置。投稿统计 130 个任务中 88 个包含这类可重采样的夹具。",
+    "method": "按附件逐项相加 1+9+4×7+3+1+37，核对数组宽度。再对照 metric.py 中的重置顺序与 bddl_base_domain.py 写入的模型字段。",
+    "limitations": "夹具的变化范围很小，也可能是有意的随机化。位置差异来自替身抽样和源码推断，未在 MuJoCo 中实测成功率。",
+    "group": "libero-fixture-pose-8f1084e",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #487）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek（DeepSeek Harness）。维护侧使用 OpenAI Codex（GPT-6）对照公开源码、材料与算例，核对三步互动及独立复制文案，未执行投稿脚本。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图内的站点插画、图标及第三方摘录保留原权利，不随截图或日志另行授权。",
+    "independence": "与投稿共用上游代码和材料，不计作独立重跑论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/README.md",
+    "attachments": [
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_init_fixture_pose.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/verify_init_fixture_pose.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6388e162ff8eb87672dbdd17c4bfa3eea7958675/submissions/libero-fixture-pose/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000239",
+    "caseId": "PIR-2026-000210",
+    "position": "支持",
+    "source": "https://github.com/haosulab/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/mobile_manipulation/open_cabinet_drawer.py",
+    "description": "假设行程是 0 至 0.4 米，抽屉停在 0.30 米时通过代码门槛，距离说明中的 0.36 米还差 6 厘米。",
+    "method": "比较 0.4×0.75 和 0.4×0.90。先看速度为零的输出，再核对两个高速例中的位置标志和完整成功标志。",
+    "limitations": "实际资产的范围可能不同，运动中即使位置过线也可能失败。仅核对固定版本的文档和判定条件，未重跑完整仿真或榜单。",
+    "group": "maniskill-open-cabinet-drawer-62ff3a5",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #489）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek（DeepSeek Harness）。维护侧使用 OpenAI Codex（GPT-6）对照公开源码、材料与算例，核对三步互动及独立复制文案，未执行投稿脚本。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图内的站点插画、图标及第三方摘录保留原权利，不随截图或日志另行授权。",
+    "independence": "与投稿共用上游代码和材料，不计作独立重跑论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/README.md",
+    "attachments": [
+      {
+        "label": "check_open_cabinet_drawer.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/check_open_cabinet_drawer.py"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "output.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/output.json"
+      },
+      {
+        "label": "output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/output.txt"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a4e7ef42010c1a7377da4b976271b564008a682b/submissions/maniskill-open-cabinet-drawer-75/evidence/ui-step-3.png"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000240",
+    "caseId": "PIR-2026-000211",
+    "position": "支持",
+    "source": "https://github.com/robocasa/robocasa/blob/756598a5be52e052339bb2d957426e39015c2afb/robocasa/environments/kitchen/multi_stage/setting_the_table/set_bowls_for_soup.py#L117-L129",
+    "description": "每只碗可在第一盘、第二盘或两盘之外。九种理想状态里，旧判据接受六种，要求两碗分占两盘的判据只接受两种。",
+    "method": "将两碗都放在第一盘，代入第 125 至 127 行。再逐一枚举九种组合，对照交换配对用 or 和 and 时的结果。",
+    "limitations": "这是旧版的状态级对照，未运行实际机器人轨迹。论文第 V-B 节的五项复合任务不含此任务，不能据此推算成绩变化。",
+    "group": "robocasa-setbowls-or-756598a",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #490）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek（DeepSeek Harness）。维护侧使用 OpenAI Codex（GPT-6）对照公开源码、材料与算例，核对三步互动及独立复制文案，未执行投稿脚本。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图内的站点插画、图标及第三方摘录保留原权利，不随截图或日志另行授权。",
+    "independence": "与投稿共用上游代码和材料，不计作独立重跑论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/README.md",
+    "attachments": [
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_setbowls.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/verify_setbowls.py"
+      },
+      {
+        "label": "version_checks.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4ace0914d21c5bee1d3c7412401fece4442f291c/submissions/robocasa-setbowls-or/evidence/version_checks.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000241",
+    "caseId": "PIR-2026-000212",
+    "position": "支持",
+    "source": "https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c6a84f50552c/robosuite/environments/manipulation/two_arm_peg_in_hole.py#L488-L497",
+    "description": "在竖直对齐的例子中，销中心高出孔板中面 0.1399 米。默认半长 0.13 米时尖端进入上表面 0.1 毫米，改为半长 0.05 米则悬空 7.99 厘米，判定仍通过。",
+    "method": "用中心高度分别减去两种半长和板的半厚 0.01 米。对照第 497 行的三个阈值，再将高度改为 0.145 米比较。",
+    "limitations": "默认尺寸下允许贴近板面可能是有意的容差。位姿由人工构造，未验证短销在实际轨迹中的出现频率或对分数的影响。",
+    "group": "robosuite-peginhole-5ce6643",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #491）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek（DeepSeek Harness）。维护侧使用 OpenAI Codex（GPT-6）对照公开源码、材料与算例，核对三步互动及独立复制文案，未执行投稿脚本。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图内的站点插画、图标及第三方摘录保留原权利，不随截图或日志另行授权。",
+    "independence": "与投稿共用上游代码和材料，不计作独立重跑论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/README.md",
+    "attachments": [
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_peginhole_success.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d3b654ccfdead5f8efcaf2b39820b18d90f856b6/submissions/robosuite-peginhole-zero-insertion/evidence/verify_peginhole_success.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000242",
+    "caseId": "PIR-2026-000213",
+    "position": "支持",
+    "source": "https://github.com/OpenMOSS/VLABench/blob/cf588fe60c0c7282174fe979f5913170cfe69017/VLABench/tasks/condition.py#L30-L41",
+    "description": "按刀、盘、叉从左到右摆放，容差为 0.1 米。叉子抬高 0.5 米时，盘减叉为负数，仍小于阈值。降低相同距离则失败。",
+    "method": "固定横向顺序，分别将叉子的高度设为盘子高度加减 0.5 米。计算相邻高度差，逐项与 condition.py 第 39 行对照。",
+    "limitations": "单向比较可能是设计选择。输入为构造坐标，配置中初始满足顺序的比例不能当作物理落定后的成功率。",
+    "group": "arxiv-2412.18194v1",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #492）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek（DeepSeek Harness）。维护侧使用 OpenAI Codex（GPT-6）对照公开源码、材料与算例，核对三步互动及独立复制文案，未执行投稿脚本。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图内的站点插画、图标及第三方摘录保留原权利，不随截图或日志另行授权。",
+    "independence": "与投稿共用上游代码和材料，不计作独立重跑论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/README.md",
+    "attachments": [
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_ordercondition.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/verify_ordercondition.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7add5a62e37194c819279a779bc3ad162cac7167/submissions/vlabench-ordercondition-one-sided/evidence/verify_output.txt"
+      }
+    ]
+  }
+]

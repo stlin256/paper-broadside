@@ -1,0 +1,6 @@
+minigrid,initial_direction,trials,first_open_successes,steps,minimum_steps,maximum_steps
+3.4.0,0,124,124,1844,2,35
+3.4.0,1,117,117,1717,2,35
+3.4.0,2,126,126,1956,3,34
+3.4.0,3,133,133,1952,2,36
+3.4.0,all,500,500,7469,2,36

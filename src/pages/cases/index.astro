@@ -2,148 +2,47 @@
 import Icon from "../../Icon.astro";
 import Layout from "../../Layout.astro";
 import Row from "../../Row.astro";
+import Swarm from "../../Swarm.astro";
 import { cases, base } from "../../lib";
 ---
 
 <Layout title="案件库">
-  <h1 class="mascot">
-    <img src={base + "reader.webp"} alt="" width="60" height="52" />
-    案件库
-  </h1>
-  <p class="muted registryIntro">
-    <span>首批 PLOS ONE 档案单列为跨领域参考。</span>
-    <a href={base + "cases/?f8=泛%20AI"}>只看泛 AI</a>{" "}
-    <a href={base + "contribute/"}>＋ 提交发现</a>
-  </p>
-  <form class="panel filters">
-    <input
-      class="basis-full"
-      name="q"
-      aria-label="全文搜索"
-      placeholder="搜问题、关键词、论文或编号"
-    />
-    <button
-      type="button"
-      id="toggleFilters"
-      aria-controls="options"
-      aria-expanded="false"
-    >
-      筛选
-    </button>
-    <button type="reset">重置</button>
-    <div id="options" hidden>
-      {[
-        "问题类型",
-        "证据等级",
-        "主张评估",
-        "作者回应",
-        "出版状态",
-        "发表年份",
-        "登记年份",
-        "任务状态",
-        "领域",
-      ].map((n, i) => (
-        <select aria-label={n} name={"f" + i}>
-          <option value="">{n}</option>
-          {[
-            ...new Set(
-              i === 8
-                ? ["泛 AI", "跨领域"]
-                : cases.map(
-                    (c) =>
-                      [
-                        c.category,
-                        c.level,
-                        c.assessment,
-                        c.response,
-                        c.status,
-                        c.published.slice(0, 4),
-                        c.created.slice(0, 4),
-                        c.open.length ? "待调查" : "无开放任务",
-                        c.scope,
-                      ][i],
-                  ),
-            ),
-          ]
-            .sort()
-            .map((v) => (
-              <option>{v}</option>
-            ))}
-        </select>
-      ))}
+  <Swarm library>
+    <div slot="heading" class="registry-head">
+      <h1 class="mascot">
+        <img src={base + "reader.webp"} alt="" width="60" height="52" />
+        案件库
+      </h1>
+      <a href={base + "cases/?f8=泛%20AI"}>只看泛 AI</a>
+      <a href={base + "registry.json"} download>
+        <Icon name="download" />下载<span>全库</span> JSON
+      </a>
+      <a href={base + "contribute/"}>＋ 提交发现</a>
     </div>
-  </form>
-  <div class="flex justify-between my-3">
-    <span aria-live="polite" id="count"></span>
-    <a href={base + "registry.json"} download>
-      <Icon name="download" />下载全库 JSON
-    </a>
-  </div>
-  <section hidden id="empty" class="panel">
-    <img
-      src={base + "empty.webp"}
-      loading="lazy"
-      width="180"
-      height="120"
-      alt=""
-    />
-    <h2>暂未找到相关记录</h2>
-    <p>可以尝试其他关键词，或提交你找到的材料。</p>
-    <a href={base + "contribute/"}>提交主张 →</a>
-  </section>
-  {cases.map((c) => (
-    <Row c={c} searchable />
-  ))}
+    <p class="muted">首批 PLOS ONE 档案单列为跨领域参考。</p>
+    {cases.map((c) => <Row c={c} searchable />)}
+  </Swarm>
 </Layout>
-<script>
-  const form = document.querySelector("form")!;
-  const query = form.querySelector("input")!;
-  const params = new URLSearchParams(location.search);
-  query.value = params.get("q") || "";
-  const filters = [...form.querySelectorAll("select")];
-  filters.forEach((f) => (f.value = params.get(f.name) || ""));
-  const toggle = document.querySelector<HTMLButtonElement>("#toggleFilters")!;
-  const options = document.querySelector<HTMLElement>("#options")!;
-  function expand(open: boolean) {
-    options.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-  }
-  toggle.onclick = () => expand(options.hidden);
-  expand(filters.some((f) => f.value));
-  function run() {
-    const selected = filters.filter((f) => f.value).length;
-    toggle.textContent = selected ? "筛选 · " + selected : "筛选";
 
-    const q = query.value
-      .trim()
-      .toLowerCase()
-      .replace(/^https?:\/\/(dx\.)?doi\.org\//, "");
-    let n = 0;
-    document.querySelectorAll<HTMLElement>(".row").forEach((row) => {
-      const values = JSON.parse(row.dataset.fields!);
-      const match =
-        (/^10\.\d+\//.test(q)
-          ? q === row.dataset.doi
-          : row.dataset.search!.includes(q)) &&
-        filters.every((f, i) => !f.value || values[i] === f.value);
-      row.hidden = !match;
-      if (match) n++;
-    });
-    document.querySelector<HTMLElement>("#empty")!.hidden = n > 0;
-    document.querySelector("#count")!.textContent = n
-      ? "找到 " + n + " 条案件"
-      : "找到 0 条案件";
-    const p = new URLSearchParams();
-    new FormData(form).forEach((v, k) => {
-      if (v) p.set(k, String(v));
-    });
-    history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
+<style>
+  .registry-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 2px 0 16px;
+    font-size: 14px;
   }
-  form.oninput = run;
-  form.onreset = () => setTimeout(run);
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    run();
-  };
-  run();
-</script>
+  .mascot { margin: 0 auto 0 0; }
+  .registry-head a { white-space: nowrap; }
+  .muted { font-size: 13px; margin-bottom: 10px; }
+  @media (max-width: 650px) {
+    .registry-head { font-size: 12px; gap: 10px; margin-bottom: 12px; }
+    .mascot { font-size: 22px; gap: 5px; }
+    .mascot img { width: 36px; height: auto; }
+    .registry-head span, .registry-head :global(.ui-icon) { display: none; }
+  }
+  @media (max-width: 390px) {
+    .mascot img { display: none; }
+    .registry-head { gap: 7px; }
+  }
+</style>

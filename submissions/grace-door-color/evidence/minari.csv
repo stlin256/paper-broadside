@@ -1,0 +1,7 @@
+mission_color,episodes,target_east,steps,terminal_pred_open,nonterminal_pred_open,mismatches
+red,155,155,1233,155,0,0
+green,176,176,1387,176,0,0
+blue,147,147,1151,147,0,0
+purple,181,181,1449,181,0,0
+yellow,175,175,1421,175,0,0
+grey,166,166,1414,166,0,0

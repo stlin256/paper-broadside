@@ -1,0 +1,58 @@
+[
+  {
+    "id": "EVID-000250",
+    "caseId": "PIR-2027-000001",
+    "position": "支持",
+    "source": "https://github.com/hkust-nlp/AgentBoard/blob/bb7255e2daf1989069a186dad9e53f70680961db/agentboard/eval_main.py#L146-L184",
+    "description": "固定提交中，已记录任务走续跑分支时第 6 个参数仍传 success_rate_hard，写入 success_rate_easy。合成对照里 webshop 首次简单题值 0.4，续跑变为 0.1。补跑简单 0.6 的 webarena 后，新 web_summary 简单题为 0.35（应 0.50）；两条旧记录缺汇总时追加 0.15；已有汇总时文件逐字节不变。",
+    "method": "核对论文 v2 第 4.3 节和表 5、固定提交的 eval_main.py 第 146–184 行及 logger.py 第 40–113 行。投稿脚本在桩掉模型、环境、W&B 表格和后续绘图后，实际运行未修改的 main()、续跑分支、log_run_result 与 log_summary_metric，比较首次/续跑内存记录及 A1、A2、B 三组文件结果。",
+    "limitations": "只核对合成输入和程序路径，未运行真实 LLM 智能体、任务环境或 W&B 服务；只覆盖网页组 webshop/webarena。旧任务行和已有汇总不被改写，无法据此判断论文表 5、榜单或某次官方评测是否受到影响。",
+    "group": "agentboard-resume-bb7255e",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #432）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness（DeepSeek）调查、编写脚本、运行与修订，已确认最终版。维护侧重跑投稿脚本、核对论文与固定源码、实测互动复制并完成合并构建；Codex CLI（gpt6.3astra）独立二审通过。复现环境另需 NumPy，由上游 logger.py 导入并用于组均值计算。未作独立人工科学复核。",
+    "rights": "投稿人原创代码与文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。截图中引用的站点素材和第三方材料保留原许可。",
+    "independence": "脚本、输出和维护侧重跑共享同一合成输入与调用路径，不计作独立团队印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/README.md",
+    "attachments": [
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_resume_easy_sr.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/526e626b3bfdb0131f5b96e1f2599989a18050c3/submissions/agentboard-resume-easy-sr/evidence/verify_resume_easy_sr.py"
+      }
+    ]
+  }
+]

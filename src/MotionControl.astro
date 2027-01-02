@@ -1,0 +1,22 @@
+<button data-motion type="button" aria-label="暂停点阵动画">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" />
+    <path class="play" d="M4 2l10 6-10 6z" />
+  </svg>
+</button>
+<style>
+  button[data-motion] {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  button[data-motion]:hover { color: var(--ink); border-color: var(--sea); }
+  [data-paused] .pause, button:not([data-paused]) .play { display: none; }
+</style>

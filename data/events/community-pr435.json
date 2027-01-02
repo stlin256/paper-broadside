@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000242",
+    "caseId": "PIR-2026-000217",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #435（f7726231，EVID-000246）。固定版本的按题过滤与合成反例可复核，列为 E2、未评估。保留旧结果按题完整时的对照，官方是否触发仍待核实。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/435"
+  }
+]

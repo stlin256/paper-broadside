@@ -1,0 +1,43 @@
+[
+  {
+    "id": "EVID-000266",
+    "caseId": "PIR-2027-000017",
+    "position": "支持",
+    "source": "https://aclanthology.org/Q16-1029.pdf#page=8",
+    "code": "https://github.com/apache/joshua/blob/7e2aeb0d0d78a26e53c7f3d3f84bd2200b996626/src/main/java/org/apache/joshua/metrics/SARI.java#L168-L383",
+    "description": "第 2 行把 principal gateway 改成 main door，符合表 2 的例句和图 2 第 227 个点的两项得分。359 行逐句 BLEU 均分在照抄时为 99.05，在公开改写中为 31.50。去掉只匹配该改写文件的 93 个点后，SARI 与人评原意的等级相关系数从 0.397 降至 0.106，与简化增益的相关系数从 0.344 变为 0.355。",
+    "method": "比对第 408–411 页表 2、4、5、7 及两图的矢量坐标，核对首发版本 195697a3 的 14 份文件与 Joshua 早期源码。另写程序按八份参考复算六组各 359 行，按 SARI 五位、BLEU 四位小数配对并核对逐点附件。图中涉及 93 个原句，同句比较剔除平局后，含该组与其余配对的人评原意排序一致数为 213/248 和 140/223。",
+    "limitations": "图中没有系统标签，分数吻合不能证明调参条件。表和图可能使用不同轮次。删点同时改变难度和样本构成，无法由此改写表 5 或表 7。未重训系统或取得当年日志。",
+    "group": "sari-q16-1029-35570464",
+    "model": "投稿人披露 OpenAI Codex 参与取材、推导、编程、运行、分析、撰稿与互动自查。正文标为 GPT-6，PR 本人记录标为 GPT-6.3 Astra，已确认本版正文、四件附件、互动和分享卡，无相关利益关系。维护侧用 Codex 重写计算并自查导读和互动复制，未执行投稿程序或原 Java 程序。",
+    "independence": "与 PIR-2026-000214 共用论文及公开语料。两幅图呈现同一批记录，删组和同句比较也复用图点。仅另立输出版本问题，不算独立团队印证。",
+    "parents": [],
+    "credit": "@fanjin-z 核查并投稿（PR #522）",
+    "contributor": "@fanjin-z",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/1f1b4d0f1e7fc583ab48a07b8f120bd7ad4c1dd5/submissions/sari-bleu-outputs/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1f1b4d0f1e7fc583ab48a07b8f120bd7ad4c1dd5/submissions/sari-bleu-outputs/evidence/audit.py"
+      },
+      {
+        "label": "Measure.java",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1f1b4d0f1e7fc583ab48a07b8f120bd7ad4c1dd5/submissions/sari-bleu-outputs/evidence/Measure.java"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1f1b4d0f1e7fc583ab48a07b8f120bd7ad4c1dd5/submissions/sari-bleu-outputs/evidence/results.json"
+      },
+      {
+        "label": "checks.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1f1b4d0f1e7fc583ab48a07b8f120bd7ad4c1dd5/submissions/sari-bleu-outputs/evidence/checks.csv"
+      }
+    ]
+  }
+]

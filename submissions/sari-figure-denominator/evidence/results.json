@@ -1,0 +1,69 @@
+{
+  "anchor_changes_per_model": {
+    "bleu": 40,
+    "glbleu": 16,
+    "moses": 31,
+    "sari": 25
+  },
+  "bleu_only_anchor": {
+    "java": 194,
+    "java_O": 82,
+    "unique": 194
+  },
+  "first": "195697a34b0d284862371d48b44608e8e8ca8c8d",
+  "java_signs_3": {
+    "flip": 131,
+    "rows_with_flip": 102,
+    "stable": 911,
+    "tie_either": 35
+  },
+  "java_signs_4": {
+    "flip": 212,
+    "rows_with_flip": 154,
+    "stable": 1906,
+    "tie_either": 36
+  },
+  "joint": {
+    "ambiguous_text_markers_1based": [
+      36,
+      37
+    ],
+    "bleu_unique_even_with_two_baselines": 93,
+    "exact_shared_text": 10,
+    "first100_omissions": [
+      11,
+      21,
+      32,
+      56,
+      57,
+      66,
+      76
+    ],
+    "joint_pairs_distinct": 361,
+    "last_row": 100,
+    "multiplicity": {
+      "1": 350,
+      "2": 12
+    },
+    "n_matches": {
+      "java": 362,
+      "java_O": 174
+    },
+    "no_extra_bleu_tokenization": 343,
+    "placebo_min_median_max": [
+      0,
+      1,
+      6
+    ],
+    "source_rows": 93
+  },
+  "joshua": "7e2aeb0d0d78a26e53c7f3d3f84bd2200b996626",
+  "max_figure2_vs_figure3_error": [
+    5.130737001923791e-08,
+    2.2394110210655072e-07
+  ],
+  "pdf": "593459547e8175c068dd5e76eb0b23440fa279b7f6d49a214337b3c9b7419c6d",
+  "plot_points": 362,
+  "unchanged_axis_total": 174,
+  "unique_both_axes_original_only": 187
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "EVID-000249",
+    "caseId": "PIR-2026-000214",
+    "position": "支持",
+    "source": "https://github.com/apache/joshua/blob/7e2aeb0d0d78a26e53c7f3d3f84bd2200b996626/src/main/java/org/apache/joshua/metrics/SARI.java#L168-L383",
+    "description": "用 BLEU 单轴定位图 2、3 的 194 个逐句点。早期 Java 评分器的新增召回率（分母计入全部参考新增片段）与 194/194 个图点吻合；按式（4）印刷下标改写仅 82/194 个吻合，112 个点可区分两者。",
+    "method": "核对 TACL 2016 正式 PDF 第 404 页式（4）、脚注 3、图 2–3，固定首发数据 195697a34b0d284862371d48b44608e8e8ca8c8d 与 Joshua SARI.java 7e2aeb0d。附件读取 6 组 359 行候选，先以 BLEU 四位小数固定唯一候选，再以 SARI 五位小数比较两种分母，并核对 14 份材料摘要。",
+    "limitations": "配对受候选文件、分词和图中精度影响，图 2、3 是同一批记录，不能锁定历史可执行文件或表 5 的 350 句。未取得完整历史日志、未重跑翻译框架或训练，不能据此改判论文排名。",
+    "group": "sari-q16-1029-35570464",
+    "parents": [
+      "EVID-000243"
+    ],
+    "credit": "@fanjin-z 核查并投稿（PR #521）",
+    "contributor": "@fanjin-z",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex（正文标作 GPT-6，PR 确认记录为 GPT-6.3 Astra）检索、推导、编写与运行程序、分析、写作及互动自查。合入前维护侧用 Codex 核对稿件、附件结果、示例和互动卡。@keqinjian 在 PR #521 留下 AI 辅助的 Python 复算。合入后维护侧用 Codex 补核固定 PDF、14 份输入和 Java 源码，按评分逻辑用 Python 对照，并用 OpenJDK 25.0.2 运行附件和固定评分类。汇总与 362 行明细均与投稿一致。上述自查和评论不计作独立人工复核。",
+    "rights": "投稿人原创代码与文档按 MITNC-1.0 授权，原创计算结果按 CC BY 4.0 授权。上游论文、程序、语料和人工评分保留原许可，未随稿分发。",
+    "independence": "与 PR #507 和 #280 共享论文和部分上游材料，与 EVID-000243 同组。四套输出的 2,154 次同句比较中，本次早期 Java 对照有 212 对高低互换，涉及 154 句。原证据的 Python 对照为 214 对、156 句。两种实现有差别，均不代表表 5 的排名变化。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/46558b3eefb4a3cacf89091c902911ceaf3c06d3/submissions/sari-figure-denominator/README.md",
+    "attachments": [
+      {
+        "label": "Measure.java",
+        "url": "https://github.com/stlin256/paper-broadside/blob/46558b3eefb4a3cacf89091c902911ceaf3c06d3/submissions/sari-figure-denominator/evidence/Measure.java"
+      },
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/46558b3eefb4a3cacf89091c902911ceaf3c06d3/submissions/sari-figure-denominator/evidence/audit.py"
+      },
+      {
+        "label": "checks.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/46558b3eefb4a3cacf89091c902911ceaf3c06d3/submissions/sari-figure-denominator/evidence/checks.csv"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/46558b3eefb4a3cacf89091c902911ceaf3c06d3/submissions/sari-figure-denominator/evidence/results.json"
+      }
+    ]
+  }
+]

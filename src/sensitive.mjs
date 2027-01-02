@@ -56,10 +56,29 @@ export const rules = [
     id: "credential",
     label: "疑似凭据赋值",
     level: "block",
-    // 键名与冒号之间允许引号和空格，覆盖 JSON 里的 "api_key": "…"。
+    // 键名与冒号之间允许引号和空格，覆盖 JSON 里的 "api_key": "…" 与含特殊符号的凭据值。
     pattern:
-      /(?:api[_-]?key|secret[_-]?key|access[_-]?key|secret|token|password|passwd|pwd|passphrase)["'`\s]*[:=]["'`\s]*([A-Za-z0-9_\-+/=.]{16,})/gi,
-    group: 1,
+      /(?:api[_-]?key|secret[_-]?key|access[_-]?key|secret|token|password|passwd|pwd|passphrase)["'`]?[ \t]{0,8}[:=][ \t]{0,8}(?:"([^\s"\r\n]{16,})"|'([^\s'\r\n]{16,})'|`([^\s`\r\n]{16,})`|([^\s"'`,;{}()[\]<>]{16,}))/gi,
+    groups: [1, 2, 3, 4],
+  },
+  {
+    id: "auth-header",
+    label: "疑似认证头令牌",
+    level: "block",
+    pattern:
+      /\bauthorization["'`]?[ \t]{0,8}[:=][ \t]{0,8}["'`]?(?:bearer[ \t]{1,8}([A-Za-z0-9_\-+/=.]{16,})|basic[ \t]{1,8}([A-Za-z0-9+/]{4,}={0,2}))/gi,
+    groups: [1, 2],
+    verify: (_full, _line, match) => {
+      if (match[1]) return true;
+      const basic = match[2];
+      if (!basic) return false;
+      if (basic.length >= 16) return true;
+      try {
+        return atob(basic).includes(":");
+      } catch {
+        return false;
+      }
+    },
   },
   {
     id: "id-card",
@@ -73,7 +92,12 @@ export const rules = [
     id: "email",
     label: "邮箱地址",
     level: "check",
-    pattern: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g,
+    pattern:
+      /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63})*\.[A-Za-z]{2,63}/g,
+    verify: (value) =>
+      !/^git@(?:github\.com|gitlab\.com|bitbucket\.org|gitee\.com)$/i.test(
+        value,
+      ),
   },
   {
     id: "mobile",
@@ -111,17 +135,48 @@ export const rules = [
 ];
 
 // 提示本身不能回显完整密钥，只保留判断所需的两端。
-export function mask(value) {
+export function mask(value, kind) {
   const text = String(value);
-  const at = text.indexOf("@");
-  if (at > 0) return text.slice(0, 1) + "***" + text.slice(at);
+  if (
+    kind === "email" ||
+    (kind === undefined && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text))
+  ) {
+    const at = text.indexOf("@");
+    if (at > 0) return text.slice(0, 1) + "***" + text.slice(at);
+  }
   if (text.length <= 8) return "***";
   return text.slice(0, 2) + "***" + text.slice(-2);
 }
 
-export function scanText(text, where) {
+const credentialContextPattern =
+  /(?:api[_-]?key|secret[_-]?key|access[_-]?key|secret|token|password|passwd|pwd|passphrase)["'`]?[ \t]{0,8}[:=][ \t]{0,8}(?:"[^\s"\r\n]+"|'[^\s'\r\n]+'|`[^\s`\r\n]+`|[^\s"'`,;{}()[\]<>]+)/gi;
+
+function findCredentialContextSpans(line) {
+  const spans = [];
+  credentialContextPattern.lastIndex = 0;
+  let match;
+  while ((match = credentialContextPattern.exec(line))) {
+    spans.push([match.index, match.index + match[0].length]);
+  }
+  return spans;
+}
+
+function extractValue(rule, match) {
+  if (rule.groups) {
+    for (const idx of rule.groups) {
+      if (match[idx] !== undefined) return match[idx];
+    }
+  }
+  return rule.group ? match[rule.group] : match[0];
+}
+
+function scanTextDetailed(text, where) {
   const findings = [];
   const lines = String(text).split(/\r?\n/);
+  const blockedSpans = lines.map(() => []);
+  const credentialContextSpans = lines.map((line) =>
+    findCredentialContextSpans(line),
+  );
   for (const rule of rules) {
     const pattern = new RegExp(rule.pattern.source, rule.pattern.flags);
     lines.forEach((line, index) => {
@@ -132,21 +187,123 @@ export function scanText(text, where) {
           pattern.lastIndex += 1;
           continue;
         }
-        if (rule.verify && !rule.verify(match[0], line)) continue;
-        const value = rule.group ? match[rule.group] : match[0];
+        if (rule.verify && !rule.verify(match[0], line, match)) continue;
+        const start = match.index;
+        const end = start + match[0].length;
+        // 避免在凭据/密钥值内部再次按邮箱规则回显 @ 后面的明文。
+        if (
+          rule.id === "email" &&
+          blockedSpans[index].some(([s, e]) => start < e && end > s)
+        ) {
+          continue;
+        }
+        const level = rule.levelOf ? rule.levelOf(match[0]) : rule.level;
+        if (level === "block") blockedSpans[index].push([start, end]);
+        const value = extractValue(rule, match);
+        // 较短的凭据赋值内出现形似邮箱的值时，同样不按邮箱保留域名明文。
+        const inCredentialContext =
+          rule.id === "email" &&
+          credentialContextSpans[index].some(([s, e]) => start < e && end > s);
+        const maskKind = inCredentialContext ? "credential" : rule.id;
         findings.push({
           id: rule.id,
           label: rule.label,
-          level: rule.levelOf ? rule.levelOf(match[0]) : rule.level,
+          level,
           where,
           line: index + 1,
-          preview: mask(value),
+          preview: mask(value, maskKind),
           match: match[0],
+          start,
+          end,
+          maskKind,
         });
       }
     });
   }
   return findings;
+}
+
+export function scanText(text, where) {
+  return scanTextDetailed(text, where).map(
+    ({ start: _s, end: _e, maskKind: _k, ...finding }) => finding,
+  );
+}
+
+function redactLine(line, hits) {
+  if (!hits.length) return line;
+  const sorted = hits
+    .map((h) => ({
+      start: h.start,
+      end: h.end,
+      preview: h.preview,
+      maskKind: h.maskKind,
+    }))
+    .sort((a, b) => a.start - b.start || b.end - a.end);
+  const merged = [];
+  for (const span of sorted) {
+    const prev = merged[merged.length - 1];
+    if (prev && span.start <= prev.end) {
+      prev.end = Math.max(prev.end, span.end);
+      prev.count += 1;
+      if (span.maskKind !== "email") prev.nonEmail = true;
+    } else {
+      merged.push({
+        start: span.start,
+        end: span.end,
+        preview: span.preview,
+        count: 1,
+        nonEmail: span.maskKind !== "email",
+      });
+    }
+  }
+  let out = "";
+  let pos = 0;
+  for (const span of merged) {
+    out += line.slice(pos, span.start);
+    out +=
+      span.count === 1
+        ? span.preview
+        : mask(
+            line.slice(span.start, span.end),
+            span.nonEmail ? "credential" : "email",
+          );
+    pos = span.end;
+  }
+  return out + line.slice(pos);
+}
+
+function redactText(text, hits) {
+  if (!hits.length) return String(text);
+  const byLine = new Map();
+  for (const h of hits) {
+    if (!byLine.has(h.line)) byLine.set(h.line, []);
+    byLine.get(h.line).push(h);
+  }
+  return String(text)
+    .split(/\r?\n/)
+    .map((line, index) => redactLine(line, byLine.get(index + 1) || []))
+    .join("\n");
+}
+
+async function readAttachmentText(file) {
+  if (typeof file.arrayBuffer === "function") {
+    const view = new Uint8Array(await file.arrayBuffer());
+    let text;
+    if (view.length >= 2 && view[0] === 0xff && view[1] === 0xfe) {
+      if (view.length % 2 !== 0) throw new TypeError("UTF-16LE 字节流被截断");
+      text = new TextDecoder("utf-16le", { fatal: true }).decode(view);
+    } else if (view.length >= 2 && view[0] === 0xfe && view[1] === 0xff) {
+      if (view.length % 2 !== 0) throw new TypeError("UTF-16BE 字节流被截断");
+      text = new TextDecoder("utf-16be", { fatal: true }).decode(view);
+    } else {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(view);
+    }
+    if (text.includes("\u0000")) {
+      throw new TypeError("检测到空字符，可能为无 BOM UTF-16 或二进制内容");
+    }
+    return text;
+  }
+  return file.text();
 }
 
 // 只读文本类附件：图片与 PDF 的元数据需要人工检查，机器扫描容易误报。
@@ -157,26 +314,34 @@ export async function scanFiles(items) {
     const file = item.file;
     const name = file?.name ?? "";
     if (!name) continue;
-    const named = scanText(name, "附件名");
-    // 文件名本身可能含密钥，写进提示前先换成脱敏版本。
-    let safe = name;
-    for (const finding of named)
-      safe = safe.split(finding.match).join(finding.preview);
+    const detailed = scanTextDetailed(name, "附件名");
+    // 文件名本身可能含密钥或换行，按行合并原始匹配区间后再统一脱敏。
+    const safe = redactText(name, detailed);
     findings.push(
-      ...named.map((finding) => ({ ...finding, where: "附件名：" + safe })),
+      ...detailed.map(({ start: _s, end: _e, maskKind: _k, ...finding }) => ({
+        ...finding,
+        where: "附件名：" + safe,
+      })),
     );
     if (fileType(name).kind !== "text") {
-      notes.push(name + " 未扫描（只自动扫描文本附件），请人工检查内容与元数据");
+      notes.push(
+        safe + " 未扫描（只自动扫描文本附件），请人工检查内容与元数据",
+      );
       continue;
     }
     if (file.size > maxTextBytes) {
-      notes.push(name + " 超过 1 MB，未扫描内容");
+      notes.push(safe + " 超过 1 MB，未扫描内容");
       continue;
     }
     try {
-      findings.push(...scanText(await file.text(), "附件：" + name));
+      findings.push(
+        ...scanText(await readAttachmentText(file), "附件：" + safe),
+      );
     } catch {
-      notes.push(name + " 读取失败，未扫描内容");
+      notes.push(
+        safe +
+          " 读取失败（文件无法可靠解码或读取异常），未扫描内容，请人工检查",
+      );
     }
   }
   return { findings, notes };
@@ -194,9 +359,7 @@ export async function scanSubmission(text, items) {
 export function gateState(findings = [], notes = []) {
   const locked = findings.length > 0 || notes.length > 0;
   const summary = findings.length
-    ? "发现 " +
-      findings.length +
-      " 处可能遗漏的敏感字段，处理或确认后再公开。"
+    ? "发现 " + findings.length + " 处可能遗漏的敏感字段，处理或确认后再公开。"
     : notes.length
       ? "未发现常见敏感字段，但有 " +
         notes.length +

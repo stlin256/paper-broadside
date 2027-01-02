@@ -53,3 +53,70 @@
   font-size: 14px;
   margin-top: 6px;
 }
+.proofCard .clip {
+  border: 1px solid var(--line);
+  padding: clamp(12px, 2vw, 22px);
+  border-radius: 12px;
+  margin: 14px 0;
+  min-width: 0;
+}
+.clipBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 8px;
+}
+.clipBar b { border-left: 5px solid var(--clip-color); padding-left: 10px; }
+.clipBar a { flex: 1 1 210px; }
+.proofCard .clipBar button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.evidenceRecord {
+  margin: 18px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.evidenceRecord summary {
+  cursor: pointer;
+  color: var(--sea);
+  font-weight: 650;
+}
+.evidenceRecord[open] summary { margin-bottom: 10px; }
+.evidenceRecord .recordText { padding: 0 4px; }
+.clipQuote, .clipCode {
+  white-space: pre-wrap;
+  tab-size: 4;
+  margin: 16px 0;
+  color: var(--ink);
+}
+.clipQuote { font: 500 clamp(18px, 2.3vw, 23px)/1.62 Georgia, "Songti SC", serif; }
+.clipCode {
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 7px;
+  font: 14px/1.7 ui-monospace, monospace;
+}
+.clip mark { background: var(--clip-color); color: #242420; border-radius: 2px; }
+.clipPic { position: relative; margin-top: 14px; }
+.clipPic img { width: 100%; height: auto; display: block; }
+.clipPic span {
+  position: absolute;
+  outline: 2px solid #28251c;
+  box-shadow: 0 0 0 5px var(--clip-color);
+  border-radius: 3px;
+}
+.clipCaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.clip .clipNote {
+  border-top: 1px solid var(--line);
+  margin: 14px 0;
+  padding-top: 12px;
+  font-size: 15px;
+}
+.proofCard :disabled { cursor: not-allowed; opacity: .6; }

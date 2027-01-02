@@ -1,0 +1,55 @@
+[
+  {
+    "id": "EVID-000260",
+    "caseId": "PIR-2027-000011",
+    "position": "支持",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/194b8dac525581c346e30a2cebe9a369-Paper-Conference.pdf#page=8",
+    "code": "https://github.com/Farama-Foundation/Minigrid/blob/f447bd1fdce864ba569a08d458ace084a10776da/minigrid/envs/babyai/open.py#L210-L229",
+    "description": "表 2 和表 3 报告 GRACE 在 OpenDoorColor 上的成功率为 1.00。Minari 公开示范的 1,000 局里，目标门都在东墙。另在 MiniGrid 3.4.0 中只看前方一格的物体类别和绝对朝向，固定找东门也首次开对 500/500 局。",
+    "method": "核对 ICLR 2026 正式版第 7、8、15、19 页，追踪 BabyAI 和 MiniGrid 的出题、房间布局与验证程序。复算 Minari 固定版本 b12b1510 的 1,000 局示范。两版 MiniGrid 均复跑种子 0 至 499。用全图保持地图不变，同时更换指令和核验目标，每图四次，含原任务及三次另设对照。每版固定开东门首次开对 500/2,000，按颜色选门 2,000/2,000。核对全部四份 CSV。",
+    "limitations": "局部策略依赖绝对朝向。公开示范也可用任意一扇门已打开来识别全部末帧。未取得原实验地图和轨迹，未重跑 GRACE。图 7 有处理颜色词的代码。无法认定原模型忽略颜色，结论不外推到 OpenMatchingDoor 或多关任务。",
+    "group": "grace-babyai-opendoorcolor-east",
+    "parents": [],
+    "credit": "@stvlynn 核查并投稿（PR #543），Minari 专家示范由 Omar G. Younis 提供",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、编程、模拟、写作与页面检查，已确认当前提交、七份附件、互动和分享卡，无相关利益冲突。维护侧使用 Codex 核对论文与源码、复跑模拟和示范检查，自查导读、互动与分享卡。未作独立人工科学复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0、原创汇总数据按 CC BY 4.0 授权。论文、第三方代码和示范仅链接，保留原许可。",
+    "independence": "两版模拟器共用关卡设计和部分源码，公开示范也沿用该设计。不同版本和同批种子的复算不计作独立印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/evidence/audit.py"
+      },
+      {
+        "label": "check_minari.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/evidence/check_minari.py"
+      },
+      {
+        "label": "local.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/evidence/local.csv"
+      },
+      {
+        "label": "local.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/evidence/local.py"
+      },
+      {
+        "label": "minari.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/evidence/minari.csv"
+      },
+      {
+        "label": "v300.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/evidence/v300.csv"
+      },
+      {
+        "label": "v340.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c269c45ec7bc68dde638d253f6fe2fc06b9771e0/submissions/grace-door-color/evidence/v340.csv"
+      }
+    ]
+  }
+]

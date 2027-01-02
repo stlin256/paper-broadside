@@ -35,6 +35,7 @@ const languages = {
 for (const [name, grammar] of Object.entries(languages))
   hljs.registerLanguage(name, grammar);
 hljs.registerAliases("jsonl", { languageName: "json" });
+hljs.registerAliases("ipynb", { languageName: "json" });
 hljs.registerAliases("shell", { languageName: "bash" });
 
 export function languageName(language) {

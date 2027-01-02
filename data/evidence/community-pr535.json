@@ -1,0 +1,25 @@
+[
+  {
+    "id": "EVID-000252",
+    "caseId": "PIR-2027-000003",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2611.25673v1#page=29",
+    "description": "表 11 的三组编程题分别有 33、31、32 题。按每题三次、等权且无剔除计算，第一组成功 61 次得 61.6%，62 次得 62.6%，中间没有能显示为 62.1% 的整数计数。",
+    "method": "核对 v1 第 19–20 页二元定义及式（6）、第 26 页表 11、第 29 页表 13 和项目网站 138e4e42 的 script.js 第 78 行。对分母 99、93、96、288 枚举成功次数，容许两侧各 0.05 个百分点。四项均无解。假设每题两次，41/66、45/62、53/64 和合计 139/192 都吻合。各分子分母同乘三也吻合。",
+    "limitations": "两次和六次仅为假设。分组与汇总共享同一批题，实际运行次数、剔除规则和权重未知。未取得逐题日志或重跑模型，不能据此确定成因、意图或模型受益情况。",
+    "group": "compact-bench-2611-25673v1-table13",
+    "parents": [],
+    "credit": "@qingjuncelujunbudui 核查并投稿（PR #535）",
+    "contributor": "@qingjuncelujunbudui",
+    "review": "来源已核对",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、编程、复算、双语撰写和提交。维护侧使用 Codex 核对论文、固定项目数据、整数枚举和互动卡及复制文案，未作独立人工复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "independence": "网站与论文列出同一组数值，汇总来自三个分组。同源核对，不计作独立印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/eb3ea051ff9e2f66ccb04255212c1728d395eb71/submissions/compact-avg3/README.md",
+    "attachments": []
+  }
+]

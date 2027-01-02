@@ -1,0 +1,26 @@
+[
+  {
+    "id": "EVID-000253",
+    "caseId": "PIR-2027-000004",
+    "position": "支持",
+    "source": "https://github.com/sierra-research/tau-bench/tree/b581e61d8c17712b0849473b9956ba58b2c9632b/historical_trajectories",
+    "code": "https://github.com/sierra-research/tau-bench/blob/b581e61d8c17712b0849473b9956ba58b2c9632b/tau_bench/envs/base.py#L124-L163",
+    "description": "GPT-4o 零售任务 70 第 0 轮报出差价 22.55 美元，却没有调用换货工具。旧分数为 1，补查数据库后为 0。GPT-4o 零售通过数从 278 降到 251，航空仍为 84。Sonnet 零售从 637 降到 561，航空从 184 降到 177。",
+    "method": "核对论文 v1 第 4 页的乘积规则、初版 6f4b7180、2024 年 11 月的 b581e61 和上游修复 PR #16。按固定版本的 115 道零售题、50 道航空题和初始数据库，分开执行参考写操作与助手实际写操作。只对发给用户的回复检查指定文字。保留 14 条未记录终局评分的原零分。Sonnet 航空数组下标 58、61 的订票参数含后续取消时追加的退款，按当时订票回执还原支付列表，两条原本均为零分。逐条核对 2,762 次写操作回执、1,980 条旧分数和完整数据库终态。总通过数从 1,183 降为 1,073。",
+    "limitations": "模拟器在用户同意换货时结束对话，客服可能没有继续操作的机会。初版同时检查两项，上游于 2024 年 12 月 10 日在 PR #16 合入修复。未重跑模型、用户模拟器或核定榜单使用的版本，不能据此修改论文成绩或排名。",
+    "group": "tau-bench-airline-2406-12045",
+    "parents": [],
+    "credit": "@qingjuncelujunbudui 核查并投稿（PR #537），Sierra 提供公开实现和历史轨迹",
+    "contributor": "@qingjuncelujunbudui",
+    "review": "来源已核对",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、编程、复算、双语撰写和提交。维护侧使用 Codex 核对原文和代码，自编离线程序调用固定版本写操作函数，复算四份存档，自查导读、互动与分享卡。未作独立人工复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "independence": "与 PIR-2026-000088 的 EVID-000114 共用两份航空轨迹。本案核对保留对话的历史判分，前案测试直接转人工。共用材料不计作独立印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8d5c20ae9ebc70f3a3a341cf57393c206849ae11/submissions/tau-replay/README.md",
+    "attachments": []
+  }
+]

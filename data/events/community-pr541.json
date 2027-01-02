@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000258",
+    "caseId": "PIR-2027-000012",
+    "date": "2027-01-01",
+    "description": "登记 PR #541（1ff8586e）的 EVID-000261。可复算首个匹配项与明确结尾的差异，原程序的逐题选择仍待核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/541"
+  }
+]

@@ -1,0 +1,330 @@
+{
+  "paper": "https://arxiv.org/abs/2303.04137v5",
+  "page": 7,
+  "table": 3,
+  "code_commit": "5ba07ac6661db573af695b419a7947ecb704690f",
+  "inputs": {
+    "diffusion_policy/common/sampler.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/common/sampler.py",
+      "sha256": "3dc7afb686a418abf4ceee4648dafb7e1be901bb70b1539530f9f9964cad1688",
+      "bytes": 5891
+    },
+    "diffusion_policy/dataset/pusht_dataset.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/dataset/pusht_dataset.py",
+      "sha256": "966adacc891377722c9efc261b50aab02325423ec934898192a90904416d7914",
+      "bytes": 3217
+    },
+    "diffusion_policy/dataset/pusht_image_dataset.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/dataset/pusht_image_dataset.py",
+      "sha256": "1c3cc71f10cdf71d0bfbea411068a62ef876ee7508dfd7c1d1cfbe770650b0f5",
+      "bytes": 3584
+    },
+    "diffusion_policy/workspace/train_diffusion_unet_lowdim_workspace.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/workspace/train_diffusion_unet_lowdim_workspace.py",
+      "sha256": "aca3bbbd1759148f67f648285c241a488e2ab1469dd5eb6a158fc445c72b6e1c",
+      "bytes": 12401
+    },
+    "diffusion_policy/workspace/train_diffusion_unet_hybrid_workspace.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/workspace/train_diffusion_unet_hybrid_workspace.py",
+      "sha256": "1d69542bdb37906c899f25465e0c178b0581cbf4760de326a78899d67b0cd029",
+      "bytes": 12070
+    },
+    "diffusion_policy/workspace/train_diffusion_transformer_lowdim_workspace.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/workspace/train_diffusion_transformer_lowdim_workspace.py",
+      "sha256": "99709af16d4d7cf27fe6007c0f378caebf0b4505833ffc7bf6d3fff84f44bf3a",
+      "bytes": 12304
+    },
+    "diffusion_policy/common/replay_buffer.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/common/replay_buffer.py",
+      "sha256": "c8d59f208525ed5c2164b67f85faf8642251d408533eec1639282076a79d80b4",
+      "bytes": 20511
+    },
+    "diffusion_policy/model/common/normalizer.py": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/model/common/normalizer.py",
+      "sha256": "92322852fc04d956d0dd43a2e41fb461dee246bbf97ddc7940186a9307525ed3",
+      "bytes": 11901
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/README.md",
+      "sha256": "51b6717d694a4ea4b476cf07c64651dc58643402beb0a27cda38a87cc58334b0",
+      "bytes": 25219
+    },
+    "img.yaml": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/image/pusht/diffusion_policy_cnn/config.yaml",
+      "sha256": "a335ac5d4fda88ef53b4c04788b58966e2a72c7540abb5465a22d4edac2e6f9b",
+      "bytes": 3743
+    },
+    "low.yaml": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/config.yaml",
+      "sha256": "e24a27f20dfb98ceaa7fc0fc57b3a4d4ea5f2d812d81772df1cd3b9ddb0e025d",
+      "bytes": 3531
+    },
+    "trans.yaml": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/config.yaml",
+      "sha256": "163cee1d7e0df0dc6c9864a67879daca9823b31428df8c8a1a86fa4d93be3006",
+      "bytes": 3506
+    },
+    "img-0.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/image/pusht/diffusion_policy_cnn/train_0/logs.json.txt",
+      "sha256": "5470494eabd609ddbf94ef8515cb5f94e3f1b19f79d71471ee9c97f67e63fdfd",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "img-1.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/image/pusht/diffusion_policy_cnn/train_1/logs.json.txt",
+      "sha256": "335c3d84199317b439da8d6530ba45b91fed88bdb77cbfbb3837b35d8082f4a4",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "img-2.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/image/pusht/diffusion_policy_cnn/train_2/logs.json.txt",
+      "sha256": "d3b9918ab312868ffeaa3af8250bf3e14465e4d3609423bd5374d3ca23e13394",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "low-0.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_0/logs.json.txt",
+      "sha256": "5656e97fc21b33b646050867d6874a6d89c5bc8984841144705d78131e71f231",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "low-1.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_1/logs.json.txt",
+      "sha256": "327f754ac449de6930c3f50e36777fb74d992528e3cf104dff0855fbd1c864ec",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "low-2.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_2/logs.json.txt",
+      "sha256": "2ecb6ca0d146dc2cdd9037d04527d2a23b9277a5247506334f8a317e8b0d77d2",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "trans-0.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_0/logs.json.txt",
+      "sha256": "42fb1e274c66fed8abcbc9ee557d5a1ff8a60d0a444d823be43a54854a1b59e8",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "trans-1.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_1/logs.json.txt",
+      "sha256": "0d8561d5dc2a510ed69b888719c8b67cd6924200a6995658e3821165d5475b56",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "trans-2.jsonl": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_2/logs.json.txt",
+      "sha256": "de94fc90852314002c583dce79079f9f24c91e4819a9c818a55d2c7fb12f79bd",
+      "bytes": 131072,
+      "range": "bytes=0-131071"
+    },
+    "pusht.zip": {
+      "url": "https://diffusion-policy.cs.columbia.edu/data/training/pusht.zip",
+      "sha256": "63d52a114a3f010861f0181309d165b7d69133ccae426ece2fc94caed147bdf9",
+      "bytes": 30988725
+    }
+  },
+  "file_episodes": 206,
+  "file_steps": 25650,
+  "episode_length_range": [
+    49,
+    246
+  ],
+  "results": {
+    "low": {
+      "dataset_class": "PushTLowdimDataset",
+      "seed": 42,
+      "horizon": 16,
+      "pad_before": 1,
+      "pad_after": 7,
+      "initial_validation": 4,
+      "initial_training": 202,
+      "new_validation_from_downsampling": 112,
+      "training": {
+        "episodes": 90,
+        "raw_steps": 11356,
+        "windows": 10726,
+        "no_window_crosses_boundary": true
+      },
+      "validation": {
+        "episodes": 116,
+        "raw_steps": 14294,
+        "windows": 13482,
+        "no_window_crosses_boundary": true
+      },
+      "batch_size": 256,
+      "batches": 42,
+      "training_mask_sha256": "d2f3a8d91309409b7ee00581510654d103ac82aad3abe08092dada47ebbb251d",
+      "control_without_limit": {
+        "train": 202,
+        "val": 4,
+        "windows": 23804,
+        "batches": 93
+      },
+      "observed_log_prefixes": [
+        {
+          "run": 0,
+          "complete_epochs_checked": 31,
+          "steps_per_complete_epoch": 42,
+          "first_three_epoch_last_global_steps": [
+            41,
+            83,
+            125
+          ]
+        },
+        {
+          "run": 1,
+          "complete_epochs_checked": 31,
+          "steps_per_complete_epoch": 42,
+          "first_three_epoch_last_global_steps": [
+            41,
+            83,
+            125
+          ]
+        },
+        {
+          "run": 2,
+          "complete_epochs_checked": 31,
+          "steps_per_complete_epoch": 42,
+          "first_three_epoch_last_global_steps": [
+            41,
+            83,
+            125
+          ]
+        }
+      ]
+    },
+    "img": {
+      "dataset_class": "PushTImageDataset",
+      "seed": 42,
+      "horizon": 16,
+      "pad_before": 1,
+      "pad_after": 7,
+      "initial_validation": 4,
+      "initial_training": 202,
+      "new_validation_from_downsampling": 112,
+      "training": {
+        "episodes": 90,
+        "raw_steps": 11356,
+        "windows": 10726,
+        "no_window_crosses_boundary": true
+      },
+      "validation": {
+        "episodes": 116,
+        "raw_steps": 14294,
+        "windows": 13482,
+        "no_window_crosses_boundary": true
+      },
+      "batch_size": 64,
+      "batches": 168,
+      "training_mask_sha256": "d2f3a8d91309409b7ee00581510654d103ac82aad3abe08092dada47ebbb251d",
+      "control_without_limit": {
+        "train": 202,
+        "val": 4,
+        "windows": 23804,
+        "batches": 372
+      },
+      "observed_log_prefixes": [
+        {
+          "run": 0,
+          "complete_epochs_checked": 8,
+          "steps_per_complete_epoch": 168,
+          "first_three_epoch_last_global_steps": [
+            167,
+            335,
+            503
+          ]
+        },
+        {
+          "run": 1,
+          "complete_epochs_checked": 8,
+          "steps_per_complete_epoch": 168,
+          "first_three_epoch_last_global_steps": [
+            167,
+            335,
+            503
+          ]
+        },
+        {
+          "run": 2,
+          "complete_epochs_checked": 8,
+          "steps_per_complete_epoch": 168,
+          "first_three_epoch_last_global_steps": [
+            167,
+            335,
+            503
+          ]
+        }
+      ]
+    },
+    "trans": {
+      "dataset_class": "PushTLowdimDataset",
+      "seed": 42,
+      "horizon": 10,
+      "pad_before": 1,
+      "pad_after": 7,
+      "initial_validation": 4,
+      "initial_training": 202,
+      "new_validation_from_downsampling": 112,
+      "training": {
+        "episodes": 90,
+        "raw_steps": 11356,
+        "windows": 11266,
+        "no_window_crosses_boundary": true
+      },
+      "validation": {
+        "episodes": 116,
+        "raw_steps": 14294,
+        "windows": 14178,
+        "no_window_crosses_boundary": true
+      },
+      "batch_size": 256,
+      "batches": 45,
+      "training_mask_sha256": "d2f3a8d91309409b7ee00581510654d103ac82aad3abe08092dada47ebbb251d",
+      "control_without_limit": {
+        "train": 202,
+        "val": 4,
+        "windows": 25016,
+        "batches": 98
+      },
+      "observed_log_prefixes": [
+        {
+          "run": 0,
+          "complete_epochs_checked": 30,
+          "steps_per_complete_epoch": 45,
+          "first_three_epoch_last_global_steps": [
+            44,
+            89,
+            134
+          ]
+        },
+        {
+          "run": 1,
+          "complete_epochs_checked": 30,
+          "steps_per_complete_epoch": 45,
+          "first_three_epoch_last_global_steps": [
+            44,
+            89,
+            134
+          ]
+        },
+        {
+          "run": 2,
+          "complete_epochs_checked": 30,
+          "steps_per_complete_epoch": 45,
+          "first_three_epoch_last_global_steps": [
+            44,
+            89,
+            134
+          ]
+        }
+      ]
+    }
+  },
+  "all_three_training_masks_identical": true,
+  "matched_complete_epochs_in_nine_prefixes": 207,
+  "all_assertions_passed": true,
+  "scope": "Original dataset split methods, sequence-index builder, sequence sampler and PyTorch DataLoader length. Read numerical Zarr data, skipped images and Numba compilation. Matched against complete epochs from the first 131072 bytes of nine released logs.",
+  "limits": "Training samples only. Normalization can access the whole replay buffer. Epoch lengths cannot identify which episodes were seen. No full training, rollout, or inference about the effect on scores.",
+  "rights": "Original measurements CC BY 4.0. No upstream code, trajectories or log contents bundled."
+}

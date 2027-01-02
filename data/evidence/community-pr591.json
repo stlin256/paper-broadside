@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000276",
+    "caseId": "PIR-2027-000027",
+    "position": "支持",
+    "source": "https://aclanthology.org/2025.acl-long.327.pdf#page=14",
+    "code": "https://github.com/THUDM/AlignMMBench/blob/382fd0ca392aa9d7e5ffcc11af612d709ebcc7a7/evaluate.py#L175-L204",
+    "description": "从附录 A.2 图 5 的计数轴换算，GPT-4o 约 6.18，CogVLM2 约 5.81。第 6548 页表 3 的计数列依次为 5.20、5.75。两者之差由正 0.37 变为负 0.55。描述任务作对照，两处差值均为正，分别为 0.50 和 0.55。",
+    "method": "按图例颜色匹配十条线，用三圈刻度确定中心值和单位长度，按轴读取 130 个顶点。按两位小数与表 3 同名分项比，123 格不同，其中 40 格相差至少 0.10 分。四项第一名变化超出常规舍入误差。正式版图 5 与预印本 v2 图 4、v3 对应雷达图的图内解压指令相同，图上 128 格与 v2 表 3 相符。v3 表格及项目站分项与正式表一致。",
+    "limitations": "可能沿用早期图，也可能对应不同轮次或模型版本。模型标签不能保证权重相同。放回表 3 全部 16 个看图模型，计数第一是 Claude（6.79）。未核实逐题得分或重跑模型，无法确定原因、实际表现或总榜是否有误。维护侧分段核读原始 PDF 对象，未校验整本摘要。",
+    "group": "alignmmbench-2406.09295",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）辅助检索、推导、编程、测量、绘图、写作和自查。本人在 PR #591 评论 8279350868 确认当前正文、三件附件、互动、分享卡和许可，声明无已知相关利益关系并撤销保留草稿的要求。维护侧用 Codex 另写程序复算绘图坐标、核对表格并自查互动与复制，未执行投稿脚本，未作独立人工科学复核。",
+    "independence": "正式版、两版预印本和项目网页共享研究来源。脚本、重绘图和维护复算使用相同图表，不计为独立模型实验。",
+    "parents": [],
+    "credit": "@AIlIIl1024 核查并投稿（PR #591）",
+    "contributor": "@AIlIIl1024",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序、文档和重绘图按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/91dbd5784884f5e52d77049f4d1138e7e61c46e7/submissions/alignmmbench-figure5/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/91dbd5784884f5e52d77049f4d1138e7e61c46e7/submissions/alignmmbench-figure5/evidence/check.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/91dbd5784884f5e52d77049f4d1138e7e61c46e7/submissions/alignmmbench-figure5/evidence/results.json"
+      },
+      {
+        "label": "counting.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/91dbd5784884f5e52d77049f4d1138e7e61c46e7/submissions/alignmmbench-figure5/evidence/counting.png"
+      }
+    ]
+  }
+]

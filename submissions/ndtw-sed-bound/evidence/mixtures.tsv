@@ -1,0 +1,5 @@
+scenario	ABC	ADC	ABE	ADE	success_pct	ungated_pct	sed_pct
+random_A	137	0	56	807	13.7	16.5	13.7
+random_B	0	137	330	533	13.7	16.5	0.0
+goal	96	191	0	713	28.7	9.6	9.6
+fidelity	94	191	0	715	28.5	9.4	9.4

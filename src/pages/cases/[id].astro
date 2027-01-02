@@ -1,6 +1,7 @@
 ---
 import { evidenceLabel } from "../../explain.mjs";
 import EvidenceCard from "../../Evidence.jsx";
+import { renderRecord } from "../../preview.mjs";
 import { readers } from "../../../scripts/readers.mjs";
 import Story from "../../Story.astro";
 import Star from "../../Star.astro";
@@ -10,12 +11,19 @@ import AttachmentReader from "../../AttachmentReader.astro";
 import { filesFor } from "../../attachments.mjs";
 import { snapshots } from "../../snapshots.mjs";
 import { cases, positions, base, repo, tasks, link } from "../../lib";
-import { otherCasesForPaper, paperLinks } from "../../cases.mjs";
+import { indexPaperCases, paperLinks } from "../../cases.mjs";
+import PaperNavigation from "../../PaperNavigation.astro";
 export function getStaticPaths() {
-  return cases.map((c) => ({ params: { id: c.id }, props: { c } }));
+  const lookup = indexPaperCases(cases);
+  return cases.map((c) => ({
+    params: { id: c.id },
+    props: { c, ...lookup(c) },
+  }));
 }
-const { c } = Astro.props;
-const related = otherCasesForPaper(cases, c);
+const { c, related, candidates } = Astro.props;
+const records = new Map(await Promise.all(c.evidence
+  .filter(e => readers[e.id]?.调查记录)
+  .map(async e => [e.id, await renderRecord(readers[e.id].调查记录, e)] as const)));
 const files = c.evidence.flatMap(filesFor).map((file) => {
   const snapshot = snapshots.get(file.url);
   return {
@@ -27,7 +35,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
 
 <Layout title={c.id} record={c}>
   <div class="crumb">
-    <a href={base + "cases/"}>← 案件库</a>
+    <a data-case-return href={base + "cases/"}>← 案件库</a>
     <code>
       {c.id} / {c.scope} / {c.category}
     </code>
@@ -38,9 +46,10 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     .map((e) => (
       <div data-evidence-card id={"reader-" + e.id}>
         <EvidenceCard
-          attribution={evidenceLabel(e) + " · " + e.id}
+          attribution={(readers[e.id].editorial ? "本站摘抄示例 · " : "") + evidenceLabel(e) + " · " + e.id}
           entry={{
             ...readers[e.id],
+            record:records.get(e.id),
             images: readers[e.id].images.map(({ stage, caption, name }) => ({
               stage,
               caption,
@@ -88,21 +97,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       <a href={base + "methodology/"}>如何解读？</a>
       　出版处理不代表对研究者的定性。
     </small>
-    {related.length > 0 && (
-      <details class="mt-4">
-        <summary>同一篇论文的其他调查（{related.length}）</summary>
-        <ul class="mt-2 space-y-2">
-          {related.map((item) => (
-            <li>
-              <a href={link(item.id)}>
-                {item.explanation?.headline ?? item.claim}
-              </a>{" "}
-              <small>{item.id}</small>
-            </li>
-          ))}
-        </ul>
-      </details>
-    )}
+    <PaperNavigation {c} {related} {candidates} />
   </article>
   <div class="sectionHead">
     <h2>
@@ -115,9 +110,17 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       </a>
     </p>
   </div>
+  <div class="flex flex-wrap gap-3 my-3">
+    {positions.map(p => <a href={"#group-" + p}>{p} {c.evidence.filter(e => e.position === p).length}</a>)}
+    {c.evidence.some(e => e.response)
+      ? c.evidence.filter(e => e.response).map(e => <a href={"#" + e.id}>作者回应 · {e.id}</a>)
+      : <span class="muted">未登记作者回应</span>}
+    {c.status === "更正" && <a href="#history">更正记录</a>}
+    {!!c.open.length && <a href="#questions">开放问题 {c.open.length}</a>}
+  </div>
   <div class="ledger grid lg:grid-cols-3 gap-3">
     {positions.map((p) => (
-      <section>
+      <section id={"group-" + p}>
         <h3>
           {p === "支持"
             ? "支持这条发现的材料"
@@ -228,6 +231,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     <Icon name="time" />
     事件时间线
   </h2>
+  <div id="history"></div>
   {c.events.map((e) => (
     <p id={e.id}>
       {e.date}　<a href={e.source}>{e.description} ↗</a>　<code>{e.id}</code>
@@ -241,3 +245,27 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
   </p>
   <Star placement="case" />
 </Layout>
+
+<script>
+  import { caseOrigin } from "../../case-return.mjs";
+
+  const back = document.querySelector<HTMLAnchorElement>("[data-case-return]")!;
+  const nav = window.navigation;
+  const origin = caseOrigin(new URL(back.href), location, nav, document.referrer);
+  if (origin) {
+    back.href = origin.href;
+    back.textContent = origin.list ? "← 返回列表" : "← 返回上一页";
+    const initial = location.href;
+    back.addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (origin.index != null && nav.currentEntry && nav.entries()[origin.index]?.url === origin.href) {
+        event.preventDefault();
+        history.go(origin.index - nav.currentEntry.index);
+      } else if (!nav && location.href === initial && history.length > 1) {
+        // Referrers omit fragments. Native back preserves the original group and scroll position.
+        event.preventDefault();
+        history.back();
+      }
+    });
+  }
+</script>

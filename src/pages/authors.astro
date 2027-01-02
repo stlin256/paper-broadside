@@ -13,7 +13,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
 
 <Layout title="作者论文索引">
   <h1 class="mascot">
-    <img src={base + "doi.webp"} width="70" height="68" alt="" />
+    <img src={base + "ui/doi.webp"} width="70" height="68" alt="" />
     作者论文索引
   </h1>
   <p>
@@ -195,9 +195,8 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     mergeLibrary,
   } from "../library.mjs";
   const $ = (q) => document.querySelector(q);
-  const lib = $("#library"),
-    base = lib.dataset.base,
-    registry = indexRegistryCases(JSON.parse(lib.dataset.cases));
+  const lib = $("#library"), base = lib.dataset.base;
+  let registry;
   const input = $("form input"),
     msg = $("#msg"),
     options = $("#choices"),
@@ -244,6 +243,12 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     options.replaceChildren();
     msg.textContent = "";
   };
+  const authorQuery = new URLSearchParams(location.search).get("q");
+  if (authorQuery) {
+    input.value = authorQuery.slice(0, 140);
+    input.dispatchEvent(new Event("input"));
+    msg.textContent = "请核对姓名或 ID，点击查找作者后查询外部数据库。";
+  }
   $("#direct").onclick = async () => {
     if (!input.value.trim()) {
       input.focus();
@@ -272,6 +277,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     $("#save").disabled = !items.some((x) => x.selected);
   }
   function merge(r) {
+    registry ??= indexRegistryCases(JSON.parse(lib.dataset.cases));
     mergeCoverage(sources, r);
     mergeLibrary(items, r);
     $("#results").hidden = false;
@@ -457,7 +463,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   $("#copyReview").onclick = async () => {
     const prompt = confirmed
       ? promptFor(confirmed) + " 请优先使用所附清单并保留排除项。"
-      : "请读 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md ，按附件 JSON 核对作者归属、补漏去重，逐篇按仓库 docs/INVESTIGATE.md 的 SOP 优先复推关键公式、追踪代码执行路径，用最小样例核查差异，区分静态推断与实测。保留排除项，记录进度和反证，未取得全文的单列。每篇新投稿按八段模板写通俗导读、GenUI 互动步骤、可单独分享的证据卡和调查记录。标题直接写发现。导读先说研究要解决什么，再用有出处的例子讲清原要求、核查结果和可能影响。解释必要术语，标明假设和局限。实际操作互动卡，核对原说法、动手步骤和揭晓结果，复制证据卡并脱离正文检查条件、来源、局限和其他解释。无法预览时说明缺口。将全文、附件、互动记录、复制文案和目标分支交我核对，等我明确同意公开后再逐项向 stlin256/paper-broadside 提交 Draft PR 并返回链接。";
+      : "请读 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md ，按附件 JSON 核对作者归属、补漏去重，逐篇按仓库 docs/INVESTIGATE.md 的 SOP 优先复推关键公式、追踪代码执行路径，用最小样例核查差异，区分静态推断与实测。保留排除项，记录进度和反证，未取得全文的单列。每篇新投稿按八段模板写通俗导读、GenUI 互动步骤、可单独分享的证据卡和调查记录。随后添加证据摘抄区块，至少一条，标出重点或框选配图，注明来源、版本、位置和批注。标题直接写发现。导读先说研究要解决什么，再用有出处的例子讲清原要求、核查结果和可能影响。解释必要术语，标明假设和局限。实际操作互动卡，核对原说法、动手步骤和揭晓结果，复制证据卡并脱离正文检查条件、来源、局限和其他解释。无法预览时说明缺口。将全文、摘抄、附件、互动记录、复制文案和目标分支交我核对，等我明确同意公开后再逐项向 stlin256/paper-broadside 提交 Draft PR 并返回链接。";
     const ta = $("textarea");
     ta.value = prompt;
     try {

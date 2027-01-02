@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000261",
+    "caseId": "PIR-2027-000015",
+    "date": "2027-01-01",
+    "description": "登记 PR #525（6aa6e422）的 EVID-000264。按上游 Issue #26 已披露的问题登记八组归档的复算和顺序对照。缺失输入的原因与线上使用范围待查。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/525"
+  }
+]

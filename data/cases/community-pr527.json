@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000019",
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "journal": "arXiv:2303.04137v5",
+    "published": "2024-03-14",
+    "doi": "10.48550/arxiv.2303.04137",
+    "paperUrl": "https://arxiv.org/abs/2303.04137v5",
+    "category": "具身与机器人",
+    "claim": "表 3 为模拟 Push-T 列出 200 条人工示范。按三份公开实验配置和原抽样程序，数据包的 206 条示范中有 90 条生成训练窗口，116 条用于验证。九份公开日志前缀中 207 个完整轮次的批数均与该划分吻合。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "表 3 的 200 条与发布包的 206 条各按什么口径统计？能否提供对应训练运行的示范编号、数据版本及设置上限的依据？",
+        "resolved": false
+      }
+    ]
+  }
+]

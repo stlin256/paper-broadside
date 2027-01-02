@@ -1,25 +1,15 @@
 ---
+import { swarmItem } from "./swarm-data.mjs";
 import { link, positions } from "./lib";
 import { filesFor } from "./attachments.mjs";
 const { c, searchable = false } = Astro.props;
 const count = c.evidence.flatMap(filesFor).length;
+const index = searchable ? swarmItem(c, link(c.id), false) : undefined;
 ---
 
 <div
   class="row"
-  data-search={searchable ? JSON.stringify(c).toLowerCase() : undefined}
-  data-fields={searchable ? JSON.stringify([
-    c.category,
-    c.level,
-    c.assessment,
-    c.response,
-    c.status,
-    c.published.slice(0, 4),
-    c.created.slice(0, 4),
-    c.open.length ? "待调查" : "无开放任务",
-    c.scope,
-  ]) : undefined}
-  data-doi={searchable ? c.doi?.toLowerCase() : undefined}
+  data-swarm-item={index && JSON.stringify(index)}
 >
   <div>
     <a href={link(c.id)}>
@@ -52,6 +42,7 @@ const count = c.evidence.flatMap(filesFor).length;
     </span>{" "}
     {c.explanation?.demo && <a href={link(c.id) + "#story"}>动手试试 →</a>}{" "}
     {c.status}
+    {searchable && <small class="block">{c.response === "有回应" ? "有作者回应" : "未登记作者回应"}</small>}
     <br />
     <small class="tally">
       {positions.map((p) => (

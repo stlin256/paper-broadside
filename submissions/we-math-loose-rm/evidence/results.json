@@ -1,0 +1,364 @@
+{
+  "revision": "190acc44f843350d3b6508ae1ec40679a2da20fb",
+  "sha256": {
+    "data/testmini.json": "6e849930f3947ff1aaad0462519d6f97c65fec3453d8e05b7bb530c7af42e3e1",
+    "data/knowledge_structure_nodes.json": "eb7026fd92c1203f8402d610bf08df2ac7d85cc2e8b6d68b52999dd71d7cdf54",
+    "evaluation/four_dimensional_metrics.py": "3a20e9b4ae3bf04fcf9ff8f09be34aa82f1f64d9fc51fcd5fe94798b9b05a923",
+    "evaluation/accuracy.py": "173b1cb58ce8e9f3f52fa954753ef63e63759cb5ae7b46c79c8ccb46cb7362eb"
+  },
+  "rows": 1740,
+  "groups": 525,
+  "same_final_letter": {
+    "2": 335,
+    "3": 158
+  },
+  "counts": {
+    "A": {
+      "whole": 153,
+      "sub": 432,
+      "last": 159,
+      "whole_and_last": 144,
+      "only_last": 70,
+      "S2": 107,
+      "S3": 46,
+      "Strict": {
+        "IK": 365,
+        "IG": 7,
+        "CM": 55,
+        "RM": 98,
+        "rm_rate": "64.05%",
+        "avg": "11.14%"
+      },
+      "Loose": {
+        "IK": 365,
+        "IG": 7,
+        "CM": 150,
+        "RM": 3,
+        "rm_rate": "1.96%",
+        "avg": "29.24%"
+      }
+    },
+    "B": {
+      "whole": 162,
+      "sub": 345,
+      "last": 158,
+      "whole_and_last": 150,
+      "only_last": 97,
+      "S2": 108,
+      "S3": 54,
+      "Strict": {
+        "IK": 362,
+        "IG": 1,
+        "CM": 34,
+        "RM": 128,
+        "rm_rate": "79.01%",
+        "avg": "6.57%"
+      },
+      "Loose": {
+        "IK": 362,
+        "IG": 1,
+        "CM": 157,
+        "RM": 5,
+        "rm_rate": "3.09%",
+        "avg": "30.00%"
+      }
+    },
+    "C": {
+      "whole": 148,
+      "sub": 306,
+      "last": 147,
+      "whole_and_last": 141,
+      "only_last": 92,
+      "S2": 101,
+      "S3": 47,
+      "Strict": {
+        "IK": 376,
+        "IG": 1,
+        "CM": 34,
+        "RM": 114,
+        "rm_rate": "77.03%",
+        "avg": "6.57%"
+      },
+      "Loose": {
+        "IK": 376,
+        "IG": 1,
+        "CM": 144,
+        "RM": 4,
+        "rm_rate": "2.70%",
+        "avg": "27.52%"
+      }
+    },
+    "D": {
+      "whole": 62,
+      "sub": 131,
+      "last": 61,
+      "whole_and_last": 58,
+      "only_last": 49,
+      "S2": 44,
+      "S3": 18,
+      "Strict": {
+        "IK": 462,
+        "IG": 1,
+        "CM": 7,
+        "RM": 55,
+        "rm_rate": "88.71%",
+        "avg": "1.43%"
+      },
+      "Loose": {
+        "IK": 462,
+        "IG": 1,
+        "CM": 58,
+        "RM": 4,
+        "rm_rate": "6.45%",
+        "avg": "11.14%"
+      }
+    },
+    "swap_A": {
+      "whole": 153,
+      "sub": 431,
+      "last": 158,
+      "whole_and_last": 5,
+      "only_last": 2,
+      "S2": 107,
+      "S3": 46,
+      "Strict": {
+        "IK": 334,
+        "IG": 38,
+        "CM": 3,
+        "RM": 150,
+        "rm_rate": "98.04%",
+        "avg": "4.19%"
+      },
+      "Loose": {
+        "IK": 334,
+        "IG": 38,
+        "CM": 82,
+        "RM": 71,
+        "rm_rate": "46.41%",
+        "avg": "19.24%"
+      }
+    },
+    "swap_B": {
+      "whole": 162,
+      "sub": 346,
+      "last": 159,
+      "whole_and_last": 9,
+      "only_last": 4,
+      "S2": 108,
+      "S3": 54,
+      "Strict": {
+        "IK": 334,
+        "IG": 29,
+        "CM": 4,
+        "RM": 158,
+        "rm_rate": "97.53%",
+        "avg": "3.52%"
+      },
+      "Loose": {
+        "IK": 334,
+        "IG": 29,
+        "CM": 64,
+        "RM": 98,
+        "rm_rate": "60.49%",
+        "avg": "14.95%"
+      }
+    },
+    "all_right": {
+      "whole": 525,
+      "sub": 1215,
+      "last": 525,
+      "whole_and_last": 525,
+      "only_last": 0,
+      "S2": 360,
+      "S3": 165,
+      "Strict": {
+        "IK": 0,
+        "IG": 0,
+        "CM": 525,
+        "RM": 0,
+        "rm_rate": "0.00%",
+        "avg": "100.00%"
+      },
+      "Loose": {
+        "IK": 0,
+        "IG": 0,
+        "CM": 525,
+        "RM": 0,
+        "rm_rate": "0.00%",
+        "avg": "100.00%"
+      }
+    },
+    "all_wrong": {
+      "whole": 0,
+      "sub": 0,
+      "last": 0,
+      "whole_and_last": 0,
+      "only_last": 0,
+      "S2": 0,
+      "S3": 0,
+      "Strict": {
+        "IK": 525,
+        "IG": 0,
+        "CM": 0,
+        "RM": 0,
+        "rm_rate": null,
+        "avg": "0.00%"
+      },
+      "Loose": {
+        "IK": 525,
+        "IG": 0,
+        "CM": 0,
+        "RM": 0,
+        "rm_rate": null,
+        "avg": "0.00%"
+      }
+    }
+  },
+  "pairing_control_A": {
+    "by_steps": [
+      {
+        "n": 360,
+        "last_A": 112,
+        "at_risk": 61,
+        "observed": 3,
+        "mean_RM_count": "1891/45"
+      },
+      {
+        "n": 165,
+        "last_A": 47,
+        "at_risk": 12,
+        "observed": 0,
+        "mean_RM_count": "472/55"
+      }
+    ],
+    "pairs_of_shifts": 59400,
+    "expected_count": "25049/495",
+    "expected_rate": "33.07%"
+  },
+  "official": {
+    "python": "3.12.14",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5",
+    "scored": {
+      "A": {
+        "S1": "35.56%",
+        "S2": "29.72%",
+        "S3": "27.88%",
+        "Model": "A",
+        "Score (Strict)": "11.14%",
+        "InsufficientKnowledge (Strict)": "69.52% (365)",
+        "InadequateGeneralization (Strict)": "1.33% (7)",
+        "CompleteMastery (Strict)": "10.48% (55)",
+        "RoteMemorization (Strict)": "64.05% (98)",
+        "Score (Loose)": "29.24%",
+        "InsufficientKnowledge (Loose)": "69.52% (365)",
+        "InadequateGeneralization (Loose)": "1.33% (7)",
+        "CompleteMastery (Loose)": "28.57% (150)",
+        "RoteMemorization (Loose)": "1.96% (3)"
+      },
+      "B": {
+        "S1": "28.40%",
+        "S2": "30.00%",
+        "S3": "32.73%",
+        "Model": "B",
+        "Score (Strict)": "6.57%",
+        "InsufficientKnowledge (Strict)": "68.95% (362)",
+        "InadequateGeneralization (Strict)": "0.19% (1)",
+        "CompleteMastery (Strict)": "6.48% (34)",
+        "RoteMemorization (Strict)": "79.01% (128)",
+        "Score (Loose)": "30.00%",
+        "InsufficientKnowledge (Loose)": "68.95% (362)",
+        "InadequateGeneralization (Loose)": "0.19% (1)",
+        "CompleteMastery (Loose)": "29.90% (157)",
+        "RoteMemorization (Loose)": "3.09% (5)"
+      },
+      "C": {
+        "S1": "25.19%",
+        "S2": "28.06%",
+        "S3": "28.48%",
+        "Model": "C",
+        "Score (Strict)": "6.57%",
+        "InsufficientKnowledge (Strict)": "71.62% (376)",
+        "InadequateGeneralization (Strict)": "0.19% (1)",
+        "CompleteMastery (Strict)": "6.48% (34)",
+        "RoteMemorization (Strict)": "77.03% (114)",
+        "Score (Loose)": "27.52%",
+        "InsufficientKnowledge (Loose)": "71.62% (376)",
+        "InadequateGeneralization (Loose)": "0.19% (1)",
+        "CompleteMastery (Loose)": "27.43% (144)",
+        "RoteMemorization (Loose)": "2.70% (4)"
+      },
+      "D": {
+        "S1": "10.78%",
+        "S2": "12.22%",
+        "S3": "10.91%",
+        "Model": "D",
+        "Score (Strict)": "1.43%",
+        "InsufficientKnowledge (Strict)": "88.00% (462)",
+        "InadequateGeneralization (Strict)": "0.19% (1)",
+        "CompleteMastery (Strict)": "1.33% (7)",
+        "RoteMemorization (Strict)": "88.71% (55)",
+        "Score (Loose)": "11.14%",
+        "InsufficientKnowledge (Loose)": "88.00% (462)",
+        "InadequateGeneralization (Loose)": "0.19% (1)",
+        "CompleteMastery (Loose)": "11.05% (58)",
+        "RoteMemorization (Loose)": "6.45% (4)"
+      },
+      "swap_A": {
+        "S1": "35.47%",
+        "S2": "29.72%",
+        "S3": "27.88%",
+        "Model": "swap_A",
+        "Score (Strict)": "4.19%",
+        "InsufficientKnowledge (Strict)": "63.62% (334)",
+        "InadequateGeneralization (Strict)": "7.24% (38)",
+        "CompleteMastery (Strict)": "0.57% (3)",
+        "RoteMemorization (Strict)": "98.04% (150)",
+        "Score (Loose)": "19.24%",
+        "InsufficientKnowledge (Loose)": "63.62% (334)",
+        "InadequateGeneralization (Loose)": "7.24% (38)",
+        "CompleteMastery (Loose)": "15.62% (82)",
+        "RoteMemorization (Loose)": "46.41% (71)"
+      },
+      "swap_B": {
+        "S1": "28.48%",
+        "S2": "30.00%",
+        "S3": "32.73%",
+        "Model": "swap_B",
+        "Score (Strict)": "3.52%",
+        "InsufficientKnowledge (Strict)": "63.62% (334)",
+        "InadequateGeneralization (Strict)": "5.52% (29)",
+        "CompleteMastery (Strict)": "0.76% (4)",
+        "RoteMemorization (Strict)": "97.53% (158)",
+        "Score (Loose)": "14.95%",
+        "InsufficientKnowledge (Loose)": "63.62% (334)",
+        "InadequateGeneralization (Loose)": "5.52% (29)",
+        "CompleteMastery (Loose)": "12.19% (64)",
+        "RoteMemorization (Loose)": "60.49% (98)"
+      },
+      "all_right": {
+        "S1": "100.00%",
+        "S2": "100.00%",
+        "S3": "100.00%",
+        "Model": "all_right",
+        "Score (Strict)": "100.00%",
+        "InsufficientKnowledge (Strict)": "0.00% (0)",
+        "InadequateGeneralization (Strict)": "0.00% (0)",
+        "CompleteMastery (Strict)": "100.00% (525)",
+        "RoteMemorization (Strict)": "0.00% (0)",
+        "Score (Loose)": "100.00%",
+        "InsufficientKnowledge (Loose)": "0.00% (0)",
+        "InadequateGeneralization (Loose)": "0.00% (0)",
+        "CompleteMastery (Loose)": "100.00% (525)",
+        "RoteMemorization (Loose)": "0.00% (0)"
+      },
+      "all_wrong": "RM undefined, ZeroDivisionError"
+    },
+    "pattern_checks": {
+      "two_step": 8,
+      "three_step": 16,
+      "modes": 2,
+      "disagreements": 0
+    }
+  }
+}

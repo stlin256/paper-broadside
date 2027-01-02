@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000030",
+    "title": "Windows Agent Arena: Evaluating Multi-Modal OS Agents at Scale",
+    "journal": "arXiv:2409.08264v2",
+    "published": "2024-09-13",
+    "paperUrl": "https://arxiv.org/abs/2409.08264v2",
+    "category": "评测口径",
+    "claim": "WindowsAgentArena 按操作后的文件评估四道 Writer 排版题。用公开文档构造四份遗漏指定修改的文件，固定版本的四组评分函数都返回 1。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "在论文实验使用的文档、评分版本和逐题轨迹中，经过 LibreOffice 保存后是否仍会出现这些情况？分别有多少次未完成的修改被计为成功？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+BigCodeBench 先跑子集再跑全量，两项成绩被当成三项
+BigCodeBench 用单元测试判断模型生成的代码能否通过，再对所有任务算平均通过率。命令行提供只评一部分任务的选项。我们合成 3 道题、每题 2 个解，只有第 1 题正确：先只评前 2 题得 0.500，再对同一份样本跑全量，程序直接复用上次结果，仍报 0.500 并标注 full，第 3 题始终没被评测；按全量应为 0.333。这是最小实测，不是真实模型成绩；已公布榜单是否受影响未查。
+原说法 · ADVANCED_USAGE.md 说 --selective_evaluate 只评指定子集，--subset full 指 BigCodeBench-Full 数据集；README 说评估在样本旁写 *_eval_results.json 和 *_pass_at_k.json。文档提醒结果会缓存、删除可重跑，没说子集结果能冒充全量，也未要求全量前删缓存。
+动手核对 · 跑 evidence/verify_partial_eval_cache.py：它从 git 对象读取 evaluate.py，用 3 道合成题（每题 2 个样本，题 0 对、题 1/2 错）。先全量运行，应评 3 题、得 1/3。再带 --selective_evaluate 评题 0、1，然后对同一份样本取消该参数跑一次，记录两次实际题号集合与结果。
+核对结果 · 实测：全量对照实际评 {0,1,2} 题，pass@1=0.333。反例首跑 {0,1}、0.500；取消参数后仍只有 {0,1}、标 full；按文档删结果文件重跑另报 KeyError。换全新结果与缓存路径后恢复 {0,1,2}、0.333。
+证据边界 · 最强替代解释：结果缓存是文档写明的设计，删文件即可重跑。但删掉结果文件后全量重跑会因只含 2 题的真值缓存而 KeyError；不删则静默复用子集并打印 full。项目 analysis/get_results.py 汇总时会跳过题数不足的文件（82–83、207–208 行），已发表榜单可能不受影响；本实测未用真实 148/1140 题数据。
+来源定位 · https://github.com/bigcode-project/bigcodebench/blob/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/evaluate.py#L260-L265 提交 09dd993f46c3（main，2025-10-15）：evaluate.py 第 150–154、225–248、260–265、360–380 行；选项与缓存说明见同提交 ADVANCED_USAGE.md 第 83、278 行；论文 arXiv:2406.15877v5（2026-11-13）摘要报告 1,140 道任务。

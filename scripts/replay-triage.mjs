@@ -1,10 +1,23 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync, mkdtempSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  mkdtempSync,
+  rmSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { posix, join } from "node:path";
-import { pathToFileURL } from "node:url";
-import { parseSubmission } from "../src/submission.mjs";
+import { parseSections, parseSubmission } from "../src/submission.mjs";
 import { parseFigures } from "../src/figures.mjs";
+import { parseExcerpts } from "../src/excerpts.mjs";
+import inFlight from "./in-flight-submissions.json" with { type: "json" };
+import {
+  arxivFromDoi,
+  arxivVersion,
+  normalizeDoi,
+} from "../skills/author-paper-review/scripts/identity.mjs";
 
 const repo = "stlin256/paper-broadside";
 const fields =
@@ -33,22 +46,179 @@ const mainPath = /^submissions\/(?:[^/]+\.md|[^/]+\/README\.md)$/;
 const isPaper = (f) =>
   f.path.startsWith("submissions/") && f.path !== "submissions/TEMPLATE.md";
 const shaIn = (s, sha) =>
-  [...s.matchAll(/\b[a-f\d]{7,40}\b/gi)].some((m) =>
-    sha.startsWith(m[0].toLowerCase()),
+  Boolean(sha) &&
+  [...(s || "").matchAll(/\b[a-f\d]{7,40}\b/gi)].some((m) =>
+    sha.toLowerCase().startsWith(m[0].toLowerCase()),
   );
+function openFence(line) {
+  const match = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+  if (!match) return null;
+  if (match[1][0] === "`" && match[2].includes("`")) return null;
+  return {
+    char: match[1][0],
+    len: match[1].length,
+    hasInfo: match[2].trim().length > 0,
+  };
+}
+function isClosingFence(line, fence) {
+  const match = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
+  return Boolean(
+    match && match[1][0] === fence.char && match[1].length >= fence.len,
+  );
+}
+function stripFences(text) {
+  const out = [];
+  let fence = null;
+  for (const line of text.replace(/\r/g, "").split("\n")) {
+    if (!fence) {
+      const opened = openFence(line);
+      if (opened) fence = opened;
+      else out.push(line);
+    } else if (isClosingFence(line, fence)) {
+      fence = null;
+    }
+  }
+  return out.join("\n");
+}
+function fenceDefects(lines, fromLine) {
+  let fence = null;
+  let swallowed = 0;
+  for (let i = fromLine; i < lines.length; i++) {
+    const line = lines[i];
+    if (!fence) {
+      fence = openFence(line);
+    } else if (isClosingFence(line, fence)) {
+      fence = null;
+    } else {
+      const inner = openFence(line);
+      if (
+        inner &&
+        inner.hasInfo &&
+        inner.char === fence.char &&
+        inner.len >= fence.len
+      )
+        swallowed++;
+    }
+  }
+  return [fence ? 1 : 0, swallowed];
+}
+function isBetterFenceParse(a, b) {
+  return a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+}
+function commentCloses(lines, lineIdx, afterOpenCol) {
+  if (lines[lineIdx].indexOf("-->", afterOpenCol) >= 0) return true;
+  let endLine = -1;
+  let endCol = -1;
+  for (let i = lineIdx + 1; i < lines.length; i++) {
+    const col = lines[i].indexOf("-->");
+    if (col >= 0) {
+      endLine = i;
+      endCol = col;
+      break;
+    }
+  }
+  if (endLine < 0) return false;
+  let fence = null;
+  let fenceStart = -1;
+  let sawClosedFence = false;
+  let openerAfterClosedFence = false;
+  for (let i = lineIdx + 1; i <= endLine; i++) {
+    const line = lines[i];
+    if (!fence) {
+      const opened = openFence(line);
+      if (opened) {
+        fence = opened;
+        fenceStart = i;
+        continue;
+      }
+      if (sawClosedFence) {
+        const prefix = i === endLine ? line.slice(0, endCol) : line;
+        if (prefix.includes("<!--")) openerAfterClosedFence = true;
+      }
+    } else if (i < endLine && isClosingFence(line, fence)) {
+      fence = null;
+      fenceStart = -1;
+      sawClosedFence = true;
+      openerAfterClosedFence = false;
+    }
+  }
+  if (!fence) return !(sawClosedFence && openerAfterClosedFence);
+  const keepFence = fenceDefects(lines, fenceStart);
+  const closeComment = fenceDefects(lines, endLine + 1);
+  return isBetterFenceParse(closeComment, keepFence);
+}
+function stripCommentsAndFences(md) {
+  const lines = md.replace(/\r/g, "").split("\n");
+  const parts = [];
+  let fence = null;
+  let inComment = false;
+  let plain = [];
+  const flushPlain = () => {
+    if (!plain.length) return;
+    parts.push(plain.join("\n").replace(/<!--[\s\S]*?-->/g, ""));
+    plain = [];
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!fence) {
+      if (!inComment) {
+        const opened = openFence(line);
+        if (opened) {
+          flushPlain();
+          fence = opened;
+          continue;
+        }
+      }
+      plain.push(line);
+      let cursor = 0;
+      while (cursor < line.length) {
+        if (!inComment) {
+          const start = line.indexOf("<!--", cursor);
+          if (start < 0) break;
+          if (!commentCloses(lines, i, start + 4)) break;
+          inComment = true;
+          cursor = start + 4;
+        } else {
+          const end = line.indexOf("-->", cursor);
+          if (end < 0) break;
+          inComment = false;
+          cursor = end + 3;
+        }
+      }
+    } else if (isClosingFence(line, fence)) {
+      fence = null;
+    }
+  }
+  flushPlain();
+  return parts.join("\n");
+}
+function sourceSection(md) {
+  const { text, headings } = parseSections(md);
+  const matches = headings.filter((h) => h.title === "来源定位");
+  if (matches.length)
+    return matches
+      .map((h) => {
+        const idx = headings.indexOf(h);
+        return stripFences(
+          text.slice(h.index + h.length, headings[idx + 1]?.index),
+        );
+      })
+      .join("\n");
+  return stripCommentsAndFences(md);
+}
 export function batches(prs) {
   const byId = new Map(prs.map((p) => [p.number, p])),
     out = new Map();
   for (const p of prs)
-    for (const c of p.comments) {
-      if (!/确认/.test(c.body)) continue;
+    for (const c of p.comments || []) {
+      if (!c.body || !/确认/.test(c.body)) continue;
       for (const m of c.body.matchAll(/#(\d+)\s+([a-f\d]{7,40})\b/gi)) {
         const q = byId.get(+m[1]);
         if (
           !q ||
           !p.author?.login ||
           q.author?.login !== p.author.login ||
-          !q.headRefOid.startsWith(m[2])
+          !q.headRefOid?.toLowerCase().startsWith(m[2].toLowerCase())
         )
           continue;
         const section = c.body
@@ -57,26 +227,39 @@ export function batches(prs) {
           .at(-1);
         out.set(q.number, {
           source: c.url,
-          authorReply: c.author.login === q.author.login,
+          authorReply: c.author?.login === q.author.login,
           partial: /原有确认不必重做/.test(section),
         });
       }
     }
   return out;
 }
-export function inspect(md, path, tree, legacy) {
+// Only replay uses the in-flight snapshot. It never exempts a new file from
+// build checks. An old PR missing from the snapshot may have been reopened.
+function predatesExcerpts(pr, path) {
+  const paths = inFlight.paths[pr.number];
+  if (paths) return paths.includes(path);
+  const opened = checkTimestamp(pr.createdAt);
+  return opened === null || opened < Date.parse(inFlight.capturedAt);
+}
+
+export function inspect(md, path, tree, legacy, inTransit = false) {
   const errors = [],
     notes = [];
   if (!md.trim()) return { errors: ["正文为空"], notes };
   try {
     parseSubmission(md);
-    parseFigures(md);
+    const excerpts = parseExcerpts(md, parseFigures(md), {
+      historical: inTransit,
+    });
+    if (!excerpts.length)
+      notes.push("旧稿待适配 · 在途稿件缺少摘抄，需维护者核对原始范围");
   } catch (e) {
     (legacy ? notes : errors).push((legacy ? "旧稿待适配 · " : "") + e.message);
   }
-  for (const m of md
-    .replace(/^```[^]*?^```/gm, "")
-    .matchAll(/\]\(<?((?:\.\/)?evidence\/[^\s)>]+)>?\)/g)) {
+  for (const m of stripCommentsAndFences(md).matchAll(
+    /\]\(<?((?:\.\/)?evidence\/[^\s)>]+)>?\)/g,
+  )) {
     let target;
     try {
       target = decodeURIComponent(m[1].split(/[?#]/)[0]);
@@ -91,38 +274,217 @@ export function inspect(md, path, tree, legacy) {
   }
   return { errors, notes };
 }
-function paperKeys(s) {
-  return [
-    ...new Set(
-      [
-        ...s.matchAll(
-          /(?:arxiv(?:\.org\/(?:abs|pdf)\/|\s*[:：]\s*))(\d{4}\.\d{4,5})|\b(10\.\d{4,9}\/[-a-z0-9._;/]+)/gi,
-        ),
-      ].map((m) => (m[1] || m[2]).toLowerCase().replace(/[.;]+$/, "")),
-    ),
-  ];
+function cleanToken(raw) {
+  let token = raw.replace(/^[*~]+/, "");
+  while (token) {
+    const opens = [];
+    let end = token.length;
+    for (let i = 0; i < token.length; i++) {
+      const ch = token[i];
+      if (ch === "(" || ch === "[" || ch === "{") {
+        opens.push({ ch, i });
+      } else if (ch === ")" || ch === "]" || ch === "}") {
+        const want = ch === ")" ? "(" : ch === "]" ? "[" : "{";
+        if (!opens.length || opens.at(-1).ch !== want) {
+          end = i;
+          break;
+        }
+        opens.pop();
+      }
+    }
+    if (opens.length) end = Math.min(end, opens[0].i);
+    const next = token.slice(0, end).replace(/[.,;:!?'"`>*~]+$/, "");
+    if (next === token) break;
+    token = next;
+  }
+  return token;
+}
+function addKeyFromArxiv(keys, raw) {
+  const id = arxivVersion(raw);
+  if (!id) return false;
+  keys.add(id.replace(/v\d+$/, ""));
+  return true;
+}
+function addKeyFromDoi(keys, raw) {
+  const doi = normalizeDoi(raw);
+  if (!doi) return false;
+  const trimmed = doi.replace(/\/+$/, "");
+  if (!/^10\.\d{4,}\/\S+$/i.test(trimmed)) return false;
+  const arxiv = arxivFromDoi(trimmed);
+  keys.add(arxiv ? arxiv.replace(/v\d+$/, "") : trimmed);
+  return true;
+}
+function extractFromUrl(keys, urlStr) {
+  if (addKeyFromArxiv(keys, urlStr)) return;
+  if (addKeyFromDoi(keys, urlStr)) return;
+  let url;
+  try {
+    url = new URL(urlStr);
+  } catch {
+    return;
+  }
+  if (!/^https?:$/.test(url.protocol)) return;
+  if (
+    ["arxiv.org", "www.arxiv.org", "export.arxiv.org"].includes(url.hostname) &&
+    url.pathname.includes("%")
+  ) {
+    try {
+      const decoded = decodeURIComponent(url.pathname)
+        .replace(/^\/(?:abs|pdf|html)\//i, "")
+        .replace(/(?:\.pdf|\/)$/i, "");
+      if (addKeyFromArxiv(keys, decoded)) return;
+    } catch {
+      return;
+    }
+  }
+  if (["doi.org", "dx.doi.org", "www.doi.org"].includes(url.hostname)) return;
+  let pathname = url.pathname;
+  if (pathname.includes("%")) {
+    try {
+      pathname = decodeURIComponent(pathname);
+    } catch {
+      pathname = "";
+    }
+  }
+  const pathMatch = pathname.match(/(?:^|\/)(10\.\d{4,9}\/[^?#\s]+)/i);
+  if (pathMatch) addKeyFromDoi(keys, cleanToken(pathMatch[1]));
+  for (const val of url.searchParams.values()) {
+    const paramMatch = val.match(/\b10\.\d{4,9}\/\S+/i);
+    if (paramMatch) addKeyFromDoi(keys, cleanToken(paramMatch[0]));
+  }
+}
+function consumeMatches(text, re, onToken) {
+  let out = "";
+  let prev = 0;
+  re.lastIndex = 0;
+  for (let m; (m = re.exec(text));) {
+    const token = cleanToken(m[0]);
+    if (!token) continue;
+    onToken(token);
+    out += text.slice(prev, m.index) + " ";
+    const offset = m[0].indexOf(token);
+    prev = m.index + (offset >= 0 ? offset : 0) + token.length;
+    re.lastIndex = prev;
+  }
+  return out + text.slice(prev);
+}
+export function paperKeys(s) {
+  if (!s) return [];
+  const keys = new Set();
+  let rest = consumeMatches(
+    String(s),
+    /https?:\/\/[^\s<>"'`\u3000-\u303f\uff00-\uffef\p{Script=Han}]+/giu,
+    (token) => extractFromUrl(keys, token),
+  );
+  rest = consumeMatches(
+    rest,
+    /(?<![a-z0-9.-])(?:(?:www|export)\.)?arxiv\.org\/(?:abs|pdf|html)\/[^\s<>"'`\u3000-\u303f\uff00-\uffef\p{Script=Han}]+/giu,
+    (token) => extractFromUrl(keys, "https://" + token),
+  );
+  rest = consumeMatches(
+    rest,
+    /(?<![a-z0-9.-])(?:(?:www|dx)\.)?doi\.org\/[^\s<>"'`\u3000-\u303f\uff00-\uffef\p{Script=Han}]+/giu,
+    (token) => extractFromUrl(keys, "https://" + token),
+  );
+  for (const m of rest.matchAll(
+    /\barxiv\s*[:：]\s*((?:\d{4}\.\d{4,5}|[a-z][\w.-]*\/\d{7})(?:v\d+)?)(?![a-z0-9])/gi,
+  ))
+    addKeyFromArxiv(keys, m[1]);
+  consumeMatches(
+    rest,
+    /\b10\.\d{4,9}(?:\/|%2f)[^\s<>"'`\u3000-\u303f\uff00-\uffef\p{Script=Han}]+/giu,
+    (raw) => {
+      let token = raw;
+      if (token.includes("%")) {
+        try {
+          token = decodeURIComponent(token);
+        } catch {
+          // Keep malformed percent sequence intact rather than truncating at %.
+        }
+      }
+      addKeyFromDoi(keys, token);
+    },
+  );
+  return [...keys];
+}
+function checkTimestamp(value) {
+  if (typeof value !== "string" || !value) return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) && ms > 0 ? ms : null;
+}
+function isActiveCheck(c) {
+  return (
+    !c.conclusion &&
+    /^(?:IN_PROGRESS|QUEUED|PENDING|WAITING|REQUESTED)$/i.test(c.status || "")
+  );
+}
+function latestCheck(checks, predicate) {
+  const matched = checks.filter(predicate);
+  if (!matched.length) return undefined;
+  const meta = matched.map((c, index) => ({
+    c,
+    index,
+    started: checkTimestamp(c.startedAt),
+    completed: checkTimestamp(c.completedAt),
+    active: isActiveCheck(c),
+  }));
+  const allHaveStartOrActive = meta.every(
+    (m) => m.started !== null || m.active,
+  );
+  const rank = (m) =>
+    allHaveStartOrActive
+      ? [
+          m.started ?? Infinity,
+          m.completed ?? (m.active ? Infinity : -Infinity),
+          m.index,
+        ]
+      : [
+          m.completed ?? m.started ?? (m.active ? Infinity : -Infinity),
+          m.started ?? (m.active ? Infinity : -Infinity),
+          m.index,
+        ];
+  let best = meta[0];
+  let bestRank = rank(best);
+  for (let i = 1; i < meta.length; i++) {
+    const curRank = rank(meta[i]);
+    if (
+      curRank[0] > bestRank[0] ||
+      (curRank[0] === bestRank[0] &&
+        (curRank[1] > bestRank[1] ||
+          (curRank[1] === bestRank[1] && curRank[2] > bestRank[2])))
+    ) {
+      best = meta[i];
+      bestRank = curRank;
+    }
+  }
+  return best.c;
 }
 export function assess(p, tree, read, batch) {
   const sha = p.headRefOid,
     legacy = p.createdAt < "2026-12-30T06:53:48Z";
   const files = p.files.filter(isPaper),
     mains = files.filter((f) => mainPath.test(f.path));
+  const checks = Array.isArray(p.statusCheckRollup)
+    ? p.statusCheckRollup.filter((c) => c && typeof c === "object")
+    : [];
   // Registry ran pull_request builds before the workflow split in e94dfa8.
+  const hasLegacyRegistryDeploySkip = checks.some(
+    (d) =>
+      d.name === "deploy" &&
+      d.workflowName === "Registry" &&
+      d.conclusion === "SKIPPED",
+  );
   const check =
-    p.statusCheckRollup.find(
+    latestCheck(
+      checks,
       (c) => c.name === "build" && c.workflowName === "PR Check",
     ) ??
-    p.statusCheckRollup.find(
-      (c) =>
-        c.name === "build" &&
-        c.workflowName === "Registry" &&
-        p.statusCheckRollup.some(
-          (d) =>
-            d.name === "deploy" &&
-            d.workflowName === "Registry" &&
-            d.conclusion === "SKIPPED",
-        ),
-    );
+    (hasLegacyRegistryDeploySkip
+      ? latestCheck(
+          checks,
+          (c) => c.name === "build" && c.workflowName === "Registry",
+        )
+      : undefined);
   const r = {
     number: p.number,
     sha,
@@ -167,39 +529,47 @@ export function assess(p, tree, read, batch) {
     }
     if (obj.size > 2 ** 20) return done("人工分流");
     const md = read(obj.oid);
-    const { errors, notes } = inspect(md, f.path, tree, legacy);
+    const inTransit = predatesExcerpts(p, f.path);
+    const { errors, notes } = inspect(
+      md,
+      f.path,
+      tree,
+      legacy && inTransit,
+      inTransit,
+    );
     r.errors.push(...errors);
     r.notes.push(...notes);
     text += md + "\n";
-    const src = md.split(/^## 来源定位\s*$/m)[1]?.split(/^## /m)[0] || md;
-    r.keys.push(...paperKeys(src));
+    r.keys.push(...paperKeys(sourceSection(md)));
   }
+  r.keys = [...new Set(r.keys)];
   r.attachments = files.length - mains.length;
   const own = [
     p,
-    ...p.comments.filter((c) => c.author.login === p.author.login),
+    ...p.comments.filter((c) => c.author?.login === p.author.login),
   ];
   const cleaned = own.map((c) => ({
     ...c,
-    body: c.body
+    body: (c.body || "")
       .replace(/<!--[\s\S]*?-->/g, "")
       .replace(/^\s*- \[ \].*$/gm, "")
-      .replace(/^>.*$/gm, ""),
+      .replace(/^ {0,3}>.*$/gm, ""),
   }));
   const declaration = cleaned.map((c) => c.body).join("\n");
-  r.binding = declaration.includes(sha)
-    ? "完整 SHA"
-    : shaIn(declaration, sha)
-      ? "短 SHA"
-      : "未匹配";
+  r.binding =
+    sha && declaration.toLowerCase().includes(sha.toLowerCase())
+      ? "完整 SHA"
+      : shaIn(declaration, sha)
+        ? "短 SHA"
+        : "未匹配";
   r.model =
     /GPT[- ]?\d|Gemini\s*\d|DeepSeek(?:[- ]?[VR]\d|（DeepSeek Harness）)|Qwen[- ]?\d|未使用\s*AI/i.test(
       declaration + text,
     );
   if (!r.model) r.notes.push("模型名称待核");
-  const other = p.comments.filter((c) => c.author.login !== p.author.login);
+  const other = p.comments.filter((c) => c.author?.login !== p.author.login);
   r.hint = other.findLast((c) =>
-    /本人|操作者|待确认|请.{0,25}确认|补充.{0,25}确认/.test(c.body),
+    /本人|操作者|待确认|请.{0,25}确认|补充.{0,25}确认/.test(c.body || ""),
   )?.url;
   r.attestation = cleaned.findLast(
     (c) =>
@@ -207,30 +577,39 @@ export function assess(p, tree, read, batch) {
       /(本人|操作者|投稿人).{0,50}核对/.test(c.body) &&
       /同意公开|同意上述授权/.test(c.body),
   )?.url;
+  const isExplicit = (body) =>
+    shaIn(body, sha) &&
+    [
+      "正文",
+      "附件",
+      "摘抄",
+      "互动",
+      "分享",
+      "利益",
+      "MITNC",
+      "CC BY",
+      "脱敏",
+    ].every((k) => body.includes(k)) &&
+    /(?:本人|投稿人|操作者).{0,35}已(?:亲自)?核对/.test(body) &&
+    /同意.{0,30}授权/.test(body) &&
+    /公开/.test(body);
   const last = p.comments.at(-1);
+  const lastCleaned =
+    last && last.author?.login === p.author.login ? cleaned.at(-1) : undefined;
   if (
-    last &&
-    last.author.login === p.author.login &&
-    shaIn(last.body, sha) &&
-    /核对范围|核对稿一致|已核对/.test(last.body)
+    lastCleaned &&
+    shaIn(lastCleaned.body, sha) &&
+    /核对范围|核对稿一致|已核对/.test(lastCleaned.body) &&
+    !isExplicit(lastCleaned.body)
   )
     r.followup = last.url;
-  const explicit = cleaned.some(
-    (c) =>
-      shaIn(c.body, sha) &&
-      ["正文", "附件", "互动", "分享", "利益", "MITNC", "CC BY", "脱敏"].every(
-        (k) => c.body.includes(k),
-      ) &&
-      /(?:本人|投稿人|操作者).{0,35}已(?:亲自)?核对/.test(c.body) &&
-      /同意.{0,30}授权/.test(c.body) &&
-      /公开/.test(c.body),
-  );
+  const explicit = cleaned.some((c) => isExplicit(c.body));
   const pending =
     /尚未提供|待.{0,14}(本人|操作者)确认|待本人核对|未完成.{0,10}确认|保持 Draft|保留 Draft|撤回授权/.test(
       declaration,
     );
   if (r.errors.length) return done("待修复");
-  if (legacy && r.notes.some((n) => n.includes("旧稿")))
+  if (r.notes.some((n) => n.startsWith("旧稿待适配")))
     return done("旧稿待适配");
   if (r.build !== "SUCCESS") return done("等待系统");
   if (
@@ -247,7 +626,7 @@ export function assess(p, tree, read, batch) {
     !pending &&
     r.model &&
     !batch &&
-    !other.some((c) => /暂缓合并|请修订|请补充|需要修改/.test(c.body))
+    !other.some((c) => /暂缓合并|请修订|请补充|需要修改/.test(c.body || ""))
   )
     return done("独立核查候选");
   if (
@@ -263,19 +642,34 @@ export function assess(p, tree, read, batch) {
 }
 function replay(prs, dir) {
   const git = (...args) => run("git", ["-C", dir, ...args]);
+  const resolveRef = (ref) => {
+    try {
+      return execFileSync(
+        "git",
+        ["-C", dir, "rev-parse", "--verify", "--quiet", ref],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+      ).trim();
+    } catch {
+      return null;
+    }
+  };
   const groups = batches(prs);
   const rows = prs.map((p) => {
     let tree;
+    const refOid = p.files.some(isPaper)
+      ? resolveRef("refs/replay/" + p.number)
+      : null;
     if (
-      p.files.some(isPaper) &&
-      git("rev-parse", "refs/replay/" + p.number).trim() === p.headRefOid
+      refOid &&
+      typeof p.headRefOid === "string" &&
+      refOid.toLowerCase() === p.headRefOid.toLowerCase()
     ) {
       tree = new Map(
         git(
           "--literal-pathspecs",
           "ls-tree",
           "-rlz",
-          p.headRefOid,
+          refOid,
           "--",
           ...p.files.filter(isPaper).map((f) => f.path),
         )
@@ -318,6 +712,10 @@ function replay(prs, dir) {
     );
   return rows;
 }
+const cell = (value) =>
+  String(value ?? "")
+    .replace(/[\r\n]+/g, " ")
+    .replace(/(\\*)\|/g, (_, bs) => bs + bs + "\\|");
 export function markdown(rows) {
   const groups = Object.groupBy(rows, (r) => r.state);
   console.log("# 开放 PR 只读分流\n");
@@ -345,12 +743,12 @@ export function markdown(rows) {
         .filter((u) => u.startsWith("https://github.com/" + repo + "/pull/"))
         .map((u) => "[讨论](" + u + ")");
       const notes = [
-        ...r.errors,
-        ...r.notes,
+        ...(r.errors || []),
+        ...(r.notes || []),
         ...links,
         r.followup ? "优先核对最新回复" : r.attestation ? "有版本确认线索" : "",
         r.batch?.partial ? "批次已有部分确认" : r.batch ? "批次记录" : "",
-        ...r.matches,
+        ...(r.matches || []),
       ];
       console.log(
         "| [#" +
@@ -362,27 +760,59 @@ export function markdown(rows) {
           ") " +
           (r.draft ? "D" : "") +
           " | " +
-          r.sha.slice(0, 9) +
+          cell((r.sha || "").slice(0, 9)) +
           " | " +
-          r.build +
+          cell(r.build) +
           " | " +
-          (r.binding || "—") +
+          cell(r.binding || "—") +
           " | " +
-          notes.filter(Boolean).join(" · ") +
+          cell(notes.filter(Boolean).join(" · ")) +
           " |",
       );
     }
   }
 }
+function printInFlight(prs, capturedAt) {
+  const heads = new Map(
+    list("number,headRefOid").map((p) => [p.number, p.headRefOid]),
+  );
+  if (
+    heads.size !== prs.length ||
+    prs.some(
+      (p) =>
+        !p.headRefOid ||
+        heads.get(p.number) !== p.headRefOid ||
+        p.files.length !== p.changedFiles,
+    )
+  )
+    throw Error("冻结期间 PR 或文件清单变化，请重试");
+  const paths = Object.fromEntries(
+    prs.map((p) => [
+      p.number,
+      p.files
+        .filter(
+          (f) =>
+            isPaper(f) && mainPath.test(f.path) && f.changeType === "ADDED",
+        )
+        .map((f) => f.path)
+        .sort(),
+    ]),
+  );
+  console.log(JSON.stringify({ capturedAt, paths }, null, 2));
+}
+
 function main() {
   const offline = process.argv.includes("--offline");
+  const freeze = process.argv.includes("--snapshot-paths");
+  if (freeze && offline) throw Error("冻结在途稿件需要读取当前开放列表");
+  const capturedAt = new Date().toISOString();
   const dir = offline
     ? "outputs/triage/objects.git"
     : mkdtempSync(join(tmpdir(), "pb-replay-"));
   try {
     const prs = offline
       ? JSON.parse(readFileSync("outputs/triage/open.json"))
-      : list(fields);
+      : list(freeze ? "number,headRefOid,files,changedFiles" : fields);
     if (
       prs.length >= 1000 ||
       new Set(prs.map((p) => p.number)).size !== prs.length
@@ -402,6 +832,7 @@ function main() {
               path: f.filename,
               changeType: f.status.toUpperCase(),
             }));
+      if (freeze) return printInFlight(prs, capturedAt);
       run("git", ["init", "--bare", "-q", dir]);
       const papers = prs.filter((p) => p.files.some(isPaper));
       if (papers.length)
@@ -450,5 +881,11 @@ function main() {
     if (!offline) rmSync(dir, { recursive: true, force: true });
   }
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+// Older Node releases may lack import.meta.main. Compare physical paths there.
+if (
+  import.meta.main ??
+  (process.argv[1] &&
+    existsSync(process.argv[1]) &&
+    realpathSync(process.argv[1]) === realpathSync(import.meta.filename))
+)
   main();

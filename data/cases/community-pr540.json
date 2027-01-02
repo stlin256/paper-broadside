@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000016",
+    "title": "Is A Picture Worth A Thousand Words? Delving Into Spatial Reasoning for Vision Language Models",
+    "journal": "NeurIPS 2024",
+    "published": "2024-12-16",
+    "doi": "10.52202/079017-2400",
+    "paperUrl": "https://papers.neurips.cc/paper_files/paper/2024/hash/89cc5e613d34f90de90c21e996e60b30-Abstract-Conference.html",
+    "category": "评测口径",
+    "claim": "SpatialEval 迷宫任务共 500 组，每组两道四选一、一道二选一。若只从列出的选项中均匀猜测，期望正确率是 33.33%，高于图 5 的 25%。表 7 中 GPT-4V 纯文本的 32.1% 落在两者之间。事后设计的选最小数字或 Yes 规则答对 1,063/1,500。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "图 5 的随机策略是否固定从四个字母中选取？能否用原始提示和评分记录核对二选一题有无额外选项、未列出的字母如何计分？",
+        "resolved": false
+      }
+    ]
+  }
+]

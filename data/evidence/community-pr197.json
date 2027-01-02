@@ -1,0 +1,34 @@
+[
+  {
+    "id": "EVID-000255",
+    "caseId": "PIR-2027-000006",
+    "position": "支持",
+    "source": "https://vigilworkshop.github.io/static/papers-2019/33.pdf#page=4",
+    "description": "R4R 随机 SR13.7%、SED16.5%；R2R SR5.1%、SED5.8%，考虑末位舍入仍差2.7、0.6个百分点。",
+    "method": "核对研讨会版与预印本表2、表3及 SED 定义；独立复算六组印刷数、四组合成记录及57条合法路径，验证条件性不等式。",
+    "limitations": "未取得历史随机轨迹或评分器。仅成功样本平均、不同分母/权重或转录问题均可能解释差异；无法确定排序或 nDTW/SDTW 本身有误。",
+    "group": "ndtw-v2-table2-sed-bound",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #197）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "model": "投稿披露 OpenAI Codex（GPT-6）参与调查、复算、写作及互动自查。 投稿人已确认当前SHA及附件、无相关利益关系。维护侧 OpenAI GPT Astra 多代理辅助复算、来源核对及 GenUI DOM 交互测试，未作独立人工科学复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0，原创数据按 CC BY 4.0；第三方材料保留原许可。原论文和原数据只链接。 确认：https://github.com/stlin256/paper-broadside/pull/197#issuecomment-8270107037",
+    "independence": "研讨会版、预印本及先前读报 E11 指向同一表；与 Touchdown 有共同参考，不计独立历史实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/687db6d66c171795b3dfc0bed00024167a3ebecf/submissions/ndtw-sed-bound/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/687db6d66c171795b3dfc0bed00024167a3ebecf/submissions/ndtw-sed-bound/evidence/check.py"
+      },
+      {
+        "label": "mixtures.tsv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/687db6d66c171795b3dfc0bed00024167a3ebecf/submissions/ndtw-sed-bound/evidence/mixtures.tsv"
+      }
+    ]
+  }
+]

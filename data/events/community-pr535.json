@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000249",
+    "caseId": "PIR-2027-000003",
+    "date": "2027-01-01",
+    "description": "登记 PR #535（709553a8）的 EVID-000252。可重算等权三次条件下的整数范围，记为 E2、未评估。实际有效次数与汇总规则仍待核对。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/535"
+  }
+]

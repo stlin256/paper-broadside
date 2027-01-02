@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000262",
+    "caseId": "PIR-2027-000016",
+    "date": "2027-01-01",
+    "description": "登记 PR #540（5e840ca1）的 EVID-000265。按列出的选项均匀猜测，迷宫题的期望为三分之一。实际随机策略和历史输入仍待核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/540"
+  }
+]

@@ -1,0 +1,244 @@
+{
+  "reviewed": "2027-01-01",
+  "entries": [
+    {
+      "name": "RoboCasa",
+      "cases": [
+        "PIR-2026-000211"
+      ],
+      "title": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots",
+      "paperUrl": "https://arxiv.org/abs/2406.02523v1",
+      "subfield": "2207",
+      "reason": "利用厨房仿真环境生成机器人操作任务及示范，核心是训练机器人完成日常操作。",
+      "sources": [
+        "https://arxiv.org/abs/2406.02523v1"
+      ]
+    },
+    {
+      "name": "MLVU",
+      "cases": [
+        "PIR-2026-000186"
+      ],
+      "title": "MLVU: A Comprehensive Benchmark for Multi-Task Long Video Understanding",
+      "paperUrl": "https://arxiv.org/abs/2406.04264v1",
+      "subfield": "1707",
+      "reason": "用不同时长和题型的视频评估模型对长视频内容的理解。",
+      "sources": [
+        "https://arxiv.org/abs/2406.04264v1"
+      ]
+    },
+    {
+      "name": "OmniAnomaly",
+      "cases": [
+        "PIR-2026-000179"
+      ],
+      "title": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network",
+      "paperUrl": "https://netman.aiops.org/wp-content/uploads/2019/08/OmniAnomaly_camera-ready.pdf#page=6",
+      "subfield": "1702",
+      "reason": "用随机循环神经网络学习多变量时间序列的正常模式，再用重建概率检测异常。",
+      "sources": [
+        "https://netman.aiops.org/wp-content/uploads/2019/08/OmniAnomaly_camera-ready.pdf#page=1"
+      ]
+    },
+    {
+      "name": "LIBERO-Plus",
+      "cases": [
+        "PIR-2026-000174",
+        "PIR-2026-000035"
+      ],
+      "title": "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models",
+      "paperUrl": "https://arxiv.org/abs/2510.13626v3",
+      "subfield": "2207",
+      "reason": "改变相机视角、物体布局和机器人初始状态等条件，测试机械臂操作策略的鲁棒性。",
+      "sources": [
+        "https://arxiv.org/abs/2510.13626v3"
+      ]
+    },
+    {
+      "name": "Omni-SafetyBench",
+      "cases": [
+        "PIR-2026-000169"
+      ],
+      "title": "Omni-SafetyBench: A Benchmark for Safety Evaluation of Audio-Visual Large Language Models",
+      "paperUrl": "https://arxiv.org/abs/2508.07173v3",
+      "subfield": "1702",
+      "reason": "比较同一输入在不同音频、图像和文本组合下触发的模型安全行为，研究对象是多模态模型。",
+      "sources": [
+        "https://arxiv.org/abs/2508.07173v3"
+      ]
+    },
+    {
+      "name": "QDSR",
+      "cases": [
+        "PIR-2026-000162"
+      ],
+      "title": "QDSR: Accelerating Layer-7 Load Balancing by Direct Server Return with QUIC",
+      "paperUrl": "https://www.usenix.org/system/files/atc24-wei.pdf",
+      "subfield": "1705",
+      "reason": "把 QUIC 连接中的流分配给不同服务器，让服务器直接回传数据，研究七层负载均衡。",
+      "sources": [
+        "https://www.usenix.org/conference/atc24/presentation/wei"
+      ]
+    },
+    {
+      "name": "Media Bias Detection",
+      "cases": [
+        "PIR-2026-000157"
+      ],
+      "title": "Media Bias Detection Across Families of Language Models",
+      "paperUrl": "https://aclanthology.org/2024.naacl-long.227.pdf",
+      "subfield": "1702",
+      "reason": "测试不同语言模型通过提示和上下文识别新闻报道偏见的能力。",
+      "sources": [
+        "https://aclanthology.org/2024.naacl-long.227/"
+      ]
+    },
+    {
+      "name": "BFCL",
+      "cases": [
+        "PIR-2026-000138"
+      ],
+      "title": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+      "paperUrl": "https://proceedings.mlr.press/v267/patil25a.html",
+      "subfield": "1702",
+      "reason": "评估语言模型能否根据用户请求选择并调用外部工具，包括串行和并行调用。",
+      "sources": [
+        "https://proceedings.mlr.press/v267/patil25a.html"
+      ]
+    },
+    {
+      "name": "DreamerV3",
+      "cases": [
+        "PIR-2026-000125"
+      ],
+      "title": "Mastering Diverse Domains through World Models",
+      "paperUrl": "https://arxiv.org/abs/2301.04104v2",
+      "subfield": "1702",
+      "reason": "学习环境的世界模型，用想象的未来轨迹改进跨任务强化学习策略。",
+      "sources": [
+        "https://arxiv.org/abs/2301.04104v2"
+      ]
+    },
+    {
+      "name": "Spider",
+      "cases": [
+        "PIR-2026-000114"
+      ],
+      "title": "Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task",
+      "paperUrl": "https://aclanthology.org/D18-1425/",
+      "subfield": "1702",
+      "reason": "要求模型把自然语言问题转换为 SQL，并泛化到训练时没见过的数据库结构。",
+      "sources": [
+        "https://aclanthology.org/D18-1425/"
+      ]
+    },
+    {
+      "name": "TAT-LLM",
+      "cases": [
+        "PIR-2026-000106"
+      ],
+      "title": "TAT-LLM: A Specialized Language Model for Discrete Reasoning over Tabular and Textual Data",
+      "paperUrl": "https://arxiv.org/abs/2401.13223v3",
+      "subfield": "1702",
+      "reason": "训练语言模型从表格与正文中提取信息、推理并执行运算来回答问题。",
+      "sources": [
+        "https://arxiv.org/abs/2401.13223v3"
+      ]
+    },
+    {
+      "name": "RoboTwin 2.0",
+      "cases": [
+        "PIR-2026-000101",
+        "PIR-2026-000100",
+        "PIR-2026-000092"
+      ],
+      "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+      "paperUrl": "https://proceedings.mlr.press/v306/chen26j.html",
+      "subfield": "2207",
+      "reason": "合成双臂机器人协作操作的仿真数据，并评估操作策略从仿真到实际环境的迁移。",
+      "sources": [
+        "https://proceedings.mlr.press/v306/chen26j.html"
+      ]
+    },
+    {
+      "name": "AGSA",
+      "cases": [
+        "PIR-2026-000099",
+        "PIR-2026-000098"
+      ],
+      "title": "Policy Optimization under Imperfect Human Interactions with Agent-Gated Shared Autonomy",
+      "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d4ecde5d18d36150c529d1b9c5f0d727-Paper-Conference.pdf",
+      "subfield": "1702",
+      "reason": "通过人类反馈学习何时切换控制权，并用切换信号训练智能体策略。",
+      "sources": [
+        "https://proceedings.iclr.cc/paper_files/paper/2025/hash/d4ecde5d18d36150c529d1b9c5f0d727-Abstract-Conference.html"
+      ]
+    },
+    {
+      "name": "SRPO / ASOR",
+      "cases": [
+        "PIR-2026-000097"
+      ],
+      "title": "State Regularized Policy Optimization on Data with Dynamics Shift / Policy Regularization on Globally Accessible States in Cross-Dynamics Reinforcement Learning",
+      "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2023/file/67dd6a41bf9539cffc0fc0165e4d0616-Paper-Conference.pdf#page=7",
+      "subfield": "1702",
+      "reason": "SRPO 用状态分布约束跨动力学的策略学习。ASOR 将约束聚焦于各环境共同可达的状态。两篇都研究强化学习的策略优化。",
+      "sources": [
+        "https://proceedings.neurips.cc/paper_files/paper/2023/hash/67dd6a41bf9539cffc0fc0165e4d0616-Abstract-Conference.html",
+        "https://proceedings.mlr.press/v267/xue25b.html"
+      ]
+    },
+    {
+      "name": "WebArena",
+      "cases": [
+        "PIR-2026-000089"
+      ],
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "paperUrl": "https://arxiv.org/abs/2307.13854v4",
+      "subfield": "1702",
+      "reason": "在可操作的网站中评估自主智能体执行自然语言指令的能力，网站是评测环境。",
+      "sources": [
+        "https://arxiv.org/abs/2307.13854v4"
+      ]
+    },
+    {
+      "name": "HeRo",
+      "cases": [
+        "PIR-2026-000067"
+      ],
+      "title": "HeRo: Adaptive Orchestration of Agentic RAG on Heterogeneous Mobile SoC",
+      "paperUrl": "https://arxiv.org/abs/2603.01661v2",
+      "subfield": "1708",
+      "reason": "利用移动芯片上不同加速器的时延和共享内存竞争特征，调度检索增强生成的多个计算阶段。",
+      "sources": [
+        "https://arxiv.org/abs/2603.01661v2"
+      ]
+    },
+    {
+      "name": "DROP",
+      "cases": [
+        "PIR-2026-000065"
+      ],
+      "title": "DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs",
+      "paperUrl": "https://aclanthology.org/N19-1246/",
+      "subfield": "1702",
+      "reason": "评估机器阅读理解系统能否从段落中找出相关信息并完成加减、计数或排序。",
+      "sources": [
+        "https://aclanthology.org/N19-1246/"
+      ]
+    },
+    {
+      "name": "GSM8K / Verifiers",
+      "cases": [
+        "PIR-2026-000061"
+      ],
+      "title": "Training Verifiers to Solve Math Word Problems",
+      "paperUrl": "https://arxiv.org/abs/2110.14168v2",
+      "subfield": "1702",
+      "reason": "让语言模型生成数学应用题解答，再训练验证器从候选解答中选出较可靠的答案。",
+      "sources": [
+        "https://arxiv.org/abs/2110.14168v2"
+      ]
+    }
+  ]
+}

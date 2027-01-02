@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000257",
+    "caseId": "PIR-2027-000011",
+    "date": "2027-01-01",
+    "description": "登记 PR #543（c269c45e）的 EVID-000260。公开关卡和同图换目标对照可复算，记为 E2、未评估。保留原实验版本与原模型如何选门两个问题。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/543"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000005",
+    "title": "Enabling Large Language Models to Generate Text with Citations",
+    "journal": "EMNLP 2023 · arXiv:2305.14627v2（日期为预印本修订日）",
+    "published": "2023-10-31",
+    "paperUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+    "scope": "泛 AI",
+    "category": "统计口径",
+    "claim": "在 ALCE 作者公开标注与固定汇总脚本中，仅纳入附录 F 所列三种设置的引文一致率为 79.4%；加入两个数据集各一组同题回答后为 77.6%，与正文一致。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "第 6 节汇总纳入哪些系统键和有效判断数？与表 8、9 展示范围有何关系？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/2023.emnlp-main.398"
+  }
+]

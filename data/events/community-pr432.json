@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000246",
+    "caseId": "PIR-2027-000001",
+    "date": "2027-01-01",
+    "description": "首次登记 PR #432（526e626b，EVID-000250）。固定提交的续跑参数错位、合成对照与汇总落盘边界可复核，列为 E2、未评估。登记时补充 NumPy 复现依赖；官方是否触发及论文或榜单影响仍待核实。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/432"
+  }
+]

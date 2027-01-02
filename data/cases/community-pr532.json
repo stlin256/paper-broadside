@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000021",
+    "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+    "journal": "arXiv:2106.01345v1",
+    "published": "2021-06-02",
+    "doi": "10.48550/arxiv.2106.01345",
+    "paperUrl": "https://arxiv.org/abs/2106.01345v1",
+    "category": "代码实现",
+    "claim": "Decision Transformer 的 Atari 评测每局从零计时，公开训练数据代码却把新一局的首行也写进上一段时间。以四组后续公开回放检验，40 局中有 36 局在第二步才归零。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "原实验的 DQN 回放如何划分回合，首窗实际读到哪些编号？固定回放、模型设置和随机种子，只调整时间边界后，策略输出和评测成绩是否改变？",
+        "resolved": false
+      }
+    ]
+  }
+]

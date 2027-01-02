@@ -1,0 +1,37 @@
+ACL 2025, FinMME. Table 3 scores in points. No predictions used.
+PDF SHA256 492b06320202bbaaa646fb90e2ace9b81637e14046a922b807de5ffe35b46047
+Equal six within 0.01: 15/17; Table 2 weighted first three: 0/17
+Gap = printed Avg. minus mean of all six. Ranks sort Avg. vs equal mean.
+T2 = first three weighted by (2333, 6466, 2300)
+Model                   Avg.   Equal6      Gap       T2   Ranks
+Gemini Flash 2.0       51.85  51.8500  +0.0000  54.9935  2-> 2
+Claude 3.5 Sonnet      48.20  48.1950  +0.0050  50.8550  3-> 3
+GPT-4o                 46.56  46.5583  +0.0017  49.2333  5-> 5
+DouBao-1.5V Pro        47.26  47.2617  -0.0017  49.9985  4-> 4
+GPT-4o Mini            43.72  43.7217  -0.0017  45.9327  6-> 6
+Claude 3.5 Haiku       29.49  29.4933  -0.0033  33.0576 16->16
+Qwen2.5-VL 72B         52.54  52.5417  -0.0017  55.7797  1-> 1
+Qwen2-VL 72B           41.72  41.7233  -0.0033  44.9371 10-> 9
+InternVL 2.5-8B        41.90  41.8983  +0.0017  45.4953  8-> 8
+MiniCPM-O 2.6          42.74  42.7383  +0.0017  46.3581  7-> 7
+DeepSeekVL-2           38.08  38.0783  +0.0017  43.0371 13->13
+Qwen2-VL 7B            41.80  38.3850  +3.4150  41.8141  9->12 *
+Qwen2.5-VL 3B          39.87  39.8667  +0.0033  43.8139 11->10
+DeepSeekVL-2 Small     38.18  39.6800  -1.5000  43.4255 12->11 *
+Phi-3 V                34.45  34.4550  -0.0050  37.9332 14->14
+Phi-3.5 V              33.13  33.1267  +0.0033  36.1579 15->15
+DeepSeekVL-2 Tiny      24.45  24.4450  +0.0050  27.5674 17->17
+
+7B minus 72B by displayed component: [-2.97, -3.51, -2.19, -3.17, -1.74, -6.45]
+Any shared nonnegative weights summing to one, allowing rounding:
+component-derived gap <= -1.73; reported Avg. gap >= +0.07
+
+Conditional binary-count reconstruction, not observed run sizes.
+Test totals from Table 2 and Figure 7: 11099 11208
+Table 4 minima by column: [574, 133, 171, 334, 1267, 106, 124, 145, 2963, 711, 805, 579, 1717, 858, 691, 30] sum 11208
+Table 3 denominator triples, all 17 models (column offset, total): {(0, 11099): [], (0, 11208): [], (3, 11099): [], (3, 11208): []}
+Omitting each model once, all nonempty cases: {'DeepSeekVL-2 Small': {(0, 11099): [], (0, 11208): [(2355, 6521, 2332)], (3, 11099): [], (3, 11208): [(4637, 4694, 1877)]}}
+Both Table 3 triples agree with Table 4 on total hits for all 16 retained models.
+Qwen2-VL 7B: 4685/11208 -> 41.800500 points
+Qwen2-VL 72B: 5035/11208 -> 44.923269 points
+Table 4 conditional micro-average matches published Avg. within 0.005: ['Qwen2-VL 7B']

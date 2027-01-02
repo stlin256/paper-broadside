@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000271",
+    "caseId": "PIR-2027-000022",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/1904.06690v2#page=6",
+    "code": "https://github.com/FeiSun/BERT4Rec/blob/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/run.py#L176-L211",
+    "description": "论文要求从未交互物品中抽取干扰项。电影测试窗口最多放入 199 项可见历史和一个被遮盖的目标。代码排除窗口内物品、填充值和目标，但补查完整历史的 map 在 Python 3 下未被遍历。指定洗牌顺序下 1,516 人受影响，4,462 条未截断序列均无误抽。",
+    "method": "核对表 1、第 4.2–4.3 节和 615eaf2 的切分、遮盖与抽样路径。用两份完整序列重算两种顺序与两种过滤方式，八组候选顺序摘要均吻合。新建随机源洗牌与用户升序下，电影误抽分别为 28,675 和 28,810 项，Beauty 分别为 98 和 89 项。完整遍历历史后均为零。",
+    "limitations": "原数据生成入口有 Python 2 语法，旧版 map 会立即执行。未取得论文实际环境、权重或原始顺序。过滤还会影响后续随机抽样，热度对照的命中数可升可降，不能将 4.75% 换算为准确率损失。",
+    "group": "bert4rec-eval-615eaf2",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与核查、运行、分析、撰稿与预览自查。本人确认本版正文、两件附件、互动及分享卡，无相关利益冲突。维护侧使用 Codex 另写程序复算并自查互动与复制，未运行 Python 2 或训练网络。",
+    "independence": "两套顺序、两份序列和热度对照共用候选抽样实现，未作为独立团队复现。与 PR #398 的 SASRec 核查对象不同。",
+    "parents": [],
+    "credit": "@daemonx666 核查并投稿（PR #530）",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/23976990c41ae2794575edf0336aaec536f1b286/submissions/bert4rec-discarded-history/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/23976990c41ae2794575edf0336aaec536f1b286/submissions/bert4rec-discarded-history/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/23976990c41ae2794575edf0336aaec536f1b286/submissions/bert4rec-discarded-history/evidence/results.json"
+      }
+    ]
+  }
+]

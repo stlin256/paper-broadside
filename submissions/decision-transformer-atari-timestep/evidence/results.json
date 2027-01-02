@@ -1,0 +1,295 @@
+{
+  "paper": "https://proceedings.neurips.cc/paper/2021/file/7f489f642a0ddb10272b5c31057f0663-Paper.pdf",
+  "paper_sha256": "075d32eba700062cef24a6f6138432e2584cc1770518092add54e407ce0a5b31",
+  "source_revision": "e2d82e68f330c00f763507b3b01d774740bee53f",
+  "inputs": {
+    "atari/create_dataset.py": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/create_dataset.py",
+      "sha256": "5b96823d963c7aae119f28c9cc6eb93ae06cb6923a11d5f8bad35d3af99be712",
+      "bytes": 3877
+    },
+    "atari/fixed_replay_buffer.py": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/fixed_replay_buffer.py",
+      "sha256": "014122fce36f6b9895c5d9c32aac1b1be22feba299eb44635f0cca9a6b54feeb",
+      "bytes": 4371
+    },
+    "atari/run_dt_atari.py": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/run_dt_atari.py",
+      "sha256": "dd2b722ecfa94b15a2cfeffcbee02e31b13c738ec097dd46ce1d2495044e2be2",
+      "bytes": 3656
+    },
+    "atari/run.sh": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/run.sh",
+      "sha256": "35c6cb1383fded2bfbcb863b7b677b0e3c9174039d60fac649f25eb2dd273ae3",
+      "bytes": 1656
+    },
+    "atari/readme-atari.md": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/readme-atari.md",
+      "sha256": "8ad7cab362cac1e7315455f238af9ff47390e8ac9f70240aaab7516f2a50ec74",
+      "bytes": 1031
+    },
+    "atari/mingpt/model_atari.py": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/mingpt/model_atari.py",
+      "sha256": "5218506db5cefa15239e9e890372cb923037c1fde8e46aef4d0e65b8a75f5910",
+      "bytes": 13938
+    },
+    "atari/mingpt/trainer_atari.py": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/mingpt/trainer_atari.py",
+      "sha256": "03cf6bc2b1b2a258d6e6d7894d1c811ebb29cb2ba37fe2e8a51ca1ac586dac0f",
+      "bytes": 13660
+    },
+    "atari/mingpt/utils.py": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/mingpt/utils.py",
+      "sha256": "fc3709afae43ee51740d40c037bd7cbc1da347afde3c394ac3366aa555e3410e",
+      "bytes": 3296
+    },
+    "atari/conda_env.yml": {
+      "url": "https://raw.githubusercontent.com/kzl/decision-transformer/e2d82e68f330c00f763507b3b01d774740bee53f/atari/conda_env.yml",
+      "sha256": "fb179d3e52157fdd225439628f942c8401f021957eaf7d1a2701d3d0e0ab02ed",
+      "bytes": 317
+    },
+    "pong.hdf5": {
+      "url": "https://huggingface.co/datasets/farama-minari/atari/resolve/9bb759a7fcc0c720f944307ba4e5c3e0acac59bf/pong/expert-v0/data/main_data.hdf5",
+      "sha256": "1f8e1d261193c5dfe231d40f79ee93730860737f4ffa36d7a9d24b442ced1f85",
+      "bytes": 39524528
+    },
+    "breakout.hdf5": {
+      "url": "https://huggingface.co/datasets/farama-minari/atari/resolve/9bb759a7fcc0c720f944307ba4e5c3e0acac59bf/breakout/expert-v0/data/main_data.hdf5",
+      "sha256": "d5c11e828652f9b24a57239a49cbb65f2bf9482c39f05d4a4891089487458861",
+      "bytes": 70286492
+    },
+    "seaquest.hdf5": {
+      "url": "https://huggingface.co/datasets/farama-minari/atari/resolve/9bb759a7fcc0c720f944307ba4e5c3e0acac59bf/seaquest/expert-v0/data/main_data.hdf5",
+      "sha256": "9331340cb60d54a0e6f23b03e36eae6978685392d8ede99876757e57918a0993",
+      "bytes": 99413852
+    },
+    "qbert.hdf5": {
+      "url": "https://huggingface.co/datasets/farama-minari/atari/resolve/9bb759a7fcc0c720f944307ba4e5c3e0acac59bf/qbert/expert-v0/data/main_data.hdf5",
+      "sha256": "a8214a17d677d6d6eabf3053615f6d9a747f3b645ab41bf3f206ef6064d6c580",
+      "bytes": 145677776
+    }
+  },
+  "scope": "Original create_dataset and StateActionReturnDataset code. Later Minari expert-v0 data via a one-buffer numeric adapter. Row numbers stand in for observation tensors. No DQN replay, RGB inputs, game, policy, or model weights used.",
+  "reference": "Zero-based time of the actual first transition of each window within its own episode. Counts of dataset indices include repeated anchors, distinct anchors reported separately. The unused extra array element is excluded.",
+  "control": "Independent return-to-go sums, first episode, replacing the timestamp array only, and reordering Breakout episodes. No performance or benchmark score claim.",
+  "results": {
+    "breakout": {
+      "episode_lengths": [
+        2363,
+        2956,
+        1663,
+        3578,
+        1905,
+        2581,
+        2650,
+        1242,
+        1883,
+        2254
+      ],
+      "steps": 23075,
+      "context_length": 30,
+      "first_timestamp_by_episode": [
+        0,
+        2363,
+        2955,
+        1662,
+        3577,
+        1904,
+        2580,
+        2649,
+        1241,
+        1882
+      ],
+      "second_timestamp_by_episode": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reset_mismatches": 9,
+      "raw_action_rows_with_different_timestamp": 20712,
+      "dataset_indices": 22985,
+      "indices_with_nonlocal_time": 20622,
+      "distinct_window_starts": 22724,
+      "distinct_starts_with_nonlocal_time": 20390,
+      "mismatches_in_first_episode": 0,
+      "mismatches_after_replacing_only_time": 0,
+      "all_windows_stay_within_episode": true,
+      "all_returns_match_episode_sums": true,
+      "swap_episode_0_and_2": {
+        "same_second_episode": true,
+        "same_action_and_return_window": true,
+        "before": 2363,
+        "after": 1663,
+        "episode_local_expected": 0
+      }
+    },
+    "pong": {
+      "episode_lengths": [
+        1864,
+        824,
+        1202,
+        1752,
+        1941,
+        1962,
+        1804,
+        880,
+        792,
+        1769
+      ],
+      "steps": 14790,
+      "context_length": 50,
+      "first_timestamp_by_episode": [
+        0,
+        1864,
+        823,
+        1201,
+        1751,
+        1940,
+        1961,
+        1803,
+        879,
+        791
+      ],
+      "second_timestamp_by_episode": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reset_mismatches": 9,
+      "raw_action_rows_with_different_timestamp": 12926,
+      "dataset_indices": 14640,
+      "indices_with_nonlocal_time": 12776,
+      "distinct_window_starts": 14199,
+      "distinct_starts_with_nonlocal_time": 12384,
+      "mismatches_in_first_episode": 0,
+      "mismatches_after_replacing_only_time": 0,
+      "all_windows_stay_within_episode": true,
+      "all_returns_match_episode_sums": true
+    },
+    "qbert": {
+      "episode_lengths": [
+        1515,
+        1341,
+        1781,
+        1743,
+        1800,
+        2310,
+        2402,
+        1693,
+        2038,
+        1565
+      ],
+      "steps": 18188,
+      "context_length": 30,
+      "first_timestamp_by_episode": [
+        0,
+        1515,
+        1340,
+        1780,
+        1742,
+        1799,
+        2309,
+        2401,
+        1692,
+        2037
+      ],
+      "second_timestamp_by_episode": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reset_mismatches": 9,
+      "raw_action_rows_with_different_timestamp": 16673,
+      "dataset_indices": 18098,
+      "indices_with_nonlocal_time": 16583,
+      "distinct_window_starts": 17837,
+      "distinct_starts_with_nonlocal_time": 16351,
+      "mismatches_in_first_episode": 0,
+      "mismatches_after_replacing_only_time": 0,
+      "all_windows_stay_within_episode": true,
+      "all_returns_match_episode_sums": true
+    },
+    "seaquest": {
+      "episode_lengths": [
+        2271,
+        2271,
+        2271,
+        2271,
+        2271,
+        2271,
+        2271,
+        2271,
+        2271,
+        2271
+      ],
+      "steps": 22710,
+      "context_length": 30,
+      "first_timestamp_by_episode": [
+        0,
+        2271,
+        2270,
+        2270,
+        2270,
+        2270,
+        2270,
+        2270,
+        2270,
+        2270
+      ],
+      "second_timestamp_by_episode": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reset_mismatches": 9,
+      "raw_action_rows_with_different_timestamp": 20439,
+      "dataset_indices": 22620,
+      "indices_with_nonlocal_time": 20349,
+      "distinct_window_starts": 22359,
+      "distinct_starts_with_nonlocal_time": 20117,
+      "mismatches_in_first_episode": 0,
+      "mismatches_after_replacing_only_time": 0,
+      "all_windows_stay_within_episode": true,
+      "all_returns_match_episode_sums": true
+    }
+  },
+  "summary": {
+    "steps": 78763,
+    "reset_mismatches": 36,
+    "raw_action_rows_with_different_timestamp": 70750,
+    "dataset_indices": 78343,
+    "indices_with_nonlocal_time": 70330,
+    "distinct_window_starts": 77119,
+    "distinct_starts_with_nonlocal_time": 69242
+  },
+  "all_assertions_passed": true,
+  "rights": "Only original code, statistics and provenance. No observations, actions, weights or third-party code included."
+}

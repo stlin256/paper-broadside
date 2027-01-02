@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000263",
+    "caseId": "PIR-2027-000014",
+    "position": "支持",
+    "source": "https://huggingface.co/datasets/yale-nlp/MMVU-evaluation-results/tree/0a3663132b7a032047bd3cde662d5a9a565b7af3/direct-output_evaluation_output",
+    "code": "https://github.com/yale-nlp/MMVU/blob/4d54223d912f498707c105ab645a921abce6e39a/utils/eval_utils.py#L31-L99",
+    "description": "预印本第 4.1 节和附录 B.3 说先提取最终答案再判分。validation_145 中，Qwen2-VL 7B、72B（AWQ）及 GPT-4o 三份原回答和答案都是 A，存档分别提取出 A、E、B，只有第一份得分。",
+    "method": "核对图 16、评测入口与计分函数。排除仅两条记录的文件，逐题校验 28 对各含 1,000 题的存档。用存档返回值离线回放原函数，另按单字母与答案是否相等复算。直接作答总分由 11,829 变为 11,896，逐步推理仍为 12,518。InternVL2.5 38B 从 493 变为 508，超过同名推理文件的 505。Qwen2-VL 72B（AWQ）从 526 变为 540，超过 530。",
+    "limitations": "存档返回值只能还原计分过程。缺少原始请求、返回和配对日志，无法排除回答后处理或导出错配。GPT-4o 同名推理文件为 725/1,000，论文为 67.4%。未重跑模型或核定权重，不据此改写主表、隐藏测试集成绩或排名。",
+    "group": "mmvu-validation-0a366313-letter",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、编程、复算、写作与页面检查，已确认本版正文、两份附件、互动和分享卡，无相关利益冲突。维护侧用 Codex 核对原文、回放程序、另算分数并自查互动和复制文案。未作独立人工科学复核。",
+    "independence": "示例、单字母复算和离线回放共用同一批公开存档。两种答题方式使用同一套验证题，重复计算不计作独立印证。",
+    "parents": [],
+    "credit": "@stvlynn 核查并投稿（PR #542）",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/9d317cd0729e0684e5707afd35e7062597f354c8/submissions/mmvu-letter-verdict/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9d317cd0729e0684e5707afd35e7062597f354c8/submissions/mmvu-letter-verdict/evidence/audit.py"
+      },
+      {
+        "label": "results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9d317cd0729e0684e5707afd35e7062597f354c8/submissions/mmvu-letter-verdict/evidence/results.csv"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+Licensing of this candidate directory
+=====================================
+
+Original code and documentation in this directory (including
+verify_tight_priority_schedule.py and README.md) are offered under
+MITNC-1.0 (No Claude), matching the paper-broadside LICENSE:
+https://github.com/stlin256/paper-broadside/blob/main/LICENSE
+
+Original data and verification output (including verify_output.txt) are
+offered under CC BY 4.0, matching the paper-broadside DATA-LICENSE.md:
+https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md
+
+Third-party material (ServiceNow/WorkArena source code, protocols, and
+curriculum data) is not copied or redistributed here. The verification
+script reads it at run time from the fixed local git object
+e885130962f61fb64ac305497996a46cfc7d18f0. The README quotes only short
+excerpts and links to the public fixed-commit URLs for verification.

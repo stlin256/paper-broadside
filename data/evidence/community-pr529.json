@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000267",
+    "caseId": "PIR-2027-000018",
+    "position": "支持",
+    "source": "https://www.roboticsproceedings.org/rss19/p016.pdf#page=5",
+    "code": "https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/utils.py#L79-L128",
+    "description": "正式版第 5 页按验证损失选模型。公开程序的训练和验证回合互不重叠，两者共用全组统计量。模拟人工插接的首个动作分量，训练均值约 0.02022，合并后约 0.00754。用合并统计量标准化后，训练均值约为 0.116。",
+    "method": "核对 ACT 742c753c 的入口、统计与取样路径。按种子 1 划分，从四组共 200 个原格式回合读取数值列，按数字编号复算。固定训练回合，只把验证回合换成训练回合副本，160 对片段的关节输入和动作标签均有变化。只用训练回合估计则统计量不变。仅重排验证回合时，双精度对照的差异小于 1e-8。",
+    "limitations": "论文未规定标准化的估计范围，统一尺度可能是设计选择。未确认公开归档与历史训练副本完全相同，未测视觉分支、重训或评测成功率。不能据此认定测试信息泄漏或验证分数偏高。",
+    "group": "act-validation-normalization",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与核查、复算、写作和自查。本人已在 PR #529 确认当前正文、两个附件、互动、分享卡及许可，声明无相关利益冲突。维护侧用 Codex 复跑附件并用双精度另算各列，复查互动与复制文案。未作独立人工科学复核。",
+    "independence": "四组示范来自同一项目。原格式与转存版、附件和维护复算共享数据。与 PIR-2026-000113 共用 ACT 实现，分别核查标准化和时间集成。",
+    "parents": [],
+    "credit": "@daemonx666 核查并投稿（PR #529）",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/0389400cdfad04c2ce3c4f43d54f02f7ddad368d/submissions/act-validation-normalization/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0389400cdfad04c2ce3c4f43d54f02f7ddad368d/submissions/act-validation-normalization/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0389400cdfad04c2ce3c4f43d54f02f7ddad368d/submissions/act-validation-normalization/evidence/results.json"
+      }
+    ]
+  }
+]

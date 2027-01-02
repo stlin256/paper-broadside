@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000216",
+    "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+    "journal": "arXiv v5",
+    "published": "2022-01-07",
+    "paperUrl": "https://arxiv.org/abs/2106.13008v5",
+    "scope": "泛 AI",
+    "category": "公式与实现",
+    "claim": "Autoformer 论文 §3.1 公式 (1) 要求序列分解经填充后保持长度 L 不变，命令行入口接受整数 --moving_avg 且无奇数校验；但固定代码对正偶数窗口 k 两端各补 floor((k-1)/2) 使池化理论输出变为 L-1，L=1 时池化失败、L=2 时经广播相减但趋势长度不保长、L≥3 时相减形状不兼容。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "上游接口预期是仅支持正奇数 moving_avg 窗口并在入口补参数校验，还是改为非对称填充以保证正偶数窗口也满足长度不变量？",
+        "resolved": false
+      }
+    ]
+  }
+]

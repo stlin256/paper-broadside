@@ -117,9 +117,16 @@ import Meta from "./Meta.astro";
         </button>
       </div>
     </header>
+    <script>
+      const header = document.querySelector("body > header") as HTMLElement;
+      const measureNav = () => document.documentElement.style.setProperty("--nav-height", header.offsetHeight + "px");
+      measureNav();
+      new ResizeObserver(measureNav).observe(header);
+    </script>
     <main class="wrap">
       <slot />
     </main>
+    <slot name="overlay" />
     <footer class="wrap">
       <div>
         <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
@@ -139,7 +146,11 @@ import Meta from "./Meta.astro";
         </a>
       </div>
       <a class="supply-slot" href="https://aihubmix.com/cloud?utm_source=paper-broadside" rel="sponsored">
-        <img src={base + "aihubmix.webp"} width="1320" height="413" loading="lazy" alt="赞助商 AIHubMix Cloud · 陆军的弹药，我们来补" />
+        <img src={base + "aihubmix.webp"}
+          srcset={`${base}ui/aihubmix-480.webp 480w, ${base}ui/aihubmix-960.webp 960w`}
+          sizes="(max-width: 900px) 92vw, min(31.28vw, 395px)"
+          width="1320" height="413" loading="lazy" fetchpriority="low" decoding="async"
+          alt="赞助商 AIHubMix Cloud · 陆军的弹药，我们来补" />
       </a>
     </footer>
     <script is:inline>

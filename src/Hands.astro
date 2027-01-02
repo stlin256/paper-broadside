@@ -1,0 +1,154 @@
+---
+import Icon from "./Icon.astro";
+import { base } from "./lib";
+import { lab } from "./lab";
+import { outcome } from "./labStories.mjs";
+import { trials, pct, sum, recomputed } from "./revisions.mjs";
+import "./hands.css";
+
+// Adapted from KevinYoung-Kw's HeroMotion in #340 (fb78f35).
+// Render all selectable results at build time, just as on the lab page.
+const count = lab.length;
+---
+
+<section id="hands" aria-labelledby="hands-title" aria-roledescription="轮播" data-slide={lab[0].id}>
+  <div class="chapter-bar">
+    <h2 id="hands-title"><Icon name="microscope" />动手核查</h2>
+    <a href={base + "lab/"} class="all-lessons">全部 {count} 题 →</a>
+    <div class="reel" hidden>
+      <button type="button" class="rotation" aria-label="播放轮播">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" />
+          <path class="play" d="M3 1.8 14 8 3 14.2Z" />
+        </svg>
+      </button>
+      <button type="button" aria-label="上一题" data-step="-1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+      </button>
+      <div class="chooser">
+        <button type="button" class="which" aria-controls="all-lessons" aria-expanded="false">
+          <span>1 / {count}</span><span class="sr-only">，选择题目</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+        </button>
+        <div id="all-lessons" hidden role="group" aria-label="选择核查问题">
+          {lab.map((lesson, i) => (
+            <button type="button" aria-pressed={i === 0}>
+              <span>{i + 1}</span>{lesson.title}
+            </button>
+          ))}
+          <a href={base + "lab/"}>在互动核查页查看全部题目 →</a>
+        </div>
+      </div>
+      <button type="button" aria-label="下一题" data-step="1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="slides" aria-live="polite">
+    {lab.map(({ id, title, project, topic, setup, choices, initial, href, alt }, index) => {
+      const start = initial ?? choices[0][0];
+      const table = id === "starvla";
+      return (
+        <div class="scene" data-lesson={id} data-start={start} role="group" aria-roledescription="幻灯片"
+          aria-label={index + 1 + " / " + count + " · " + project} hidden={index !== 0}>
+          <div class="intro">
+            <div class="story-label">{project}<span>{table ? topic : id === "mean" ? "对照试算" : "规则演示"}</span></div>
+            <h3>{title}</h3>
+            <p>{setup}</p>
+          </div>
+          <div class="workbench">
+            <div class="leaf">
+              <svg class="paper" viewBox="0 0 520 292" preserveAspectRatio="none"
+                fill="#fffdf6" stroke="#b9b09b" stroke-width="1.4" aria-hidden="true">
+                <path d="M6 3 Q103 3 165 5T299 4L512 2Q518 94 514 183L518 248L477 287 404 286 397 284 388 287 309 286 303 288 290 286 221 288 217 285 210 288 159 286 146 288 6 286Q2 194 5 125L3 42Z" />
+                <path fill="#f1e8d2" d="M518 248Q503 254 475 248Q480 267 477 287 Q500 267 518 248Z" />
+              </svg>
+              {table && (
+                <div class="trial-viz" id="printed-mean">
+                  <div class="sheet-caption"><b>四项任务的成功率</b><span>表 3</span></div>
+                  <ol>
+                    {trials.map(([image, name, desc, rate], i) => (
+                      <li style={{ "--i": i }}>
+                        <img src={base + "ui/checks/" + image + ".webp"} width="100" height="90" alt={desc} loading="lazy" decoding="async" />
+                        <span>{name}</span>
+                        <strong>{pct(rate)}</strong>
+                      </li>
+                    ))}
+                  </ol>
+                  <div class="sum-line">
+                    <span class="model">测试模型　π₀-FAST</span>
+                    <span class="calculated">合计 {pct(sum)} ÷ {trials.length} <b>= {pct(recomputed)}</b></span>
+                  </div>
+                </div>
+              )}
+              {id === "order" && (
+                <div class="order-visual">
+                  <strong>对照其中一对题</strong>
+                  <div><span>固定猜法</span><b>A</b><b>B</b></div>
+                  <div><span>答案顺序</span><b>A</b><b>B</b></div>
+                  <small>每对都是 A、B，固定猜法全对</small>
+                </div>
+              )}
+              {id === "vote" && (
+                <div class="vote-grid" role="img" aria-label={start + " 人答是，" + (10 - start) + " 人答否"}>
+                  {Array.from({ length: 10 }, (_, i) => <i aria-hidden="true">{i < start ? "是" : "否"}</i>)}
+                </div>
+              )}
+              {id === "position" && <span class="chart-label">横距 120 · 高差 <b>{start}</b> 像素</span>}
+              {id === "average" && <span class="chart-label">第一轮 1 / 1　第二轮 <b>{start}</b> / 4</span>}
+              {id === "mean" && <span class="chart-label">其余七项合计 235.8</span>}
+            </div>
+            {id === "order" ? (
+              <img class="pencil" src={base + "checks/pencil.webp"} alt="" width="140" height="140" loading="lazy" />
+            ) : (
+              <div class="plate">
+                <img src={base + "checks/" + id + "-cover.webp"} alt={alt} width="720" height="480" loading="lazy" />
+                <canvas aria-hidden="true" hidden></canvas>
+              </div>
+            )}
+          </div>
+          <div class="answers">
+            {!table && (
+              <div class="make-choice" role="group" aria-label={topic + "的取值"}>
+                {choices.map(([n, label]) => (
+                  <button type="button" aria-pressed={n === start} data-preset={n}>{label}</button>
+                ))}
+              </div>
+            )}
+            {choices.map(([n]) => (
+              <output data-result={n} hidden={n !== start}>
+                {outcome(id, n).map(([k, v], i) => (
+                  <>
+                    {table && i === 1 && (
+                      <svg width="48" height="28" viewBox="0 0 60 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+                        <path d="M2 21Q27 6 54 16M43 4L56 16 41 22" />
+                      </svg>
+                    )}
+                    <span>{k}<b>{v}</b></span>
+                  </>
+                ))}
+              </output>
+            ))}
+            <div class="explain-action">
+              {table && (
+                <button type="button" class="recalculate" aria-pressed="false" aria-controls="printed-mean">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="3" y="1.5" width="14" height="17" rx="2" />
+                    <path d="M6 6H14M6 10H8M9 10H11M12 10H14M6 14H8M9 14H11M12 14H14" />
+                  </svg>
+                  <span>看怎么算</span>
+                </button>
+              )}
+              <a data-detail href={href}>{table ? "查看证据" : "查看过程"} →</a>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  import { setupHands } from "./hands";
+  setupHands(document.querySelector<HTMLElement>("#hands")!);
+</script>

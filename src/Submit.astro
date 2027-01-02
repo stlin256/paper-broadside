@@ -3,12 +3,14 @@ import { base, repo } from "./lib";
 import { fields } from "./submission.mjs";
 import { DraftPreview } from "./Evidence.jsx";
 import AttachmentReader from "./AttachmentReader.astro";
+import ExcerptInput from "./ExcerptInput.astro";
+import RecordTools from "./RecordTools.astro";
 ---
 
 <section class="panel doc submit">
   <img
     class="guideIcon"
-    src={base + "captain.webp"}
+    src={base + "ui/captain.webp"}
     width="110"
     height="73"
     alt=""
@@ -32,8 +34,8 @@ import AttachmentReader from "./AttachmentReader.astro";
       rel="noopener noreferrer"
     >
       CC BY 4.0
-    </a>。请在 PR
-    中确认授权。
+    </a>
+    。请在 PR 中确认授权。
   </p>
   <form id="entry" class="grid md:grid-cols-2 gap-3">
     <label>
@@ -49,11 +51,16 @@ import AttachmentReader from "./AttachmentReader.astro";
       <input required name="ref" placeholder="PIR、DOI、arXiv 或公开链接" />
     </label>
     <p class="md:col-span-2">
-      每篇新稿都要让读者能亲手核对。填写以下必填项后，页面会生成可切换的 GenUI
-      互动证据卡。先试着核对，再检查分享文案是否保留了局限和来源。
+      写好导读和调查记录，至少摘录一处能核对的原文或图片。生成草稿后，请核对摘抄、分享图和复算步骤。
     </p>
+    <div hidden id="draft-option" class="md:col-span-2">
+      <label>
+        <input type="checkbox" style="width:auto" /> 在此标签页暂存正文
+      </label>
+      <small role="status">仅暂存正文和已加入的文字摘抄。刷新后请重新添加附件、图片并框选。</small>
+    </div>
     {fields.map(([key, max, hint]) => (
-      <label class="md:col-span-2">
+      <div class="md:col-span-2 min-w-0"><label>
         {key} {max ? "（最多 " + max + " 字）" : ""}
         <textarea
           required
@@ -63,14 +70,16 @@ import AttachmentReader from "./AttachmentReader.astro";
           placeholder={hint}
         ></textarea>
       </label>
+      {key==="调查记录" && <RecordTools />}</div>
     ))}
+    <ExcerptInput />
     <section
       id="pasteArea"
       tabindex="0"
       class="md:col-span-2"
       aria-label="粘贴互动配图"
     >
-      <strong>GenUI 互动配图</strong>
+      <strong>图片摘抄与复算配图</strong>
       <p>
         点击此处粘贴截图（⌘V /
         Ctrl+V），也可拖入或选择多张图片。在步骤文本框中粘贴会自动关联该步。
@@ -105,15 +114,14 @@ import AttachmentReader from "./AttachmentReader.astro";
   <div id="preview" hidden>
     <h2>确认公开内容</h2>
     <DraftPreview client:load />
-    <pre class="whitespace-pre-wrap"></pre>
+    <pre id="draftMarkdown" class="whitespace-pre-wrap"></pre>
     <section id="privacy" hidden role="status">
       <h3>公开前检查</h3>
       <p id="privacySummary"></p>
       <ul id="privacyList"></ul>
       <p id="privacyNotes"></p>
       <p>
-        有命中或未扫描的部分时，确认前不放行下载投稿包、复制草稿和 GitHub
-        链接。
+        有命中或未扫描的部分时，确认前不放行下载投稿包、复制草稿和 GitHub 链接。
       </p>
       <label id="privacyConfirm" hidden>
         <input type="checkbox" id="privacyOk" />
@@ -147,28 +155,27 @@ import AttachmentReader from "./AttachmentReader.astro";
   </div>
 </section>
 <script>
+  import { bindDraft } from "./draft";
   import { figureInput } from "./figure-input";
-  import { figureSection } from "./figures.mjs";
+  import { excerptInput } from "./excerpt-input";
+  import { appendEvidence, parseExcerpts } from "./excerpts.mjs";
   import { parseSubmission } from "./submission.mjs";
   import { manifest, markdown, pack } from "./bundle.mjs";
   import { gateState, levels, scanSubmission } from "./sensitive.mjs";
+  import {
+    applySubmitPresets,
+    createPrivacyGate,
+    shouldInvalidatePreview,
+  } from "./submit-helpers.mjs";
   const proof = document.querySelector<HTMLInputElement>("#proof")!;
   const download = document.querySelector<HTMLElement>("#download")!;
   const zip = document.querySelector<HTMLButtonElement>("#zip")!;
   const status = document.querySelector<HTMLElement>("#zipStatus")!;
   const f = document.querySelector<HTMLFormElement>("#entry")!;
-  const params = new URLSearchParams(location.search);
-  const sel = f.querySelector("select")!;
-  const preset = params.get("type");
-  if (preset && [...sel.options].some((o) => o.value === preset))
-    sel.value = preset;
-  const paper = params.get("paper");
-  if (paper) f.querySelector("input")!.value = paper;
-  const ref = params.get("case");
-  if (ref && /^PIR-\d{4}-\d{6}$/.test(ref))
-    f.querySelector("input")!.value = ref;
+  const sel = f.querySelector<HTMLSelectElement>('select[name="kind"]')!;
+  applySubmitPresets(f, location.search);
   const view = document.querySelector<HTMLElement>("#preview")!,
-    pre = view.querySelector("pre")!,
+    pre = view.querySelector("#draftMarkdown")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
     a = view.querySelector<HTMLAnchorElement>("#create")!;
   const privacy = view.querySelector<HTMLElement>("#privacy")!,
@@ -177,31 +184,27 @@ import AttachmentReader from "./AttachmentReader.astro";
     privacyNotes = view.querySelector<HTMLElement>("#privacyNotes")!,
     privacyConfirm = view.querySelector<HTMLElement>("#privacyConfirm")!,
     privacyOk = view.querySelector<HTMLInputElement>("#privacyOk")!;
-  let draftUrl = "";
-  function setGate(locked: boolean) {
-    zip.disabled = locked;
-    // 复制草稿同样会把原文带出去，不能绕过闸门。
-    btn.disabled = locked;
-    if (locked) {
-      a.removeAttribute("href");
-      a.setAttribute("aria-disabled", "true");
-    } else {
-      a.href = draftUrl;
-      a.removeAttribute("aria-disabled");
-    }
-  }
-  function renderPrivacy(findings: any[], notes: string[]) {
+  const gate = createPrivacyGate({
+    zip,
+    copyBtn: btn,
+    createLink: a,
+    privacyConfirm,
+    privacyOk,
+  });
+  function renderPrivacy(
+    findings: any[],
+    notes: string[],
+    nextDraftUrl: string,
+  ) {
     privacyList.textContent = "";
     privacyNotes.textContent = notes.join("；");
     privacy.hidden = false;
-    privacyOk.checked = false;
-    const gate = gateState(findings, notes);
-    privacyConfirm.hidden = !gate.locked;
-    privacySummary.textContent = gate.summary;
+    const state = gateState(findings, notes);
+    privacySummary.textContent = state.summary;
     for (const finding of findings) {
       const item = document.createElement("li");
       item.textContent =
-        levels[finding.level] +
+        levels[finding.level as keyof typeof levels] +
         "：" +
         finding.label +
         " · " +
@@ -212,18 +215,33 @@ import AttachmentReader from "./AttachmentReader.astro";
         finding.preview;
       privacyList.append(item);
     }
-    setGate(gate.locked);
+    gate.applyGate(state, nextDraftUrl);
+    syncPreview();
   }
-  privacyOk.onchange = () => setGate(!privacyOk.checked);
-  const figures = figureInput(f, () => {
+  function syncPreview() {
+    document.dispatchEvent(new CustomEvent("reader-lock", { detail: gate.sync() }));
+  }
+  privacyOk.onchange = syncPreview;
+  function invalidatePreview() {
+    gate.invalidate();
     view.hidden = true;
-  });
-  f.oninput = (event) => {
-    if (!(event.target as Element).closest("#attachments")) view.hidden = true;
+  }
+  const figures = figureInput(f, invalidatePreview);
+  const readExcerpts = excerptInput(f);
+  import { renderRecord } from "./preview.mjs";
+  const onFormEdit = (event: Event) => {
+    if (shouldInvalidatePreview(event.target)) invalidatePreview();
   };
+  f.addEventListener("input", onFormEdit);
+  f.addEventListener("change", onFormEdit);
+  bindDraft(f, invalidatePreview);
   f.onsubmit = async (e) => {
     e.preventDefault();
+    const token = gate.invalidate();
+    view.hidden = true;
+    document.dispatchEvent(new CustomEvent("reader-lock", { detail: true }));
     const values = new FormData(f);
+    values.delete("证据摘抄");
     const body = [
       "# " + sel.value + " · " + values.get("ref"),
       ...[...values]
@@ -238,14 +256,19 @@ import AttachmentReader from "./AttachmentReader.astro";
     try {
       items = manifest([...proof.files!]);
       const photos = figures();
-      const entry = parseSubmission(body);
-      text = body + figureSection(photos);
+      text = appendEvidence(body, readExcerpts(), photos);
+      const entry = parseSubmission(text);
+      const excerpts = parseExcerpts(text);
+      const record = await renderRecord(entry.调查记录);
+      if (token !== gate.currentVersion()) return;
       md = markdown(text, items);
       items.push(...photos);
       document.dispatchEvent(
         new CustomEvent("reader-preview", {
           detail: {
             ...entry,
+            record,
+            excerpts,
             images: photos.map(({ stage, caption, src }) => ({
               stage,
               caption,
@@ -256,8 +279,9 @@ import AttachmentReader from "./AttachmentReader.astro";
       );
       error.textContent = "";
     } catch (e) {
+      if (token !== gate.currentVersion()) return;
       error.textContent = (e as Error).message;
-      view.hidden = true;
+      invalidatePreview();
       error.scrollIntoView({ block: "center" });
       return;
     }
@@ -271,40 +295,40 @@ import AttachmentReader from "./AttachmentReader.astro";
         notes: ["预检未完成，请人工检查正文与附件后再公开"],
       };
     }
+    if (token !== gate.currentVersion()) return;
 
     const folder = "review-" + Date.now();
     download.hidden = !items.length;
     a.hidden = !!items.length;
     document.querySelector<HTMLElement>("#shortHelp")!.hidden = !!items.length;
     status.textContent = "";
-    zip.onclick = async () => {
-      zip.disabled = true;
-      try {
-        const bytes = await pack(folder, md, items);
-        const anchor = document.createElement("a");
-        anchor.href = URL.createObjectURL(
-          new Blob([bytes], { type: "application/zip" }),
-        );
-        anchor.download = folder + ".zip";
-        anchor.click();
-        setTimeout(() => URL.revokeObjectURL(anchor.href), 60000);
-        status.textContent = "已生成投稿包，请检查下载文件。";
-      } catch {
-        status.textContent = "未能打包，请复制草稿并手动添加附件。";
-      } finally {
-        zip.disabled = false;
-      }
-    };
+    zip.onclick = () =>
+      gate.runPack(
+        () => pack(folder, md, items),
+        (bytes) => {
+          const anchor = document.createElement("a");
+          anchor.href = URL.createObjectURL(
+            new Blob([bytes], { type: "application/zip" }),
+          );
+          anchor.download = folder + ".zip";
+          anchor.click();
+          setTimeout(() => URL.revokeObjectURL(anchor.href), 60000);
+          status.textContent = "已生成投稿包，请检查下载文件。";
+        },
+        () => {
+          status.textContent = "未能打包，请复制草稿并手动添加附件。";
+        },
+      );
     pre.textContent = md;
     const u = new URL("https://github.com/stlin256/paper-broadside/new/main");
     u.searchParams.set("filename", "submissions/review-" + Date.now() + ".md");
     u.searchParams.set("value", md);
     const long = u.href.length > 7000;
     if (long) u.searchParams.delete("value");
-    draftUrl = u.href;
     a.textContent = long ? "打开空白文件并粘贴 ↗" : "前往 GitHub 创建文件 ↗";
     btn.textContent = "复制草稿";
     btn.onclick = async () => {
+      if (gate.isLocked()) return;
       try {
         await navigator.clipboard.writeText(md);
         btn.textContent = "已复制 ✓";
@@ -313,7 +337,7 @@ import AttachmentReader from "./AttachmentReader.astro";
         btn.textContent = "请手动复制";
       }
     };
-    renderPrivacy(report.findings, report.notes);
+    renderPrivacy(report.findings, report.notes, u.href);
     view.hidden = false;
     view.scrollIntoView();
   };
@@ -337,7 +361,7 @@ import AttachmentReader from "./AttachmentReader.astro";
     flex-wrap: wrap;
     margin-top: 12px;
   }
-  #pasteArea :global(img) {
+  #pasteArea :global(li > img) {
     width: 92px;
     height: 76px;
     object-fit: contain;

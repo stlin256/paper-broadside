@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000264",
+    "caseId": "PIR-2027-000018",
+    "date": "2027-01-01",
+    "description": "登记 PR #529（0389400c）的 EVID-000267。训练数值随验证回合改变，模型选择和任务表现仍待对照。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/529"
+  }
+]

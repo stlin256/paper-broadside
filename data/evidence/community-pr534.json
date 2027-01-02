@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000269",
+    "caseId": "PIR-2027-000020",
+    "position": "支持",
+    "source": "https://ise.thss.tsinghua.edu.cn/~mlong/doc/anomaly-transformer-iclr22.pdf#page=6",
+    "code": "https://github.com/thuml/Anomaly-Transformer/blob/b0ee470c8012bff857fb600462aec6209c4a18d9/solver.py#L218-L297",
+    "description": "两组窗口都长 100，训练每次移一步，测试每次移 100 步。MSL 的 5,895,500 个分数中有 5,821,800 个来自训练，占 98.75%。SMAP 的训练占比为 96.93%。若每个纳入的时刻只算一份，两组训练占比分别为 44.17% 和 24.02%。",
+    "method": "核对作者提供的 ICLR 版第 6 页、附录 H 和 b0ee470 的启动命令、加载器及分位数输入。按两份原始数组长度累计窗口覆盖，训练中分别有 58,119、134,985 行被计入 100 次，测试末尾分别有 29、17 行未入窗。投稿人的 MSL 小模型在区间调整前去掉测试分数仍报 740 个点，改为时刻等权则从 740 变为 739。",
+    "limitations": "同一时刻在不同上下文可有不同分数。阈值计算未见使用测试标签，后续区间调整会使用。小模型只作敏感性对照，无法推算论文 F1。维护侧核对了文件摘要和窗口计数，未重训模型。",
+    "group": "arxiv-2110.02642v5",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、代码追踪、复算、写作、预览和提交，复用 Codex 编写的预览脚本。本人确认本版正文、两件附件、互动与分享卡，无相关利益冲突。维护侧使用 Codex 复算并自查导读和互动复制。",
+    "independence": "与 PIR-2026-000037 共享论文，此处核查阈值的分数来源与窗口权重。上游已有训练与测试分数合并的讨论。窗口统计、小模型与程序复核共享材料，不算独立团队印证。",
+    "parents": [],
+    "credit": "@daemonx666 核查并投稿（PR #534）",
+    "contributor": "@daemonx666",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8c74aa9a31a97511493d9f5694097b42dad3c734/submissions/anomaly-transformer-threshold-weight/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8c74aa9a31a97511493d9f5694097b42dad3c734/submissions/anomaly-transformer-threshold-weight/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8c74aa9a31a97511493d9f5694097b42dad3c734/submissions/anomaly-transformer-threshold-weight/evidence/results.json"
+      }
+    ]
+  }
+]

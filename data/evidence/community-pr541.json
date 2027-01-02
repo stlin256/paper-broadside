@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000261",
+    "caseId": "PIR-2027-000012",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2601.11039v1#page=32",
+    "code": "https://github.com/EIT-NLP/SonicBench/blob/a8abb0a1de148a4b14faa633e70c33bd5f7f30c4/Results/Gemini/counting_comparison.jsonl#L77-L84",
+    "description": "第 4.3 节说要尽量取最终选项。第 77、84 行都以 B 结尾，标准答案分别是 B 和 A。先取解释中的 a 只给第 84 行计分，改读末行只给第 77 行计分。两题合计始终为 1 分。",
+    "method": "核对预印本第 6、7、32、39、40 页和公开存档 a8abb0a1，按音频文件名和答案逐行对齐 24 份题目元数据。按规则顺序取首次命中，36 个系统各 2,400 题，表 13、14 共 864 格全部吻合。只改上述 157 条，95 条由错变对、62 条由对变错，26 格分数改变，第一名不变。",
+    "limitations": "论文未说明同一规则多次命中如何选择。汇总相同不能确定历史逐题取值，未取得原脚本和逐题判分日志，未重跑听音推理或验证音频答案。计数次序变化不能证明能力差异。",
+    "group": "sonicbench-v1-answer-extraction",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、编程、复算、撰稿与页面检查，已确认当前提交、两份附件、互动与分享卡，无相关利益冲突。维护侧用 Codex 另写程序复算、核对表格和附件，自查互动与复制文案。未作独立人工科学复核。",
+    "independence": "论文表格、公开回答和题目元数据来自同一研究，复算和更改提取规则的对照共用相同回答。",
+    "parents": [],
+    "credit": "@stvlynn 核查并投稿（PR #541）",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/1ff8586e995b405985360603eeebf8fb5d8df2b5/submissions/sonicbench-article/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1ff8586e995b405985360603eeebf8fb5d8df2b5/submissions/sonicbench-article/evidence/audit.py"
+      },
+      {
+        "label": "results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1ff8586e995b405985360603eeebf8fb5d8df2b5/submissions/sonicbench-article/evidence/results.csv"
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "EVID-000262",
+    "caseId": "PIR-2027-000013",
+    "position": "支持",
+    "source": "https://proceedings.mlr.press/v100/yu20a/yu20a.pdf#page=6",
+    "code": "https://github.com/Farama-Foundation/Metaworld/blob/b9839f6210b68c38feb2ad92df33f8fd7c38d689/docs/evaluation/evaluation.md#L50-L58",
+    "description": "原论文把隐藏目标与需要试错适应联系起来。按 3.1.2 版的单局规则，夹爪有一步进入目标周围 5 厘米就算通过。固定动作在前 100 步到达 85 个目标，末步仍在范围内的只有 5 个。另给出目标坐标后，500 个目标都在前 100 步到达。",
+    "method": "核对原论文第 6 页、Meta-World+ 第 17 页图 8 及 b9839f62 的观测、距离和成功条件。reach-v3 与 reach-wall-v3 各用五个种子，每个种子 50 个目标。用两条参考轨迹逐步计算到各目标的距离，核对首次命中、连续命中和末步结果。另核种子 42 的 300 条早停记录，未加进主实验分母。维护侧在 Python 3.12.13、Meta-World 3.1.2 和 MuJoCo 3.3.0 下单进程重跑两种走法共 1,000 局，逐局、汇总、轨迹和几何表与投稿逐字节一致。",
+    "limitations": "固定路线利用已知手位、目标范围和步数。限时及停留属于另设对照。原论文描述 10 个保留位置，现行完整评测另含适应过程与每目标三次评测。维护侧未重跑早停封装和 3.0.0 版，未训练模型或复跑原论文，不推断已有策略如何适应，也不外推至其他任务。",
+    "group": "metaworld-ml1-v3-fixed-reach",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、设计、编程、模拟、写作与页面检查，已确认当前提交、九份附件、互动和分享卡，无相关利益冲突。维护侧用 Codex 核对论文、源码及轨迹，自查互动和复制文案。未作独立人工科学复核。",
+    "independence": "两种走法使用同一批测试目标，版本对照和早停复查共用种子 42 及模拟器代码，重复检查不计作独立印证。",
+    "parents": [],
+    "credit": "@stvlynn 核查并投稿（PR #539）",
+    "contributor": "@stvlynn",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/audit.py"
+      },
+      {
+        "label": "early.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/early.csv"
+      },
+      {
+        "label": "episodes.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/episodes.csv"
+      },
+      {
+        "label": "geometry.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/geometry.csv"
+      },
+      {
+        "label": "repeat.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/repeat.csv"
+      },
+      {
+        "label": "repeat.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/repeat.py"
+      },
+      {
+        "label": "summary.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/summary.csv"
+      },
+      {
+        "label": "trace.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/trace.csv"
+      },
+      {
+        "label": "verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/567dec1fa53ea7996680db98a3844a1569b2261e/submissions/ml1-fixed-reach/evidence/verify.py"
+      }
+    ]
+  }
+]

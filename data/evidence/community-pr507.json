@@ -1,0 +1,42 @@
+[
+  {
+    "id": "EVID-000243",
+    "caseId": "PIR-2026-000214",
+    "position": "支持",
+    "source": "https://github.com/cocoxu/simplification/blob/35570464faa28f8f64d75e1c35b6770048e04adc/SARI.py#L91-L110",
+    "description": "公开文件有 359 句，每句四份改写。按式（4）的字面范围只数命中的参考新增片段，程序则数所有参考新增片段。切换这一项后，156 句至少有一对改写的得分顺序发生变化。",
+    "method": "对照正式版第 404 页式（4）、脚注 3 与固定程序，用 8 份参考和 4 份公开输出来比较不同分母。核对 14 份上游文件的摘要，另行复算 2,872 个分数和每句的 6 次比较。",
+    "limitations": "公式下标可能是笔误。论文写 350 句，公开文件有 359 行。未核实当年的行号、输出与评分版本，不能据此改判表 5 的排名。",
+    "group": "sari-q16-1029-35570464",
+    "parents": [],
+    "credit": "@fanjin-z 核查并投稿（PR #507）",
+    "contributor": "@fanjin-z",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex（GPT-6）检索、推导、运行对照、写作及自查。维护侧使用 OpenAI Codex（GPT-6）核对原页、静态阅读程序、另写计算核对数据及验证互动和分享卡。未执行投稿或上游脚本。",
+    "rights": "原创代码及文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方论文、程序及语料保留原许可，未随稿分发。",
+    "independence": "与 PR #280 的分母讨论共享论文及作者材料。此处只登记整批同句比较的新增对照，不作为独立团队印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/bba9c25cbcc708667995faed532a5ac232c2a16a/submissions/sari-add-coverage/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/bba9c25cbcc708667995faed532a5ac232c2a16a/submissions/sari-add-coverage/evidence/check.py"
+      },
+      {
+        "label": "exact.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/bba9c25cbcc708667995faed532a5ac232c2a16a/submissions/sari-add-coverage/evidence/exact.py"
+      },
+      {
+        "label": "pairs.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/bba9c25cbcc708667995faed532a5ac232c2a16a/submissions/sari-add-coverage/evidence/pairs.csv"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/bba9c25cbcc708667995faed532a5ac232c2a16a/submissions/sari-add-coverage/evidence/results.json"
+      }
+    ]
+  }
+]

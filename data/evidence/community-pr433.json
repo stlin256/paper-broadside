@@ -1,0 +1,62 @@
+[
+  {
+    "id": "EVID-000244",
+    "caseId": "PIR-2026-000215",
+    "position": "支持",
+    "source": "https://github.com/ServiceNow/WorkArena/blob/e885130962f61fb64ac305497996a46cfc7d18f0/src/browsergym/workarena/tasks/compositional/manage_change_request_schedule.py#L195-L260",
+    "description": "种子 0 默认风险 [2,3]（持续 3 天、2 天，影响均为 2）下，相邻间隔 1 小时 1 秒时调用固定提交真实 validate：tight priority 返回 reward=1、stop=True，改为 tight 返回 0；24 小时仍返回 1，24 小时 1 秒才返回 0。8 个任务类可生成的 48 组类—风险序列（12 种风险序列）均呈相同差异。",
+    "method": "对照 ServiceNow/WorkArena@e8851309（及 2024-10-02 历史提交 d79032d）的 manage_change_request_schedule.py:195、252、form.py:1575–1576、protocols.json、curriculum.py 与论文 arXiv:2407.05291v2 第 29 页图 25，用默认生成器风险 2、3 构造合成日程并直接调用基类 ManageChangeRequestScheduleTask.validate 做函数级对照。",
+    "limitations": "仅对基类 validate 运行合成日程的函数级核查（父类检查与表格查询使用桩），未实例化具体任务、未连接 ServiceNow 或浏览器、未运行模型或重跑论文榜单；不能排除 24 小时上限为有意设计，但该解释与任务文案及协议不一致，且无法量化对已发表分数的影响。",
+    "group": "workarena-tight-priority-gap-e885130",
+    "parents": [],
+    "credit": "@kakaisjr 核查并投稿（PR #433）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek（DeepSeek Harness）。维护侧使用 Gemini Neon 独立核验上游源码、实跑函数级对照并在本地操作三步互动与复制卡，经 Codex CLI 只读二审复核；不构成独立人工科学复核。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据（含实测输出、分享卡、互动记录与截图）按 CC BY 4.0 授权。截图内的站点插画、图标及第三方短摘录保留原许可，不随附件另行授权。",
+    "independence": "与投稿共用上游公开代码与论文，属来源核对与函数级复算，不计作独立重跑 ServiceNow 实机或论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/LICENSE.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/share-card.txt"
+      },
+      {
+        "label": "ui-full-page.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/ui-full-page.png"
+      },
+      {
+        "label": "ui-step-1.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/ui-step-1.png"
+      },
+      {
+        "label": "ui-step-2.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/ui-step-2.png"
+      },
+      {
+        "label": "ui-step-3.png",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/ui-step-3.png"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_tight_priority_schedule.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de78a5ca1ef1ce565a98d50b11f36f90afbe2f3e/submissions/workarena-tight-priority-gap/evidence/verify_tight_priority_schedule.py"
+      }
+    ]
+  }
+]

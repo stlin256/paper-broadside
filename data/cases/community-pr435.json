@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000217",
+    "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+    "journal": "arXiv 预印本 v2",
+    "published": "2024-06-06",
+    "paperUrl": "https://arxiv.org/abs/2403.07974v2",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "在 LiveCodeBench 提交 28fef95 的测试输出预测任务中，若同题只有部分用例有有效旧输出，续跑按题号过滤会跳过该题其余用例。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "公开评测是否曾用同一道题只完成部分用例的旧文件续跑？能否提供按题号和用例号对齐的生成记录？",
+        "resolved": false
+      }
+    ]
+  }
+]

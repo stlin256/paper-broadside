@@ -1,0 +1,230 @@
+{
+  "paper": "https://arxiv.org/abs/1904.06690v2",
+  "page": 6,
+  "repo_revision": "615eaf2004abecda487a38d5b0c72f3dcfcae5b3",
+  "inputs": {
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/README.md",
+      "sha256": "9799414b4b8f5c6d22ecf921116b9a472891ff6d8776141843eef32103ff6ca8",
+      "bytes": 2556
+    },
+    "run.py": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/run.py",
+      "sha256": "9cf460899861e74dc8fe2bec095f6d6e39393303cb50ab7eb438ac5e595e07aa",
+      "bytes": 23163
+    },
+    "gen_data_fin.py": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/gen_data_fin.py",
+      "sha256": "75d06213c90e40b75f454e563e818e0a691a58e5eb8f949aea397b502a0a148c",
+      "bytes": 20311
+    },
+    "vocab.py": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/vocab.py",
+      "sha256": "52205ee7dbc05d01304754e1096163b0f4f349a389a21110c5dd151dbe8c258c",
+      "bytes": 2271
+    },
+    "util.py": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/util.py",
+      "sha256": "a4cbcc3ce5aa03c86afc9da4394ed1b107ac3369471cfbb2de5df92286de52dd",
+      "bytes": 1031
+    },
+    "run_ml-1m.sh": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/run_ml-1m.sh",
+      "sha256": "e1b7733dbe7edd170a33331768ffac3ceca9df8719217585acae3d17dc436723",
+      "bytes": 1520
+    },
+    "run_beauty.sh": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/run_beauty.sh",
+      "sha256": "ea6e9ab96321a6eb2334af3d59c488b0cbffcd7bf41317e52ae9301e4c42aee2",
+      "bytes": 1520
+    },
+    "ml-1m.txt": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/data/ml-1m.txt",
+      "sha256": "b725f3acb3986fe3130bffd1e77a74d182a1f51799567a236dbd60270f95b0a2",
+      "bytes": 9053831
+    },
+    "beauty.txt": {
+      "url": "https://raw.githubusercontent.com/FeiSun/BERT4Rec/615eaf2004abecda487a38d5b0c72f3dcfcae5b3/data/beauty.txt",
+      "sha256": "f480b7a7403852342ffd8f9809bb30697dd669be31813d0e204b698fec86ef49",
+      "bytes": 3912093
+    }
+  },
+  "scope": "Released Python 3 evaluation hook on both full histories. No claim about the original paper's interpreter or result tables.",
+  "procedure": "Original data_partition, FreqVocab, force_last test builder, EvalHooks.begin and EvalHooks.after_run. In-memory deserialization and tensor adapters. The pre-test prefix includes the penultimate interaction, as in the release.",
+  "order": "The test builder uses a fresh Random(12345), not a generator advanced by training. Second pass sorts the same tests by anonymous numeric key. The hook seeds NumPy to 12345 on each pass.",
+  "control": "Consume the original map iterator completely. This isolates eager evaluation, without running Python 2 or modeling its other differences.",
+  "popularity_probe": "Rank by corpus interaction counts excluding each user's last item, with lower item code breaking ties. This illustrative diagnostic is independent of the BERT model. Removal can also shift the RNG stream for subsequent users.",
+  "checks": "Every test target and full visible suffix match the raw records. No sampled list includes a target, a duplicate negative, a visible earlier item or padding.",
+  "reports": {
+    "ml-1m": {
+      "input_window": 200,
+      "pre_mask_history_capacity": 199,
+      "items": 3416,
+      "sequences": 6040,
+      "interactions": 999611,
+      "batch_size": 256,
+      "results": {
+        "test_function_with_fresh_rng": {
+          "python3_original": {
+            "prior_interactions": 993571,
+            "users_with_truncated_history": 1578,
+            "users_with_no_truncation": 4462,
+            "truncated_prefix_interactions": 338772,
+            "known_negatives": 28675,
+            "users_affected": 1516,
+            "short_affected": 0,
+            "users": 6040,
+            "negatives": 604000,
+            "max_previously_seen_negatives_per_user": 81,
+            "smallest_affected_history": {
+              "total_items": 202,
+              "items_outside_input": 2,
+              "sampled_from_earlier_history": 1
+            },
+            "aggregate_candidate_order_sha256": "94a7f2b57153592a25b8c6c8954ba0b52aeca92ad717f8715a6cb07167301cf2",
+            "popularity_probe_hits_at_10": 765
+          },
+          "consume_iterator_control": {
+            "prior_interactions": 993571,
+            "users_with_truncated_history": 1578,
+            "users_with_no_truncation": 4462,
+            "truncated_prefix_interactions": 338772,
+            "known_negatives": 0,
+            "users_affected": 0,
+            "short_affected": 0,
+            "users": 6040,
+            "negatives": 604000,
+            "max_previously_seen_negatives_per_user": 0,
+            "smallest_affected_history": null,
+            "aggregate_candidate_order_sha256": "e22463334fe6c98d639db0598e413e286bdc33bc30a329f6e27746af7cbbc0d2",
+            "popularity_probe_hits_at_10": 825
+          },
+          "popularity_probe_hit_status_changes": 248
+        },
+        "ascending_user_control": {
+          "python3_original": {
+            "prior_interactions": 993571,
+            "users_with_truncated_history": 1578,
+            "users_with_no_truncation": 4462,
+            "truncated_prefix_interactions": 338772,
+            "known_negatives": 28810,
+            "users_affected": 1510,
+            "short_affected": 0,
+            "users": 6040,
+            "negatives": 604000,
+            "max_previously_seen_negatives_per_user": 87,
+            "smallest_affected_history": {
+              "total_items": 202,
+              "items_outside_input": 2,
+              "sampled_from_earlier_history": 1
+            },
+            "aggregate_candidate_order_sha256": "9b3b559359ac79e52991166fd2245f74f6dcbbc6b567126d78f58e59442ad93d",
+            "popularity_probe_hits_at_10": 753
+          },
+          "consume_iterator_control": {
+            "prior_interactions": 993571,
+            "users_with_truncated_history": 1578,
+            "users_with_no_truncation": 4462,
+            "truncated_prefix_interactions": 338772,
+            "known_negatives": 0,
+            "users_affected": 0,
+            "short_affected": 0,
+            "users": 6040,
+            "negatives": 604000,
+            "max_previously_seen_negatives_per_user": 0,
+            "smallest_affected_history": null,
+            "aggregate_candidate_order_sha256": "2e6321b9c8d281e903af9360e9c80f45f473cd46046f37db7765ac97cfc37169",
+            "popularity_probe_hits_at_10": 838
+          },
+          "popularity_probe_hit_status_changes": 261
+        }
+      }
+    },
+    "beauty": {
+      "input_window": 50,
+      "pre_mask_history_capacity": 49,
+      "items": 54542,
+      "sequences": 40226,
+      "interactions": 353962,
+      "batch_size": 256,
+      "results": {
+        "test_function_with_fresh_rng": {
+          "python3_original": {
+            "prior_interactions": 313736,
+            "users_with_truncated_history": 244,
+            "users_with_no_truncation": 39982,
+            "truncated_prefix_interactions": 7301,
+            "known_negatives": 98,
+            "users_affected": 66,
+            "short_affected": 0,
+            "users": 40226,
+            "negatives": 4022600,
+            "max_previously_seen_negatives_per_user": 4,
+            "smallest_affected_history": {
+              "total_items": 51,
+              "items_outside_input": 1,
+              "sampled_from_earlier_history": 1
+            },
+            "aggregate_candidate_order_sha256": "77f0ea15c684e3ac0658c5fd9428602c79b9c0e88f5a0288eed4888db72d809c",
+            "popularity_probe_hits_at_10": 2622
+          },
+          "consume_iterator_control": {
+            "prior_interactions": 313736,
+            "users_with_truncated_history": 244,
+            "users_with_no_truncation": 39982,
+            "truncated_prefix_interactions": 7301,
+            "known_negatives": 0,
+            "users_affected": 0,
+            "short_affected": 0,
+            "users": 40226,
+            "negatives": 4022600,
+            "max_previously_seen_negatives_per_user": 0,
+            "smallest_affected_history": null,
+            "aggregate_candidate_order_sha256": "892292805a2ac034459ab24876fe56cc791818d121c63a5a9d15f2e39b4910d6",
+            "popularity_probe_hits_at_10": 2632
+          },
+          "popularity_probe_hit_status_changes": 586
+        },
+        "ascending_user_control": {
+          "python3_original": {
+            "prior_interactions": 313736,
+            "users_with_truncated_history": 244,
+            "users_with_no_truncation": 39982,
+            "truncated_prefix_interactions": 7301,
+            "known_negatives": 89,
+            "users_affected": 62,
+            "short_affected": 0,
+            "users": 40226,
+            "negatives": 4022600,
+            "max_previously_seen_negatives_per_user": 4,
+            "smallest_affected_history": {
+              "total_items": 52,
+              "items_outside_input": 2,
+              "sampled_from_earlier_history": 1
+            },
+            "aggregate_candidate_order_sha256": "564b6931a8e26302be1ae126769d4a608b7003696ac8826f0a34018e94a79935",
+            "popularity_probe_hits_at_10": 2634
+          },
+          "consume_iterator_control": {
+            "prior_interactions": 313736,
+            "users_with_truncated_history": 244,
+            "users_with_no_truncation": 39982,
+            "truncated_prefix_interactions": 7301,
+            "known_negatives": 0,
+            "users_affected": 0,
+            "short_affected": 0,
+            "users": 40226,
+            "negatives": 4022600,
+            "max_previously_seen_negatives_per_user": 0,
+            "smallest_affected_history": null,
+            "aggregate_candidate_order_sha256": "e089beccc6005545aeff2629c83b3059c7b4ada338ce1eb8cda306fae4bd9ea4",
+            "popularity_probe_hits_at_10": 2603
+          },
+          "popularity_probe_hit_status_changes": 829
+        }
+      }
+    }
+  },
+  "all_assertions_passed": true,
+  "rights": "Only original aggregate counts and hashes. No identifiers, sequences, model files or upstream implementation included."
+}

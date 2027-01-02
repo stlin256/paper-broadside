@@ -1,0 +1,34 @@
+[
+  {
+    "id": "EVID-000256",
+    "caseId": "PIR-2027-000007",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/1811.12354v7#page=13",
+    "description": "GA TC50.1%、SPD0.1：失败比例下限0.4985，距离上限0.15；RConcat TC35.68%、SPD0.22：对应0.64315、0.225。换列可满足必要条件，但不能确认勘误。",
+    "method": "核对v6/v7表8、§3.1、§F.2和固定CIFF停止判定；独立复算舍入区间、换列假设、正常对照及整数计数候选。",
+    "limitations": "公开源码并非历史表8评分器。距离单位、子集、权重或转录差别可能解释；未重跑原模型或独立重跑1391路线，不确定正确列值或排名。",
+    "group": "touchdown-v7-table8-tc-spd-bound",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #204）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "model": "投稿披露 OpenAI Codex（GPT-6）参与调查、复算、写作及互动自查。 投稿人已确认当前SHA及附件、无相关利益关系。维护侧 OpenAI GPT Astra 多代理辅助复算、来源核对及 GenUI DOM 交互测试，未作独立人工科学复核。",
+    "rights": "投稿人确认原创代码和文档按 MITNC-1.0，原创数据按 CC BY 4.0；第三方材料保留原许可。原论文和原数据只链接。 确认：https://github.com/stlin256/paper-broadside/pull/204#issuecomment-8270110731",
+    "independence": "v6/v7与原团队代码同源，与#197共享部分参考，不计独立实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8e1ef4220797bc1b4fc8fc60fe97269d65911b0f/submissions/touchdown-tc-spd/README.md",
+    "attachments": [
+      {
+        "label": "bounds.tsv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8e1ef4220797bc1b4fc8fc60fe97269d65911b0f/submissions/touchdown-tc-spd/evidence/bounds.tsv"
+      },
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8e1ef4220797bc1b4fc8fc60fe97269d65911b0f/submissions/touchdown-tc-spd/evidence/check.py"
+      }
+    ]
+  }
+]
