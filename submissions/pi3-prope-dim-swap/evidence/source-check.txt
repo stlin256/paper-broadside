@@ -1,0 +1,16 @@
+公开原件核对记录
+
+代码仓库：https://github.com/yyfz/Pi3
+修复提交：https://github.com/yyfz/Pi3/commit/08d7288aaf4b0c08c8498bea7bafedc4672bb006
+修复前父提交：https://github.com/yyfz/Pi3/commit/f4e1ca6f6efe1fb1cf24e70e972cee29999e60ca
+公开 issue：https://github.com/yyfz/Pi3/issues/116
+当前主干快照：https://github.com/yyfz/Pi3/commit/a65e87ee9fb84ee4fd7a15ff8d8a26d16119da99
+
+文件 pi3/models/layers/attention.py 的 UTF-8 字节 SHA-256
+修复前父提交 79b1a2a417cbd33a87a70dc6aaadb042d8cb6d945f614c26c5d06a82a36ba28a
+修复提交 5e2229db1f6e52b8a325b0dbec56349aac450f5c12592ba8ca38cb65384773e6
+当前主干 5e2229db1f6e52b8a325b0dbec56349aac450f5c12592ba8ca38cb65384773e6
+
+论文：https://arxiv.org/pdf/2507.13347v2
+版本 arXiv 2507.13347v2，发布页标注 2025-09-09，PDF SHA-256 a2e63f2b2e509900ae76e0ab2df6475a7a55ac42c7b5d23ab070bdddebd4eb36。
+pdftotext -f 3 -l 3 核对到第 3 页第 3 节前的输入定义：每张输入图像 I_i 属于 R^(H×W×3)，输出点图 X_i 属于 R^(H×W×3)，与代码 forward 的 H、W 语义一致。该论文版本没有 PRoPE 内参注入公式，内参路径来自仓库后续扩展，故本稿不把论文正文说法扩大为内参实验结论。

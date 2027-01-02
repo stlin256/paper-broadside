@@ -1,0 +1,58 @@
+{
+  "formula_recalculation": {
+    "buggy_parent": {
+      "cx": 0.16666666666666663,
+      "cy": -0.125,
+      "fx": 1.25,
+      "fy": 0.703125
+    },
+    "fixed": {
+      "cx": 0.0,
+      "cy": 0.0,
+      "fx": 0.9375,
+      "fy": 0.9375
+    },
+    "input": {
+      "H": 480,
+      "K": [
+        [
+          600,
+          0,
+          320
+        ],
+        [
+          0,
+          450,
+          240
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "W": 640
+    },
+    "method": "manual formula with captured width and height, not layer output"
+  },
+  "snapshots": {
+    "buggy_parent": {
+      "bytes": 15587,
+      "commit": "f4e1ca6f6efe1fb1cf24e70e972cee29999e60ca",
+      "forward_line": 375,
+      "image_height": 640,
+      "image_width": 480,
+      "prepare_call_line": 383,
+      "sha256_verified": "79b1a2a417cbd33a87a70dc6aaadb042d8cb6d945f614c26c5d06a82a36ba28a"
+    },
+    "fixed": {
+      "bytes": 15587,
+      "commit": "08d7288aaf4b0c08c8498bea7bafedc4672bb006",
+      "forward_line": 375,
+      "image_height": 480,
+      "image_width": 640,
+      "prepare_call_line": 383,
+      "sha256_verified": "5e2229db1f6e52b8a325b0dbec56349aac450f5c12592ba8ca38cb65384773e6"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+四重查重记录（UTC 2026-12-31 08:00）
+
+1. 本地 data/cases：以 Pi3、Pi3X、Permutation-Equivariant、yyfz/Pi3、PRoPE dimension bug、Fix prope intrinsic normalize 逐项不区分大小写检索，0 命中。
+2. 本地 submissions：以上述六个精确词组逐项不区分大小写检索，0 命中。
+3. 在线登记库：https://stlin256.github.io/paper-broadside/registry.json 已下载并逐项检索上述六个精确词组，0 命中。登记库中出现的 prope 是另一案件正文中的普通片段，不含本选题对象、仓库或修复标题。
+4. GitHub 全量 PR 标题与正文：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" 已取得，逐项检索上述六个精确词组，0 命中。
+
+结论：四个入口均无本选题的对象、仓库、修复提交或同一缺陷命中。通用词 PRoPE 的单独片段不构成同题命中。

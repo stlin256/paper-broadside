@@ -1,0 +1,12 @@
+Pi3 旧版把图像高度传给了 PRoPE 的宽度参数
+Pi3 从多张照片重建三维场景。后续加入的 PRoPE 模块可用相机内参描述镜头。旧版把高 480、宽 640 的图像传成宽 480、高 640。如果按这个宽度换算水平焦距，600 像素除以 480 得 1.25，除以 640 则为 0.9375。这是按公式复算的例子。作者已修复调用处的宽高顺序。
+原说法 · 代码把 `H`、`W` 作为图像高、宽传入 `forward`。修复前父提交却写成 `image_width=H`、`image_height=W`。公开 issue #116 记录了发现，仓库作者回复确认确实是 bug。
+动手核对 · 设 H=480、W=640，比较两版调用处传出的宽 w 和高 h。取焦距 (600,450)、主点 (320,240)，分别代入 (600/w,450/h,320/w−0.5,240/h−0.5)，再与见证输出核对。
+核对结果 · 调用处直接捕获的 (宽,高) 由 (480,640) 变为 (640,480)。按所列公式复算，旧版为 (1.25,0.703125,0.1667,−0.125)，修复版为 (0.9375,0.9375,0,0)。这两组数并非 PRoPE 层实测输出。
+证据边界 · 替身在调用处停止。非方形输入且启用内参 K 时，换算分母才有区别。作者说明最终 Pi3X 在这一阶段不传内参。未执行完整模型，无法据此推算重建指标。
+来源定位 · https://github.com/yyfz/Pi3/issues/116 公开 issue #116，作者确认 bug；https://github.com/yyfz/Pi3/commit/08d7288aaf4b0c08c8498bea7bafedc4672bb006 修复提交，`pi3/models/layers/attention.py` 第 389–390 行把宽、高改为 W、H；https://github.com/yyfz/Pi3/commit/f4e1ca6f6efe1fb1cf24e70e972cee29999e60ca 同文件旧版第 389–390 行及 prope.py 第 260–263 行；https://arxiv.org/pdf/2507.13347v2 arXiv 2507.13347v2 第 3 页定义输入图像为 H×W×3。
+原文 · 代码
+            ⟦image_width=H⟧,
+            image_height=W,
+批注　调用者把 H 赋给宽度，把 W 赋给高度。
+f4e1ca6f，attention.py 第 389–390 行　https://github.com/yyfz/Pi3/blob/f4e1ca6f6efe1fb1cf24e70e972cee29999e60ca/pi3/models/layers/attention.py#L389-L390
