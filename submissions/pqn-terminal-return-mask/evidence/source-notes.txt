@@ -1,0 +1,26 @@
+固定原件与定位（上游短摘抄见正文末尾）
+
+论文原件
+- 标题：Simplifying Deep Temporal Difference Learning
+- arXiv：2407.04811v6
+- 入口：https://arxiv.org/abs/2407.04811v6
+- PDF：https://arxiv.org/pdf/2407.04811v6
+- SHA-256：446e93cf5fae9cd7e1e0d00d2a1d5e6e49dd81314237e35e72c843df01a71a3f
+- 核对位置：PDF 第 7 页，Section 4 “Parallelised Q-Learning”。该页给出 λ-return 递推，并明确终止状态时目标退化为即时奖励。PDF 页脚印刷页码为 7。
+
+上游实现原件
+- 仓库：https://github.com/vwxyzjn/cleanrl
+- 文件：cleanrl/pqn.py
+- 缺陷版本：commit b09dec92646e973c8eccf9ffc92675e8ac72312c，行 208-217，SHA-256 6120a820c7b7abb0ec76da6c133f8526f05af1c5886dadffec25d377009430c4
+- 修复版本：merge commit 1ed80620842b4cdeb1edc07e12825dff18091da9，行 208-218，SHA-256 416b68cc1d1ab7b691618eecf9763020e56e5918182d1687ecede0f0a050332d
+- 缺陷定位：https://github.com/vwxyzjn/cleanrl/blob/b09dec92646e973c8eccf9ffc92675e8ac72312c/cleanrl/pqn.py#L208-L217
+- 修复定位：https://github.com/vwxyzjn/cleanrl/blob/1ed80620842b4cdeb1edc07e12825dff18091da9/cleanrl/pqn.py#L208-L218
+
+上游修复记录
+- PR 标题（逐字）：Fix: PQN needs to mask the return computation if next state is done
+- PR：https://github.com/vwxyzjn/cleanrl/pull/494
+- PR 已合并，合并时间 2025-02-19，修复把终止掩码从仅作用于 bootstrap value 改为作用于整个 λ-return 递推项。
+
+见证方法
+- evidence/witness.py 只使用 Python 标准库与内置函数。
+- 它从两个固定版本源码 AST 中分别定位第 211 行末步和第 215 行片段内部的赋值并执行。末步终止两版均得 10，未终止均得 14.5。片段内部输入为 reward=10、gamma=0.9、lambda=0.8、旧回报=99、next value=5。
