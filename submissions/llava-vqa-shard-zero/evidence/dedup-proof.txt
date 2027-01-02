@@ -1,0 +1,19 @@
+Deduplication run (UTC) 2026-12-31T07:09:57.151503+00:00
+Scope: exact paper identifier and distinctive proposed title/bug phrases. All counts below are exact substring hits.
+
+LOCAL cases+submissions | 2304.08485 | 0
+LOCAL cases+submissions | trailing VQA evaluation shards | 0
+LOCAL cases+submissions | VQA shard zero | 0
+LOCAL cases+submissions | small-dataset VQA shard | 0
+LOCAL cases+submissions | get_chunk split_list LLaVA | 0
+ONLINE registry.json HTTP 200 bytes 722006
+ONLINE registry.json | 2304.08485 | 0
+ONLINE registry.json | trailing VQA evaluation shards | 0
+ONLINE registry.json | VQA shard zero | 0
+ONLINE registry.json | small-dataset VQA shard | 0
+ONLINE registry.json | get_chunk split_list LLaVA | 0
+GITHUB all PR title+body (399 records) | 2304.08485 | 0
+GITHUB all PR title+body (399 records) | trailing VQA evaluation shards | 0
+GITHUB all PR title+body (399 records) | VQA shard zero | 0
+GITHUB all PR title+body (399 records) | small-dataset VQA shard | 0
+GITHUB all PR title+body (399 records) | get_chunk split_list LLaVA | 0

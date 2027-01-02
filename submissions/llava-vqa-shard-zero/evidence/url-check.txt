@@ -1,0 +1,14 @@
+公开地址可达性复核（HTTP 状态）
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/c121f0432da27facab705978f83c4ada465e46fd/llava/eval/model_vqa.py
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/c121f0432da27facab705978f83c4ada465e46fd/llava/eval/model_vqa_loader.py
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/c121f0432da27facab705978f83c4ada465e46fd/llava/eval/model_vqa_mmbench.py
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/c121f0432da27facab705978f83c4ada465e46fd/llava/eval/model_vqa_science.py
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/f65da796ec0a50bbd01a17218affb6e8341ace60/llava/eval/model_vqa.py
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/f65da796ec0a50bbd01a17218affb6e8341ace60/llava/eval/model_vqa_loader.py
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/f65da796ec0a50bbd01a17218affb6e8341ace60/llava/eval/model_vqa_mmbench.py
+200 https://raw.githubusercontent.com/haotian-liu/LLaVA/f65da796ec0a50bbd01a17218affb6e8341ace60/llava/eval/model_vqa_science.py
+200 https://arxiv.org/abs/2304.08485v2
+200 https://arxiv.org/pdf/2304.08485v2
+200 https://github.com/haotian-liu/LLaVA/pull/1935
+200 https://github.com/haotian-liu/LLaVA/tree/c121f0432da27facab705978f83c4ada465e46fd
+200 https://github.com/haotian-liu/LLaVA/tree/f65da796ec0a50bbd01a17218affb6e8341ace60

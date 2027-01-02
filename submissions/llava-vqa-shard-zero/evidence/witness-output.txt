@@ -1,0 +1,683 @@
+{
+  "files": {
+    "model_vqa.py": {
+      "fixed": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "length": 5,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "length": 6,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            0,
+            0,
+            0
+          ],
+          "length": 0,
+          "selected": [],
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "length": 2,
+          "selected": [],
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ],
+      "old": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1
+          ],
+          "length": 5,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2
+          ],
+          "length": 6,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "length": 0,
+          "split_error": "ValueError: range() arg 3 must not be zero",
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1
+          ],
+          "length": 2,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ]
+    },
+    "model_vqa_loader.py": {
+      "fixed": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "length": 5,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "length": 6,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            0,
+            0,
+            0
+          ],
+          "length": 0,
+          "selected": [],
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "length": 2,
+          "selected": [],
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ],
+      "old": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1
+          ],
+          "length": 5,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2
+          ],
+          "length": 6,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "length": 0,
+          "split_error": "ValueError: range() arg 3 must not be zero",
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1
+          ],
+          "length": 2,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ]
+    },
+    "model_vqa_mmbench.py": {
+      "fixed": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "length": 5,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "length": 6,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            0,
+            0,
+            0
+          ],
+          "length": 0,
+          "selected": [],
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "length": 2,
+          "selected": [],
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ],
+      "old": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1
+          ],
+          "length": 5,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2
+          ],
+          "length": 6,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "length": 0,
+          "split_error": "ValueError: range() arg 3 must not be zero",
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1
+          ],
+          "length": 2,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ]
+    },
+    "model_vqa_science.py": {
+      "fixed": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "length": 5,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "length": 6,
+          "selected": [],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            0,
+            0,
+            0
+          ],
+          "length": 0,
+          "selected": [],
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "length": 2,
+          "selected": [],
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ],
+      "old": [
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            1
+          ],
+          "length": 5,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2
+          ],
+          "length": 6,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "chunk_lengths": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "length": 7,
+          "selected": [
+            6
+          ],
+          "worker_index": 3,
+          "workers": 4
+        },
+        {
+          "length": 0,
+          "split_error": "ValueError: range() arg 3 must not be zero",
+          "worker_index": 0,
+          "workers": 3
+        },
+        {
+          "chunk_lengths": [
+            1,
+            1
+          ],
+          "length": 2,
+          "selected_error": "IndexError: list index out of range",
+          "worker_index": 7,
+          "workers": 8
+        },
+        {
+          "chunk_lengths": [
+            13
+          ],
+          "length": 13,
+          "selected": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "worker_index": 0,
+          "workers": 1
+        }
+      ]
+    }
+  },
+  "fix_commit": "f65da796ec0a50bbd01a17218affb6e8341ace60",
+  "old_commit": "c121f0432da27facab705978f83c4ada465e46fd",
+  "repository": "haotian-liu/LLaVA"
+}

@@ -1,0 +1,11 @@
+LLaVA 四个 VQA 入口分片会漏掉尾片并崩溃
+LLaVA 的四个 VQA 入口把题目分给 n 个 worker。5 题/4 worker 时旧函数只建 3 片，第 4 个 worker 取片抛 `IndexError`；6 题/4 worker 仍只有 3 片，7 题/4 worker 才有 4 片，空题集还因步长为 0 抛 `ValueError`。上游 PR #1935 按 n 次显式生成切片。我用标准库 AST 从两个固定提交抽出原函数，四入口均复现边界，修正版保留可索引空尾片。未运行模型。
+原说法 · 论文第 5 节把 LLaVA 的多模态聊天和 ScienceQA 作为主要实验，并报告 LLaVA-Bench 与 ScienceQA 结果。仓库四个 VQA 脚本的注释称 `split_list` 将列表分成 n 个近等大小片段，随后 `get_chunk` 直接返回第 k 个片段。
+动手核对 · 取 5、6、7 个编号并请求 4 个 worker，分别让第 3 个 worker 调用 `get_chunk`；再取空列表和 3 个 worker，记录片数与异常。对照 2/8 和 13/1。确认修复后 5/4 得 4 片、0/3 得 3 片。
+核对结果 · 旧版四入口的 5/4 与 6/4 都只建 3 片，第 3 个 worker 越界；7/4 建 4 片且第 3 片可取。修复版 5/4 返回 `[2,2,1,0]`，即 4 片，0/3 返回 3 个空片；2/8 也能取第 7 片，13/1 两版均正常。
+证据边界 · 这证明固定代码的分片边界缺陷及上游修复，不证明历史运行一定使用了这些 worker，也不估计论文分数变化。题数不少于 worker 数仍可能只生成较少非空片，实际影响需按命令和日志核对。
+来源定位 · 论文为 [Visual Instruction Tuning，arXiv:2304.08485v2](https://arxiv.org/abs/2304.08485v2)，PDF 第 5、7、8 页定位实验、LLaVA-Bench、ScienceQA。旧代码见 [model_vqa.py#L18-L26](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/llava/eval/model_vqa.py#L18-L26)，其余入口同构。修复见 [PR #1935](https://github.com/haotian-liu/LLaVA/pull/1935)，head 为 `f65da796ec0a50bbd01a17218affb6e8341ace60`。
+原文 · 代码
+⟦    return [lst[i * chunk_size:(i + 1) * chunk_size] for i in range(n)]⟧
+批注　修复版显式按 worker 数生成切片，空尾片仍占用位置，尾部 worker 可以索引。
+f65da79，model_vqa.py 第 21–21 行　https://github.com/haotian-liu/LLaVA/blob/f65da796ec0a50bbd01a17218affb6e8341ace60/llava/eval/model_vqa.py#L21-L21

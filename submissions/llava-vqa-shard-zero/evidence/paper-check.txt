@@ -1,0 +1,12 @@
+论文：Visual Instruction Tuning
+固定版本：https://arxiv.org/abs/2304.08485v2
+PDF：https://arxiv.org/pdf/2304.08485v2
+PDF SHA-256：dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf
+页数：25
+
+逐页核对
+- pdftotext -f 5 -l 5：印刷第 5 页进入 Experiments，并列出两个主要实验设置，包括 multimodal chatbot 和 ScienceQA。
+- pdftotext -f 7 -l 7：印刷第 7 页的 Table 4–6 说明 LLaVA-Bench 的评测与数据规模。
+- pdftotext -f 8 -l 8：印刷第 8 页的 §5.2 ScienceQA 给出 21k 题、train/validation/test 划分和准确率报告。
+
+本投稿只用论文确认评测对象和页码，不把分片缺陷归因于论文公式，也不声称论文表格数值已被重算。
