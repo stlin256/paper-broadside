@@ -1,0 +1,15 @@
+PassageCount: 200/200 singleton numeric labels. All responses synthetic.
+Table 3 column 5-1 off binary grid: [2.1, 2.1]
+toy, truth=7: '7' 100.0
+toy, truth=7: '8' 0.0
+toy, truth=7: '7 8' 50.0
+toy, truth=7: '7 8 7' 66.67
+toy, truth=7: '7 8 8 8 8' 20.0
+toy, truth=7: '7 7' 100.0
+toy, truth=7: 'none' 0.0
+all single digits or integers whole-string EM % 100.0 upstream % 100.0
+each correct then one wrong whole-string EM % 0.0 upstream % 50.0
+four correct whole-string EM % 2.0 upstream % 2.0
+four correct plus one mixed whole-string EM % 2.0 upstream % 2.1
+Alternative: 4/190 rounded to one decimal 2.1
+No paper model outputs used.
