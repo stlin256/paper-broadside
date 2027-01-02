@@ -1,0 +1,19 @@
+Fixed-paper and fixed-code verification (2026-12-31)
+
+Paper
+- PDF: https://arxiv.org/pdf/1506.02438v1
+- Version: arXiv v1
+- PDF SHA-256: 6a4a7dbc068841e313c9016684f6786b84b74ffe9ad9627781c2782a228ea94d
+- pdftotext -layout -f 3 -l 3: page 3 contains section 3 and Equations (9)–(13). Equation (13) defines the exponentially weighted TD-residual GAE sum.
+- pdftotext -layout -f 4 -l 4: page 4 contains Equation (14), the policy-gradient estimator using the GAE sum.
+- Exact page-text matches and hashes are in paper-page-check.json. No PDF text is reproduced here.
+
+Code
+- Repository: https://github.com/hill-a/stable-baselines
+- Pre-fix commit: c68385aaa4f1362cb74f93f9f3cd6616b0fa5d1d (2019-06-19)
+- Pre-fix file: https://github.com/hill-a/stable-baselines/blob/c68385aaa4f1362cb74f93f9f3cd6616b0fa5d1d/stable_baselines/trpo_mpi/utils.py#L122-L141
+- Pre-fix file SHA-256: 90b7aba91aefafc3c1df8183aa8be19f50ea0fccbc641d5ca46f080fa73e2a2e
+- Repair commit: 0e940c791e5f625c07fb4ffa9e042aeb0288caf3 (2019-07-04), titled Hotfix: GAE computation for TRPO/PPO1/GAIL.
+- Repair file: https://github.com/hill-a/stable-baselines/blob/0e940c791e5f625c07fb4ffa9e042aeb0288caf3/stable_baselines/trpo_mpi/utils.py#L132-L151
+- Repair file SHA-256: 19aa23712e8773a3aa1f711d0d5041615b2cb19553a1992ae48a965578786d96
+- The witness extracts and executes only the named upstream function. It does not copy upstream source.

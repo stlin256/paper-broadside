@@ -1,0 +1,41 @@
+Paper Broadside Wave17-AM dedup proof
+Date: 2026-12-31
+Candidate signature terms: stable-baselines; Using Generalized Advantage Estimation; hill-a/stable-baselines; traj_segment_generator; episode_starts; 1506.02438; c68385aaa4f1362cb74f93f9f3cd6616b0fa5d1d
+
+[A] Local paper-broadside/data/cases and submissions
+TERM: stable-baselines
+TERM: Using Generalized Advantage Estimation
+TERM: hill-a/stable-baselines
+TERM: traj_segment_generator
+TERM: episode_starts
+TERM: 1506.02438
+TERM: c68385aaa4f1362cb74f93f9f3cd6616b0fa5d1d
+RESULT: zero hits for every candidate signature term.
+Broad acronym note: GAE alone has unrelated hits in an existing PPO time-limit discussion, so it was not used as a candidate identity term.
+
+[B] Online registry https://stlin256.github.io/paper-broadside/registry.json
+TERM: stable-baselines
+TERM: Using Generalized Advantage Estimation
+TERM: hill-a/stable-baselines
+TERM: traj_segment_generator
+TERM: episode_starts
+TERM: 1506.02438
+TERM: c68385aaa4f1362cb74f93f9f3cd6616b0fa5d1d
+RESULT: zero hits for every candidate signature term.
+
+[C] All upstream PR titles via required query
+Command: gh api --paginate repos/stlin256/paper-broadside/pulls?state=all&per_page=100 --jq .[].title
+TERM: stable-baselines
+TERM: Using Generalized Advantage Estimation
+TERM: hill-a/stable-baselines
+TERM: traj_segment_generator
+TERM: episode_starts
+TERM: 1506.02438
+TERM: c68385aaa4f1362cb74f93f9f3cd6616b0fa5d1d
+RESULT: zero hits for every candidate signature term.
+Broad acronym note: one unrelated PR title contains GAE, but no candidate signature term matches.
+
+[D] Exclusion-list check
+Candidate paper: Using Generalized Advantage Estimation (GAE), arXiv:1506.02438v1.
+Candidate code: hill-a/stable-baselines, pre-fix commit c68385aaa4f1362cb74f93f9f3cd6616b0fa5d1d.
+The candidate is not any named excluded case and is distinct from the excluded OpenAI Baselines PPO case.

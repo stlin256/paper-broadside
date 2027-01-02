@@ -1,0 +1,53 @@
+{
+  "pdf_url": "https://arxiv.org/pdf/1506.02438v1",
+  "pdf_version": "v1",
+  "pdf_sha256": "6a4a7dbc068841e313c9016684f6786b84b74ffe9ad9627781c2782a228ea94d",
+  "pages": [
+    {
+      "pdf_page": 3,
+      "patterns": [
+        "Advantage function estimation",
+        "(9)",
+        "(10)",
+        "(11)",
+        "(12)",
+        "(13)",
+        "Our generalized advantage estimator"
+      ],
+      "matched": {
+        "Advantage function estimation": true,
+        "(9)": true,
+        "(10)": true,
+        "(11)": true,
+        "(12)": true,
+        "(13)": true,
+        "Our generalized advantage estimator": true
+      },
+      "all_matched": true,
+      "text_sha256": "58405b1992520039b75bc9e35abab0ddf8103dcd107fc22d1a71e1057cac73b2",
+      "line_count": 78,
+      "byte_count": 5765
+    },
+    {
+      "pdf_page": 4,
+      "patterns": [
+        "(14)",
+        "Using the generalized advantage estimator",
+        "Interpretation as Cost Shaping"
+      ],
+      "matched": {
+        "(14)": true,
+        "Using the generalized advantage estimator": true,
+        "Interpretation as Cost Shaping": true
+      },
+      "all_matched": true,
+      "text_sha256": "db93e3a974474abe6c8ec101aba7fc2d56628099af1761a6ebb939efb867119b",
+      "line_count": 67,
+      "byte_count": 5544
+    }
+  ],
+  "commands": [
+    "pdftotext -layout -f 3 -l 3 gae-v1.pdf -",
+    "pdftotext -layout -f 4 -l 4 gae-v1.pdf -"
+  ]
+}
