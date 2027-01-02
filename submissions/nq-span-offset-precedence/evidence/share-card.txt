@@ -1,0 +1,12 @@
+字节位置冲突时，NQ 比较函数仍以相同词元判相等
+Natural Questions 允许答案记录 HTML byte 偏移或文档 token 偏移，公开格式也能同时带两套。固定比较函数在 byte 不同后继续比 token。合成反例中，非空标注 `(10,20;1,2)` 与预测 `(11,21;1,2)` 上游返回 True，按 byte 优先应为 False。论文整题还要求五份标注至少两份非空，因此本卡只证明 span 比较异常，不把一份标注的结果说成整题判对，也不推断榜单变化。
+原说法 · 论文第 5.1 节要求五份标注中至少两份非空，并以答案是否与任一标注匹配计分。仓库 README 说明 byte 偏移和 token 偏移都可提交；`nq_eval.py` 第 55–63 行说明预测格式不预期同时提供两套，`eval_utils.py` 的注释写明 byte 可用时优先。
+动手核对 · 运行 `python3 evidence/verify_nq_span_precedence.py --upstream <UPSTREAM_ROOT>/eval_utils.py`。先对照 `(10,20;1,2)` 与 `(11,21;1,2)` 的 byte，再看 token-only、正常 byte、混合表示及 `(11,21;3,4)` 的双冲突对照。
+核对结果 · 标准库 AST 见证实际执行上游 `Span` 与 `nonnull_span_equal`。七组非空输入和一组空值边界均执行。byte 冲突但 token 相同的反例返回 `True`，独立 byte-first 计算为 `False`；byte 与 token 都冲突的新增对照中两者均为 `False`。
+证据边界 · 问题只在两边都带 byte 且 byte 不同、token 恰好相同的输入触发。格式说明虽写着“不期望同时提供两套”，代码仍接受它，标注记录也保存两套。token-only 预测不受影响。没有全量日志，不能估计分数或排名变化。若有意 token 兜底，需解释为何不同于 byte 优先规则。
+来源定位 · 论文 https://aclanthology.org/Q19-1026.pdf，PDF 第 8 页第 5.1 节 Definition 1；固定代码 https://github.com/google-research-datasets/natural-questions/blob/fb26a3073b1fe636c97302890a27b491d6530130/eval_utils.py，提交 `fb26a3073b1fe636c97302890a27b491d6530130`，第 125–157 行；格式说明 `nq_eval.py` 同提交第 55–63 行，长答案调用第 130–167 行、短答案调用第 209–210 行；README 同提交第 44–50、128–149 行。哈希和 HTTP 200 见 `evidence/sources.json`。
+原文 · 代码
+⟦if⟧ ((span_a.start_token_idx >= 0 and span_a.end_token_idx >= 0) and
+    (span_b.start_token_idx >= 0 and span_b.end_token_idx >= 0)):
+批注　第 145–147 行字节边界相等才直接返回真。不相等时还可继续按词元比较，见第 153–155 行。
+fb26a307，eval_utils.py 第 150–151 行　https://github.com/google-research-datasets/natural-questions/blob/fb26a3073b1fe636c97302890a27b491d6530130/eval_utils.py#L150-L151

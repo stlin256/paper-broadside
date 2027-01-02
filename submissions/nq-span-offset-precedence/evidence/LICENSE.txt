@@ -1,0 +1,15 @@
+本目录许可拆分如下。
+
+原创代码与文档
+README.md、evidence/verify_nq_span_precedence.py、evidence/upstream-run.log、evidence/dedup-proof.txt、evidence/interactive-card-record.md、evidence/share-card.txt 由本次调查原创，采用 MITNC-1.0 (No Claude)。
+
+原创数据与结构化元数据
+本次调查新写入的结构化结果和元数据文件 evidence/results.json、evidence/word-counts.json、evidence/sources.json 采用 CC BY 4.0，详见 https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans 和项目 DATA-LICENSE.md。
+
+第三方材料
+论文 PDF、Natural Questions GitHub 文件以及其中的数据仍按各自原许可使用。本目录只提供固定 HTTPS 链接和 SHA-256 校验值，不对第三方材料重新授权。
+
+AI 参与
+调查、见证脚本和文稿由 Codex GPT-6.3 Astra 完成，未使用 Claude。公开前仍应由操作者核对正文、附件和链接。
+
+与论文及评测项目的利益关系、附件来源、公开权限、元数据、脱敏和本人最终公开确认未代填，需由投稿人本人完成。

@@ -1,0 +1,58 @@
+{
+  "case_counts": {
+    "non_null_inputs": 7,
+    "null_span_guards": 1
+  },
+  "cases": [
+    {
+      "byte_first_expected": true,
+      "case": "normal_byte_match",
+      "upstream": true
+    },
+    {
+      "byte_first_expected": true,
+      "case": "token_only_match",
+      "upstream": true
+    },
+    {
+      "byte_first_expected": false,
+      "case": "conflicting_bytes_same_tokens",
+      "upstream": true
+    },
+    {
+      "byte_first_expected": true,
+      "case": "matching_bytes_conflicting_tokens",
+      "upstream": true
+    },
+    {
+      "byte_first_expected": true,
+      "case": "mixed_representation_same_tokens",
+      "upstream": true
+    },
+    {
+      "byte_first_expected": false,
+      "case": "mixed_representation_no_shared_offsets",
+      "upstream": false
+    },
+    {
+      "byte_first_expected": false,
+      "case": "conflicting_bytes_and_tokens",
+      "upstream": false
+    },
+    {
+      "case": "null_span_guard",
+      "expected": "AssertionError",
+      "upstream": "AssertionError"
+    }
+  ],
+  "executed_definitions": {
+    "Span": 60,
+    "nonnull_span_equal": 125
+  },
+  "finding": {
+    "documented_byte_first_rule": false,
+    "interpretation": "When both spans provide byte offsets, unequal bytes must not be rescued by equal token offsets.",
+    "upstream_returns": true
+  },
+  "upstream_sha256": "83f1783159ef450b5d19d6e8e6935ccb1f974a0b7767b87273e8f843a44ba55e"
+}

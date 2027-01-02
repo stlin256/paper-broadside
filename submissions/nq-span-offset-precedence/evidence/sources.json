@@ -1,0 +1,74 @@
+{
+  "license_declarations": {
+    "original_code_and_documentation": {
+      "files": [
+        "README.md",
+        "evidence/verify_nq_span_precedence.py",
+        "evidence/upstream-run.log",
+        "evidence/dedup-proof.txt",
+        "evidence/LICENSE.txt",
+        "evidence/interactive-card-record.md",
+        "evidence/share-card.txt"
+      ],
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    "original_data_and_structured_metadata": {
+      "files": [
+        "evidence/results.json",
+        "evidence/sources.json",
+        "evidence/word-counts.json"
+      ],
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans",
+      "project_data_license": "DATA-LICENSE.md"
+    },
+    "third_party_material": {
+      "license": "第三方论文、代码、数据仅保留固定 HTTPS 链接与 SHA-256，不重新授权。"
+    }
+  },
+  "third_party_sources": [
+    {
+      "kind": "paper_pdf",
+      "title": "Natural Questions: a Benchmark for Question Answering Research",
+      "url": "https://aclanthology.org/Q19-1026.pdf",
+      "sha256": "bb1423eb40e9ca3c864bcd9c316d4f84f4f84694924b873ae3e20da1e600dcb6",
+      "location": "PDF page 8, Section 5.1, Definition 1; PDF page 9, Precision and Recall"
+    },
+    {
+      "kind": "upstream_code",
+      "title": "Natural Questions eval_utils.py",
+      "url": "https://github.com/google-research-datasets/natural-questions/blob/fb26a3073b1fe636c97302890a27b491d6530130/eval_utils.py",
+      "sha256": "83f1783159ef450b5d19d6e8e6935ccb1f974a0b7767b87273e8f843a44ba55e",
+      "location": "fixed commit fb26a3073b1fe636c97302890a27b491d6530130, Span lines 60-106 and nonnull_span_equal lines 125-157",
+      "content_url": "https://raw.githubusercontent.com/google-research-datasets/natural-questions/fb26a3073b1fe636c97302890a27b491d6530130/eval_utils.py",
+      "sha256_scope": "raw file bytes at content_url; blob URL is the human-readable fixed source link"
+    },
+    {
+      "kind": "upstream_evaluator",
+      "title": "Natural Questions nq_eval.py",
+      "url": "https://github.com/google-research-datasets/natural-questions/blob/fb26a3073b1fe636c97302890a27b491d6530130/nq_eval.py",
+      "sha256": "d2ddce76892074e419307c20b4363c50eaacf779f89afd2c115eb8483327899a",
+      "location": "fixed commit, prediction format lines 55-63 and score_long_answer lines 130-167 plus score_short_answer lines 170-206 call the comparator",
+      "content_url": "https://raw.githubusercontent.com/google-research-datasets/natural-questions/fb26a3073b1fe636c97302890a27b491d6530130/nq_eval.py",
+      "sha256_scope": "raw file bytes at content_url; blob URL is the human-readable fixed source link"
+    },
+    {
+      "kind": "upstream_documentation",
+      "title": "Natural Questions README",
+      "url": "https://github.com/google-research-datasets/natural-questions/blob/fb26a3073b1fe636c97302890a27b491d6530130/README.md",
+      "sha256": "d8eb81ab38d7605cddcccac4f70ebc24d7bd987ae486c7a2554849a8cdbdd7ab",
+      "location": "fixed commit, lines 44-50 describe token and byte-offset prediction forms; lines 128-149 show annotations carry both",
+      "content_url": "https://raw.githubusercontent.com/google-research-datasets/natural-questions/fb26a3073b1fe636c97302890a27b491d6530130/README.md",
+      "sha256_scope": "raw file bytes at content_url; blob URL is the human-readable fixed source link"
+    }
+  ],
+  "verification": {
+    "fixed_commit_http_status": {
+      "paper_pdf": 200,
+      "eval_utils_blob": 200,
+      "nq_eval_blob": 200,
+      "readme_blob": 200
+    },
+    "upstream_execution": "evidence/verify_nq_span_precedence.py reads --upstream, verifies SHA-256, extracts Span and nonnull_span_equal via AST, and executes those upstream definitions with Python standard library only."
+  }
+}

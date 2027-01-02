@@ -1,0 +1,31 @@
+Four-way duplicate check, executed 2026-12-31 UTC from the reference repository.
+Paths are shown as placeholders to keep this artifact relocatable.
+
+[1] local data/cases
+$ grep -RniE 'Natural Questions|NaturalQuestions|google-research-datasets/natural-questions|nq_eval.py|nonnull_span_equal|byte offsets|token offsets' <PAPER_BROADSIDE_ROOT>/data/cases
+<no output>
+
+[2] local submissions
+$ grep -RniE 'Natural Questions|NaturalQuestions|google-research-datasets/natural-questions|nq_eval.py|nonnull_span_equal|byte offsets|token offsets' <PAPER_BROADSIDE_ROOT>/submissions
+<no output>
+
+[3] online registry at the required root path
+$ python3 - <<'PY'
+import json, urllib.request
+url = 'https://stlin256.github.io/paper-broadside/registry.json'
+data = urllib.request.urlopen(url).read().decode()
+terms = ['Natural Questions','NaturalQuestions','google-research-datasets/natural-questions','nq_eval.py','nonnull_span_equal','byte offsets','token offsets']
+for term in terms:
+    print(f'TERM {term} COUNT {data.lower().count(term.lower())}')
+PY
+TERM Natural Questions COUNT 0
+TERM NaturalQuestions COUNT 0
+TERM google-research-datasets/natural-questions COUNT 0
+TERM nq_eval.py COUNT 0
+TERM nonnull_span_equal COUNT 0
+TERM byte offsets COUNT 0
+TERM token offsets COUNT 0
+
+[4] all GitHub PR titles
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json,sys; terms=["Natural Questions","NaturalQuestions","google-research-datasets/natural-questions","nq_eval.py","nonnull_span_equal","byte offsets","token offsets"]; rows=json.load(sys.stdin); print([(r["number"],r["title"],r["state"]) for r in rows if any(t.lower() in r["title"].lower() for t in terms)])'
+[]
