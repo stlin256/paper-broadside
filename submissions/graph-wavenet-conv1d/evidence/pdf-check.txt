@@ -1,0 +1,6 @@
+PDF URL: https://arxiv.org/pdf/1906.00121v1
+HTTP HEAD: 200
+SHA-256: ad36e2b1a8a92fbfc15e6cf0bbd50c03ace60b8af6a28b16ed9953f42b10f9ee
+pdftotext pages: 7
+Located text: PDF page 4, §3.3 “Temporal Convolution Layer”, “Gated TCN”, Equation (9)
+Equation (9) states h = g(Theta_1 * X + b) sigma(Theta_2 * X + c), with element-wise product and sigmoid gate.

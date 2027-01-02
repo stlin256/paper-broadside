@@ -1,0 +1,22 @@
+URL checks run with curl -fsSI before submission
+200 https://arxiv.org/pdf/1906.00121v1
+200 https://github.com/nnzhan/Graph-WaveNet/commit/6b162e80c59a1d494809252eca055cff93dc66b1
+200 https://raw.githubusercontent.com/nnzhan/Graph-WaveNet/6b162e80c59a1d494809252eca055cff93dc66b1/model.py
+200 https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv1d.html
+200 https://raw.githubusercontent.com/nnzhan/Graph-WaveNet/6b162e80c59a1d494809252eca055cff93dc66b1/requirements.txt
+200 https://github.com/nnzhan/Graph-WaveNet/issues/9
+200 https://github.com/nnzhan/Graph-WaveNet/issues/14
+200 https://github.com/nnzhan/Graph-WaveNet/issues/34
+200 https://github.com/nnzhan/Graph-WaveNet/issues/47
+200 https://github.com/pytorch/pytorch/blob/v1.10.2/aten/src/ATen/native/Convolution.cpp
+200 https://github.com/pytorch/pytorch/blob/v1.11.0/aten/src/ATen/native/Convolution.cpp
+Fixed source commit: 6b162e80c59a1d494809252eca055cff93dc66b1
+Source SHA-256: f357319260657716c18916d691d31179e2380dcb882b9c41556c9a55912f1059
+Relevant source lines: model.py 101-117 (filter_convs uses Conv2d; gate_convs, residual_convs, skip_convs use Conv1d with 2-tuple kernels), 171-182 (same rank-4 residual passed to gate_convs and skip_convs)
+Unpinned dependency: requirements.txt lists bare `torch` with no version upper bound.
+Upstream issues verified via GitHub API:
+- Issue #9 (closed, OWNER nnzhan comment): "Hi, we use python 3.7.3, cuda v10.0.130, pytorch 1.2.0."
+- Issue #14 (open, author_association=NONE): "Some confusion about the use of conv1d function in the gwnet class"
+- Issue #34 (open, author_association=NONE): "I need some help!  Expected 2D (unbatched) or 3D (batched) input to conv1d"
+- Issue #47 (open, author_association=NONE): "Even after following the exact code, facing this error: RuntimeError: Expected 2D (unbatched) or 3D (batched) input to conv1d, but got input of size: [64, 32, 207, 13]"
+Repository history and all 8 repository PRs were checked for a relevant Conv1d/Conv2d fix; none was found, so no upstream-fix AST comparison applies.

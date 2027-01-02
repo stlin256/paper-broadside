@@ -1,0 +1,11 @@
+Graph WaveNet 官方门控分支把四维节点时序送进 Conv1d
+论文用门控时序卷积同时处理每个节点的时间序列。式(9)要求两条卷积分支逐点相乘；固定官方提交先用 Conv2d 处理形状 `[批,通道,节点,时间]`，却把门控分支写成 Conv1d。纯标准库 AST 见证在无权重输入上确认四维张量直接送入 Conv1d，按 `(N,C,L)` 契约桩校验触发异常。这里证明的是调用契约失配，未推断论文表格数值。
+原说法 · 论文 PDF 第4页 §3.3 的式(9)定义 Gated TCN：两条因果卷积经激活与 sigmoid 后逐元素相乘。图3把它画成并行 TCN-a、TCN-b，再接图卷积层。
+动手核对 · 取 `gwnet` 一层配置（`in_dim=2, residual_channels=4`）与 `x=(1,2,3,8)`，按第 147–175 行先取 `z=start_conv(x)`（`(1,4,3,8)`），把同一 `z` 分送 `filter_convs[0]` 与 `gate_convs[0]`，再对照 `forward(x)` 及独立 3D Conv1d / 4D Conv2d。
+核对结果 · 桩严格校验输入通道后，直接传 `x` 给 `filter_convs[0]` 会报通道不匹配；改用 `z=start_conv(x)` 时，滤波分支返回 `(1,4,3,7)`，门控 `Conv1d` 与完整 `forward(x)` 均因收到四维 `z` 抛出契约桩 `RuntimeError`。独立三维 Conv1d、四维 Conv2d 对照均通过。
+证据边界 · 本见证用标准库桩校验通道与维度，未实跑 PyTorch 或重训模型，不推翻论文成绩。作者在 Issue #9 注明原环境为 PyTorch 1.2.0；PyTorch 1.10.2 仍宽容转发，1.11.0 起严格校验维度，但仓库 `requirements.txt` 未锁上限（社区 Issue #14/#34/#47）。
+来源定位 · https://arxiv.org/pdf/1906.00121v1 v1 第4页 §3.3/式(9)/图3；https://github.com/nnzhan/Graph-WaveNet/blob/6b162e80c59a1d494809252eca055cff93dc66b1/model.py 第101–117、147–182行；PyTorch https://github.com/pytorch/pytorch/blob/v1.10.2/aten/src/ATen/native/Convolution.cpp#L568-L577 与 v1.11.0 #L656-L667（详见调查记录与附件）。
+原文 · 代码
+gate = ⟦self.gate_convs[i](residual)⟧
+批注　对照第 105 行的 Conv1d 声明。这里把前面保留的四维张量送入门控层，稿件用契约桩检查维数。
+6b162e80，model.py 第 175 行　https://github.com/nnzhan/Graph-WaveNet/blob/6b162e80c59a1d494809252eca055cff93dc66b1/model.py#L175

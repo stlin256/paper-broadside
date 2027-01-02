@@ -1,0 +1,58 @@
+{
+  "ast_target": "gwnet",
+  "conv1d_rank3_control": {
+    "shape": [
+      1,
+      4,
+      7
+    ],
+    "status": "ok"
+  },
+  "conv2d_rank4_control": {
+    "shape": [
+      1,
+      4,
+      3,
+      7
+    ],
+    "status": "ok"
+  },
+  "direct_filter_on_raw_x4_channel_check": {
+    "exception": "RuntimeError",
+    "message": "Conv2d expected 4 input channels, got 2",
+    "status": "rejected_channel_mismatch"
+  },
+  "filter_conv2d_on_z_control": {
+    "shape": [
+      1,
+      4,
+      3,
+      7
+    ],
+    "status": "ok"
+  },
+  "gate_conv1d_on_z": {
+    "exception": "RuntimeError",
+    "message": "Conv1d expected rank 3 (N,C,L), got rank 4",
+    "status": "triggered_counterexample"
+  },
+  "input_shape": [
+    1,
+    2,
+    3,
+    8
+  ],
+  "source_sha256": "f357319260657716c18916d691d31179e2380dcb882b9c41556c9a55912f1059",
+  "source_url": "https://raw.githubusercontent.com/nnzhan/Graph-WaveNet/6b162e80c59a1d494809252eca055cff93dc66b1/model.py",
+  "start_conv_z_shape": [
+    1,
+    4,
+    3,
+    8
+  ],
+  "upstream_forward": {
+    "exception": "RuntimeError",
+    "message": "Conv1d expected rank 3 (N,C,L), got rank 4",
+    "status": "triggered_counterexample"
+  }
+}
