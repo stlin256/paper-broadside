@@ -1,0 +1,15 @@
+ToolQA Coffee Hard 的价格区间生成器把正数最低价固定当成 0
+ToolQA 要用外部表格生成需要工具才能回答的问题，并把程序算出的答案当金标。Coffee Hard 的“价格区间”应是所选日期内最高价减最低价。固定代码把最低价先设为 0，只在遇到更小数值时更新。咖啡价格为正时它永远不更新，所以区间会多算最低价。标准库 AST 实测两行价格从 2 到 6，代码给 6.0，正确值是 4.0。这个发现说明受影响题目的金标会错，不能直接推出整套榜单或模型排名变化。
+原说法 · 论文第 2、5 页（§3.4）把程序生成描述为产生精确答案，并在第 6 页说明模型答案与规范化金标做精确匹配。第 4 页表 1 列出 Coffee 为表格语料，Hard 划分有 130 道题。按此口径，价格区间金标应由选定日期的最高价和最低价共同决定。
+动手核对 · 打开固定 notebook 的 `cells[11]`（第 12 个代码单元）。给 `question21_gen` 两行同一货币数据，Low=[2.0,4.0]、High=[5.0,6.0]，运行一次。手算 `max(High)-min(Low)`，再与生成的 answer 比较。另用 Low=[0.0,2.0] 作边界对照。
+核对结果 · 纯标准库 witness 在线拉取并校验固定 notebook 后，用 AST 提取并执行原函数。边界对照输出 6.0 USD，触发输入也输出 6.0 USD；手算分别为 6.0 USD 和 4.0 USD。差异来自 `lowest_price=0`，不是浮点舍入。结果已写入 witness-output.txt。
+证据边界 · 这证明生成器在所有最低价为正的输入上会漏掉真实最低价，受影响的参考答案可能把区间扩大到最高价。没有逐条重算全部 130 道 Hard 题，也没有据此估计任何模型分数变化。若原始数据允许负价，初始化错误可能偶尔被掩盖，需用完整 Coffee 数据逐题统计实际命中数。
+来源定位 · https://arxiv.org/pdf/2306.13304v1 arXiv v1，PDF 第 2、4、5、6 页。 https://raw.githubusercontent.com/night-chen/ToolQA/acf55534d6dcd81df84df7b5d01ebdd14508367a/dataset_generation/hard_questions/hard_coffee.ipynb commit acf55534，`cells[11]` `question21_gen`。https://github.com/night-chen/ToolQA/issues/10 上游线索见附件。
+原文 · 代码
+    "        lowest_price = ⟦0⟧\n",
+    "        highest_price = 0\n",
+    "        for row_id in range(len(sub_data)):\n",
+    "            if sub_data.iloc[row_id][\"Low\"] < lowest_price:\n",
+    "                lowest_price = sub_data.iloc[row_id][\"Low\"]\n"
+批注　第 12 个代码单元先把最低价设为 0，再只在更小值出现时更新，正数 Low 区间因此保留错误下界。
+acf55534，hard_coffee.ipynb 原始 JSON 第 327–331 行（cells[11] 的 source[11–15]）　https://github.com/night-chen/ToolQA/blob/acf55534d6dcd81df84df7b5d01ebdd14508367a/dataset_generation/hard_questions/hard_coffee.ipynb#L327-L331

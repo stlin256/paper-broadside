@@ -1,0 +1,22 @@
+固定材料
+- 论文：ToolQA: A Dataset for LLM Question Answering with External Tools，arXiv:2306.13304v1。
+- PDF URL：https://arxiv.org/pdf/2306.13304v1
+- PDF SHA-256：ebffe799d729df742800ef42660f9071b7c53b70fd4a5e6dc335b2e47331bdc9
+- PDF 页数：25。pdftotext 逐页核对。
+- PDF 第 2 页（印刷页 2）：论文称第三阶段 Programmatic Answer Generation 产生 accurate answers，并以程序算出精确答案。
+- PDF 第 4 页（印刷页 4）：表 1 列出 Coffee 语料为 5,746 条，Hard 有 13 个模板和 130 道题。
+- PDF 第 5 页（印刷页 5）：§3.4 “Programmatic Answer Generation” 再次说明以程序生成准确参考答案。
+- PDF 第 6 页（印刷页 6）：论文称先规范化模型答案与金标，再按 normalized answers 的 exact match 计算成功率。
+
+代码
+- 官方仓库：https://github.com/night-chen/ToolQA
+- 固定 commit：acf55534d6dcd81df84df7b5d01ebdd14508367a（2023-08-18）。
+- 文件：https://raw.githubusercontent.com/night-chen/ToolQA/acf55534d6dcd81df84df7b5d01ebdd14508367a/dataset_generation/hard_questions/hard_coffee.ipynb
+- notebook SHA-256：35e833522aab866bca0fcd03ffe8ecd13083b0c998892c5fd7e6e591fa226049。
+- 目标：0-based `cells[11]`（第 12 个代码单元）的 question21_gen，固定源中初始化 lowest_price = 0。
+
+上游线索
+- https://github.com/night-chen/ToolQA/issues/10 标题为 “Reference-answer generation errors in Airbnb Hard, Coffee Hard, and Yelp Hard”，状态 open，提交者 author_association 为 NONE，评论数为 0。它仅作为线索，不替代本稿对固定源码的独立 AST 复算。
+
+许可与范围
+- 官方仓库 LICENSE 为 Apache-2.0。交付不包含第三方 PDF、notebook 源文件或数据集原文件，只保留链接、哈希、复算脚本和输出。

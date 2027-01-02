@@ -1,0 +1,12 @@
+ToolQA Coffee Hard witness
+source_url=https://raw.githubusercontent.com/night-chen/ToolQA/acf55534d6dcd81df84df7b5d01ebdd14508367a/dataset_generation/hard_questions/hard_coffee.ipynb
+source_sha256=35e833522aab866bca0fcd03ffe8ecd13083b0c998892c5fd7e6e591fa226049
+target=question21_gen (AST extracted from fixed notebook cell)
+control_input=Low=[0.0,2.0], High=[5.0,6.0]
+control_expected=max(High)-min(Low)=6.0 USD
+control_output={"answer": "6.0 USD", "qid": "hard-coffee-0100", "question": "What was the coffee price range from 2000-01-03 to 2000-01-04?"}
+trigger_input=Low=[2.0,4.0], High=[5.0,6.0]
+trigger_expected=max(High)-min(Low)=4.0 USD
+trigger_output={"answer": "6.0 USD", "qid": "hard-coffee-0100", "question": "What was the coffee price range from 2000-01-03 to 2000-01-04?"}
+assertion=positive lows never update upstream lowest_price initialized to zero
+result=PASS

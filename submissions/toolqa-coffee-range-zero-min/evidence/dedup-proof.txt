@@ -1,0 +1,7 @@
+查重对象：ToolQA / arXiv:2306.13304 / Coffee Hard / lowest_price
+时间（UTC）：2026-12-31T08:45:00+00:00
+1) 本地 data/cases：零命中
+2) 本地 submissions：零命中
+3) 在线 registry.json：零命中（遍历 207 条记录的 JSON）
+4) GitHub PR 全量 title+body：零命中（遍历 456 条 PR）
+结论：四路均未发现 ToolQA 或 Coffee Hard 价格区间主题的既有案件/PR。
