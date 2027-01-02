@@ -1,0 +1,4 @@
+SHA-256 防误读分支核对
+测试文件为固定上游文件的临时换行变体，不随投稿包保留。
+exit=1
+SHA256_MISMATCH ee1cfa752bb368a87ef89aa1790af249f24d0787fecb375f9a86a39d3250f84d

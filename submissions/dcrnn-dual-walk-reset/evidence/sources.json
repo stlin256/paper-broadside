@@ -1,0 +1,41 @@
+{
+  "metadata_license": "CC BY 4.0",
+  "access_date": "2026-12-31",
+  "paper": {
+    "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting",
+    "url": "https://arxiv.org/abs/1707.01926v2",
+    "pdf_url": "https://arxiv.org/pdf/1707.01926v2",
+    "version": "arXiv v2",
+    "verified_pages": [3, 4],
+    "formula": "Eq. (2)",
+    "pdf_sha256": "6bf31d9af5597644eb58860c9af0e252be49afa4de8cc0d76ab0acfa6413c744",
+    "third_party": true
+  },
+  "repository": {
+    "name": "liyaguang/DCRNN",
+    "url": "https://github.com/liyaguang/DCRNN",
+    "commit": "602afd9d767d3aa1c9b3eac51710d6aeee12c227",
+    "commit_url": "https://github.com/liyaguang/DCRNN/tree/602afd9d767d3aa1c9b3eac51710d6aeee12c227",
+    "license_url": "https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/LICENSE",
+    "files": [
+      {
+        "path": "model/dcrnn_cell.py",
+        "url": "https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/model/dcrnn_cell.py#L151-L173",
+        "sha256": "c5a8118b8469b7aafb82a169c4310d8c4d04b042539238d1566ff09224a8071e",
+        "third_party": true
+      },
+      {
+        "path": "data/model/dcrnn_la.yaml",
+        "url": "https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/data/model/dcrnn_la.yaml#L11-L17",
+        "sha256": "7dbc9585193877b36021850af457d0d298b3e3a92be85949e9b9405f2a86e67f",
+        "third_party": true
+      }
+    ]
+  },
+  "original_artifacts": {
+    "documentation_and_script_license": "MITNC-1.0 (No Claude)",
+    "structured_metadata_license": "CC BY 4.0",
+    "upstream_source_copied": false,
+    "ai_disclosure": "Codex GPT-6.3 Astra, no Claude"
+  }
+}

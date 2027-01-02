@@ -1,0 +1,14 @@
+DCRNN 第二条随机游走承接旧扩散状态
+DCRNN 的正向、反向 support 应从同一输入分别递推。固定代码遍历第二条 support 前保留第一条的中间状态。用同一合法图 `A=[[0,1],[1,0]]`，行归一再转置仍得到两条相同 support，令 `x1=Sx0`、`x2=2Sx1-x0`，只切换第二方向是否重置 `x0`，第二步分别得到 `[2,1]` 与 `[1,2]`。这证明状态残留路径与独立起算不同，不估计论文表格误差。
+原说法 · arXiv v2 第 3 页式（2）把正向和反向转移矩阵的各扩散幂都作用在同一个输入上。该口径要求两条 support 独立起算。
+动手核对 · 取同一图 `A=[[0,1],[1,0]]`，行归一后转置生成两条相同 support。令 `x0=[1,2]`，两边都做 `x1=Sx0`、`x2=2Sx1-x0`，只切换第二方向是否重置 `x0`。运行 `PYTHONDONTWRITEBYTECODE=1 python3 /path/to/witness.py --upstream /path/to/dcrnn_cell.py`。
+核对结果 · 纯标准库见证抽取并执行固定 `DCGRUCell._gconv`。零步、单 support 两步和双 support 一步相同。合法图双 support 两步中，第二方向第二步沿用状态为 `[2,1]`，重置为 `[1,2]`；上游实际输出与独立递推不相同。
+证据边界 · 反例只隔离双 support 的状态传递，不代表道路数据。它证明扩散步数至少为 2 时存在不等价路径，不估计 MAE、RMSE、MAPE 或训练结果。若实际只用一个 support 或一步扩散，该状态残留不触发。
+来源定位 · https://arxiv.org/abs/1707.01926v2 论文第 3 页式（2）和第 4 页 DCGRU 说明。 https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/model/dcrnn_cell.py#L151-L173 固定扩散循环。 https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/data/model/dcrnn_la.yaml#L11-L17 配置。版本和 SHA-256 见 `evidence/page-check.txt`、`evidence/code-check.txt`。
+原文 · 代码
+⟦                    for k in range(2, self._max_diffusion_step + 1):
+                        x2 = 2 * tf.sparse_tensor_dense_matmul(support, x1) - x0
+                        x = self._concat(x, x2)
+                        x1, x0 = x2, x1⟧
+批注　第二步使用当前 support 的递推，并把 x1、x0 更新为 x2、x1，进入下一 support 前没有恢复最初的 x0。
+602afd9，dcrnn_cell.py 第 165–168 行　https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/model/dcrnn_cell.py#L165-L168

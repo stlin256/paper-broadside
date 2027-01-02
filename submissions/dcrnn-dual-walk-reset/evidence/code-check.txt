@@ -1,0 +1,21 @@
+Upstream code & config verification (links & hashes only; no third-party source copied)
+
+Repository: https://github.com/liyaguang/DCRNN
+Fixed commit: 602afd9d767d3aa1c9b3eac51710d6aeee12c227 (2024-12-09)
+Commit URL: https://github.com/liyaguang/DCRNN/tree/602afd9d767d3aa1c9b3eac51710d6aeee12c227
+
+File 1: model/dcrnn_cell.py
+URL: https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/model/dcrnn_cell.py#L151-L173
+SHA-256: c5a8118b8469b7aafb82a169c4310d8c4d04b042539238d1566ff09224a8071e
+Verified line locators:
+- L151-L154: constructs initial x0 tensor and expands axis 0 into x
+- L161-L163: iterates over self._supports and computes x1 from current x0 without resetting x0
+- L165-L168: inner recurrence loop updates x1, x0 = x2, x1 in place when max_diffusion_step >= 2
+- L170-L173: reshapes concatenated tensors assuming len(self._supports) * max_diffusion_step + 1 independent diffusion steps
+
+File 2: data/model/dcrnn_la.yaml
+URL: https://github.com/liyaguang/DCRNN/blob/602afd9d767d3aa1c9b3eac51710d6aeee12c227/data/model/dcrnn_la.yaml#L11-L17
+SHA-256: 7dbc9585193877b36021850af457d0d298b3e3a92be85949e9b9405f2a86e67f
+Verified config locators:
+- L13: filter_type set to dual_random_walk (2 supports)
+- L17: max_diffusion_step set to 2 (enters inner loop L165-L168)

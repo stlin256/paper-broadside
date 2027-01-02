@@ -1,0 +1,14 @@
+见证脚本实际运行记录
+command=PYTHONDONTWRITEBYTECODE=1 python3 evidence/witness.py --upstream <fixed-checkout>/model/dcrnn_cell.py
+upstream_file=model/dcrnn_cell.py
+upstream_sha256=c5a8118b8469b7aafb82a169c4310d8c4d04b042539238d1566ff09224a8071e
+python=python3
+bytecode_written=false
+result_summary
+zero_step	match=True	actual_len=4	expected_len=4
+one_support_two_step	match=True	actual_len=12	expected_len=12
+two_support_one_step	match=True	actual_len=12	expected_len=12
+two_support_two_step_legal_graph	match=False	actual_len=20	expected_len=20
+two_support_three_step_legal_graph	match=True	actual_len=28	expected_len=28
+legal_graph_reset_contrast	carry_second_step=[2,1]	reset_second_step=[1,2]	match=True
+sha256_ok=true

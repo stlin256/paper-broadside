@@ -1,0 +1,7 @@
+本投稿包的原创代码（evidence/witness.py）与原创文档（README.md 及各证据说明）采用仓库 MITNC-1.0 (No Claude) 许可：
+https://github.com/stlin256/paper-broadside/blob/main/LICENSE
+
+本投稿包的原创结构化 JSON 元数据（evidence/sources.json、evidence/results.json、evidence/word-counts.json）采用 CC BY 4.0 许可，依据仓库 DATA-LICENSE.md：
+https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md
+
+第三方论文与 DCRNN 仓库代码不随本投稿包重新授权，仅以固定 HTTPS 链接、版本号/提交哈希与 SHA-256 引用，未复制第三方源码或论文全文。

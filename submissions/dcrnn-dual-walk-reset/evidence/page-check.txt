@@ -1,0 +1,35 @@
+论文版本核对
+PDF=https://arxiv.org/pdf/1707.01926v2
+sha256=6bf31d9af5597644eb58860c9af0e252be49afa4de8cc0d76ab0acfa6413c744
+Pages:           15
+Page size:       612 x 792 pts (letter)
+File size:       4254717 bytes
+
+pdftotext -f 3 -l 3 -layout：
+1:Lemma 2.1. (Teng et al., 2016) The stationary distribution of the diffusion process can be represented
+11:and assign a trainable weight to each step. We also include the reversed direction diffusion process,
+15:Diffusion Convolution The resulted diffusion convolution operation over a graph signal X ∈
+21:       X:,p ?G fθ =         θk,1 DO     W + θk,2 DI−1 W |      X:,p for p ∈ {1, · · · , P } (2)
+26:matrices of the diffusion process and the reverse one, respectively. In general, computing the
+27:convolution can be expensive. However, if G is sparse, Equation 2 can be calculated efficiently using
+30:Diffusion Convolutional Layer With the convolution operation defined in Equation 2, we can
+31:build a diffusion convolutional layer that maps P -dimensional features to Q-dimensional outputs.
+33:the convolutional filter for the pth input and the qth output. The diffusion convolutional layer is thus:
+37:                      H:,q = a         X:,p ?G fΘq,p,:,:       for q ∈ {1, · · · , Q}                 (3)
+41:activation function (e.g., ReLU, Sigmoid). Diffusion convolutional layer learns the representations
+44:Relation with Spectral Graph Convolution Diffusion convolution is defined on both directed and
+47:et al., 2016), can be considered as a special case of diffusion convolution (up to a similarity transfor-
+52:                                   X:,p ?G fθ = Φ F (θ) Φ| X:,p
+55:diffusion convolution up to a similarity transformation, when the graph G is undirected.
+63:RNNs. We replace the matrix multiplications in GRU with the diffusion convolution, which leads to
+64:our proposed Diffusion Convolutional Gated Recurrent Unit (DCGRU).
+
+pdftotext -f 4 -l 4 -layout：
+1:                  Diffusion Convolutional   Diffusion Convolutional   Diffusion Convolutional       Diffusion Convolutional
+20:Figure 2: System architecture for the Diffusion Convolutional Recurrent Neural Network designed
+27:time t, respectively. ?G denotes the diffusion convolution defined in Equation 2 and Θr , Θu , ΘC are
+28:parameters for the corresponding filters. Similar to GRU, DCGRU can be used to build recurrent
+31:et al., 2014). Both the encoder and the decoder are recurrent neural networks with DCGRU. During
+40:With both spatial and temporal modeling, we build a Diffusion Convolutional Recurrent Neural
+
+核对结论：v2 第 3 页明确给出式（2），同一页将正向和反向转移矩阵的扩散幂共同作用于 X。第 4 页将 DCGRU 的空间算子指向式（2）。
