@@ -1,0 +1,21 @@
+候选短名：ngcf-ndcg-truncated-idcg
+查重词：NGCF | Neural Graph Collaborative Filtering
+每段命令均在工作区根目录执行。rg_status=1 或 pipeline_status=1 表示无匹配行。以下是命令及原样标准输出。
+
+--- local data/cases ---
+$ rg -n -i 'NGCF|Neural Graph Collaborative Filtering' paper-broadside/data/cases
+rg_status=1
+
+--- local submissions ---
+$ rg -n -i 'NGCF|Neural Graph Collaborative Filtering' paper-broadside/submissions
+rg_status=1
+
+--- online registry root ---
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | rg -n -i 'NGCF|Neural Graph Collaborative Filtering'
+pipeline_status=1
+
+--- all GitHub PRs ---
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | rg -n -i 'NGCF|Neural Graph Collaborative Filtering'
+pipeline_status=1
+
+明确避开已有或在审论文：D4RL、OmniAnomaly、Natural Questions、SparseGPT、PointNet、APPS、SEED-Bench、PPO、PDEBench、TFB、IFEval-Audio、MLVU、SWE-bench、TIFA、RDT-1B、PolyMath、MultiMedEval、LIBERO-Plus、MMTEB/WebLINX、PhysioWave、Geom-GCN、Informer、DLinear、Anomaly Transformer、DCDetector、TranAD、Source Matters、DBRouting，以及本地登记库和 PR 中其余同名案件。

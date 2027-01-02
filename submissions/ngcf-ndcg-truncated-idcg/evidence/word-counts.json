@@ -1,0 +1,41 @@
+{
+  "method": "Python len(body.strip()) between consecutive H2 headings",
+  "sections": {
+    "一句话标题": {
+      "count": 30,
+      "limit": 50,
+      "passed": true
+    },
+    "一分钟读懂": {
+      "count": 227,
+      "limit": 240,
+      "passed": true
+    },
+    "原说法": {
+      "count": 120,
+      "limit": 180,
+      "passed": true
+    },
+    "动手核对": {
+      "count": 146,
+      "limit": 200,
+      "passed": true
+    },
+    "核对结果": {
+      "count": 176,
+      "limit": 180,
+      "passed": true
+    },
+    "证据边界": {
+      "count": 102,
+      "limit": 180,
+      "passed": true
+    },
+    "来源定位": {
+      "count": 191,
+      "limit": 400,
+      "passed": true
+    }
+  },
+  "all_pass": true
+}

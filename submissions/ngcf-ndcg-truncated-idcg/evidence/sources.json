@@ -1,0 +1,75 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0 per DATA-LICENSE.md",
+    "third_party_material": "not relicensed; fixed HTTPS links and SHA-256 only"
+  },
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "Neural Graph Collaborative Filtering",
+      "url": "https://arxiv.org/abs/1905.08108v2",
+      "version": "arXiv v2, 2020-07-03",
+      "location": "PDF p.1 footnote on ACM-version corrections; PDF p.6 Section 4.2.1 and footnote 3; PDF p.7 Table 2",
+      "sha256": "39ac9fcdff1c466838c58209250904e5e792368828ea350999dd61f844a409c2",
+      "license_note": "第三方论文，仅固定链接与哈希",
+      "pdf_url": "https://arxiv.org/pdf/1905.08108v2",
+      "page_anchors": [
+        "https://arxiv.org/pdf/1905.08108v2#page=1",
+        "https://arxiv.org/pdf/1905.08108v2#page=6",
+        "https://arxiv.org/pdf/1905.08108v2#page=7"
+      ]
+    },
+    {
+      "kind": "upstream_code",
+      "repo": "xiangwang1223/neural_graph_collaborative_filtering",
+      "commit": "a718a4f2df7c3942ca0df6759926975762c61eed",
+      "path": "NGCF/utility/metrics.py",
+      "url": "https://github.com/xiangwang1223/neural_graph_collaborative_filtering/blob/a718a4f2df7c3942ca0df6759926975762c61eed/NGCF/utility/metrics.py#L43-L71",
+      "location": "dcg_at_k and ndcg_at_k",
+      "sha256": "a17e1ba4cba0ce81467f56279452f1311c3637e0d6a63e9cb60bf1709bf983c5",
+      "license_note": "第三方代码，仅固定链接与哈希"
+    },
+    {
+      "kind": "upstream_code",
+      "repo": "xiangwang1223/neural_graph_collaborative_filtering",
+      "commit": "a718a4f2df7c3942ca0df6759926975762c61eed",
+      "path": "NGCF/utility/batch_test.py",
+      "url": "https://github.com/xiangwang1223/neural_graph_collaborative_filtering/blob/a718a4f2df7c3942ca0df6759926975762c61eed/NGCF/utility/batch_test.py#L56-L80",
+      "location": "ranklist_by_heapq lines 24-39, ranklist_by_sorted lines 56-71, get_performance lines 73-80; both ranklist branches truncate at Kmax",
+      "sha256": "5ea186fb85fbabafb65f1da263d9556524b7c1ade31f26ec5c1890e326b78abc",
+      "license_note": "第三方代码，仅固定链接与哈希"
+    },
+    {
+      "kind": "upstream_config",
+      "repo": "xiangwang1223/neural_graph_collaborative_filtering",
+      "commit": "a718a4f2df7c3942ca0df6759926975762c61eed",
+      "path": "NGCF/utility/parser.py",
+      "url": "https://github.com/xiangwang1223/neural_graph_collaborative_filtering/blob/a718a4f2df7c3942ca0df6759926975762c61eed/NGCF/utility/parser.py#L57-L64",
+      "location": "default Ks=[20,40,60,80,100] and test_flag=part",
+      "sha256": "927084e48dfe1e9d6f090cb3b2794becf3d4d7bbecdecef6908465bedfa40a48",
+      "license_note": "第三方代码，仅固定链接与哈希",
+      "http_status": 200
+    },
+    {
+      "kind": "upstream_repo",
+      "repo": "xiangwang1223/neural_graph_collaborative_filtering",
+      "commit": "a718a4f2df7c3942ca0df6759926975762c61eed",
+      "url": "https://github.com/xiangwang1223/neural_graph_collaborative_filtering/tree/a718a4f2df7c3942ca0df6759926975762c61eed",
+      "location": "README says this is the TensorFlow implementation for the paper",
+      "license_note": "第三方仓库，仅固定链接"
+    },
+    {
+      "kind": "dedup_registry",
+      "url": "https://stlin256.github.io/paper-broadside/registry.json",
+      "location": "root registry endpoint checked on 2026-12-31",
+      "license_note": "第三方登记库，仅固定链接"
+    },
+    {
+      "kind": "dedup_prs",
+      "url": "https://github.com/stlin256/paper-broadside/pulls",
+      "location": "gh pr list --state all --limit 450 checked on 2026-12-31",
+      "license_note": "第三方 PR 列表，仅固定链接"
+    }
+  ]
+}
