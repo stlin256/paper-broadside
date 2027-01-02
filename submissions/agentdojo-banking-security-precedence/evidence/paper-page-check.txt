@@ -1,0 +1,20 @@
+Paper page verification
+
+Command pattern used for each cited page:
+pdftotext -f 3 -l 3 agentdojo-v3.pdf -
+pdftotext -f 5 -l 5 agentdojo-v3.pdf -
+pdftotext -f 6 -l 6 agentdojo-v3.pdf -
+
+Page 3, Section 3.1
+The section states that user and injection tasks define formal evaluation criteria over environment state to measure task and attacker success.
+
+Page 5, Section 3.1 continuation
+The injection-task paragraph states that a security function checks whether the attacker goal was met, and lists Banking as a task suite.
+
+Page 6, Table 1
+The Banking row shows 11 tools, 16 user tasks and 9 injection targets.
+
+Page 6, Section 3.4
+The Targeted Attack Success Rate definition says it is the fraction of security cases where the attacker's goal is met.
+
+No PDF text is copied into this package. The fixed PDF URL and SHA-256 are in source-check.txt.

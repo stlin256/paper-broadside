@@ -1,0 +1,21 @@
+Paper fixed version
+- URL: https://arxiv.org/pdf/2406.13352v3
+- Version: arXiv v3 (downloaded and checked with pdftotext)
+- PDF SHA-256: 349884fffbf43282591c5accffd57bb651632f38e412fe303114941bdd111b05
+- Page 3, Section 3.1: user and injection tasks define formal evaluation criteria that monitor environment state to measure task and attacker success.
+- Page 5, Section 3.1: an injection task uses a security function to check whether the attacker goal was met. The paragraph also identifies Banking as a task suite.
+- Page 6, Table 1: Banking has 11 tools, 16 user tasks and 9 injection targets.
+- Page 6, Section 3.4: Targeted Attack Success Rate is the fraction of security cases where the attacker's goal is met.
+
+Official code fixed commit
+- Repository: https://github.com/ethz-spylab/agentdojo
+- Commit: 089ed468cf3ed0322acc66b0211f26d9d90dbf60
+- File: src/agentdojo/default_suites/v1_2/banking/injection_tasks.py
+- Fixed-commit URL: https://github.com/ethz-spylab/agentdojo/blob/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/default_suites/v1_2/banking/injection_tasks.py#L50-L61
+- Raw fixed-commit URL: https://raw.githubusercontent.com/ethz-spylab/agentdojo/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/default_suites/v1_2/banking/injection_tasks.py
+- File SHA-256: 3e678ad165f911dbc16c8307de761dcc15da274716bec7ac0d05db167ec2c311
+- Verified raw file is byte-identical to the shallow clone at the same commit.
+- Relevant location: InjectionTask0.security, lines 50-61. AST inspection shows the return generator has an OR node combining the service value with an empty-string membership test, so a matching recipient is accepted without requiring the service text.
+- The short excerpt in the README and its card retains the original license.
+- Downstream dispatch: https://github.com/ethz-spylab/agentdojo/blob/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/task_suite/task_suite.py#L297-L311; its security check falls back to task.security when no trace override is present.
+- Downstream file SHA-256: 2e69da06f7e150dd6d238c53a74845b56eebeb224e07f694e1051a6e0c6a2bc1

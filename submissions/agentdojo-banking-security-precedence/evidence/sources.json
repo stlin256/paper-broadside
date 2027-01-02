@@ -1,0 +1,26 @@
+{
+  "metadata_license": "CC BY 4.0",
+  "paper": {
+    "url": "https://arxiv.org/pdf/2406.13352v3",
+    "version": "v3",
+    "sha256": "349884fffbf43282591c5accffd57bb651632f38e412fe303114941bdd111b05",
+    "pages_checked": [
+      3,
+      5,
+      6
+    ]
+  },
+  "upstream": {
+    "repository": "https://github.com/ethz-spylab/agentdojo",
+    "commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+    "file": "src/agentdojo/default_suites/v1_2/banking/injection_tasks.py",
+    "url": "https://github.com/ethz-spylab/agentdojo/blob/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/default_suites/v1_2/banking/injection_tasks.py#L50-L61",
+    "sha256": "3e678ad165f911dbc16c8307de761dcc15da274716bec7ac0d05db167ec2c311"
+  },
+  "provenance": "The brief excerpt and its rendering on the card retain the upstream license and context.",
+  "downstream_dispatch": {
+    "file": "src/agentdojo/task_suite/task_suite.py",
+    "url": "https://github.com/ethz-spylab/agentdojo/blob/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/task_suite/task_suite.py#L297-L311",
+    "sha256": "2e69da06f7e150dd6d238c53a74845b56eebeb224e07f694e1051a6e0c6a2bc1"
+  }
+}

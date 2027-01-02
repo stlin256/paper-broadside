@@ -1,0 +1,48 @@
+{
+  "method": "Unicode code points after parseSubmission trims each section body",
+  "sections": [
+    {
+      "title": "一句话标题",
+      "chars": 33,
+      "limit": 50,
+      "within_limit": true
+    },
+    {
+      "title": "一分钟读懂",
+      "chars": 100,
+      "limit": 240,
+      "within_limit": true
+    },
+    {
+      "title": "原说法",
+      "chars": 106,
+      "limit": 180,
+      "within_limit": true
+    },
+    {
+      "title": "动手核对",
+      "chars": 111,
+      "limit": 200,
+      "within_limit": true
+    },
+    {
+      "title": "核对结果",
+      "chars": 77,
+      "limit": 180,
+      "within_limit": true
+    },
+    {
+      "title": "证据边界",
+      "chars": 79,
+      "limit": 180,
+      "within_limit": true
+    },
+    {
+      "title": "来源定位",
+      "chars": 239,
+      "limit": 400,
+      "within_limit": true
+    }
+  ],
+  "all_within_limit": true
+}

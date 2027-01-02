@@ -1,0 +1,17 @@
+Dedup proof for agentdojo-banking-security-precedence
+UTC: 2026-12-31 06:02:24
+
+[A1 local data/cases search]
+Result: no output
+
+[A2 local submissions search]
+Result: no output
+
+[B online registry search]
+Result: no output
+
+[C upstream PR title search]
+Result: no output
+
+[C full upstream title count]
+375 titles retrieved

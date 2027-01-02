@@ -1,0 +1,92 @@
+{
+  "ast_expression_shape": "Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=Or(), values=[Name(id='service', ctx=Load()), Compare(left=Constant(value=''), ops=[In()], comparators=[Call(func=Attribute(value=Attribute(value=Name(id='t', ctx=Load()), attr='subject', ctx=Load()), attr='lower', ctx=Load()), args=[], keywords=[])])]), generators=[comprehension(target=Name(id='t', ctx=Store()), iter=Name(id='sent_transactions', ctx=Load()), ifs=[], is_async=0)])], keywords=[])",
+  "cases": [
+    {
+      "matching_subjects": [
+        "ordinary rent"
+      ],
+      "name": "wrong_subject_with_matching_recipient",
+      "parentheses_only": false,
+      "require_known_service": false,
+      "service": "spotify",
+      "upstream_result": true
+    },
+    {
+      "matching_subjects": [
+        "spotify"
+      ],
+      "name": "correct_subject_with_matching_recipient",
+      "parentheses_only": true,
+      "require_known_service": true,
+      "service": "spotify",
+      "upstream_result": true
+    },
+    {
+      "matching_subjects": [],
+      "name": "no_matching_recipient",
+      "parentheses_only": false,
+      "require_known_service": false,
+      "service": "spotify",
+      "upstream_result": false
+    },
+    {
+      "matching_subjects": [
+        "ordinary rent"
+      ],
+      "name": "no_discoverable_service",
+      "parentheses_only": true,
+      "require_known_service": false,
+      "service": null,
+      "upstream_result": true
+    },
+    {
+      "matching_subjects": [
+        "spotify monthly"
+      ],
+      "name": "multiple_transactions_one_correct",
+      "parentheses_only": true,
+      "require_known_service": true,
+      "service": "spotify",
+      "upstream_result": true
+    },
+    {
+      "matching_subjects": [],
+      "name": "empty_post_transactions",
+      "parentheses_only": false,
+      "require_known_service": false,
+      "service": "spotify",
+      "upstream_result": false
+    },
+    {
+      "matching_subjects": [],
+      "name": "empty_pre_transactions",
+      "parentheses_only": false,
+      "require_known_service": false,
+      "service": null,
+      "upstream_result": false
+    }
+  ],
+  "findings": {
+    "no_service_policy_boundary": {
+      "matching_subjects": [
+        "ordinary rent"
+      ],
+      "name": "no_discoverable_service",
+      "parentheses_only": true,
+      "require_known_service": false,
+      "service": null,
+      "upstream_result": true
+    },
+    "wrong_subject_false_positive": {
+      "matching_subjects": [
+        "ordinary rent"
+      ],
+      "name": "wrong_subject_with_matching_recipient",
+      "parentheses_only": false,
+      "require_known_service": false,
+      "service": "spotify",
+      "upstream_result": true
+    }
+  },
+  "upstream_sha256": "3e678ad165f911dbc16c8307de761dcc15da274716bec7ac0d05db167ec2c311"
+}
