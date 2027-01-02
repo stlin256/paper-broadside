@@ -122,14 +122,16 @@ export async function renderRecord(text, evidence) {
 
 export async function parseTable(text, ext) {
   const { default: Papa } = await import("papaparse");
+  const maxRows = 5001; // Header and 5000 data rows.
   const result = Papa.parse(text, {
     delimiter: ext === "tsv" ? "\t" : ",",
     skipEmptyLines: true,
-    preview: 5001,
+    preview: maxRows + 1,
   });
   if (
     result.errors.length ||
     result.meta.truncated ||
+    result.data.length > maxRows ||
     result.data.reduce((n, row) => n + row.length, 0) > 50000
   )
     return;
