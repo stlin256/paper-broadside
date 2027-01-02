@@ -1,0 +1,35 @@
+python 3.12.3
+platform Linux x86_64
+torch 2.9.1+rocm7.2.0.git7e1940d4 hip 7.2.26015-fc0010cf6a
+gpu AMD Radeon Graphics gfx1151 120259084288
+torchvision 0.24.0+rocm7.2.0.gitb919bd0c
+numpy 1.26.4
+scipy 1.17.1
+decord 0.6.0
+pillow 11.3.0
+opencv-python-headless 4.11.0.86
+lvis 0.5.3
+timm 0.9.16
+transformers 4.46.3
+tokenizers 0.20.3
+fvcore 0.1.5.post20221221
+iopath 0.1.9
+portalocker 4.5.0
+cloudpickle 3.1.3
+termcolor 3.4.0
+yacs 0.1.8
+tabulate 0.10.0
+omegaconf 2.3.0
+hydra-core 1.3.2
+antlr4-python3-runtime 4.9.3
+pycocotools 2.0.11
+packaging 26.4
+regex 2026.12.32
+tqdm 4.70.2
+matplotlib 3.10.8
+huggingface-hub 0.36.2
+safetensors 0.8.0
+requests 2.34.2
+PyYAML 6.0.5
+python-dateutil 4.0.0
+tzdata 2026.6
