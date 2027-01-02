@@ -1,0 +1,5 @@
+PDF integrity record
+URL: https://arxiv.org/pdf/2308.11200v1
+SHA-256: dfe3eada48caa830af7356ebc74c0f053d24ae3fa916e07eff934e9453f0e662
+Pages checked with pdftotext: 5 (§4.3), 8 (Appendix A.1)
+The temporary PDF was deleted before packaging. No PDF or extracted page text is included here.

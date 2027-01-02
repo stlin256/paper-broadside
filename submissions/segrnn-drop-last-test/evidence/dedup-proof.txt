@@ -1,0 +1,6 @@
+Four-way dedup check
+local data/cases: hits=0
+local submissions: hits=0
+online registry.json: HTTP 200, hits=0
+GitHub PR all states via gh api --paginate: hits=0
+Result: ZERO hits across all four required scans.

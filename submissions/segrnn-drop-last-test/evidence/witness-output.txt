@@ -1,0 +1,87 @@
+{
+  "witness": [
+    {
+      "label": "original",
+      "source_sha256": "98f83b72488ff2cb5364fca2267bc0ab786e5c7aeed5f9f4e625b11cd9bd4c45",
+      "source_url": "https://raw.githubusercontent.com/lss-1138/SegRNN/5cbf01e4dc3292b6e86147c97e898bb2b3126ba3/data_provider/data_factory.py",
+      "test": [
+        {
+          "batch_count": 2,
+          "batch_size": 4,
+          "dataset_samples": 10,
+          "discarded_samples": 2,
+          "drop_last": true,
+          "effective_samples": 8,
+          "simulated_batches": [
+            4,
+            4
+          ]
+        },
+        {
+          "batch_count": 0,
+          "batch_size": 4,
+          "dataset_samples": 3,
+          "discarded_samples": 3,
+          "drop_last": true,
+          "effective_samples": 0,
+          "simulated_batches": []
+        },
+        {
+          "batch_count": 2,
+          "batch_size": 4,
+          "dataset_samples": 8,
+          "discarded_samples": 0,
+          "drop_last": true,
+          "effective_samples": 8,
+          "simulated_batches": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "label": "fixed",
+      "source_sha256": "97a0243956a7d0c80e27b1148a40383410ad7693403a92b8bd7e241081a76982",
+      "source_url": "https://raw.githubusercontent.com/lss-1138/SegRNN/d1302489e5234dce2085a356b56b934f14b1e338/data_provider/data_factory.py",
+      "test": [
+        {
+          "batch_count": 3,
+          "batch_size": 4,
+          "dataset_samples": 10,
+          "discarded_samples": 0,
+          "drop_last": false,
+          "effective_samples": 10,
+          "simulated_batches": [
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "batch_count": 1,
+          "batch_size": 4,
+          "dataset_samples": 3,
+          "discarded_samples": 0,
+          "drop_last": false,
+          "effective_samples": 3,
+          "simulated_batches": [
+            3
+          ]
+        },
+        {
+          "batch_count": 2,
+          "batch_size": 4,
+          "dataset_samples": 8,
+          "discarded_samples": 0,
+          "drop_last": false,
+          "effective_samples": 8,
+          "simulated_batches": [
+            4,
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}
