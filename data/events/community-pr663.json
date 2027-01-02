@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000286",
+    "caseId": "PIR-2027-000040",
+    "date": "2027-01-02",
+    "description": "登记 PR #663（7efb35e9）的 EVID-000289。锁定 SimpleQA 官方提示词前后格式冲突且 grade_sample 正则只取首个大写 A/B/C，导致 CORRECT/INCORRECT 被判未作答、NOT ATTEMPTED 被判正确（上游修复 PR #118 仍 OPEN）；未调用真实裁判模型重跑分数。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/663"
+  }
+]
