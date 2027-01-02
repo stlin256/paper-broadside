@@ -1,0 +1,8 @@
+Paper p.404 [0.2683, 0.7594, 0.589]
+Published Python main [0.2683, 0.589, 0.5072]
+1 SARIsent 0.26827824 Eq4 printed g in O 0.276606 Eq4 all reference additions 0.27105
+2 SARIsent 0.58899954 Eq4 printed g in O 0.69225 Eq4 all reference additions 0.618922
+2 change agreed to accepted 0.75936119 equals reference 2 True
+2 change agreed to known 0.65447573 equals reference 2 False
+3 SARIsent 0.50716089 Eq4 printed g in O 0.512936 Eq4 all reference additions 0.512936
+3 joined final period 0.485743
