@@ -1,0 +1,9 @@
+Upstream source integrity
+Repository: https://github.com/livebench/LiveBench
+Fixed commit: 1d1006a0d10ece52c2e706f8a208a659b5bbb96f (tag v1-final)
+File: livebench/process_results/reasoning/zebra_puzzle/utils.py
+Raw URL: https://raw.githubusercontent.com/livebench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/livebench/process_results/reasoning/zebra_puzzle/utils.py
+SHA-256: 7cdf1e0ad0a8a24392c4835dd5c27f0b511958226bc20992b4050b875b99ae3c
+Relevant lines: 103-116 count matches, 122 score return.
+
+The witness downloads this fixed file, verifies the hash, extracts the real function with Python AST, and executes it.

@@ -1,0 +1,12 @@
+LiveBench Zebra 把 10 算作 1，还会给全对奖励
+LiveBench 的 Zebra 题会逐项给分，全部正确还有额外奖励。假设两项答案是 alpha 和 1，模型答 alpha 和 10。因为 10 里有 1，评分器把第二项也算对，连全对奖励一起给了。只按完整答案比较时，这一题只能得四分之一。
+原说法 · 论文摘要称 LiveBench 按客观 ground truth 自动评分。Zebra Puzzles 要求返回单个词，题目由唯一解生成。按这个口径，数值答案应按完整词项匹配。
+动手核对 · 合成两项真值 alpha、1，提交 alpha、10。分数等于答对比例的一半，全对再加 0.5。分别按完整相等和允许包含真值两种规则算分。再把 10 换成 20，看看还有没有差别。
+核对结果 · 严格比较答对 1/2，得 0.25。上游子串比较答对 2/2，基础分 0.5 加全对奖励 0.5，得 1。把 10 改成 20 后，两种规则都得 0.25。
+证据边界 · 允许包含可能是为了兼容带说明的答案，但该分支没检查数字边界。双项和四项都用合成答案，仅对照匹配方式，未用真实模型日志重算排行榜。
+来源定位 · 论文 https://arxiv.org/pdf/2406.19314v2，v2，摘要第 1 页、Zebra Puzzles 第 4 页、生成说明第 27 页。代码 https://raw.githubusercontent.com/livebench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/livebench/process_results/reasoning/zebra_puzzle/utils.py，commit 1d1006a0d10ece52c2e706f8a208a659b5bbb96f，函数第 103–122 行。公开题包仅提供结构参照。
+原文 · 代码
+        if i < len(solution_text) and (gt_word == llm_word or ⟦gt_word in llm_word⟧):
+            num_correct += 1
+批注　只要预测项包含真值，该项就会被计入正确数，第 122 行还会据此判断是否全对。
+1d1006a0，utils.py 第 115–116 行　https://github.com/livebench/LiveBench/blob/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/livebench/process_results/reasoning/zebra_puzzle/utils.py#L115-L116

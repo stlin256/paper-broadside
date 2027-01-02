@@ -1,0 +1,68 @@
+{
+  "finding": "Wrong numeric prefixes are accepted because gt_word in llm_word has no token boundary.",
+  "function": "zebra_puzzle_process_results",
+  "results": [
+    {
+      "answer": "1, alpha, beta, gamma",
+      "case": "exact",
+      "observed_upstream_score": 1.0,
+      "strict_bonus": 0.5,
+      "strict_control_score": 1.0,
+      "strict_matches": 4,
+      "synthetic_truth": "1, alpha, beta, gamma",
+      "total": 4,
+      "upstream_bonus": 0.5,
+      "upstream_matches": 4
+    },
+    {
+      "answer": "10, alpha, beta, gamma",
+      "case": "wrong first digit",
+      "observed_upstream_score": 1.0,
+      "strict_bonus": 0.0,
+      "strict_control_score": 0.375,
+      "strict_matches": 3,
+      "synthetic_truth": "1, alpha, beta, gamma",
+      "total": 4,
+      "upstream_bonus": 0.5,
+      "upstream_matches": 4
+    },
+    {
+      "answer": "20",
+      "case": "single",
+      "observed_upstream_score": 1.0,
+      "strict_bonus": 0.0,
+      "strict_control_score": 0.0,
+      "strict_matches": 0,
+      "synthetic_truth": "2",
+      "total": 1,
+      "upstream_bonus": 0.5,
+      "upstream_matches": 1
+    },
+    {
+      "answer": "alpha, 10",
+      "case": "bonus",
+      "observed_upstream_score": 1.0,
+      "strict_bonus": 0.0,
+      "strict_control_score": 0.25,
+      "strict_matches": 1,
+      "synthetic_truth": "alpha, 1",
+      "total": 2,
+      "upstream_bonus": 0.5,
+      "upstream_matches": 2
+    },
+    {
+      "answer": "alpha, 20",
+      "case": "unrelated digit",
+      "observed_upstream_score": 0.25,
+      "strict_bonus": 0.0,
+      "strict_control_score": 0.25,
+      "strict_matches": 1,
+      "synthetic_truth": "alpha, 1",
+      "total": 2,
+      "upstream_bonus": 0.0,
+      "upstream_matches": 1
+    }
+  ],
+  "source_sha256": "7cdf1e0ad0a8a24392c4835dd5c27f0b511958226bc20992b4050b875b99ae3c",
+  "source_url": "https://raw.githubusercontent.com/livebench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/livebench/process_results/reasoning/zebra_puzzle/utils.py"
+}

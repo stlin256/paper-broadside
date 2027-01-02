@@ -1,0 +1,6 @@
+200	https://arxiv.org/pdf/2406.19314v2
+200	https://raw.githubusercontent.com/livebench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/livebench/process_results/reasoning/zebra_puzzle/utils.py
+200	https://stlin256.github.io/paper-broadside/registry.json
+200	https://huggingface.co/datasets/livebench/reasoning/blob/6fc6498a5dfba553f69f4413feabade1f1a2d384/data/test-00000-of-00001.parquet
+200	https://github.com/livebench/LiveBench/tree/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/livebench/process_results/reasoning/zebra_puzzle
+200	https://github.com/livebench/LiveBench

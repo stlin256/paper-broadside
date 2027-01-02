@@ -1,0 +1,9 @@
+dataset: livebench/reasoning test parquet, pinned dataset revision 6fc6498a5dfba553f69f4413feabade1f1a2d384
+source_url: https://huggingface.co/datasets/livebench/reasoning/blob/6fc6498a5dfba553f69f4413feabade1f1a2d384/data/test-00000-of-00001.parquet
+dataset_sha256: 4204bb94c812690ef8ba5f4c1f10b5b1082ca0b7bc532166834f798aa56e2a3c
+row_id: bd14ba82d1fe813dcdf6c16f0f868e5f3fe92e4cee9cf5eb3fd5cb6f03d68517
+task: zebra_puzzle
+release_date: 2024-11-25
+answer_arity: 4
+first_answer_token_is_numeric_one: True
+full_prompt_or_answer_text: omitted

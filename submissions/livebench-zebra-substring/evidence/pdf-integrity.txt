@@ -1,0 +1,9 @@
+Paper integrity
+Paper: LiveBench: A Challenging, Contamination-Limited LLM Benchmark
+arXiv version: 2406.19314v2
+PDF URL: https://arxiv.org/pdf/2406.19314v2
+SHA-256: 38207db0331896e9558cc803d04188f32dddda1709139c53f985680d1b78e06c
+Verified pages with pdftotext:
+- Page 1 abstract and introduction state automatic scoring against objective ground-truth values.
+- Page 4 defines Zebra Puzzles and asks for the answer as a single word.
+- Page 27 describes generated Zebra Puzzles and the unique-solution construction.
