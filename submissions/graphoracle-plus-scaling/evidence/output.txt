@@ -1,0 +1,24 @@
+Protein->BP MRR base=0.498 x1.15=0.57270 rounded=0.573 table_plus=0.573 match=True
+Protein->BP H@1 base=0.323 x1.15=0.37145 rounded=0.371 table_plus=0.371 match=True
+Protein->BP H@10 base=0.684 x1.15=0.78660 rounded=0.787 table_plus=0.787 match=True
+Protein->MF MRR base=0.499 x1.15=0.57385 rounded=0.574 table_plus=0.574 match=True
+Protein->MF H@1 base=0.366 x1.15=0.42090 rounded=0.421 table_plus=0.421 match=True
+Protein->MF H@10 base=0.748 x1.15=0.86020 rounded=0.860 table_plus=0.860 match=True
+Protein->CC MRR base=0.475 x1.15=0.54625 rounded=0.546 table_plus=0.546 match=True
+Protein->CC H@1 base=0.325 x1.15=0.37375 rounded=0.374 table_plus=0.374 match=True
+Protein->CC H@10 base=0.752 x1.15=0.86480 rounded=0.865 table_plus=0.865 match=True
+Drug->Disease MRR base=0.268 x1.15=0.30820 rounded=0.308 table_plus=0.308 match=True
+Drug->Disease H@1 base=0.175 x1.15=0.20125 rounded=0.201 table_plus=0.201 match=True
+Drug->Disease H@10 base=0.448 x1.15=0.51520 rounded=0.515 table_plus=0.515 match=True
+Protein->Drug MRR base=0.232 x1.15=0.26680 rounded=0.267 table_plus=0.267 match=True
+Protein->Drug H@1 base=0.167 x1.15=0.19205 rounded=0.192 table_plus=0.192 match=True
+Protein->Drug H@10 base=0.378 x1.15=0.43470 rounded=0.435 table_plus=0.435 match=True
+Disease->Protein MRR base=0.299 x1.15=0.34385 rounded=0.344 table_plus=0.344 match=True
+Disease->Protein H@1 base=0.187 x1.15=0.21505 rounded=0.215 table_plus=0.215 match=True
+Disease->Protein H@10 base=0.531 x1.15=0.61065 rounded=0.611 table_plus=0.611 match=True
+Drug-not->Disease MRR base=0.192 x1.15=0.22080 rounded=0.221 table_plus=0.221 match=True
+Drug-not->Disease H@1 base=0.135 x1.15=0.15525 rounded=0.155 table_plus=0.155 match=True
+Drug-not->Disease H@10 base=0.380 x1.15=0.43700 rounded=0.437 table_plus=0.437 match=True
+pairs=21 rounded_matches=21
+max_abs_diff_before_rounding=0.00045
+control_x1.10_matches= 0
