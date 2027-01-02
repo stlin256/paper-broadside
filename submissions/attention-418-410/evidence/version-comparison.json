@@ -1,0 +1,58 @@
+[
+  {
+    "version": "v1",
+    "abstract": "41.0",
+    "table2": "41.0",
+    "sec61": "41.0",
+    "consistent": true
+  },
+  {
+    "version": "v2",
+    "abstract": "41.2",
+    "table2": "41.0",
+    "sec61": "41.17",
+    "consistent": false
+  },
+  {
+    "version": "v3",
+    "abstract": "41.0",
+    "table2": "41.0",
+    "sec61": "41.17",
+    "consistent": false
+  },
+  {
+    "version": "v4",
+    "abstract": "41.0",
+    "table2": "41.0",
+    "sec61": "41.0",
+    "consistent": true
+  },
+  {
+    "version": "v5",
+    "abstract": "41.8",
+    "table2": "41.8",
+    "sec61": "41.0",
+    "consistent": false
+  },
+  {
+    "version": "v6",
+    "abstract": "41.8",
+    "table2": "41.8",
+    "sec61": "41.0",
+    "consistent": false
+  },
+  {
+    "version": "v7",
+    "abstract": "41.8",
+    "table2": "41.8",
+    "sec61": "41.0",
+    "consistent": false
+  },
+  {
+    "version": "NeurIPS2017 proceedings PDF",
+    "abstract": "41.0",
+    "table2": "41.0",
+    "sec61": "41.0",
+    "consistent": true
+  }
+]
