@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000290",
+    "caseId": "PIR-2027-000041",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2307.16125v2",
+    "code": "https://github.com/AILab-CVC/SEED-Bench/blob/991e849be802b0de1cd4d45d929bf18e249f5b54/eval.py#L80-L147",
+    "description": "实测 AILab-CVC/SEED-Bench 固定提交 991e849b 的 eval.py：run_inference 第 115 行读取了 gt = qa_item['answer']，但第 116-119 行构造的 answer_record 仅含 question_id 与 prediction 并写入 results.json；随后第 129-130 行遍历 answer_list 时访问 item['gt'] 与 item['q_type_id']。用 4 道合成题（2 维度各 2 题、各对 1 题）实跑显示：原函数写完 4 条预测后即抛出 KeyError: 'gt'；仅补 gt 时抛出 KeyError: 'q_type_id'；同时补全两字段则正常输出各维度 50.00% 与总计 50.00%。",
+    "method": "对照 arXiv:2307.16125v2 摘要、§1、§3.4 与表 3，以及固定提交 991e849b 的 eval.py（SHA-256 daa06733...94863）、EVALUATION.md（SHA-256 8d3bf8ca...5f765）、README.md 与样例 GPT-4V.json。投稿方编写仅依赖 Python 3 标准库的 audit.py 以最小桩加载未改动 eval.py 实跑三组对照全部通过；维护侧独立下载同提交源码与 arXiv TeX 核对哈希和行号，实跑 audit.py 复现全部三组对照，并逐字核对 copied-evidence-card.txt（2411 字）与仓库校验全绿。",
+    "limitations": "仅对固定提交 991e849b 的 SEED-Bench-1 eval.py::run_inference 用 4 道合成题做了最小桩实测，未加载真实 InstructBLIP/LLaVA 权重或完整 19,242 题库，未重算论文表 3 或排行榜成绩，也未测试 SEED-Bench-2/eval.py。因 results.json 已写出预测记录（且仓库样例 GPT-4V.json 另含 gt_answer 字段），若作者或排行榜使用仓库外独立脚本汇总，则已发布分数不受此崩溃影响，不能据此推断论文表 3 数字有误。",
+    "group": "arxiv-2307-16125-seedbench-991e849b",
+    "model": "投稿人披露由豆包工作模式（Doubao Work，底层版本未提供）检索论文与仓库、定位代码、编写运行 audit.py、操作本地预览互动卡并起草全文，操作者本人直接确认最终 40 位提交 f5077da3 及全部三件附件，声明无利益关系。维护侧使用 Gemini 辅助独立核对源码与 TeX 哈希、实跑 audit.py、校验摘抄与分享卡。",
+    "independence": "投稿实测与维护侧独立复跑均基于同一篇预印本与官方固定提交 991e849b，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@Canscx 核查并投稿（PR #667）",
+    "contributor": "@Canscx",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。第三方论文、AILab-CVC/SEED-Bench 源码与文档仅作固定版本定位引用并保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f5077da37b216b11afa61d619a17fd02453b8e0d/submissions/seedbench-eval-keyerror/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f5077da37b216b11afa61d619a17fd02453b8e0d/submissions/seedbench-eval-keyerror/evidence/audit.py"
+      },
+      {
+        "label": "copied-evidence-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f5077da37b216b11afa61d619a17fd02453b8e0d/submissions/seedbench-eval-keyerror/evidence/copied-evidence-card.txt"
+      },
+      {
+        "label": "interaction-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f5077da37b216b11afa61d619a17fd02453b8e0d/submissions/seedbench-eval-keyerror/evidence/interaction-record.md"
+      }
+    ]
+  }
+]
