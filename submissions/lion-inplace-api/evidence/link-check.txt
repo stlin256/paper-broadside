@@ -1,0 +1,10 @@
+Link check date (UTC): 2026-12-31T07:56:16Z
+200 https://arxiv.org/abs/2302.06675v4
+200 https://arxiv.org/pdf/2302.06675v4
+200 https://docs.pytorch.org/docs/stable/generated/torch.Tensor.add_.html
+200 https://github.com/google/automl
+200 https://github.com/google/automl/blob/b21d6ced9bc9b748e1c8ab9fdebf2c44c57e63ae/lion/lion_pytorch.py#L79-L83
+200 https://github.com/google/automl/blob/c7392f2bab3165244d1c565b66409fa11fa82367/lion/lion_pytorch.py#L79-L83
+200 https://raw.githubusercontent.com/google/automl/c7392f2bab3165244d1c565b66409fa11fa82367/lion/lion_pytorch.py
+200 https://raw.githubusercontent.com/google/automl/b21d6ced9bc9b748e1c8ab9fdebf2c44c57e63ae/lion/lion_pytorch.py
+200 https://stlin256.github.io/paper-broadside/registry.json

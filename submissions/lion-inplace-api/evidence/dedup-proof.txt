@@ -1,0 +1,9 @@
+Deduplication date (UTC): 2026-12-31T07:49:36Z
+Search terms (case-insensitive): Lion; Symbolic Discovery; 2302.06675; google/automl; inplace sign
+
+1. Local data/cases: 0 matching files
+2. Local submissions: 0 matching files
+3. Online registry root https://stlin256.github.io/paper-broadside/registry.json: HTTP 200, 0 matching cases
+4. GitHub PR titles and bodies, full pagination via gh api --paginate repos/stlin256/paper-broadside/pulls?state=all&per_page=100: 422 PRs scanned, 0 matching PRs
+
+Result: four checks returned zero matches. This package is a new subject and does not reuse an existing case title, paper identifier, repository, or defect wording.

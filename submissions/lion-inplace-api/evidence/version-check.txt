@@ -1,0 +1,19 @@
+Repository: https://github.com/google/automl
+Paper implementation: lion/lion_pytorch.py
+
+Bad fixed revision
+- commit: c7392f2bab3165244d1c565b66409fa11fa82367
+- parent: 43987505510fd2a8f2cbaf4f08e1df0e1dee179a
+- title (verbatim): p.add_(torch.sign(update), alpha=-group['lr']) has been made more efficient by using the torch.sign function's inplace mode. This will prevent the need to create a new tensor for the updated parameter, which can save a significant amount of time for large models. (#1193)
+- source URL: https://github.com/google/automl/blob/c7392f2bab3165244d1c565b66409fa11fa82367/lion/lion_pytorch.py#L79-L83
+- source SHA-256: 4a318e83db53703a9dfd2a446b931c3eba6eee7561d98d48e6b1901909aa5bde
+
+Upstream fix
+- commit: b21d6ced9bc9b748e1c8ab9fdebf2c44c57e63ae
+- parent: c7392f2bab3165244d1c565b66409fa11fa82367
+- title (verbatim): Fix the inplace sign operation
+- source URL: https://github.com/google/automl/blob/b21d6ced9bc9b748e1c8ab9fdebf2c44c57e63ae/lion/lion_pytorch.py#L79-L83
+- source SHA-256: 5ea5d205df80a0cf5f4794e50e3ffe27628e036c4d37664554a424f7b186f9fb
+
+Repository HEAD observed during review: 6a54c8741e7c3265d4547c4f35f47a0391122dc5
+The witness fetches both source revisions online and checks these digests before AST execution.

@@ -1,0 +1,10 @@
+Lion.step with FakeTensor (no PyTorch runtime)
+bad revision=c7392f2bab3165244d1c565b66409fa11fa82367 source=online sha256=4a318e83db53703a9dfd2a446b931c3eba6eee7561d98d48e6b1901909aa5bde
+bad AST line=81 inplace=True
+bad runtime=TypeError: FakeTensor.add_() got an unexpected keyword argument 'inplace'
+control: remove only inplace=True, retain torch.sign(update), runtime=ok, parameter=0.9
+fix revision=b21d6ced9bc9b748e1c8ab9fdebf2c44c57e63ae source=online sha256=5ea5d205df80a0cf5f4794e50e3ffe27628e036c4d37664554a424f7b186f9fb
+fix AST line=81 inplace=False
+fix runtime=ok
+paper algorithm check=Program 1 uses sign(update), then adds weight decay and scales by lr
+verdict=with FakeTensor and a gradient, first Lion.step call is blocked by an unsupported Tensor.add_ keyword in bad revision

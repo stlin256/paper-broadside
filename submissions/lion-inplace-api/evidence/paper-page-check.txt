@@ -1,0 +1,6 @@
+Paper artifact: https://arxiv.org/pdf/2302.06675v4
+Version: arXiv:2302.06675v4
+SHA-256: a3a7c83cfe354ddf00734bb04e4315ed1fe56de3fe231b05af5f6e18650bf95a
+Checked with: pdftotext -layout -f 2 -l 2 (page 2 only)
+Page-2 finding: Program 1 is present. Its five operations are described in order as gradient/momentum interpolation, sign conversion, momentum interpolation, decoupled weight decay, and learning-rate scaling.
+No PDF, image, or full-page text is included in this package.
