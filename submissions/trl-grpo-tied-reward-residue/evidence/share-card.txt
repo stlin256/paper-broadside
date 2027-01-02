@@ -1,0 +1,13 @@
+TRL 顺序归约下常量奖励可出现非零优势
+在 TRL `sum_then_normalize` 路径中，按 float32 顺序归约且均值未精确命中时，六个相同 `1.2` 的旧实现可出现 `0.00119054` 优势。只有采用分母加 `1e-4` 的实现并满足精确均值条件，常量组理论优势才全为零；论文 §4.1.2 直接除以 std 时则是 `0/0`。同一批次混合见证显示修复版常量组归零，非恒定组按自身均值计算。结论限于局部实现。
+原说法 · 论文 §4.1.2 说，组内奖励先减组平均值，再除组标准差，并把归一化奖励作为所有输出 token 的优势。等分组的理论优势为零，但直接除以零的常量组是 `0/0`，不是可执行数值。
+动手核对 · 取同一批次两组奖励：常量组 `[1.2]*6`，非恒定组 `[1,2,3,4,5,6]`，按 `sum_then_normalize` 和 `scale_rewards="group"` 运行 `evidence/witness.py`。脚本在线核验两版固定 SHA，用纯标准库 AST 执行并比较两组输出。
+核对结果 · 旧版单独常量组为六个 `0.001190538`，修复版全为 `0`。混合批次中旧版常量组仍非零，修复版归零；非恒定组两版均为 `[-1.336235,-0.801741,-0.267247,0.267247,0.801741,1.336235]`。
+证据边界 · 纯标准库见证复现的是 TRL 分母含 `std_rewards + 1e-4`、按 float32 顺序归约且均值未精确命中的残差。`0.001190538` 只适用于 TRL 分母加 `1e-4` 且均值未精确命中的旧路径；精确均值的常量组为零。论文直接除 std 时常量组是 `0/0`。未重跑训练或论文实验。
+来源定位 · [论文](https://arxiv.org/pdf/2402.03300v1.pdf) v1 §4.1.1 p.13 式(3)、§4.1.2 p.14；TRL [旧版](https://github.com/huggingface/trl/blob/d6239edfb39a823e5a7d9ed98fc50dc015e64dcf/trl/trainer/grpo_trainer.py#L3101-L3129)（`d6239ed`）；[修复版](https://github.com/huggingface/trl/blob/651791eb03249025d946a7a951d9fdc3ece28ec7/trl/trainer/grpo_trainer.py#L3101-L3142)（`651791e`）。上游更正见 Issue #9137、PR #9199（已合并）。
+原文 · 代码
+advantages = rewards - mean_grouped_rewards
+if self.scale_rewards != "none":
+    advantages = advantages / (⟦std_rewards + 1e-4⟧)
+批注　该路径先减组均值，再在启用缩放时用 `std_rewards + 1e-4` 做分母；顺序归约的均值误差可能被放大。
+d6239edf，grpo_trainer.py 第 3126–3128 行　https://github.com/huggingface/trl/blob/d6239edfb39a823e5a7d9ed98fc50dc015e64dcf/trl/trainer/grpo_trainer.py#L3126-L3128

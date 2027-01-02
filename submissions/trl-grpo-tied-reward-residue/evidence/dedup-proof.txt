@@ -1,0 +1,54 @@
+# 四路实时查重（2026-12-31 UTC）
+
+## 1. 本地 cases 与 submissions
+命令：
+```sh
+rg -n -i -e 'sum_then_normalize' -e 'tied rewards' -e 'constant rewards' -e 'nonzero grpo advantages' -e '651791eb' -e 'trl.*9199' paper-broadside/data/cases paper-broadside/submissions || true
+```
+结果：无输出。`local_matches=0`。
+
+## 2. 在线 registry.json
+命令：
+```sh
+curl -fsSL https://stlin256.github.io/paper-broadside/registry.json > /tmp/pb-registry.json
+python3 - <<'PY'
+import json,re
+p=json.load(open('/tmp/pb-registry.json'))
+terms=re.compile(r'sum_then_normalize|tied rewards|constant rewards|nonzero grpo advantages|651791eb|trl.*9199',re.I)
+texts=[]
+def walk(x):
+    if isinstance(x,dict):
+        texts.append(' '.join(str(x.get(k,'')) for k in ('title','body','description','summary','paperTitle','slug')))
+        for v in x.values(): walk(v)
+    elif isinstance(x,list):
+        for v in x: walk(v)
+walk(p)
+h=[x for x in texts if terms.search(x)]
+print('registry_records_scanned=%d matches=%d' % (len(texts),len(h)))
+for x in h: print(x[:500])
+PY
+```
+结果：`registry_records_scanned=1448 matches=0`。
+
+## 3. 全量 GitHub PR title+body
+命令：
+```sh
+gh api --paginate --slurp "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" > /tmp/pb-prs.json
+python3 - <<'PY'
+import json,re
+p=json.load(open('/tmp/pb-prs.json'))
+terms=re.compile(r'sum_then_normalize|tied rewards|constant rewards|nonzero grpo advantages|651791eb|trl.*9199',re.I)
+h=[]
+for page in p:
+    for pr in page:
+        text=pr.get('title','')+'\n'+pr.get('body','')
+        if terms.search(text): h.append((pr.get('number'),pr.get('title'),pr.get('state'),pr.get('html_url')))
+print('pr_pages=%d prs_scanned=%d matches=%d' % (len(p),sum(len(x) for x in p),len(h)))
+for row in h: print(row)
+PY
+```
+结果：`pr_pages=5 prs_scanned=438 matches=0`。扫描内容包含所有分页返回的 PR `title` 与 `body`。
+
+## 4. 候选标识
+候选标题：`GRPO 常量奖励仍产生非零优势`。
+查重关键词组合：`sum_then_normalize`、`tied rewards`、`constant rewards`、`nonzero GRPO advantages`、修复提交 `651791eb`、上游 PR `9199`。四路均零命中。本地已有 DeepSeekMath 代数因子换序案件与本题不同，未计入命中。

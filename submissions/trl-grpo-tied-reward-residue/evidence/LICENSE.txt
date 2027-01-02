@@ -1,0 +1,1 @@
+本目录原创脚本与文档按 Paper Broadside 的 MITNC-1.0（No Claude）提供，原创结构化元数据按 CC BY 4.0 提供。TRL 源码只在线读取固定提交并记录哈希，沿用其 Apache-2.0 许可。DeepSeekMath 论文只保留公开 HTTPS 链接与哈希，未复制 PDF。

@@ -1,0 +1,77 @@
+{
+  "before_commit": "d6239edfb39a823e5a7d9ed98fc50dc015e64dcf",
+  "after_commit": "651791eb03249025d946a7a951d9fdc3ece28ec7",
+  "before_sha256": "a7a21b8e4023c9076bddf152221af3d09fa089dadbe15d241e3ee90df0264dfa",
+  "after_sha256": "d7d8c5a0a4ae03a36c96a6cab01e0a21c1f8ad33aeab4d782ed00614edfa477b",
+  "ast_target": "GRPOTrainer._generate_and_score_completions.sum_then_normalize",
+  "condition_checks": {
+    "denominator_adds_1e-4": true,
+    "float32_sequential_mean_stub": true,
+    "mixed_batch_group_size": 6
+  },
+  "branch_before_prefix": "if self.multi_objective_aggregation == 'sum_then_normalize':\n    rewards = (rewards_per_func * self.reward_weights.to(device).unsqueeze(0)).nansum(dim=1)\n    rewards[unscorable_mask] = torch.nan\n    mean_grouped_rewards = torch.nanmean(rewa",
+  "branch_after_prefix": "if self.multi_objective_aggregation == 'sum_then_normalize':\n    rewards = (rewards_per_func * self.reward_weights.to(device).unsqueeze(0)).nansum(dim=1)\n    rewards[unscorable_mask] = torch.nan\n    grouped = rewards.view(-1, num_generation",
+  "normal_before": [
+    -1.1618050336837769,
+    -0.3872683346271515,
+    0.3872683346271515,
+    1.1618050336837769
+  ],
+  "normal_after": [
+    -1.1618050336837769,
+    -0.3872683346271515,
+    0.3872683346271515,
+    1.1618050336837769
+  ],
+  "tied_before": [
+    0.0011905381688848138,
+    0.0011905381688848138,
+    0.0011905381688848138,
+    0.0011905381688848138,
+    0.0011905381688848138,
+    0.0011905381688848138
+  ],
+  "tied_after": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mixed_batch": {
+    "group_size": 6,
+    "groups": [
+      "constant [1.2]*6",
+      "nonconstant [1,2,3,4,5,6]"
+    ],
+    "before": [
+      0.0011905381688848138,
+      0.0011905381688848138,
+      0.0011905381688848138,
+      0.0011905381688848138,
+      0.0011905381688848138,
+      0.0011905381688848138,
+      -1.33623468875885,
+      -0.801740825176239,
+      -0.26724696159362793,
+      0.26724696159362793,
+      0.801740825176239,
+      1.33623468875885
+    ],
+    "after": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.33623468875885,
+      -0.801740825176239,
+      -0.26724696159362793,
+      0.26724696159362793,
+      0.801740825176239,
+      1.33623468875885
+    ]
+  }
+}

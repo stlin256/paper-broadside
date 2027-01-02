@@ -1,0 +1,6 @@
+固定 PDF：https://arxiv.org/pdf/2402.03300v1.pdf
+SHA-256：500ce2fae51dd4e06d27423c9b8ec6ca2013eb577e74e5e15fd87510018c6e53
+核对方式：pdftotext -layout，逐页查找 “4.1.1. From PPO to GRPO” 和 “4.1.2. Outcome Supervision RL with GRPO”。
+PDF p.13：式（3）定义 GRPO 目标，文字说明优势来自同题输出组的相对奖励；同页式（4）给出 KL 估计器。
+PDF p.14：§4.1.2 写明奖励先减组平均值、再除组标准差，所有输出 token 使用该归一化奖励作为优势。
+未保留第三方 PDF 或整页文本，核对后已删除临时 PDF。

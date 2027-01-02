@@ -1,0 +1,37 @@
+{
+  "paper": {
+    "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "url": "https://arxiv.org/pdf/2402.03300v1.pdf",
+    "version": "arXiv v1, 2024-02-06",
+    "location": "§4.1.1, PDF p.13, Eq. (3); §4.1.2, PDF p.14",
+    "pdf_sha256": "500ce2fae51dd4e06d27423c9b8ec6ca2013eb577e74e5e15fd87510018c6e53",
+    "license_note": "论文只保留公开链接与哈希，未复制 PDF。"
+  },
+  "upstream_before": {
+    "repo": "https://github.com/huggingface/trl",
+    "commit": "d6239edfb39a823e5a7d9ed98fc50dc015e64dcf",
+    "file": "trl/trainer/grpo_trainer.py",
+    "lines": "3101-3129",
+    "url": "https://github.com/huggingface/trl/blob/d6239edfb39a823e5a7d9ed98fc50dc015e64dcf/trl/trainer/grpo_trainer.py#L3101-L3129",
+    "sha256": "a7a21b8e4023c9076bddf152221af3d09fa089dadbe15d241e3ee90df0264dfa"
+  },
+  "upstream_after": {
+    "repo": "https://github.com/huggingface/trl",
+    "commit": "651791eb03249025d946a7a951d9fdc3ece28ec7",
+    "file": "trl/trainer/grpo_trainer.py",
+    "lines": "3101-3142",
+    "url": "https://github.com/huggingface/trl/blob/651791eb03249025d946a7a951d9fdc3ece28ec7/trl/trainer/grpo_trainer.py#L3101-L3142",
+    "sha256": "d7d8c5a0a4ae03a36c96a6cab01e0a21c1f8ad33aeab4d782ed00614edfa477b"
+  },
+  "upstream_issue": {
+    "title": "Non-zero GRPO advantages for constant rewards in sum_then_normalize",
+    "url": "https://github.com/huggingface/trl/issues/9137",
+    "status": "closed"
+  },
+  "upstream_pr": {
+    "title": "Fix nonzero GRPO advantages for tied rewards in sum_then_normalize",
+    "url": "https://github.com/huggingface/trl/pull/9199",
+    "status": "closed, merged 2026-12-26T13:04:24Z",
+    "merge_commit": "651791eb03249025d946a7a951d9fdc3ece28ec7"
+  }
+}
