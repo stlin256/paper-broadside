@@ -10,7 +10,7 @@ HLE 通过让模型自报置信度并计算置信度与实际正确率的差距�
 
 ## 原说法
 
-论文 §4.2 说让模型自报 0–100% 置信度，采用 Hendrycks 等人的 RMS 校准误差实现；表 1、表 2 报告各模型 Calibration Error（如 GPT-4o 89、o1 83）。代码第 151 行把 `calib_err(..., p='2', beta=100)` 乘 100 后打印。
+论文 §4.2 说让模型自报 0–100% 置信度，采用 Hendrycks 等人的 RMS 校准误差实现；表 1 报告各模型 Calibration Error（如 GPT-4o 89、o1 83），表 2 为纯文本子集。代码第 151 行把 `calib_err(..., p='2', beta=100)` 乘 100 后打印。
 
 ## 动手核对
 
@@ -26,13 +26,14 @@ HLE 通过让模型自报置信度并计算置信度与实际正确率的差距�
 
 ## 来源定位
 
-https://arxiv.org/abs/2501.14249v1 第 8 页 §4.2、第 8 页表 1；代码 https://github.com/centerforaisafety/hle/blob/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle_eval/run_judge_results.py#L96-L127 第 96–127 行 `calib_err`，第 151 行调用
+https://arxiv.org/abs/2501.14249v12 第 8 页 §4.2、第 9 页表 1；代码 https://github.com/centerforaisafety/hle/blob/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle_eval/run_judge_results.py#L96-L127 第 96–127 行 `calib_err`，第 151 行调用
 
 ## 调查记录
 
 ### 核查对象与固定版本
 
-- 论文：Humanity's Last Exam，arXiv:2501.14249v1（2025-01-24 提交），§4.2（PDF 第 8 页）Calibration Error 段与表 1；论文称模型自报 0–100% 置信度，RMS 校准误差实现来自 Hendrycks et al. [24]。
+- 论文：Humanity's Last Exam，arXiv:2501.14249v12（2026-10-19），摘要（PDF 第 4 页）称各模型 RMS 校准误差“above 70%”，§4.2（PDF 第 8 页）Calibration Error 段与表 1（PDF 第 9 页）；论文称模型自报 0–100% 置信度，RMS 校准误差实现来自 Hendrycks et al. [24]，评测设置来自 Wei et al. [56]。
+- 版本校正（2027-01-03）：此前稿误将引文和表值标成 v1；核对 v1 原文，表 1 的 Calibration Error 为 GPT-4o 92.5、o1 93.4，§4.2 引文编号为 Wei et al. [54] 与 Hendrycks et al. [23]，且无“above 70%”。现统一为实际核对且包含所引数字与措辞的 v12（GPT-4o 89、o1 83）。
 - 代码：centerforaisafety/hle 提交 `22ed3074b1e7b134bcbc09028d0ba320839b0655`（2026-09-23），`hle_eval/run_judge_results.py` 的 SHA-256 为 `a796e74d6e58beab3bd88f46182f599443a102308b2d1c7e0b4b22f578468446`。本次下载该固定提交的 raw 文件并校验哈希，入口脚本见附件。
 - 上游来源：`hle_eval/run_judge_results.py` 第 96 行注明 `calib_err` 来自 `hendrycks/outlier-exposure` 的 `utils/calibration_tools.py`（检查时仓库 HEAD `e6ede98a5474a0620d9befa50b38eaf584df4401`，同名函数也写 `for i in range(len(bins) - 1)`）。因此这是沿用工具中的分箱循环问题，不是 HLE 独有算法；HLE 报告使用的是它。
 
@@ -45,7 +46,7 @@ https://arxiv.org/abs/2501.14249v1 第 8 页 §4.2、第 8 页表 1；代码 htt
 
 | 合成场景 | 原函数 | 包含末箱的对照 | 手算/说明 |
 | --- | ---: | ---: | --- |
-| 2,500 条：前 2,400 条置信度 0、正确 0；最后 100 条置信度 0.9、正确 0 | 0.0 | 0.180 | 末箱差 0.9，权重 100/2500，sqrt(0.036×0.81)=0.18 |
+| 2,500 条：前 2,400 条置信度 0、正确 0；最后 100 条置信度 0.9、正确 0 | 0.0 | 0.180 | 末箱差 0.9，权重 100/2500，sqrt(0.04×0.81)=0.18 |
 | 2,500 条：前 2,400 条置信度 0、正确 0；最后 100 条置信度 1、正确 1 | 0.0 | 0.0 | 正常对照：全部箱校准良好 |
 | 2,500 条：第 1001–1100 条置信度 0.9、正确 0，其余为置信度 0/1 且正确的完美箱 | 0.180 | 0.180 | 中段第 11 箱被计入，说明问题集中在末箱 |
 | 2,158 条：前 2,000 条置信度 0、正确 0；最后 158 条置信度 0.9、正确 0 | 0.0 | 0.243526 | 非 100 整数倍时，第 103 行把末箱延到 158 条，仍整体漏掉 |
@@ -86,8 +87,8 @@ for i in ⟦range(len(bins) - 1)⟧:
 ~~~
 
 ### 原文 · 文本
-来源 https://arxiv.org/abs/2501.14249v1
-定位 v1 第 8 页 §4.2 Calibration Error 段
+来源 https://arxiv.org/abs/2501.14249v12
+定位 v12 第 8 页 §4.2 Calibration Error 段
 批注 论文说明自报置信度评分，并明确 RMS 校准误差实现沿用 Hendrycks 等人的工具
 ~~~
 To measure calibration, we prompt models to provide both an answer and their confidence from 0% to 100% (Section C.1.1), employing the setup from Wei et al. [56]. ⟦The implementation of our RMS calibration error is from Hendrycks et al. [24].⟧

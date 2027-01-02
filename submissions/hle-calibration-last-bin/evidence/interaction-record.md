@@ -32,3 +32,10 @@
 
 - 按维护者建议将投稿类型改为“新主张”，在本地 `/contribute/` 页面选择“新主张”，重新填入同一八段正文、论文链接与证据摘抄。
 - 实际：`#readerError` 为空；隐私提示为“未发现常见敏感字段。图片元数据与受限材料仍需人工检查。”；三步 `aria-pressed` 依次为 `true,false,false` → `false,true,false` → `true,false,false` → `false,false,true`；证据边界与来源定位始终可见；复制证据卡成功，剪贴板 1952 字符，与 `evidence/copied-evidence-card.txt` 逐字一致，含 `calib_err`、`range(len(bins) - 1)` 与 `⟦…⟧`。控制台有 1 条 403 资源错误，未阻断操作，无页面 JavaScript 异常。
+
+## 2027-01-03 01:28 论文版本与算式修订后复核
+
+- 触发：维护者在 PR #666 评论中确认代码与四组合成实测通过，要求统一论文版本（改为实际引用的 `arXiv:2501.14249v12`，2026-10-19）并修正“调查记录”中 `sqrt(0.036×0.81)` 的笔误。
+- 修订：`README.md` 的来源定位、调查记录、证据摘抄来源与定位统一为 `v12`（§4.2 第 8 页、表 1 第 9 页；摘要第 4 页）；“原说法”明确表 1 的 GPT-4o 89、o1 83 与表 2 纯文本子集口径；来源定位与手算权重改为 `sqrt(0.04×0.81)=0.18`；`evidence/copied-evidence-card.txt` 同步更新。
+- 环境：本地 `astro dev`（127.0.0.1:4321）与 Chromium headless，论文链接 `arXiv:2501.14249v12`，投稿类型“新主张”，分支 `investigate/hle-calibration-last-bin`。
+- 实际：重跑 `audit.py` 通过（四组合成断言与固定提交哈希不变）；`parseSubmission`、`parseExcerpts` 通过（2 条摘抄）；4 个投稿文件 `scanText` 均 0 命中；浏览器 `#readerError` 为空，三步 `aria-pressed` 依次为 `true,false,false` → `false,true,false` → `true,false,false` → `false,false,true`，每步证据边界与来源定位均可见；复制按钮显示“已复制完整证据”，剪贴板共 1962 字符，含 `https://arxiv.org/abs/2501.14249v12`、`calib_err`、`range(len(bins) - 1)` 与 `⟦…⟧`，无 `#reader-` 回链；控制台有 1 条 403 资源错误，未阻断操作，无页面 JavaScript 异常。
