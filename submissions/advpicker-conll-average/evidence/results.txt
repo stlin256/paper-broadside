@@ -1,0 +1,8 @@
+D19-1077 Table 4, zero-shot mBERT [69.56, 74.96, 77.57] sum 222.09 mean 74.03000 published 74.03
+2021.acl-long.61 Table 2, Wu and Dredze [69.56, 74.96, 77.57] sum 222.09 mean 74.03000 published 73.57
+two-language means 72.26 73.565 76.265
+2022.emnlp-main.345 Table 2, BS [69.59, 74.96, 77.57] sum 222.12 mean 74.04000 published 73.57
+two-language means 72.275 73.58 76.265
+2021.acl-long.61 Table 2, AdvPicker [75.01, 79.0, 82.9] sum 236.91 mean 78.97000 published 78.97
+AdvPicker minus mBERT using printed averages: 5.40
+AdvPicker minus mBERT using three-language means: 4.94
