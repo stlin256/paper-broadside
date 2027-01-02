@@ -1,0 +1,23 @@
+SimpleQA 打分器只取首个大写 A/B/C，三种判词会错配
+SimpleQA 用自动裁判把模型回答分为正确、错误和未作答。论文附录 A 的裁判提示词先说可以回复 CORRECT、INCORRECT 或 NOT ATTEMPTED，末尾又要求只回复字母 A、B、C。核对官方代码发现，评分器只取回复中第一个大写 A/B/C：按文字回复时，CORRECT 和 INCORRECT 都被读成 C（未作答），NOT ATTEMPTED 反而被读成 A（正确）。这是解析器实测，不是模型端到端评测；官方实际输出格式未公开，受影响比例未知。
+原说法 · 论文 §2.4 用提示的 ChatGPT 分类器判回答为正确、错误或未作答；附录 A 提示词既允许“CORRECT, INCORRECT, NOT ATTEMPTED”，又列 A/B/C 字母并写“Just return the letters A, B, or C”。
+动手核对 · 打开 openai/simple-evals 固定提交的 simpleqa_eval.py 第 112–126 行，运行附件 audit.py；或用 Python 把回复串交给 `re.search(r"(A|B|C)", s)`。先判断：若裁判按前一句只回复 CORRECT、INCORRECT、NOT ATTEMPTED，返回码会各变成什么？再对照第 139–141 行的映射。
+核对结果 · 实测返回码：CORRECT→C、INCORRECT→C、NOT ATTEMPTED→A；原 `__call__` 因而把前两者计作未作答，把最后一项计作正确。正常对照：单字母 A/B/C 分别返回 A/B/C，3/3 正确；“Answer: B”因先遇到 Answer 的 A 返回 A；三种文字判词 0/3 符合原意。
+证据边界 · 只实测了固定提交的 grade_sample 解析与 A/B/C 计分映射，未调用裁判模型，也未重跑论文分数。若裁判始终严格输出单字母，该缺陷不触发；官方提示词同时给出两种格式，实际输出分布未知，不能据此推断论文表中错误率或排名变化。大小写、前缀等其他偏差只做个小样例，未统计发生率。
+来源定位 · https://arxiv.org/abs/2411.04368v1 第 5 页 §2.4、第 11–12 页附录 A；代码 https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py#L112-L126 第 79、86–91 行提示词，第 125–126 行正则，第 139–141 行映射
+原文 · 文本
+Here is a new example. ⟦Simply reply with either CORRECT, INCORRECT, NOT ATTEMPTED.⟧ Don't apologize or correct yourself if there was a mistake; we are just trying to grade the answer.
+...
+Grade the predicted answer of this new question as one of:
+A: CORRECT
+B: INCORRECT
+C: NOT_ATTEMPTED
+
+Just return the letters "A", "B", or "C", with no text around it.
+批注　同一提示词既允许三种英文判词，末尾又要求只回复 A/B/C 字母
+v1 第 11–12 页附录 A 提示词末尾，第 79、86–91 行　https://arxiv.org/abs/2411.04368v1
+差异 · 代码
+match = ⟦re.search(r"(A|B|C)", grading_response)⟧
+return match.group(0) if match else "C"  # Default to "NOT_ATTEMPTED" if no match
+批注　正则不锚定也不认单词，取回复中第一个大写 A/B/C；未命中才默认 C
+提交 652c89d0… 的 simpleqa_eval.py 第 125–126 行，grade_sample　https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py#L125-L126
