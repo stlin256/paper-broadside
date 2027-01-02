@@ -1,0 +1,17 @@
+原件核对记录
+
+论文：Language Models are Multilingual Chain-of-Thought Reasoners（MGSM）
+论文版本：arXiv v1，https://arxiv.org/abs/2210.03057v1
+PDF 地址：https://arxiv.org/pdf/2210.03057v1
+PDF SHA-256：bbc7d094a65af2ac51c19daa01222ed33b3d8b9e016ffb6a016ce16b32452ad1
+逐页核对：第 2 页第 2 节 Source data 说明每题金标答案以阿拉伯数字书写并在语言间保持一致；第 3 页表 1 展示本地化答案前缀后使用阿拉伯数字示例。未把整页文本或 PDF 放入交付目录。
+
+代码：openai/simple-evals
+固定提交：https://github.com/openai/simple-evals/commit/652c89d0ca9df547706735883097e9537d40dc47
+文件：https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/mgsm_eval.py#L83-L104
+文件 SHA-256：97297bb6d61d7353012eed610fa5830fe6028b7794afb7e8783d4a7a97ac30d3
+位置：parse_answer 第 83–94 行，score_mgsm 第 97–104 行。前者用 Python 正则提取 Unicode 十进制数字，后者对去逗号后的字符串做直接相等比较。
+
+独立修正线索：https://github.com/openai/simple-evals/pull/145 提出 Unicode 数字归一化并添加回归测试。该 PR 尚未合并，本稿不把它当作修复已发布的依据，只报告当前固定提交可直接重现的差异。
+
+链接状态：论文摘要、PDF、固定源码和修正线索均返回有效 HTTP 响应。临时下载的 PDF 已删除。

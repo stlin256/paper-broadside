@@ -1,0 +1,13 @@
+四重实时查重记录
+候选论文：Language Models are Multilingual Chain-of-Thought Reasoners / MGSM
+候选缺陷：Unicode decimal digits 与 ASCII 金标的评分失配
+候选代码：openai/simple-evals mgsm_eval.py（仓库名不作为唯一命中条件）
+
+[本地 data/cases] terms=MGSM,Multilingual Grade School Math,2210.03057,Language Models are Multilingual Chain-of-Thought Reasoners,mgsm_eval.py,Unicode decimal digits matches=0
+[本地 submissions] terms=MGSM,Multilingual Grade School Math,2210.03057,Language Models are Multilingual Chain-of-Thought Reasoners,mgsm_eval.py,Unicode decimal digits matches=0
+[online registry] GET https://stlin256.github.io/paper-broadside/registry.json HTTP=200 matches=0
+[GitHub PR titles+bodies] gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+  terms=MGSM,Multilingual Grade School Math,2210.03057,Language Models are Multilingual Chain-of-Thought Reasoners,mgsm_eval.py,Unicode decimal digits matches=0
+
+结论：四个范围对本候选的身份词均为零命中。
+注：仅以仓库名 simple-evals 搜索会命中与 BrowseComp 无关的既有 PR #358，因其论文、文件和缺陷均不同，未计为本候选命中。

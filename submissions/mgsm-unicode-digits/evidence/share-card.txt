@@ -1,0 +1,14 @@
+MGSM 单整数回答用孟加拉数字写 42 时未通过字符串比较
+同一道数学题，答案只写一个整数。固定版 simple-evals 能从孟加拉语回答中提取“৪২”，却因它与金标“42”的字符不同而判为不匹配。保留同一前缀，只改成 ASCII 数字“42”就能通过。这里只比较这两个写法，没有重算全套成绩。
+原说法 · 论文第 2 页第 2 节说，MGSM 的每道题答案都写成阿拉伯数字，并在各语言间保持一致。公开评分代码的提示只要求在本地化答案前缀后给出整数。
+动手核对 · 金标设为 `42`，回答中只放一个整数。先用 `উত্তর: ৪২`，再用 `উত্তর: 42`。保持前缀相同，对照提取结果和得分。第 92 行注释说取第一个数，第 94 行实际取最后一个，单整数能排除该差异。
+核对结果 · 两次都只提取出一个整数，数值都为 42。孟加拉数字“৪২”与 ASCII 金标“42”逐字符比较不相等，得分为假。ASCII 对照得分为真。
+证据边界 · 只核对单整数回答，不推断含多个数的回答会怎样判分。核对页未见模型输出必须用 ASCII 的规则，如有额外格式限制，需按相应规则解释。本例不能估计全量成绩变化。
+来源定位 · https://arxiv.org/abs/2210.03057v1 论文 v1 第 2 页第 2 节和第 3 页表 1；https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/mgsm_eval.py#L83-L104 固定提交的 parse_answer 与 score_mgsm；https://github.com/openai/simple-evals/pull/145 Unicode 数字修正线索
+原文 · 代码
+    target = target.replace(",", "")
+    prediction = prediction.replace(",", "")
+
+    return ⟦target == prediction⟧
+批注　去掉逗号后的字符串直接比较，没有统一数字字符。
+652c89d0，mgsm_eval.py 第 101–104 行　https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/mgsm_eval.py#L101-L104
