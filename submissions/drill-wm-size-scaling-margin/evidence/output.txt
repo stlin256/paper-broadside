@@ -1,0 +1,79 @@
+==============================================================================
+A. Claim under test (v1 p.8, section 5.3)
+==============================================================================
+  "On LIBERO-Long, the DRILL-IMG margin over WMPO grows with WM size:
+   7.9 points at 300M parameters, 13.1 at 1.2B, and 16.4 at 7B."
+
+==============================================================================
+B. What the paper's own Table 1 gives for the 1.2B slot
+==============================================================================
+  Table 1 LIBERO-Long WMPO                        64.2000  paper 64.2     OK
+  Table 1 LIBERO-Long DRILL-IMG                   81.3000  paper 81.3     OK
+  Table 1 LIBERO-Long margin (81.3 - 64.2)        17.1000  paper 17.1     OK
+  section 5.3 printed value at 1.2B               13.1000  paper 17.1     MISMATCH
+  -> the printed 1.2B slot disagrees with Table 1 by 4.0 points
+
+  Section 5.4 (same page) states '11.9 of the 17.1 points between WMPO
+  and DRILL-IMG' -> consistent with Table 1, not with 13.1.
+  DRILL-VWI margin on LIBERO-Long (76.1 - 64.2)   11.9000  paper 11.9     OK
+
+==============================================================================
+C. Where 13.1 comes from: the five-benchmark mean, not LIBERO-Long
+==============================================================================
+  DRILL-IMG minus WMPO on LIBERO-Long    17.1
+  DRILL-IMG minus WMPO on CALVIN         11.3
+  DRILL-IMG minus WMPO on RoboCasa       17.2
+  DRILL-IMG minus WMPO on MT50           12.0
+  DRILL-IMG minus WMPO on SimplerEnv      8.0
+  five-benchmark mean margin                      13.1200  paper 13.1     OK
+  -> 13.1 is the abstract's aggregate ('raises mean success rate by
+     13.1 points over WMPO'), placed into a single-benchmark sentence.
+
+==============================================================================
+D. Monotonicity of the scaling series
+==============================================================================
+  series as printed      : [7.9, 13.1, 16.4]
+  series with Table 1 1.2B: [7.9, 17.1, 16.4]
+  strictly increasing as printed   : True
+  strictly increasing with Table 1 : False
+
+==============================================================================
+E. Alternative reading: the series was meant to be RoboCasa
+==============================================================================
+  RoboCasa DRILL-IMG minus WMPO (55.7 - 38.5)     17.2000  paper 17.2     OK
+  RoboCasa DRILL-IMG+RLVR-WM minus RLVR-World     16.4000  paper 16.4     OK
+  16.4 (the 7B slot) is a RoboCasa cell of Table 1; appendix F.6
+  reports +7.9 +/- 1.6 pt on RoboCasa below ~300M (the 300M slot).
+  Neither alternative reading yields 13.1 at 1.2B.
+
+==============================================================================
+F. Cross-checks that DO pass (counter-evidence, no misreading claim)
+==============================================================================
+  abstract: gain over RLVR-World (5-benchmark mean)   7.8600  paper 7.9      OK
+  abstract: pixel MSE +17%                        16.6667  paper 17.0     OK
+  Table 6: pi0-3B DRILL-IMG mean SR (3 benchmarks)  73.3667  paper 73.4     OK
+  section 5.4: DRILL-VWI recovers 11.9 of 17.1    11.9000  paper 11.9     OK
+
+==============================================================================
+G. Scope
+==============================================================================
+  Numbers above are printed in arXiv:2610.30814v1 (v1 is the only
+  version; no erratum). No official code was released, so no code
+  path could be traced and no training run was repeated.
+
+==============================================================================
+H. Where could each printed slot have come from?
+   (exhaustive scan of every Table 1 cell-pair difference)
+==============================================================================
+  7.9: no Table 1 cell pair gives this
+  13.1: DRILL-IMG+RLVR-WM - RLVR-World on LIBERO-Long = 13.1
+  16.4: DRILL-IMG+RLVR-WM - RLVR-World on RoboCasa = 16.4
+  17.1: DRILL-IMG - WMPO on LIBERO-Long = 17.1
+
+  13.1 and 16.4 both come from the same row pair (DRILL-IMG+RLVR-WM
+  minus RLVR-World), on LIBERO-Long and on RoboCasa respectively.
+  7.9 is not any Table 1 cell difference; appendix F.6 reports it on
+  RoboCasa below ~300M, and it equals the five-benchmark mean gain
+  over RLVR-World (7.86).
+  None of the three is the DRILL-IMG-over-WMPO margin on LIBERO-Long:
+  that margin is 17.1 in Table 1 and in section 5.4.
