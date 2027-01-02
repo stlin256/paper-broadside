@@ -1,0 +1,8 @@
+Paper artifact
+- Fixed publication artifact: PMLR volume 121 (2020), `ma20b.pdf`.
+- URL: https://proceedings.mlr.press/v121/ma20b/ma20b.pdf
+- SHA-256: 4ca2efb7a024edc55cf2a17cafa2ce47da5a1e487b3c9cb39c11b245e7884f0e
+- `pdfinfo`: 14 pages, title “How Distance Transform Maps Boost Segmentation CNNs: An Empirical Study”.
+- `pdftotext -layout` page check: printed page 482 / PDF page 4, §2.2 “New Loss Functions”, Eq. (4) defines L_HD as the voxel mean of [(S_theta - G)^2 Hadamard-product (G_DTM^2 + S_DTM^2)].
+- Printed page 483 / PDF page 5 summarizes that Hausdorff distance loss uses both ground-truth and predicted distance-transform maps.
+- Printed page 484 / PDF page 6, §3.2 Eq. (6), combines the HD loss with Dice loss.

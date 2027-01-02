@@ -1,0 +1,11 @@
+MMSegmentation source and upstream-fix evidence
+- Buggy base commit: b040e147adfa027bbc071b624bedf0ae84dfc922.
+  Pinned blob SHA-256: 7c507670dc7208fff73e49d1152349c52ff0d66a358917a9e7dbfa36e0941ac9.
+  `hd_loss` is at `mmseg/models/losses/huasdorff_distance_loss.py:40-74`; lines 70-72 are outside `if i != ignore_index`.
+- Fix commit: 2e5fcb7e524e5afde5119b70c9af3d0c8f02f6ff.
+  Pinned blob SHA-256: a67885e4c3f207bf5cdb749edc23ace13832d59fd705ee0bd5f2d6efab737ad5.
+  The two lines move under the guard at lines 70-72.
+- Upstream PR #3869 exact title: `[Fix] Fix indentation bug in hd_loss that mishandles ignore_index`.
+  API-checked state: open; `merged=false`; head is the fix commit above; author association is `NONE`.
+  The PR description states that an ignored class re-adds the prior iteration's `hd_loss`, and `ignore_index=1` can raise `NameError`.
+- No PR comments are cited in README. The PR description and commit diff are used as upstream confirmation.

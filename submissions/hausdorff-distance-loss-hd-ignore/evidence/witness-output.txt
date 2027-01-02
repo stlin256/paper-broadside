@@ -1,0 +1,6 @@
+{"bytes": 5685, "commit": "b040e147adfa027bbc071b624bedf0ae84dfc922", "sha256": "7c507670dc7208fff73e49d1152349c52ff0d66a358917a9e7dbfa36e0941ac9"}
+{"bytes": 5697, "commit": "2e5fcb7e524e5afde5119b70c9af3d0c8f02f6ff", "sha256": "a67885e4c3f207bf5cdb749edc23ace13832d59fd705ee0bd5f2d6efab737ad5"}
+{"buggy": {"status": "ok", "value": 4.333333333333}, "fixed": {"status": "ok", "value": 4.333333333333}, "ignore_index": 255}
+{"buggy": {"status": "ok", "value": 2.666666666667}, "fixed": {"status": "ok", "value": 1.333333333333}, "ignore_index": 2}
+{"buggy": {"message": "cannot access local variable 'hd_loss' where it is not associated with a value", "status": "error", "type": "UnboundLocalError"}, "fixed": {"status": "ok", "value": 3.0}, "ignore_index": 1}
+{"paper_eq4_foreground_unweighted": 4.0}

@@ -1,0 +1,6 @@
+Four-way dedup proof for candidate: How Distance Transform Maps Boost Segmentation CNNs / MMSegmentation `hd_loss` ignore-index defect
+Checked at 2026-12-31 UTC.
+1. Local all-file scans of `data/cases` and `submissions` for `Hausdorff`, `Huasdorff`, `hd_loss`: 0 hits in each.
+2. Online `https://stlin256.github.io/paper-broadside/registry.json` full JSON scan: 0 hits.
+3. `gh api --paginate --slurp repos/stlin256/paper-broadside/pulls?state=all&per_page=100` title+body scan: 0 hits across 463 fetched PRs.
+No browser was started. No full registry or PR JSON is included in this delivery.

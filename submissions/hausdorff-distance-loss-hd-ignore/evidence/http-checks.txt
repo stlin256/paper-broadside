@@ -1,0 +1,6 @@
+URL status checks (curl -fsSI, HTTP 200 required):
+https://proceedings.mlr.press/v121/ma20b.html	HTTP 200
+https://proceedings.mlr.press/v121/ma20b/ma20b.pdf	HTTP 200
+https://github.com/open-mmlab/mmsegmentation/blob/b040e147adfa027bbc071b624bedf0ae84dfc922/mmseg/models/losses/huasdorff_distance_loss.py	HTTP 200
+https://github.com/open-mmlab/mmsegmentation/blob/2e5fcb7e524e5afde5119b70c9af3d0c8f02f6ff/mmseg/models/losses/huasdorff_distance_loss.py	HTTP 200
+https://github.com/open-mmlab/mmsegmentation/pull/3869	HTTP 200
