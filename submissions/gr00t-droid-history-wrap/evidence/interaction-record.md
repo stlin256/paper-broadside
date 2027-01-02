@@ -27,3 +27,9 @@
 ## 结论
 
 本地互动卡与三条证据摘抄均可正常预览、切换和复制；复制文本可独立说明对象、合成条件、发现、影响边界、替代解释、局限和来源，未把数据加载函数实测写成论文端到端成绩重算。
+
+## 2027-01-03 04:27 修订后复核（清理 README 残留 Draft 句）
+
+- 变更：仅更新 `README.md`「AI 参与与利益关系」中已过时的“操作者尚未本人核对……PR 保持 Draft”表述，改为如实记录操作者本人确认与授权（评论 `8313343142`）；八段正文其余内容、3 条证据摘抄及 `audit.py` 未变，`copied-evidence-card.txt` 经重新生成核对保持 2720 字符不变，本节追加到 `interaction-record.md`。
+- 实际执行：重跑 `evidence/audit.py`（固定提交 9 个文件 SHA-256 一致，266 帧合成回合 227 步结果与既稿一致）；`parseSubmission` 八字段通过（长度 25/237/153/178/179/118/313，调查记录 4459 字）、`parseExcerpts` 解析 3 条摘抄（文本 1、代码 2）；4 个投稿文件 `scanText` 0 命中；`npm test` 324 项通过。
+- 本地 Astro + Chromium（`http://127.0.0.1:4321/paper-broadside/contribute/`）：`#readerError` 为空、预览含摘抄；三步 `aria-pressed` 切换为 `true,false,false` → `false,true,false` → `true,false,false` → `false,false,true`，每步证据边界与来源定位均可见；点击“复制证据卡”读取剪贴板 2720 字符，与 `copied-evidence-card.txt` 逐字一致，含三条摘抄与 `⟦…⟧` 标记、无 `#reader-` 回链、无控制台错误。

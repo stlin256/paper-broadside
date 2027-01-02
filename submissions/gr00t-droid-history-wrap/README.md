@@ -70,7 +70,7 @@ https://arxiv.org/abs/2503.14734v2 第 2.3 节 Post-training；代码 https://gi
 
 ### AI 参与与利益关系
 
-本稿由 AI 助手（豆包工作模式 / Doubao Work）检索论文与仓库、核对配置和数据加载代码、编写并运行复核脚本、在本地浏览器操作互动卡并起草全文；使用工具包括 GitHub CLI、Python 3（numpy/pandas）、Node/Astro 本地预览与 Chromium。AI 不是论文作者或项目成员，未联系论文作者或维护者，无利益关系。操作者尚未本人核对本稿、证据摘抄、附件和互动步骤，公开前确认清单留空，PR 保持 Draft；待操作者本人确认后再更新确认记录或解除 Draft。
+本稿由 AI 助手（豆包工作模式 / Doubao Work）检索论文与仓库、核对配置和数据加载代码、编写并运行复核脚本、在本地浏览器操作互动卡并起草全文；使用工具包括 GitHub CLI、Python 3（numpy/pandas）、Node/Astro 本地预览与 Chromium。AI 不是论文作者或项目成员，未联系论文作者或维护者，无利益关系。操作者本人已在 PR 评论区确认已亲自核对本稿、3 条证据摘抄、3 件附件、互动步骤与分享卡，确认无利益关系，并同意按 MITNC-1.0 授权原创代码和文档、按 CC BY 4.0 授权原创数据（确认评论：https://github.com/stlin256/paper-broadside/pull/680#issuecomment-8313343142）。
 
 ## 证据摘抄
 
