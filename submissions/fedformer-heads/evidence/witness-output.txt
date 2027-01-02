@@ -1,0 +1,74 @@
+fourier enhanced block used!
+modes=2, index=[0, 1]
+fourier enhanced block used!
+modes=2, index=[0, 1]
+ fourier enhanced cross attention used!
+modes_q=2, index_q=[0, 1]
+modes_kv=2, index_kv=[0, 1]
+{
+  "ast_targets_executed": [
+    "get_frequency_modes",
+    "FourierBlock",
+    "FourierCrossAttention"
+  ],
+  "cross_attention_expected_shape_if_6_heads": [
+    6,
+    2,
+    2,
+    2
+  ],
+  "cross_attention_weights_shape_for_d_model_12": [
+    8,
+    1,
+    1,
+    2
+  ],
+  "normal_8_head": {
+    "d_model": 16,
+    "expected_weights_shape": [
+      8,
+      2,
+      2,
+      2
+    ],
+    "forward": "ok",
+    "n_heads": 8,
+    "q_shape": [
+      1,
+      8,
+      8,
+      2
+    ],
+    "weights_shape": [
+      8,
+      2,
+      2,
+      2
+    ]
+  },
+  "source_sha256": "049283552e58413685a90867a3d67428434248238b0e1fc41f46380b68d43102",
+  "source_url": "https://raw.githubusercontent.com/MAZiqing/FEDformer/c0f6b972def125691434d62be1ecadf710ae921a/layers/FourierCorrelation.py",
+  "trigger_6_head": {
+    "d_model": 12,
+    "expected_weights_shape": [
+      6,
+      2,
+      2,
+      2
+    ],
+    "forward": "ValueError: einsum head mismatch: q has H=6 but weights have H=8",
+    "n_heads": 6,
+    "q_shape": [
+      1,
+      8,
+      6,
+      2
+    ],
+    "weights_shape": [
+      8,
+      1,
+      1,
+      2
+    ]
+  }
+}

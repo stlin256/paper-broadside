@@ -1,0 +1,20 @@
+Title:           FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting
+Subject:         Proceedings of the International Conference on Machine Learning 2022
+Keywords:        Machine Learning, ICML
+Author:          Tian Zhou, Ziqing Ma, Qingsong Wen, Xue Wang, Liang Sun, Rong Jin
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.23
+CreationDate:    Mon Jun  6 15:08:37 2022 +08
+ModDate:         Mon Jun  6 15:08:37 2022 +08
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           19
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       743725 bytes

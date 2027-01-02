@@ -1,0 +1,13 @@
+FEDformer 频域核固定成 8 头，非 8 头配置会在官方代码中崩溃。
+FEDformer 用频域运算预测长时序。论文式（4）把每个频率的核写成 D×D 通道矩阵，代码却把它拆成固定 8 组。入口仍允许设置 n_heads。标准 8 头的形状对照能通过，d_model=12、n_heads=6 的最小实测在 einsum 处报头数不匹配。这证明实现没有兑现可配置头数，也和式（4）的全通道核不同；没有重算论文主表，不能据此宣称默认成绩失效。
+原说法 · 论文第 6 页式（4）定义 FEB-f 的参数 R∈C^(D×D×M)，输出通道对全部 D 个输入通道求和。官方实现的 FourierBlock 与 FourierCrossAttention 却都把第一维写成 8，并按输入的 H 维分组。命令行还公开了 n_heads 参数。
+动手核对 · 固定官方 commit，打开 FourierCorrelation.py 第 41–58 行。用 d_model=12、n_heads=6、M=2 构造 q=(1,8,6,2)，先记录权重形状，再执行 forward。对照 d_model=16、n_heads=8、q=(1,8,8,2)。两次都运行 evidence/witness.py，不改上游文本。
+核对结果 · 标准对照的权重为 (8,2,2,2)，forward 通过。6 头反例的期望形状是 (6,2,2,2)，代码实际给 (8,1,1,2)，执行到原始 einsum 时得到 H=6 对 H=8 的 ValueError。交叉注意力类也保留同一硬编码。
+证据边界 · 上游 Issue 92 仍是 open，标题直接指出 FourierBlock 的 8 头问题，作者关联为 NONE。没有合并修复可供对照。此证据没有训练数据或主表重算，也不能排除作者只打算支持 8 头的解释；但该限制未在入口声明，且式（4）的 D×D 核与实现结构仍不相同。
+来源定位 · [论文 PDF](https://proceedings.mlr.press/v162/zhou22g/zhou22g.pdf) PMLR 162 第 6 页 §4.2 式（4）与式（6）–（7）。[固定 commit](https://github.com/MAZiqing/FEDformer/commit/c0f6b972def125691434d62be1ecadf710ae921a) 的 FourierCorrelation.py L40–58、AutoCorrelation.py L149–166、run.py L56–60。[Issue 92](https://github.com/MAZiqing/FEDformer/issues/92) 的标题与状态。PDF 与源码哈希见附件。
+原文 · 代码
+        self.scale = (1 / (in_channels * out_channels))
+        self.weights1 = nn.Parameter(
+            self.scale * torch.rand(⟦8, in_channels // 8⟧, out_channels // 8, len(self.index), dtype=torch.cfloat))
+批注　FourierBlock 的权重张量首维固定为 8，入口传入其他头数时会与 H 维分组不匹配。
+c0f6b972，FourierCorrelation.py 第 40–42 行　https://github.com/MAZiqing/FEDformer/blob/c0f6b972def125691434d62be1ecadf710ae921a/layers/FourierCorrelation.py#L40-L42

@@ -1,0 +1,6 @@
+检查项目
+- 只读参考仓库：未改动本地参考仓库。
+- 临时 PDF 下载后用 pdftotext 逐页核对，第 6 页 Eq.(4)、Eq.(6)-(7)，核对完已删除临时 PDF；PDF SHA-256 见 pdf-sha256.txt。
+- witness.py 只用 Python 标准库，在线下载固定 commit，SHA-256 校验后 AST 提取并执行 get_frequency_modes、FourierBlock、FourierCrossAttention。
+- 正常对照通过，6 头触发反例输出见 witness-output.txt。
+- 上游 Issue #92 的状态为 open，标题为 “There is a bug in FourierBlock”，作者 author_association 为 NONE，元数据见 issue-92-metadata.txt。没有把评论或 PR 当作独立证据。

@@ -1,0 +1,9 @@
+200 https://proceedings.mlr.press/v162/zhou22g/zhou22g.pdf
+200 https://github.com/MAZiqing/FEDformer/commit/c0f6b972def125691434d62be1ecadf710ae921a
+200 https://raw.githubusercontent.com/MAZiqing/FEDformer/c0f6b972def125691434d62be1ecadf710ae921a/layers/FourierCorrelation.py
+200 https://raw.githubusercontent.com/MAZiqing/FEDformer/c0f6b972def125691434d62be1ecadf710ae921a/layers/AutoCorrelation.py
+200 https://raw.githubusercontent.com/MAZiqing/FEDformer/c0f6b972def125691434d62be1ecadf710ae921a/run.py
+200 https://github.com/MAZiqing/FEDformer/issues/92
+200 https://github.com/MAZiqing/FEDformer/blob/c0f6b972def125691434d62be1ecadf710ae921a/layers/FourierCorrelation.py#L40-L58
+200 https://github.com/MAZiqing/FEDformer/blob/c0f6b972def125691434d62be1ecadf710ae921a/layers/AutoCorrelation.py#L149-L166
+200 https://github.com/MAZiqing/FEDformer/blob/c0f6b972def125691434d62be1ecadf710ae921a/run.py#L56-L60

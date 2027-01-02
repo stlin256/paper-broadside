@@ -1,0 +1,5 @@
+Checked 2026-12-31 UTC
+Candidate: FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting
+Local data/cases and submissions: checked with case-insensitive exact title/repo/arXiv tokens; no hit recorded in dedup-local.txt.
+Online registry: checked 673 records for FEDformer, full title, arXiv 2201.12740, MAZiqing/FEDformer; hits=0
+GitHub pulls all states via exact gh api --paginate --slurp command: checked 451 PR records; hits=0

@@ -1,0 +1,18 @@
+固定论文版本
+FEDformer, PMLR 162 (ICML 2022), PDF SHA-256 3cb462053b9a7d28fd7e6510ceff76381ca64cf2e304b24d9d2107629a06d318。
+
+论文预期
+PDF 第 6 页 §4.2 Eq. (4) 定义 FEB-f(q)=F^-1(Padding(Q~ ⊙ R))，其中 R ∈ C^{D×D×M}，并把每个输出频率/通道写成对全部 D 个输入通道的求和。也就是说，频域核的通道维是 D×D。
+PDF 第 6 页 §4.2 Eq. (6)-(7) 对 FEA-f 也保留 Q~, K~, V~ 的 D 通道表示，未规定固定 8 头。
+
+固定代码
+官方仓库 commit c0f6b972def125691434d62be1ecadf710ae921a 的 layers/FourierCorrelation.py。
+FourierBlock.__init__ 第 41-42 行创建形状 (8, in_channels//8, out_channels//8, M) 的参数，FourierBlock.forward 第 51、58 行按输入 H 使用 einsum("bhi,hio->bho")。FourierCrossAttention 第 84-85、94、124 行重复同一固定 8 头结构。
+layers/AutoCorrelation.py 第 149-166 行按 d_model//n_heads 投影并 reshape 为 (B,L,H,E)，run.py 第 60 行允许命令行传入 n_heads。
+
+可区分输入
+正常对照：d_model=16, n_heads=8, M=2，输入 q 形状 (1,8,8,2)。代码参数形状 (8,2,2,2)，forward 通过。
+触发反例：d_model=12, n_heads=6, M=2，输入 q 形状 (1,8,6,2)。论文/可配置多头路径应为 (6,2,2,2)，代码仍为 (8,1,1,2)，在实际 einsum 处 H=6 与权重 H=8 不相容。
+
+边界
+这证明了官方固定 commit 的实现与论文 Eq.(4) 的全 D×D 频域核不一致，并且非 8 头配置会在 FourierBlock/FourierCrossAttention 处触发形状错误。它不单独重算论文主表，也不证明默认 n_heads=8 的数值一定失效。默认实验的影响需另做完整训练对照。
