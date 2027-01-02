@@ -1,0 +1,6 @@
+['Yes.', 'No.'] banana ['Yes.'] [0.0, 0.0]
+['Yes.', 'No.'] No ['No.'] [0.0, 0.8]
+['Yes.', 'No.'] The object is a nail. ['Yes.'] [0.24, 0.167]
+['No.', 'Yes.'] banana ['Yes.'] [0.0, 0.0]
+['No.', 'Yes.'] No ['No.'] [0.8, 0.0]
+['No.', 'Yes.'] The object is a nail. ['Yes.'] [0.167, 0.24]
