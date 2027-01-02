@@ -72,6 +72,11 @@ export async function personName(id) {
   }
 }
 export async function search(q, source = "orcid") {
+  const normalizedSource =
+    typeof source === "string" ? source.trim().toLowerCase() : "";
+  if (normalizedSource !== "orcid" && normalizedSource !== "s2") {
+    throw Error("不支持的检索来源：" + source + "（仅支持 orcid 或 s2）");
+  }
   const direct = parseAuthorId(q);
   if (direct?.kind === "orcid") {
     return [
@@ -81,9 +86,9 @@ export async function search(q, source = "orcid") {
   if (direct?.kind === "s2") {
     return [{ id: direct.id, name: direct.id }];
   }
-  q = q.trim();
+  q = typeof q === "string" ? q.trim() : "";
   if (!q) throw Error("请输入姓名或作者 ID");
-  if (source === "s2") {
+  if (normalizedSource === "s2") {
     const r = await get(
       s2 +
         "search?fields=name,affiliations,paperCount&limit=20&query=" +
@@ -92,7 +97,12 @@ export async function search(q, source = "orcid") {
     return (r.data ?? []).map((a) => ({
       name: a.name,
       id: a.authorId,
-      info: [...(a.affiliations || []), a.paperCount + " 篇"].join(" · "),
+      info: [
+        ...(a.affiliations || []),
+        a.paperCount != null ? a.paperCount + " 篇" : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
     }));
   }
   const r = await get(
@@ -193,11 +203,13 @@ function mergeOrcidIds(a, b) {
 }
 
 export async function collect(id, progress = () => {}) {
+  const parsed = parseAuthorId(id);
+  if (!parsed) throw Error("无效的作者编号");
+  const normId = parsed.id;
   const rows = [];
   const add = (p) => rows.push(p);
   let error = "";
-  if (oid.test(id)) {
-    const normId = id.toUpperCase();
+  if (parsed.kind === "orcid") {
     const r = await get(orcid + normId + "/works");
     for (const g of r.group || []) {
       if (!g || typeof g !== "object") continue;
@@ -258,13 +270,13 @@ export async function collect(id, progress = () => {}) {
         );
       }
     }
-  } else if (/^\d+$/.test(id)) {
+  } else {
     let offset = 0;
     do {
       try {
         const r = await get(
           s2 +
-            id +
+            normId +
             "/papers?fields=title,year,externalIds,url&limit=100&offset=" +
             offset,
         );
@@ -294,18 +306,19 @@ export async function collect(id, progress = () => {}) {
         break;
       }
     } while (true);
-  } else throw Error("无效的作者编号");
+  }
   return {
-    id: oid.test(id) ? id.toUpperCase() : id,
-    source: oid.test(id) ? "ORCID" : "Semantic Scholar",
+    id: normId,
+    source: parsed.kind === "orcid" ? "ORCID" : "Semantic Scholar",
     retrieved: new Date().toISOString(),
     error,
     papers: rows.sort((a, b) => (b.year || 0) - (a.year || 0)),
   };
 }
 export async function crossref(id, progress = () => {}) {
-  if (!oid.test(id)) throw Error("请提供 ORCID");
-  const normId = id.toUpperCase();
+  const parsed = parseAuthorId(id);
+  if (parsed?.kind !== "orcid") throw Error("请提供 ORCID");
+  const normId = parsed.id;
   const papers = [];
   const seen = new Set();
   let cursor = "*",
