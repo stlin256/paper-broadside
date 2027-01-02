@@ -1,0 +1,171 @@
+[
+  {
+    "id": "EVID-000288",
+    "caseId": "PIR-2027-000039",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2309.17452v4",
+    "code": "https://github.com/microsoft/ToRa/blob/213c1c995038c73fab10343814df7a42f990f026/src/eval/grader.py#L33-L121",
+    "description": "对 microsoft/ToRa@213c1c9 公开的四份模型输出（共 12,638 题）逐题运行未改动的官方 math_equal 并归因，共定位 48 题预测与参考不一致却被判对：ToRA-Code-34B MATH 占 26 题（列表 15、区间 6、百倍 4、容差相差 1 为 1），剔除后由 2548/5000（51.0%）降至 2522/5000（50.4%）；ToRA-70B MATH 占 21 题（49.7%→49.3%）；34B GSM8K 占 1 题（80.7%→80.6%）；70B GSM8K 为 0 题（84.3%）。例如 34B MATH 第 4597 行要求 cos 3x=1 全部四个解，预测仅两项仍因 parse_latex 只读首项被判对。",
+    "method": "对照 arXiv:2309.17452v4 摘要、§3.2、表 2/3 及 microsoft/ToRa@213c1c9 的 grader.py、evaluate.py、README.md 与四份公开 JSONL 输出，在 sympy 1.12.0 + antlr4-python3-runtime 4.11.0 环境下以单工作进程复跑原版 evaluate.py 与 18 组最小样例并对 12,638 题逐条归因断言一致。维护侧在隔离环境（sympy==1.12 + antlr4==4.11）独立重跑全量 12,638 题、18 组最小样例、48 条误判明细及文件哈希，结果 100% 吻合。",
+    "limitations": "仅核对了作者公开的 2 模型×2 数据集输出，其余 8 个数据集与 7B/13B 未公开输出影响未知；ToRA-Code-34B MATH 超过 50% 的核心结论在剔除后仍成立（余量 22 题）。规则继承自 Hendrycks MATH 原版评分代码，未重新执行模型生成代码，未评估漏判（论文称约 5%）；列表类 28 题中有 9 题模型轨迹其实算出了全部值，系多 boxed 抽取与评分同时放行。",
+    "group": "iclr2024-tora-213c1c9",
+    "model": "投稿人披露由 AI（ZCode，模型 glm-5.4，未使用 Claude）完成选题、检索、复算脚本编写运行、逐条归因与撰稿，操作者本人核对并直接确认最终 40 位提交 7d0c9612 及全部附件，声明无利益关系。维护侧使用 Gemini 辅助在隔离环境中独立复跑全量 12,638 题、核对 TeX 与代码摘抄。",
+    "independence": "投稿方复算与维护侧隔离重跑均基于同一公开固定提交的源码与模型输出文件，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@lucifer78901 核查并投稿（PR #659）",
+    "contributor": "@lucifer78901",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创脚本与文档按 MITNC-1.0（No Claude）、原创统计数据按 CC BY 4.0 授权。microsoft/ToRa 源码与公开模型输出（MIT）及 MATH/GSM8K 题目短片段（MIT）仅作核对定位引用并保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/README.md",
+    "attachments": [
+      {
+        "label": "audit/audit_34b_gsm8k_flips.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_34b_gsm8k_flips.json"
+      },
+      {
+        "label": "audit/audit_34b_gsm8k_summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_34b_gsm8k_summary.json"
+      },
+      {
+        "label": "audit/audit_34b_math_flips.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_34b_math_flips.json"
+      },
+      {
+        "label": "audit/audit_34b_math_summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_34b_math_summary.json"
+      },
+      {
+        "label": "audit/audit_70b_gsm8k_flips.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_70b_gsm8k_flips.json"
+      },
+      {
+        "label": "audit/audit_70b_gsm8k_summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_70b_gsm8k_summary.json"
+      },
+      {
+        "label": "audit/audit_70b_math_flips.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_70b_math_flips.json"
+      },
+      {
+        "label": "audit/audit_70b_math_summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/audit_70b_math_summary.json"
+      },
+      {
+        "label": "audit/listaudit2_34b_gsm8k.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/listaudit2_34b_gsm8k.json"
+      },
+      {
+        "label": "audit/listaudit2_34b_math.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/listaudit2_34b_math.json"
+      },
+      {
+        "label": "audit/listaudit2_34b_math_split.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/listaudit2_34b_math_split.json"
+      },
+      {
+        "label": "audit/listaudit2_70b_gsm8k.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/listaudit2_70b_gsm8k.json"
+      },
+      {
+        "label": "audit/listaudit2_70b_math.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/listaudit2_70b_math.json"
+      },
+      {
+        "label": "audit/listaudit2_70b_math_split.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/audit/listaudit2_70b_math_split.json"
+      },
+      {
+        "label": "eval_outputs.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/eval_outputs.txt"
+      },
+      {
+        "label": "false_positives.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/false_positives.csv"
+      },
+      {
+        "label": "file_hashes.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/file_hashes.txt"
+      },
+      {
+        "label": "final_summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/final_summary.json"
+      },
+      {
+        "label": "interval_mechanism.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/interval_mechanism.txt"
+      },
+      {
+        "label": "list_mechanism.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/list_mechanism.txt"
+      },
+      {
+        "label": "minimal_examples.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/minimal_examples.txt"
+      },
+      {
+        "label": "scripts/README.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/README.txt"
+      },
+      {
+        "label": "scripts/pb_validate.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/pb_validate.py"
+      },
+      {
+        "label": "scripts/render_fp_table.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/render_fp_table.py"
+      },
+      {
+        "label": "scripts/run_tora_eval_seq.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/run_tora_eval_seq.py"
+      },
+      {
+        "label": "scripts/tora_audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_audit.py"
+      },
+      {
+        "label": "scripts/tora_file_mapping.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_file_mapping.json"
+      },
+      {
+        "label": "scripts/tora_final_tally.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_final_tally.py"
+      },
+      {
+        "label": "scripts/tora_interval_mechanism.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_interval_mechanism.py"
+      },
+      {
+        "label": "scripts/tora_list_audit2.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_list_audit2.py"
+      },
+      {
+        "label": "scripts/tora_list_mechanism.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_list_mechanism.py"
+      },
+      {
+        "label": "scripts/tora_list_split.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_list_split.py"
+      },
+      {
+        "label": "scripts/tora_minimal.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_minimal.py"
+      },
+      {
+        "label": "scripts/tora_worker.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/tora_worker.py"
+      },
+      {
+        "label": "scripts/verify_blobs.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/verify_blobs.py"
+      },
+      {
+        "label": "scripts/verify_excerpts.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d0c9612bd76d9de4e3a0330fd95a5b0786c97e0/submissions/tora-grader-false-positives/evidence/scripts/verify_excerpts.py"
+      }
+    ]
+  }
+]
