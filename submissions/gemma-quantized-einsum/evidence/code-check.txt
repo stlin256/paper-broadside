@@ -1,0 +1,20 @@
+Gemma 官方代码固定版本核对
+
+仓库：https://github.com/google-deepmind/gemma
+基线提交：https://github.com/google-deepmind/gemma/tree/6664b4e9ffa834614e702ff0b3ea8a89c1f8353f
+基线文件：https://github.com/google-deepmind/gemma/blob/6664b4e9ffa834614e702ff0b3ea8a89c1f8353f/gemma/peft/_quantization.py#L170-L196
+helper 定位：https://github.com/google-deepmind/gemma/blob/6664b4e9ffa834614e702ff0b3ea8a89c1f8353f/gemma/peft/_quantization.py#L505-L521
+基线提交时间：2026-01-08T07:54:06-08:00
+基线文件 SHA-256：0df88ac4a1de58ef76d6bd8b651755f588aaf36c98016e5e889b6610e87e9fef
+
+行号定位：L172-L175 取得并清洗 einsum_str。L188-L194 调用 simulate_quantize，并把 self.wrapped.name 传给 get_axis_to_reduce_from_einsum_str。L505-L521 只对五种方程字面量返回专用缩放轴，其他输入返回 None。
+
+上游修复证据：https://github.com/google-deepmind/gemma/pull/495
+修复提交：https://github.com/google-deepmind/gemma/commit/3d2320e13094a4af56d78d73ecb4664d6a68420e
+修复文件：https://github.com/google-deepmind/gemma/blob/3d2320e13094a4af56d78d73ecb4664d6a68420e/gemma/peft/_quantization.py#L188-L194
+修复提交时间：2026-01-08T21:42:51+05:30
+修复文件 SHA-256：3fc6ce539a61aea2d8e582d32d26e46575d3bb02f55ca049f0087a8b192b1eec
+修复内容：仅把调用实参从 self.wrapped.name 改为已经清洗的 einsum_str。
+
+相关问题：https://github.com/google-deepmind/gemma/issues/479
+PR #495 当前公开状态：open，`merged_at` 为空。本稿将其提交作为上游提出的修复对照，不声称主干已经包含该改动。

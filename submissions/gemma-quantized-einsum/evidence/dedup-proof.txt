@@ -1,0 +1,26 @@
+Paper Broadside Wave21-BC 四重实时查重
+候选：Gemma 3 INT4 QAT Einsum 量化轴传参错误
+采集日期：2026-12-31 UTC
+查重键：SimulateQuantizedEinsum；get_axis_to_reduce_from_einsum_str；2503.19786；google-deepmind/gemma；Gemma 3 INT4 QAT Einsum
+
+[A1] 本地 data/cases
+命令：rg -i -n -e 'SimulateQuantizedEinsum' -e 'get_axis_to_reduce_from_einsum_str' -e '2503\.19786' -e 'google-deepmind/gemma' -e 'Gemma 3 INT4 QAT Einsum' data/cases
+exit=1，命中 0 行。
+
+[A2] 本地 submissions
+命令：rg -i -n -e 'SimulateQuantizedEinsum' -e 'get_axis_to_reduce_from_einsum_str' -e '2503\.19786' -e 'google-deepmind/gemma' -e 'Gemma 3 INT4 QAT Einsum' submissions
+exit=1，命中 0 行。
+
+[B] 在线 registry.json（根路径）
+URL：https://stlin256.github.io/paper-broadside/registry.json
+下载 SHA-256：70b2f7e1f35bbe76762fda241500fa72d35c719542ec50612647e1e6059a8a9c
+JSON cases 数：207
+五个查重键逐一计数：0、0、0、0、0。
+
+[C] GitHub 全量 PR 标题与正文
+命令：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+扫描对象：403 条完整 PR JSON，包含 title、body 及其余字段。
+五个查重键逐一计数：0、0、0、0、0。
+
+[D] 结论
+本候选的论文编号、官方仓库、函数名和主张短名在四个范围均零命中。在线登记库和 PR JSON 均为实时重新下载结果，未把同名 Gemma 模型标签等无关文本计入查重键。

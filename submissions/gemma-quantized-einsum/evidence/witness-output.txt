@@ -1,0 +1,102 @@
+{
+  "ast_helper_runs": [
+    {
+      "call_argument_ast": "self.wrapped.name",
+      "call_argument_value": "attention_proj",
+      "file": "gemma/peft/_quantization.py",
+      "helper_result": null,
+      "label": "base",
+      "sha256": "0df88ac4a1de58ef76d6bd8b651755f588aaf36c98016e5e889b6610e87e9fef"
+    },
+    {
+      "call_argument_ast": "einsum_str",
+      "call_argument_value": "BTD,NDH->BTNH",
+      "file": "gemma/peft/_quantization.py",
+      "helper_result": [
+        1
+      ],
+      "label": "fixed",
+      "sha256": "3fc6ce539a61aea2d8e582d32d26e46575d3bb02f55ca049f0087a8b192b1eec"
+    }
+  ],
+  "demo_note": "stdlib demonstration of per-(N,H) versus per-H INT4 scaling for a 2x2x2 kernel",
+  "demo_weights": [
+    [
+      [
+        0.1,
+        1.0
+      ],
+      [
+        0.2,
+        1.2
+      ]
+    ],
+    [
+      [
+        8.0,
+        0.3
+      ],
+      [
+        7.0,
+        0.4
+      ]
+    ]
+  ],
+  "einsum": "BTD,NDH->BTNH",
+  "fallback_axis_demo": [
+    [
+      [
+        0.0,
+        1.0285714285714285
+      ],
+      [
+        0.0,
+        1.2
+      ]
+    ],
+    [
+      [
+        8.0,
+        0.3428571428571428
+      ],
+      [
+        6.857142857142857,
+        0.3428571428571428
+      ]
+    ]
+  ],
+  "max_abs_difference": 0.2,
+  "module_name": "attention_proj",
+  "pattern_axis_demo": [
+    [
+      [
+        0.11428571428571428,
+        1.0285714285714285
+      ],
+      [
+        0.2,
+        1.2
+      ]
+    ],
+    [
+      [
+        8.0,
+        0.2857142857142857
+      ],
+      [
+        6.857142857142857,
+        0.4
+      ]
+    ]
+  ],
+  "scales_by_H": [
+    0.875,
+    5.833333333333334
+  ],
+  "scales_by_N_then_H": [
+    35.0,
+    5.833333333333334,
+    0.875,
+    17.5
+  ]
+}

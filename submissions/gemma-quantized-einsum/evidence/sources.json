@@ -1,0 +1,25 @@
+{
+  "paper": {
+    "url": "https://arxiv.org/pdf/2503.19786v1",
+    "version": "arXiv:2503.19786v1",
+    "pages_checked": [3],
+    "sha256": "b2793d288d6672f8d6a03f65370bb4a48d607f54937a22fc7d9f727435795305"
+  },
+  "upstream_base": {
+    "repository": "https://github.com/google-deepmind/gemma",
+    "commit": "6664b4e9ffa834614e702ff0b3ea8a89c1f8353f",
+    "file": "gemma/peft/_quantization.py",
+    "url": "https://github.com/google-deepmind/gemma/blob/6664b4e9ffa834614e702ff0b3ea8a89c1f8353f/gemma/peft/_quantization.py#L170-L196",
+    "sha256": "0df88ac4a1de58ef76d6bd8b651755f588aaf36c98016e5e889b6610e87e9fef"
+  },
+  "upstream_fix": {
+    "commit": "3d2320e13094a4af56d78d73ecb4664d6a68420e",
+    "url": "https://github.com/google-deepmind/gemma/commit/3d2320e13094a4af56d78d73ecb4664d6a68420e",
+    "file": "gemma/peft/_quantization.py",
+    "sha256": "3fc6ce539a61aea2d8e582d32d26e46575d3bb02f55ca049f0087a8b192b1eec"
+  },
+  "upstream_discussion": {
+    "issue": "https://github.com/google-deepmind/gemma/issues/479",
+    "pull_request": "https://github.com/google-deepmind/gemma/pull/495"
+  }
+}

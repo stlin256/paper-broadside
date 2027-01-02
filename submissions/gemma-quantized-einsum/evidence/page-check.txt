@@ -1,0 +1,10 @@
+Gemma 3 Technical Report 原件核对
+
+公开版本：https://arxiv.org/pdf/2503.19786v1
+版本：arXiv v1，下载文件 25 页
+SHA-256：b2793d288d6672f8d6a03f65370bb4a48d607f54937a22fc7d9f727435795305
+
+逐页命令：pdftotext -f 3 -l 3 -layout
+核对结果：第 3 页第 2.3 节标题为 Quantization Aware Training。该节把提供的权重表示列为 per-channel int4、per-block int4、switched fp8，并说明量化版本由 QAT 微调得到。表 3 同页列出 Int4、Int4 blocks=32 和 SFP8 的内存列。
+
+本稿只采用第 3 页的量化表示口径，不把论文的端到端指标变化归因于本缺陷。

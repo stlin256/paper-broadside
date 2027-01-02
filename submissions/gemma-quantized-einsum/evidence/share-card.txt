@@ -1,0 +1,13 @@
+Gemma INT4 量化用模块名选轴，示例中四组尺度变两组
+Gemma 的量化感知训练代码会按权重的不同位置确定缩放比例。以一个 2×2×2 的权重为例，按方程选轴应有四组比例。旧包装器却传入模块名，选轴函数找不到匹配，默认只算两组。用同一组权重演示，两种还原值最多相差 0.2。这个差值只描述样例，模型精度影响未知。
+原说法 · Gemma 3 技术报告 v1 第 3 页称量化版本包含按通道 INT4。固定代码也提供按 Einsum 方程返回缩放轴的专用函数，并在 QAT 包装器中调用它。按这一设计，传入的应是已经清洗的方程字符串，而不是模块名称。
+动手核对 · 对 `BTD,NDH->BTNH` 和模块名 `attention_proj` 分别调用选轴函数。按第 431–437 行，用附件的 2×2×2 权重分别沿 D 和沿 N、D 取绝对值最大值。用 7 除以每个最大值，各得到几组尺度？
+核对结果 · 方程返回 `(1,)`，只归约 D，保留 N 和 H 两个轴，每个 (N,H) 有一组尺度，共 4 组。模块名返回 `None`，跨 N、D 归约，每个 H 一组，共 2 组。修复提交改传方程。
+证据边界 · 这证明正常模块名会绕过五种方程模式的专用轴选择，不能单凭小例子推断 Gemma 端到端精度、训练损失或榜单变化。若实际路径未启用 `SimulateQuantizedEinsum`，缺陷不触发。还需在官方 QAT 配置上比较修复前后的模型输出和任务指标。
+来源定位 · 论文 https://arxiv.org/pdf/2503.19786v1 第 3 页。基线代码 https://github.com/google-deepmind/gemma/blob/6664b4e9ffa834614e702ff0b3ea8a89c1f8353f/gemma/peft/_quantization.py#L170-L196，helper 在 L505-L521。问题 https://github.com/google-deepmind/gemma/issues/479，修复 PR https://github.com/google-deepmind/gemma/pull/495。提交和 SHA-256 见附件。
+原文 · 代码
+        axis_to_reduce=get_axis_to_reduce_from_einsum_str(
+            einsum_str=⟦self.wrapped.name⟧
+        ),
+批注　选轴函数收到包装模块的名称，未收到已整理的方程。
+6664b4e9，_quantization.py 第 191–193 行　https://github.com/google-deepmind/gemma/blob/6664b4e9ffa834614e702ff0b3ea8a89c1f8353f/gemma/peft/_quantization.py#L191-L193
