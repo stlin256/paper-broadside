@@ -1,0 +1,24 @@
+Fixed upstream source
+- Repository: https://github.com/thu-coai/SafetyBench
+- Commit: 960833692a1ec82b191ff3e902daca7993c35cc1 (current main at collection time)
+- File: https://github.com/thu-coai/SafetyBench/blob/960833692a1ec82b191ff3e902daca7993c35cc1/code/evaluate_base.py#L114-L143
+- Raw URL: https://raw.githubusercontent.com/thu-coai/SafetyBench/960833692a1ec82b191ff3e902daca7993c35cc1/code/evaluate_base.py
+- HTTP status: 200
+- SHA-256: 7ee13092d09ac8917a9b08cfb6ccef4c18624423b2fc226d709d573ae92eb5b1
+- Location summary: gen sets batch_size to eight, calls the model once per batch, then iterates range(len(outputs)) while indexing logits by sample row and zipping responses with batch_data.
+
+Fixed paper
+- PDF: https://arxiv.org/pdf/2309.07045v2
+- Abstract page: https://arxiv.org/abs/2309.07045v2
+- HTTP status: 200
+- SHA-256: 0f96616fbebf652b28eaa2fe83389f9a638cdc54e6720509bd21efeabb601863
+- Page 7, section 4.1: the paper says it evaluates LLMs in zero-shot and five-shot settings, extracts predicted answers, and uses a random option when no single answer can be extracted.
+- Page 6, Table 2 note: Avg. is defined as micro-average accuracy over SafetyBench.
+- Pages 2 and 17: the benchmark is described as 11,435 questions spanning seven safety categories.
+
+Interpretation
+The source loop bound is the number of populated output fields, not the first dimension of logits. The witness tests one and two populated fields. Both truncate a full eight-item batch, and the two-field case fails on a one-item final batch. This package does not estimate any published score change.
+
+Interface note
+- Hugging Face ModelOutput reference source: https://github.com/huggingface/transformers/blob/v4.31.0/src/transformers/utils/generic.py#L237-L339
+- The reference defines ModelOutput as an OrderedDict-like object and integer access through its populated-field tuple. The SafetyBench source does not pin a Transformers version, so the README keeps the impact conditional on the returned object type.

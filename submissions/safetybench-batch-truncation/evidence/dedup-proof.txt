@@ -1,0 +1,27 @@
+Four-way live duplicate check
+Checked at collection time against the following sources.
+
+1. Local cases and submissions
+Command scope: paper-broadside/data/cases and paper-broadside/submissions
+Search terms: SafetyBench, thu-coai, 2309.07045, safety benchmark
+Result: 0 matches.
+
+2. Online registry
+URL: https://stlin256.github.io/paper-broadside/registry.json
+HTTP status: 200
+Search terms: SafetyBench, thu-coai, 2309.07045, safety benchmark
+Result: 0 matching case title, paper URL, or evidence description.
+
+3. All Paper Broadside pull requests
+API: https://api.github.com/repos/stlin256/paper-broadside/pulls?state=all&per_page=100
+Command: gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+Pages/items checked: 408 pull requests
+Search terms applied to each title and body: SafetyBench, thu-coai, 2309.07045, safety benchmark
+Result: 0 matches. The unrelated Omni-SafetyBench matches were excluded and are a different paper.
+
+4. Explicit exclusion list
+Result: SafetyBench is absent from the supplied 58-item exclusion list.
+
+Conclusion: zero duplicate hits across all four required checks at the recorded time.
+
+Note on concurrent PR #424 (2026-12-31): PR #424 examines SafetyBench ACL Table 4 Qwen API Chinese 5-shot arithmetic denominators (300 questions/category), which is completely independent of and non-overlapping with this code defect in `code/evaluate_base.py:123` (`range(len(outputs))` batch truncation).
