@@ -1,0 +1,78 @@
+SHA256 271410d2f399d981b64bb64989c7c40fd3f7f0691659e452fbf3b4367af3cc1e
+SHA256 2f9d87946cf55e8740df1a58b819c4e427385829081581f1d7e16921eca46f3a
+Largest absolute distance to nearest 0.001 0.0003667011720385194
+Figure 2 overall mean excluding Average, plotted Average: 0.49236363636363634 0.492
+Figure 2 overall mean excluding Average, plotted Average: 0.4302121212121212 0.43
+
+ Transductive
+GraphOracle published 0.4486 0.555 0.6111
+  Figure MRR 0.4494375 figure vs appendix MRR differences []
+  Appendix MRR,H10 0.4494375 0.6116875
+  H1 available n 4 sum 2.248 mean 0.562
+  H1 upper bound incl rounding if all 16 datasets: 0.4365
+  H1 required mean for missing datasets 0.5526666666666668 MRR mean there 0.394
+Supervised SOTA published 0.4185 0.4715 0.5771
+  Figure MRR 0.406625 figure vs appendix MRR differences [('FB15k237', 0.411, 0.417), ('CoDEx Medium', 0.372, 0.402), ('CoDEx Large', 0.343, 0.388), ('NELL23k', 0.268, 0.329), ('FB15k237_10', 0.254, 0.26), ('FB15k237_20', 0.273, 0.284), ('ConceptNet100k', 0.34, 0.371)]
+  Appendix MRR,H10 0.4185 0.574875
+  H1 available n 4 sum 1.8780000000000001 mean 0.46950000000000003
+  H1 upper bound incl rounding if all 16 datasets: 0.402375
+Available H1 relative gain (%) 19.701810436634727
+Figure MRR relative gain (%) 10.528742699047022
+
+ Entity Inductive
+GraphOracle published 0.5449 0.5684 0.6722
+  Figure MRR 0.5448888888888889 figure vs appendix MRR differences []
+  Appendix MRR,H10 0.5448888888888889 0.6721666666666667
+  H1 available n 12 sum 6.821 mean 0.5684166666666667
+  H1 upper bound incl rounding if all 18 datasets: 0.45994444444444443
+  H1 required mean for missing datasets 0.5683666666666669 MRR mean there 0.2415
+Supervised SOTA published 0.4915 0.473 0.6296
+  Figure MRR 0.48894444444444446 figure vs appendix MRR differences [('ILPC Small', 0.303, 0.316), ('HM 1k', 0.072, 0.089), ('HM 3k', 0.069, 0.081), ('IndigoBM', 0.436, 0.44)]
+  Appendix MRR,H10 0.4915 0.6241111111111112
+  H1 available n 12 sum 5.674 mean 0.4728333333333333
+  H1 upper bound incl rounding if all 18 datasets: 0.3885
+Available H1 relative gain (%) 20.21501586182588
+Figure MRR relative gain (%) 11.441881604363125
+extra six GO MRRs [0.339, 0.345, 0.097, 0.089, 0.096, 0.483]
+KG-ICL H1 available [0.654, 0.617, 0.369, 0.605, 0.411, 0.438, 0.426, 0.396, 0.594, 0.396, 0.412, 0.356]
+GO H1 available [0.768, 0.798, 0.473, 0.678, 0.404, 0.519, 0.528, 0.509, 0.656, 0.526, 0.513, 0.449]
+
+ Fully Inductive
+GraphOracle published 0.5203 0.3688 0.7279
+  Figure MRR 0.5252608695652173 figure vs appendix MRR differences []
+  Appendix MRR,H10 0.5252608695652173 0.7295652173913043
+  H1 available n 12 sum 4.521 mean 0.37675
+  H1 upper bound incl rounding if all 23 datasets: 0.4365434782608696
+  H1 required mean for missing datasets 0.36012727272727274 MRR mean there 0.5007272727272727
+Supervised SOTA published 0.4593 0.2942 0.6246
+  Figure MRR 0.4545217391304348 figure vs appendix MRR differences [('WK-100', 0.168, 0.27), ('MT1 tax', 0.397, 0.411), ('MT3 infra', 0.672, 0.676), ('MT4 sci', 0.305, 0.307), ('MT4 health', 0.702, 0.71), ('Metafam', 0.997, 1.0)]
+  Appendix MRR,H10 0.460304347826087 0.6239565217391304
+  H1 available n 12 sum 3.528 mean 0.294
+  H1 upper bound incl rounding if all 23 datasets: 0.3844565217391304
+Available H1 relative gain (%) 28.146258503401356
+Figure MRR relative gain (%) 15.563420700210418
+literal T16 separators Transductive
+15 0.4516 0.6154
+15 0.4198 0.5773333333333334
+literal T16 separators Entity Inductive
+19 0.5381578947368421 0.6660526315789473
+19 0.4866315789473684 0.6195789473684211
+literal T16 separators Fully Inductive
+23 0.5252608695652173 0.7295652173913043
+23 0.460304347826087 0.6239565217391304
+Strongest available extra H10 + selected H10 Transductive 0.574875
+Strongest available extra H10 + selected H10 Entity Inductive 0.6243333333333333
+Per metric upper H10 across listed entity baselines 0.6295555555555555
+Strongest available extra H10 + selected H10 Fully Inductive 0.6248695652173913
+per-column maxima Transductive
+16 0.4185 0.4185 
+4 0.47150000000000003 0.4715 [0.514, 0.33899999999999997, 0.493, 0.54]
+16 0.577125 0.5771 
+per-column maxima Entity Inductive
+18 0.4915 0.4915 
+12 0.47883333333333333 0.473 [0.6679999999999999, 0.642, 0.396, 0.611, 0.41100000000000003, 0.43799999999999994, 0.426, 0.396, 0.594, 0.396, 0.41200000000000003, 0.35600000000000004]
+18 0.6295555555555555 0.6296 
+per-column maxima Fully Inductive
+23 0.460304347826087 0.4593 
+12 0.294 0.2942 [0.459, 0.378, 0.274, 0.301, 0.127, 0.313, 0.091, 0.434, 0.307, 0.274, 0.291, 0.279]
+23 0.6252608695652174 0.6246 
