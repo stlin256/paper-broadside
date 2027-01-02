@@ -1,0 +1,24 @@
+Paper PDF
+URL: https://arxiv.org/pdf/2008.08692v1
+HTTP status: 200 (checked with curl -fsSI)
+SHA-256: e25a75dcd5c896439129415822969f1963dd7f525ca7c271c4a849252f335541
+Checked with pdftotext page-by-page. PDF has 10 pages.
+
+Bug source
+Commit: 63a8555162b2e0dbc7676d78e1e15aba158c53f9
+URL: https://raw.githubusercontent.com/YingtongDou/CARE-GNN/63a8555162b2e0dbc7676d78e1e15aba158c53f9/layers.py
+HTTP status: 200 (checked with curl -fsSI)
+SHA-256: dc3de992b6e588f41b58eb6877c65b0478ac5160d1edbf5246f98b98c189196e
+Target: weight_inter_agg, source lines 366-400, softmax call at line 386 uses dim=0.
+
+Fix source
+Commit: ac8490f296a63fabc422bc04acb0e6fb94a5fa95
+URL: https://raw.githubusercontent.com/YingtongDou/CARE-GNN/ac8490f296a63fabc422bc04acb0e6fb94a5fa95/layers.py
+HTTP status: 200 (checked with curl -fsSI)
+SHA-256: c9a7b10e61d1b99480366eb9d9dd4ba95b6cc142e5e05fa4ad51f47161ac3527
+Target: weight_inter_agg, source lines 366-400, softmax call at line 386 uses dim=1.
+
+Upstream notice
+URL: https://github.com/YingtongDou/CARE-GNN/blob/master/README.md#L34-L36
+HTTP status: 200 (checked with curl -fsSI)
+The project README says the weighted CARE-Weight aggregation had an error and that, after fixing it, the Figure 3 relation-weight convergence conclusion is wrong.

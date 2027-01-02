@@ -1,0 +1,17 @@
+Candidate: Enhancing Graph Neural Network-based Fraud Detectors against Camouflaged Fraudsters (CARE-GNN)
+Claim key: CARE-Weight softmax axis in weight_inter_agg, old dim=0 versus fixed dim=1
+
+[1] Local data/cases and submissions
+$ rg -ni --glob ... candidate-specific terms data/cases submissions
+RESULT: zero candidate-specific matches
+
+[2] Online registry.json
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | term-scan
+RESULT: matching string count = 0
+
+[3] All GitHub PR titles and bodies
+$ gh api --paginate --slurp "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" > /tmp/pb-all-prs-care.json
+PR pages: 5 PR records: 461
+RESULT: matching candidate-specific PR count = 0
+
+Conclusion: zero candidate-specific title/body hit in local cases, local submissions, online registry, and all PR title/body records.

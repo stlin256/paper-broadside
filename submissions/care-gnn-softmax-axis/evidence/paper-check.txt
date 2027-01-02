@@ -1,0 +1,15 @@
+PDF URL: https://arxiv.org/pdf/2008.08692v1
+PDF version: arXiv v1
+PDF SHA-256: e25a75dcd5c896439129415822969f1963dd7f525ca7c271c4a849252f335541
+Extraction: pdftotext -layout was run separately for each of the 10 PDF pages.
+
+Page 5, Section 3.4, Eq. (9)
+The paper defines inter-relation aggregation and says the relation-r filtering threshold p_r is directly used as the inter-relation aggregation weight. The same section states that weighting parameters are used to learn relation weights for other inter-relation aggregators.
+
+Page 6, Section 4.1.3 / 4.1.4
+The paper names CARE-Att, CARE-Weight, and CARE-Mean as variants that differ in the inter-relation aggregator.
+
+Page 8, Figure 3 and Section 4.4, Relation Weights
+The figure caption identifies the plotted training process as CARE-Weight on Yelp and Amazon. The Relation Weights paragraph claims the relation aggregation weights converge to the same value for all relations.
+
+The code/issue check is narrower than the paper's full results. It establishes the axis error in the CARE-Weight implementation and its effect on the relation-weight invariant. It does not rerun CARE-GNN training or re-estimate the paper's AUC/Recall tables.

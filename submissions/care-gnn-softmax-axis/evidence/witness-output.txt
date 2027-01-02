@@ -1,0 +1,76 @@
+{
+  "ast_target": "weight_inter_agg",
+  "bug": {
+    "commit": "63a8555162b2e0dbc7676d78e1e15aba158c53f9",
+    "output": [
+      [
+        1.619202922
+      ],
+      [
+        3.0
+      ]
+    ],
+    "relation_weight_row_sums": [
+      1.119202922,
+      1.880797078
+    ],
+    "relation_weights": [
+      [
+        0.119202922,
+        0.5,
+        0.5
+      ],
+      [
+        0.880797078,
+        0.5,
+        0.5
+      ]
+    ],
+    "softmax_axis": 0,
+    "source_sha256": "dc3de992b6e588f41b58eb6877c65b0478ac5160d1edbf5246f98b98c189196e",
+    "url": "https://raw.githubusercontent.com/YingtongDou/CARE-GNN/63a8555162b2e0dbc7676d78e1e15aba158c53f9/layers.py"
+  },
+  "fixed": {
+    "commit": "ac8490f296a63fabc422bc04acb0e6fb94a5fa95",
+    "output": [
+      [
+        1.333333333
+      ],
+      [
+        0.639041874
+      ]
+    ],
+    "relation_weight_row_sums": [
+      1.0,
+      1.0
+    ],
+    "relation_weights": [
+      [
+        0.333333333,
+        0.333333333,
+        0.333333333
+      ],
+      [
+        0.786986042,
+        0.106506979,
+        0.106506979
+      ]
+    ],
+    "softmax_axis": 1,
+    "source_sha256": "c9a7b10e61d1b99480366eb9d9dd4ba95b6cc142e5e05fa4ad51f47161ac3527",
+    "url": "https://raw.githubusercontent.com/YingtongDou/CARE-GNN/ac8490f296a63fabc422bc04acb0e6fb94a5fa95/layers.py"
+  },
+  "normal_control_zero_neighbors_equal": true,
+  "row_sum_invariant": {
+    "bug": [
+      1.119202922,
+      1.880797078
+    ],
+    "fixed": [
+      1.0,
+      1.0
+    ],
+    "fixed_rows_sum_to_one": true
+  },
+  "trigger_output_differs": true
+}

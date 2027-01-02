@@ -1,0 +1,10 @@
+Issue URL: https://github.com/YingtongDou/CARE-GNN/issues/5
+Title: Question about CARE-Weight Relation weight normalization
+State: closed
+Issue author_association: NONE
+Comment count: 1
+Comment id: 718337261
+Comment author_association: OWNER
+Comment created_at: 2020-10-29T03:31:56Z
+Comment text: Hi, Thanks for finding this issue! I will update the code later. With the new softmax, the CARE-weight will have better performance, and the relation weight values are more reasonable. If you find any other interesting issues, please feel free to point it out. I appreciate it a lot!
+Commit fix URL: https://github.com/YingtongDou/CARE-GNN/commit/ac8490f296a63fabc422bc04acb0e6fb94a5fa95

@@ -1,0 +1,17 @@
+CARE-Weight 把关系权重归一化到嵌入维，修复提交改为关系维；固定反例输出不同。
+CARE-GNN 的 CARE-Weight 用 softmax 学关系权重。论文第 8 页 §4.4 称其趋于相同，旧提交第 386 行却沿 `dim=0`（嵌入维）归一化。Issue #5 后改为 `dim=1`（关系维），README 承认 Figure 3 结论失效。AST 实跑两版真实函数，零邻居对照相同；非零反例输出改变，旧版关系权重行和不为 1，修复版均为 1。这里只证明轴失配及局部反例，未重跑训练。
+原说法 · 论文第 8 页 Figure 3 与 §4.4 的 “Relation Weights” 段落称，CARE-Weight 在 Yelp 与 Amazon 上的关系聚合权重随训练逐渐趋于所有关系相同。第 5 页 §3.4 说明关系权重属于跨关系聚合步骤。
+动手核对 · 打开固定旧提交的 `layers.py`，定位 `weight_inter_agg` 第 381–396 行，查看 `F.softmax(alpha, dim=0)`；再看修复提交同一位置。用 `alpha=[[0,0,0],[2,0,0]]`、三段邻居 `[[1,0],[0,2],[3,4]]`，令中心和权重矩阵为单位/零输入，分别执行两版函数。
+核对结果 · 旧版沿嵌入维归一化，关系权重行和为 1.119202922、1.880797078，输出为 `[[1.619202922],[3.0]]`。修复版沿关系维归一化，行和均为 1，输出为 `[[1.333333333],[0.639041874]]`。零邻居正常对照两版均为零，说明差异由该轴触发。结果来自 AST 实测。
+证据边界 · 这证明固定实现的 softmax 轴与“每个嵌入通道上的关系权重”归一化不一致，也证明该反例会改变聚合值。它没有证明论文所有 Yelp/Amazon 指标都因此改变，也没有估计 Figure 3 的整体偏差。若作者实际用过未公开的另一版代码或另行重算图表，影响范围需再对账。
+来源定位 · 论文 https://arxiv.org/abs/2008.08692（v1，pp.5、6、8；§3.4 Eq.(9)、§4.1.3–4.1.4、§4.4 Figure 3）。代码仓库 https://github.com/YingtongDou/CARE-GNN，旧/修复提交的 `layers.py:381-396` 分别为 `dim=0/1`；Issue https://github.com/YingtongDou/CARE-GNN/issues/5；README 更正见仓库 `README.md:34-36`。完整固定 URL、哈希和 HTTP 200 记录见附件。
+原文 · 代码
+	# compute relation weights using softmax
+	w = F.softmax(alpha, dim=⟦0⟧)
+批注　历史提交沿嵌入维 dim=0 做 softmax，三段关系的权重不会按关系维逐行归一化。
+63a85551，layers.py 第 385–386 行　https://github.com/YingtongDou/CARE-GNN/blob/63a8555162b2e0dbc7676d78e1e15aba158c53f9/layers.py#L385-L386
+对照 · 代码
+	# compute relation weights using softmax
+	w = F.softmax(alpha, dim=⟦1⟧)
+批注　修复提交把同一 softmax 轴改为关系维 dim=1，局部关系权重行和因此归一为 1。
+ac8490f2，layers.py 第 385–386 行　https://github.com/YingtongDou/CARE-GNN/blob/ac8490f296a63fabc422bc04acb0e6fb94a5fa95/layers.py#L385-L386

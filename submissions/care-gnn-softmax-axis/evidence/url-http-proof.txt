@@ -1,0 +1,7 @@
+200	https://github.com/YingtongDou/CARE-GNN/blob/63a8555162b2e0dbc7676d78e1e15aba158c53f9/layers.py#L381-L396
+200	https://github.com/YingtongDou/CARE-GNN/blob/ac8490f296a63fabc422bc04acb0e6fb94a5fa95/layers.py#L381-L396
+200	https://github.com/YingtongDou/CARE-GNN/issues/5
+200	https://github.com/YingtongDou/CARE-GNN/blob/master/README.md#L34-L36
+200	https://arxiv.org/pdf/2008.08692v1
+200	https://arxiv.org/abs/2008.08692
+200	https://github.com/YingtongDou/CARE-GNN/commit/ac8490f296a63fabc422bc04acb0e6fb94a5fa95
