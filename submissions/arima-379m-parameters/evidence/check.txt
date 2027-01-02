@@ -1,0 +1,18 @@
+Weather2K
+  ARIMA    参数 379.53M，训练 389.00 秒。自家模型 212.11M，126.53 秒
+           正文说它参数更少，表里反而更多。正文说它训练更快，表里反而更慢
+  Prophet  参数 379.71M，训练 356.80 秒。自家模型 212.11M，126.53 秒
+           正文说它参数更少，表里反而更多。正文说它训练更快，表里反而更慢
+Tourism Forecasting
+  ARIMA    参数 331.85M，训练 350.66 秒。自家模型 226.79M，104.08 秒
+           正文说它参数更少，表里反而更多。正文说它训练更快，表里反而更慢
+  Prophet  参数 371.11M，训练 334.90 秒。自家模型 226.79M，104.08 秒
+           正文说它参数更少，表里反而更多。正文说它训练更快，表里反而更慢
+
+ARIMA(5,1,5) 有 5 + 5 + 1 = 11 个参数，论文写 379,530,000 个，是它的 34,502,727 倍
+每个变量只有 2,000 个数据点，论文的参数是数据点的 189,765 倍
+
+重新下载的原文与 table4.csv 核对，全部一致
+  找到  models like ARIMA and Prophet have lower parameter counts and FLOPs
+  找到  longer training times compared to simpler methods like ARIMA or Prophet
+  找到  2,000 data points per variable

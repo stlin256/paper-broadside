@@ -1,0 +1,15 @@
+model,dataset,parameters_M,parameters_pm,flops_G,flops_pm,inference_ms,inference_pm,training_s,training_pm
+ARIMA,Weather2K,379.53,0.01,291.27,0.02,216.96,0.01,389.00,0.02
+ARIMA,Tourism Forecasting,331.85,0.01,274.29,0.01,274.15,0.02,350.66,0.02
+Prophet,Weather2K,379.71,0.02,317.52,0.01,318.12,0.02,356.80,0.01
+Prophet,Tourism Forecasting,371.11,0.02,213.92,0.01,366.21,0.02,334.90,0.01
+LSTM,Weather2K,207.67,0.02,295.59,0.02,226.62,0.01,308.91,0.02
+LSTM,Tourism Forecasting,252.55,0.02,244.67,0.02,267.50,0.01,320.52,0.02
+Transformer,Weather2K,221.03,0.02,283.21,0.01,379.43,0.02,382.83,0.02
+Transformer,Tourism Forecasting,256.36,0.02,313.11,0.01,319.48,0.02,382.83,0.01
+TFT,Weather2K,215.43,0.02,255.96,0.01,285.03,0.01,362.62,0.01
+TFT,Tourism Forecasting,389.53,0.02,230.03,0.01,345.64,0.01,330.16,0.02
+N-Beats,Weather2K,305.75,0.01,202.89,0.02,253.06,0.02,204.52,0.01
+N-Beats,Tourism Forecasting,331.20,0.01,231.01,0.02,321.18,0.01,339.56,0.02
+Ours,Weather2K,212.11,0.01,182.89,0.01,199.26,0.02,126.53,0.02
+Ours,Tourism Forecasting,226.79,0.01,150.15,0.01,140.19,0.01,104.08,0.02
