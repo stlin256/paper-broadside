@@ -2,7 +2,7 @@
 
 - 时间：2027-01-02 20:23（Asia/Shanghai）
 - 环境：本地 `astro dev`，`http://127.0.0.1:4321/paper-broadside/contribute/`，Chromium（Playwright headless），分支 `investigate/hle-calibration-last-bin`，基于 `origin/main` `c9e2aa6`。
-- 输入：`submissions/hle-calibration-last-bin/README.md` 的八段正文与 `## 证据摘抄` 区块，投稿类型选“评估挑战”，论文链接填 `arXiv:2501.14249v1`；网页表单未添加图片或附件。
+- 输入：`submissions/hle-calibration-last-bin/README.md` 的八段正文与 `## 证据摘抄` 区块，投稿类型选“评估挑战”（修订后按维护者建议改为“新主张”，并于 2027-01-02 23:17 复跑，见文末），论文链接填 `arXiv:2501.14249v1`；网页表单未添加图片或附件。
 
 ## 实际操作与观察
 
@@ -27,3 +27,8 @@
 ## 结论
 
 本地互动卡与两条证据摘抄均可正常预览、切换和复制；复制文本可独立说明对象、合成条件、发现、影响边界、替代解释、局限和来源，未把纯函数实测写成 HLE 端到端成绩重算。
+
+## 2027-01-02 23:17 修订后复核
+
+- 按维护者建议将投稿类型改为“新主张”，在本地 `/contribute/` 页面选择“新主张”，重新填入同一八段正文、论文链接与证据摘抄。
+- 实际：`#readerError` 为空；隐私提示为“未发现常见敏感字段。图片元数据与受限材料仍需人工检查。”；三步 `aria-pressed` 依次为 `true,false,false` → `false,true,false` → `true,false,false` → `false,false,true`；证据边界与来源定位始终可见；复制证据卡成功，剪贴板 1952 字符，与 `evidence/copied-evidence-card.txt` 逐字一致，含 `calib_err`、`range(len(bins) - 1)` 与 `⟦…⟧`。控制台有 1 条 403 资源错误，未阻断操作，无页面 JavaScript 异常。
