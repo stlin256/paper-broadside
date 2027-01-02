@@ -1,0 +1,19 @@
+四重查重：KTO / 2402.01306 / ContextualAI-HALOs
+
+[1] 本地 data/cases
+$ cd paper-broadside && rg -i -n -e 'KTO: Model Alignment as Prospect Theoretic Optimization' -e '2402\.01306' -e 'ContextualAI/HALOs' data/cases || true
+<no output>
+
+[2] 本地 submissions
+$ cd paper-broadside && rg -i -n -e 'KTO: Model Alignment as Prospect Theoretic Optimization' -e '2402\.01306' -e 'ContextualAI/HALOs' submissions || true
+<no output>
+
+[3] 在线 registry.json（根路径）
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | python3 -c 'import json,sys; d=json.load(sys.stdin); xs=d.get("cases",[]); hits=[(x.get("id"),x.get("title")) for x in xs if any(s in json.dumps(x,ensure_ascii=False).lower() for s in ["kto: model alignment as prospect theoretic optimization","2402.01306","contextualai/halos"])]; print("hits=",hits,"count=",len(hits))'
+hits= [] count= 0
+
+[4] 全部 GitHub PR
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json,sys; xs=json.load(sys.stdin); h=[x for x in xs if any(s in x["title"].lower() for s in ["kto","prospect theoretic","2402.01306","halos"])]; print("hits=",h,"count=",len(h))'
+hits= [] count= 0
+
+结论：四处均零命中。已避开用户列出的 SparseGPT、Wanda、LoRA、ORPO、DoLa、YaRN、BERT Adam、SimCLR、DINOv2、MobileNet、PPO、CQL、TD-MPC2、DreamerV3、D4RL、NGCF、OmniAnomaly、PDEBench、TFB、PointNet 等已有或在审主题。

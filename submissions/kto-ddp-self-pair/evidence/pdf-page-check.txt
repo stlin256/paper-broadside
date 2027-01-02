@@ -1,0 +1,14 @@
+论文版本核对
+- URL: https://arxiv.org/pdf/2402.01306v2
+- arXiv:2402.01306v2
+- PDF 页数: 18
+- 真实定位: PDF PDF 第 5 页（§4.1、式 7）与 PDF 第 6 页（KL Estimate 段，要求 i≠j），§4.1，式（7）和 “KL Estimate” 段
+- 关键条件: 估计 KL 时用同批不同输入输出的错配样本，索引要求 i 不能等于 j
+- PDF SHA-256: 75883ec8e1147e7c249b43c04559a94e3fc880403d70d02922e117ccebcaa0aa
+- HTTP 核对: PDF 直链 200，官方固定文件直链 200
+
+固定链接 HTTP 复核
+$ curl -L -s -o /dev/null -w '%{http_code} %{url_effective}\n' 'https://github.com/ContextualAI/HALOs/blob/4831988636b4cbc1c30c0bce78df568cf0f8103b/train/dataloader.py#L465-L555'
+200 https://github.com/ContextualAI/HALOs/blob/4831988636b4cbc1c30c0bce78df568cf0f8103b/train/dataloader.py#L465-L555
+$ curl -L -s -o /dev/null -w '%{http_code} %{url_effective}\n' 'https://arxiv.org/pdf/2402.01306v2'
+200 https://arxiv.org/pdf/2402.01306v2

@@ -1,0 +1,11 @@
+KTO 两进程各取一条时，两条样本都会配回自身
+KTO 用别的输入对应的回答估计训练参考值。两条样本放在同一个进程时，程序会交换回答。把它们分到两个进程，各自只有一条，也能通过总数检查。但两个进程都只在自己的列表里移位，结果各自取回了原回答。
+原说法 · 论文 v2 §4.1（PDF 第 6 页 KL Estimate 段）明确用同批中不对应的 yj 估计 KL，要求 i≠j。HALOs 的注释也说要取后继样本，并在第 465 行用 `microbatch_size * num_processes <= 1` 作为批大小检查条件。
+动手核对 · 把 (x0,y0) 和 (x1,y1) 分给两个进程，各自在本地从第 0 项开始编号，取下一项，越过末尾就回到第 0 项。再把两条放到同一个进程里重复操作。
+核对结果 · 模拟进程 0 和 1 的本地索引都是 [0]，配对分别为 (x0,y0) 和 (x1,y1)。合在一个批次时索引为 [1,0]，配对为 (x0,y1) 和 (x1,y0)。总样本数始终为 2。
+证据边界 · 用两次本地迭代模拟两个进程，未启动分布式训练。其他进程的样本没有进入本地列表。若每进程微批始终大于 1，本例不适用。未量化参考值或模型成绩变化。
+来源定位 · 论文 [arXiv:2402.01306v2](https://arxiv.org/abs/2402.01306v2) v2，PDF 第 5–6 页 §4.1（式（7）在第 5 页，KL Estimate 段在第 6 页）。代码 [HALOs train/dataloader.py](https://github.com/ContextualAI/HALOs/blob/4831988636b4cbc1c30c0bce78df568cf0f8103b/train/dataloader.py#L465-L555) 固定提交 `4831988636b4cbc1c30c0bce78df568cf0f8103b`，第 465、547–555 行。附件脚本只读 `--upstream` 文件并先验哈希。
+原文 · 代码
+                    indices = ⟦list(range(1, len(batch))) + [0]⟧
+批注　移位只按当前进程的批长度构造，本地仅一条时索引为 [0]。
+4831988，dataloader.py 第 550 行　https://github.com/ContextualAI/HALOs/blob/4831988636b4cbc1c30c0bce78df568cf0f8103b/train/dataloader.py#L550

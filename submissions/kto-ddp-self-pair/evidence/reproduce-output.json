@@ -1,0 +1,163 @@
+{
+  "sha256": "f98dd994ac039e2aea23f4f78f07aed5dfe557aeb3a25b8d92286cffdf04648a",
+  "cases": [
+    {
+      "name": "normal_microbatch_2",
+      "calls": [
+        {
+          "prefix": "target",
+          "prompt": "x0",
+          "generation": "y0"
+        },
+        {
+          "prefix": "target",
+          "prompt": "x1",
+          "generation": "y1"
+        },
+        {
+          "prefix": "KL",
+          "prompt": "x0",
+          "generation": "y1"
+        },
+        {
+          "prefix": "KL",
+          "prompt": "x1",
+          "generation": "y0"
+        }
+      ],
+      "outputs": [
+        {
+          "batch": [
+            {
+              "input_ids": [
+                1
+              ],
+              "attention_mask": [
+                1
+              ],
+              "status": "chosen",
+              "conversation": "x0",
+              "generation": "y0",
+              "prompt_id": "p0",
+              "score": 1
+            },
+            {
+              "input_ids": [
+                1
+              ],
+              "attention_mask": [
+                1
+              ],
+              "status": "rejected",
+              "conversation": "x1",
+              "generation": "y1",
+              "prompt_id": "p1",
+              "score": -1
+            }
+          ]
+        }
+      ],
+      "local_indices": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "rank_0",
+      "calls": [
+        {
+          "prefix": "target",
+          "prompt": "x0",
+          "generation": "y0"
+        },
+        {
+          "prefix": "KL",
+          "prompt": "x0",
+          "generation": "y0"
+        }
+      ],
+      "outputs": [
+        {
+          "batch": [
+            {
+              "input_ids": [
+                1
+              ],
+              "attention_mask": [
+                1
+              ],
+              "status": "chosen",
+              "conversation": "x0",
+              "generation": "y0",
+              "prompt_id": "p0",
+              "score": 1
+            }
+          ]
+        }
+      ],
+      "local_indices": [
+        [
+          0
+        ]
+      ],
+      "rank": 0
+    },
+    {
+      "name": "rank_1",
+      "calls": [
+        {
+          "prefix": "target",
+          "prompt": "x1",
+          "generation": "y1"
+        },
+        {
+          "prefix": "KL",
+          "prompt": "x1",
+          "generation": "y1"
+        }
+      ],
+      "outputs": [
+        {
+          "batch": [
+            {
+              "input_ids": [
+                1
+              ],
+              "attention_mask": [
+                1
+              ],
+              "status": "rejected",
+              "conversation": "x1",
+              "generation": "y1",
+              "prompt_id": "p1",
+              "score": -1
+            }
+          ]
+        }
+      ],
+      "local_indices": [
+        [
+          0
+        ]
+      ],
+      "rank": 1
+    },
+    {
+      "name": "skip_branch",
+      "calls": [],
+      "outputs": [],
+      "local_indices": []
+    }
+  ],
+  "guard": {
+    "1x1_rejected": true,
+    "1x2_rejected": false
+  },
+  "assertions": {
+    "normal_cross_pair": true,
+    "ddp_microbatch_one_self_pair": true,
+    "skip_branch_no_yield": true
+  }
+}

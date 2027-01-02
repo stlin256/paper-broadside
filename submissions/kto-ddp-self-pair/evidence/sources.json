@@ -1,0 +1,33 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_json_metadata": "CC BY 4.0",
+    "third_party": "Fixed links, hashes and brief attributed code excerpt under original terms. No relicensing."
+  },
+  "sources": [
+    {
+      "kind": "paper_pdf",
+      "title": "KTO: Model Alignment as Prospect Theoretic Optimization",
+      "url": "https://arxiv.org/pdf/2402.01306v2",
+      "version": "arXiv v2",
+      "location": "PDF page 5 (section 4.1, Equation (7)) and PDF page 6 (KL Estimate paragraph with i != j)",
+      "sha256": "75883ec8e1147e7c249b43c04559a94e3fc880403d70d02922e117ccebcaa0aa"
+    },
+    {
+      "kind": "official_code",
+      "title": "ContextualAI/HALOs train/dataloader.py",
+      "url": "https://github.com/ContextualAI/HALOs/blob/4831988636b4cbc1c30c0bce78df568cf0f8103b/train/dataloader.py#L465-L555",
+      "commit": "4831988636b4cbc1c30c0bce78df568cf0f8103b",
+      "location": "UnpairedPreferenceDataLoader.__iter__, lines 465 and 547-555",
+      "license": "Apache-2.0",
+      "sha256": "f98dd994ac039e2aea23f4f78f07aed5dfe557aeb3a25b8d92286cffdf04648a"
+    },
+    {
+      "kind": "project_license",
+      "title": "Paper Broadside DATA-LICENSE",
+      "url": "https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md",
+      "location": "data and derivative JSON metadata license",
+      "sha256": null
+    }
+  ]
+}
