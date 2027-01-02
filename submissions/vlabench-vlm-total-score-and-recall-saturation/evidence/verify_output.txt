@@ -1,0 +1,51 @@
+Code commit: cf588fe60c0c7282174fe979f5913170cfe69017
+utils.py SHA-256 verified: b3dc7d2a9943f0aaed5d2e60db9c5d78c747350fdc4ae19d4dc1953b141544ed
+seq_independent_task.json SHA-256 verified: 19a46a0bb4087374e30a54cdb2ba90aae93b7342af11612a1d090f6e4e35827d
+Seq-independent tasks: ['cook_dishes', 'texas_holdem']
+
+=== Minimal Check (Single Ground-Truth Sequence: M&T/add_condiment/example0) ===
+  Exact GT (pred == gt)                          | SR=100.00 PR=100.00 SPR=100.00 PM=100.00 | official_total= 80.00 eq6_total=100.00
+  Reversed Names + Original Params               | SR=100.00 PR=100.00 SPR=  0.00 PM=  0.00 | official_total= 80.00 eq6_total= 80.00
+  Blind Constant (IDs 0..19, rep=1, 129 steps)   | SR=100.00 PR=100.00 SPR=100.00 PM=  0.00 | official_total= 80.00 eq6_total= 90.00
+  Blind Constant (IDs 0..19, rep=5, 615 steps)   | SR=100.00 PR=100.00 SPR=100.00 PM=  0.00 | official_total= 80.00 eq6_total= 90.00
+
+=== Full Dataset Audit: VLABench/vlm_evaluation_v1.0 ===
+Dataset git commit: b432f0c69ec0731935ff49a916d460936a000624 (matches pinned b432f0c69ec0731935ff49a916d460936a000624: True)
+Total episodes: 4500
+Blind constant lengths: rep=1 -> 129 steps, rep=5 -> 615 steps
+
+--- Strategy: Exact Ground Truth (pred == gt) (errors=0) ---
+  M&T          (n= 900): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+  Spatial      (n= 800): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+  CommenSence  (n= 800): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+  Semantic     (n= 900): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+  PhysicsLaw   (n= 600): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+  Complex      (n= 500): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+  ALL          (n=4500): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+
+--- Strategy: Reversed Names + Original Params (errors=0) ---
+  M&T          (n= 900): SR=100.00  PR=100.00  SPR=  0.00  PM=  0.00  official_total= 80.00  eq6_total= 80.00
+  Spatial      (n= 800): SR=100.00  PR=100.00  SPR=  0.00  PM=  0.00  official_total= 80.00  eq6_total= 80.00
+  CommenSence  (n= 800): SR=100.00  PR=100.00  SPR=  0.00  PM=  0.00  official_total= 80.00  eq6_total= 80.00
+  Semantic     (n= 900): SR=100.00  PR=100.00  SPR=  0.00  PM=  0.00  official_total= 80.00  eq6_total= 80.00
+  PhysicsLaw   (n= 600): SR=100.00  PR=100.00  SPR=100.00  PM=100.00  official_total= 80.00  eq6_total=100.00
+  Complex      (n= 500): SR=100.00  PR=100.00  SPR= 17.33  PM= 22.35  official_total= 80.00  eq6_total= 83.97
+  ALL          (n=4500): SR=100.00  PR=100.00  SPR= 15.26  PM= 15.82  official_total= 80.00  eq6_total= 83.11
+
+--- Strategy: Blind Constant (IDs 0..19, rep=1, 129 steps) (errors=0) ---
+  M&T          (n= 900): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  Spatial      (n= 800): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  CommenSence  (n= 800): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  Semantic     (n= 900): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  PhysicsLaw   (n= 600): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  Complex      (n= 500): SR=100.00  PR= 99.84  SPR= 69.27  PM=  0.00  official_total= 79.94  eq6_total= 86.86
+  ALL          (n=4500): SR=100.00  PR= 99.98  SPR= 96.59  PM=  0.00  official_total= 79.99  eq6_total= 89.65
+
+--- Strategy: Blind Constant (IDs 0..19, rep=5, 615 steps) (errors=0) ---
+  M&T          (n= 900): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  Spatial      (n= 800): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  CommenSence  (n= 800): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  Semantic     (n= 900): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  PhysicsLaw   (n= 600): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  Complex      (n= 500): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
+  ALL          (n=4500): SR=100.00  PR=100.00  SPR=100.00  PM=  0.00  official_total= 80.00  eq6_total= 90.00
