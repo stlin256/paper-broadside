@@ -1,0 +1,8 @@
+Q-Frame short medium long overall 69.9 63.8 57.6 63.8
+mean 63.76666666666666666666666667 overall minus reference 0.0
+MaxInfo short medium long overall 63.8 69.9 63.8 57.6
+mean 65.83333333333333333333333333 overall minus reference -6.2
+LongVideoBench validation in both rows: 58.6
+subtitle control: 66.5 overall vs 57.6
+MaxInfo Qwen2-VL short medium long overall 72.5 62.0 51.8 62.1
+mean 62.1 overall minus reference 0.0
