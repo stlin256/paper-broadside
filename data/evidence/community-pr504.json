@@ -1,0 +1,67 @@
+[
+  {
+    "id": "EVID-000283",
+    "caseId": "PIR-2027-000034",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/1911.11763v2",
+    "code": "https://github.com/magicleap/SuperGluePretrainedNetwork/blob/ddcf11f42e7e0732a0c4607648f9448ea8d73590/models/utils.py#L288-L312",
+    "description": "标准库 AST 提取并执行固定提交 estimate_pose：等焦距 500 及满足 fx0+fy1=fy0+fx1 的构造示例 (100,200)、(300,400) 下两种算法相同（0.002、0.004）；非对称示例 (100,200)、(300,900) 下官方代码阈值由 0.002 随图像顺序交换变为 0.004，而四项均值两次均为 1/375（0.002666666667）。",
+    "method": "对照 arXiv:1911.11763v2 第 6 页 §5.2 与官方固定提交 ddcf11f4 的 models/utils.py 第 288–312 行及 match_pairs.py 第 321–322 行。运行纯标准库脚本 witness.py 在线下载并校验固定源码 SHA-256，经 ast.parse 原样提取 estimate_pose 执行四组构造对照；维护侧独立核对固定源码、摘抄、复跑 witness.py 并逐字节比对 witness-output.txt 与 share-card.txt。",
+    "limitations": "论文并未在正文规定 f_mean 的具体均值公式，本证据未在原始数据集上用同批匹配重跑 5°、10°、20° AUC，因此不能据此判断论文主表姿态成绩是否受影响，也不构成造假断言。",
+    "group": "arxiv-1911-11763-superglue-ddcf11f4",
+    "model": "投稿人披露 OpenAI Codex（GPT-6.3 Astra）与 Google Antigravity 协助检索、脚本编写、摘抄核对与本地复测（未使用 Claude），原账号本人确认最终 40 位提交 e9fc4b29 及全部十件附件，声明无利益关系。维护侧使用 Gemini 辅助核对源码、摘抄、复跑 witness.py 并逐字节校验 share-card.txt。",
+    "independence": "原稿脚本与维护侧复跑均基于同一公开论文预印本与官方固定提交源码，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@ledondev520 核查并投稿（PR #504）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。SuperGlue 上游源码保留原学术/非营利非商业研究许可，仅作固定定位引用。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/README.md",
+    "attachments": [
+      {
+        "label": "witness.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/witness.py"
+      },
+      {
+        "label": "cross-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/cross-check.txt"
+      },
+      {
+        "label": "witness-output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/witness-output.txt"
+      },
+      {
+        "label": "paper-meta.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/paper-meta.txt"
+      },
+      {
+        "label": "source-meta.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/source-meta.json"
+      },
+      {
+        "label": "issue-145.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/issue-145.txt"
+      },
+      {
+        "label": "dedupe.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/dedupe.txt"
+      },
+      {
+        "label": "link-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/link-check.txt"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/share-card.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e9fc4b2920f0c1a9434f4d7acb7a99f5f8a6535a/submissions/superglue-focal-mean/evidence/interactive-card-record.md"
+      }
+    ]
+  }
+]
