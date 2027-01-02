@@ -1,0 +1,4 @@
+identity cutoff=0.25 grid=49152/65536 sample=0.75000000 d_beta=0.75000000 d_inverse=0.75000000
+Pow(1) cutoff=0.25 grid=61440/65536 sample=0.93750000 d_beta=0.50000000 d_inverse=0.93750000
+identity cutoff=0.5 grid=32768/65536 sample=0.50000000 d_beta=0.50000000 d_inverse=0.50000000
+Pow(1) cutoff=0.5 grid=49152/65536 sample=0.75000000 d_beta=0.29289322 d_inverse=0.75000000
