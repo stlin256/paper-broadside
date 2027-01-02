@@ -1,0 +1,25 @@
+固定来源与版本核验
+
+论文
+- 固定版本：https://arxiv.org/abs/2609.25055v1 ，下载地址：https://arxiv.org/pdf/2609.25055v1.pdf
+- PDF SHA-256：ccbf1b38b28aa37e2e3541df0a7aaf8ae7d0481cab085f6e47b7dda487db0407
+- 实际执行：pdfinfo 确认 17 页；pdftotext -f 6 -l 8 -layout 2609.25055v1.pdf。
+- 第 6 页小节标题为 “2.1 Evaluation”，说明标准化答案抽取。
+- 第 7 页列出 Strict Matching、Relaxed Matching、式（1）ANLS 和 0.9 阈值。该页是本稿判断的唯一论文公式依据。
+- 第 8 页继续说明每题二元计分和准确率汇总。未用其他版本替代 v1。
+
+官方代码
+- 仓库：https://github.com/VLR-CVC/DocVQA2026
+- 固定 commit：https://github.com/VLR-CVC/DocVQA2026/commit/f0cc620b040e159380a2d9476608c54b5a774178
+- 文件：https://github.com/VLR-CVC/DocVQA2026/blob/f0cc620b040e159380a2d9476608c54b5a774178/eval_utils.py
+- 原始文件：https://raw.githubusercontent.com/VLR-CVC/DocVQA2026/f0cc620b040e159380a2d9476608c54b5a774178/eval_utils.py
+- 文件 SHA-256：3081f538386e76a79de27af30de18cee36a48188a0832c3e858359a11d404ea1
+- L27-L45：数字和单位解析正则把所有以数字开头的文本拆成 float 与剩余字符串。
+- L48-L67：抽取 FINAL ANSWER 并解析 ground-truth 候选。
+- L70-L103：严格数字、日期、版本分支。
+- L111-L120：只要候选答案被该正则解析出数字，就在严格匹配失败后直接返回 false。
+- L123-L136：仅对未被判为 numeric 的候选走 ANLS 文字匹配。
+
+复核命令（已实际运行）
+- PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/witness.py --upstream <固定 commit 的 eval_utils.py>
+- 结果见 witness-output.json。15 个对照通过。数字开头文本与混合候选两例均未调用文本相似度评分。

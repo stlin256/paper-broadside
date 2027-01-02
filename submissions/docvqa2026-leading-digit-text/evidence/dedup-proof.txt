@@ -1,0 +1,25 @@
+四重查重（2026-12-31 UTC）
+候选唯一主题：DocVQA2026 官方评测器把以数字开头的普通文本误判为数字+单位，跳过 ANLS。
+判定词：DocVQA2026、leading-digit text、numeric unit parser。
+
+[A1] local paper-broadside/data/cases
+$ rg -i -n -S "DocVQA2026|leading[- ]digit text|numeric unit parser" data/cases
+NO MATCH
+
+[A2] local paper-broadside/submissions
+$ rg -i -n -S "DocVQA2026|leading[- ]digit text|numeric unit parser" submissions
+NO MATCH
+Note: generic "DocVQA" mentions in the existing ST-VQA cross-task discussion were inspected and are not this parser defect.
+
+[B] online registry root URL
+$ curl -fLsS https://stlin256.github.io/paper-broadside/registry.json | python3 exact-topic scan
+case_count=180
+NO MATCH
+
+[C] all upstream PR titles (exact required command)
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title'
+pr_title_count=375
+NO MATCH
+
+[D] result
+A1/A2/B/C all report NO MATCH. The generic local DocVQA references are unrelated to this leading-digit parser behavior.

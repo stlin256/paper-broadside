@@ -1,0 +1,14 @@
+{
+  "slug": "docvqa2026-leading-digit-text",
+  "title": "DocVQA2026 的数字候选会让普通文本跳过相似度评分",
+  "scope": "computer vision / document VQA / OCR / multimodal evaluation",
+  "paper": "https://arxiv.org/abs/2609.25055v1",
+  "paper_version": "v1",
+  "upstream_repository": "https://github.com/VLR-CVC/DocVQA2026",
+  "upstream_commit": "f0cc620b040e159380a2d9476608c54b5a774178",
+  "upstream_file": "eval_utils.py",
+  "upstream_sha256": "3081f538386e76a79de27af30de18cee36a48188a0832c3e858359a11d404ea1",
+  "finding": "leading-digit text is classified as numeric and can bypass ANLS",
+  "license": "CC BY 4.0",
+  "ai_disclosure": "OpenAI Codex GPT-6.3 Astra assisted; Claude was not used"
+}

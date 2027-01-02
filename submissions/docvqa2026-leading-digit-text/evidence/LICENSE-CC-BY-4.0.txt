@@ -1,0 +1,5 @@
+CC BY 4.0
+
+The original structured metadata JSON in this submission is offered under
+Creative Commons Attribution 4.0 International. Attribution should cite the
+submission slug and the linked upstream sources.

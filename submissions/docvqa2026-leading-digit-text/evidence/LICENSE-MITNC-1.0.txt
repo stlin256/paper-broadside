@@ -1,0 +1,5 @@
+MITNC-1.0 (No Claude)
+
+The original code and documentation in this submission are licensed under
+MITNC-1.0 (No Claude). Third-party links, source identifiers, page references,
+and hashes remain under their respective owners' terms.

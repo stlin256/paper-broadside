@@ -1,0 +1,309 @@
+{
+  "upstream_sha256": "3081f538386e76a79de27af30de18cee36a48188a0832c3e858359a11d404ea1",
+  "case_count": 17,
+  "control_case_count": 15,
+  "control_failures": [],
+  "confirmed_findings": [
+    {
+      "name": "mixed_candidates",
+      "raw_prediction": "FINAL ANSWER: experiments",
+      "ground_truth": [
+        "experiment",
+        "2024"
+      ],
+      "expected": true,
+      "reason": "same text candidate with an additional numeric alternative",
+      "finding": true,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "experiments",
+      "pass": false
+    },
+    {
+      "name": "leading_digit_text_false_negative",
+      "raw_prediction": "FINAL ANSWER: 2024 report",
+      "ground_truth": "2024 reports",
+      "expected": true,
+      "reason": "paper ANLS similarity is 0.916666666667, above 0.9",
+      "finding": true,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "2024 report",
+      "pass": false
+    }
+  ],
+  "leading_digit_text": {
+    "name": "leading_digit_text_false_negative",
+    "raw_prediction": "FINAL ANSWER: 2024 report",
+    "ground_truth": "2024 reports",
+    "expected": true,
+    "reason": "paper ANLS similarity is 0.916666666667, above 0.9",
+    "finding": true,
+    "actual": false,
+    "relaxed_calls": [],
+    "extracted": "2024 report",
+    "pass": false
+  },
+  "all_cases": [
+    {
+      "name": "text_alone",
+      "raw_prediction": "FINAL ANSWER: experiments",
+      "ground_truth": "experiment",
+      "expected": true,
+      "reason": "10/11 exceeds 0.9",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [
+        {
+          "candidates": [
+            "experiment"
+          ],
+          "threshold": 0.9
+        }
+      ],
+      "extracted": "experiments",
+      "pass": true
+    },
+    {
+      "name": "mixed_candidates",
+      "raw_prediction": "FINAL ANSWER: experiments",
+      "ground_truth": [
+        "experiment",
+        "2024"
+      ],
+      "expected": true,
+      "reason": "same text candidate with an additional numeric alternative",
+      "finding": true,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "experiments",
+      "pass": false
+    },
+    {
+      "name": "strict_win_in_mixed_list",
+      "raw_prediction": "FINAL ANSWER: 2024",
+      "ground_truth": [
+        "experiment",
+        "2024"
+      ],
+      "expected": true,
+      "reason": "a strict match returns before the numeric fallback guard",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [],
+      "extracted": "2024",
+      "pass": true
+    },
+    {
+      "name": "strict_numeric_match",
+      "raw_prediction": "FINAL ANSWER: 50 kg",
+      "ground_truth": "50 kg",
+      "expected": true,
+      "reason": "numeric value and unit are identical",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [],
+      "extracted": "50 kg",
+      "pass": true
+    },
+    {
+      "name": "strict_numeric_unit_mismatch",
+      "raw_prediction": "FINAL ANSWER: 50 g",
+      "ground_truth": "50 kg",
+      "expected": false,
+      "reason": "numeric value matches but unit does not",
+      "finding": false,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "50 g",
+      "pass": true
+    },
+    {
+      "name": "date_match",
+      "raw_prediction": "FINAL ANSWER: 2024-01-01",
+      "ground_truth": "Jan 1 2024",
+      "expected": true,
+      "reason": "same calendar date after normalization",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [],
+      "extracted": "2024-01-01",
+      "pass": true
+    },
+    {
+      "name": "date_mismatch",
+      "raw_prediction": "FINAL ANSWER: 2024-01-02",
+      "ground_truth": "Jan 1 2024",
+      "expected": false,
+      "reason": "different calendar dates",
+      "finding": false,
+      "actual": false,
+      "relaxed_calls": [
+        {
+          "candidates": [
+            "jan 1 2024"
+          ],
+          "threshold": 0.9
+        }
+      ],
+      "extracted": "2024-01-02",
+      "pass": true
+    },
+    {
+      "name": "version_exact",
+      "raw_prediction": "FINAL ANSWER: 1.2.3",
+      "ground_truth": "1.2.3",
+      "expected": true,
+      "reason": "identical version-like strings",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [],
+      "extracted": "1.2.3",
+      "pass": true
+    },
+    {
+      "name": "version_mismatch",
+      "raw_prediction": "FINAL ANSWER: 1.2.4",
+      "ground_truth": "1.2.3",
+      "expected": false,
+      "reason": "different version-like strings",
+      "finding": false,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "1.2.4",
+      "pass": true
+    },
+    {
+      "name": "relaxed_text_match",
+      "raw_prediction": "FINAL ANSWER: Macadam & Gravel",
+      "ground_truth": "macadam gravel",
+      "expected": true,
+      "reason": "punctuation and case normalization leave identical text",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [
+        {
+          "candidates": [
+            "macadam gravel"
+          ],
+          "threshold": 0.9
+        }
+      ],
+      "extracted": "Macadam & Gravel",
+      "pass": true
+    },
+    {
+      "name": "leading_digit_text_false_negative",
+      "raw_prediction": "FINAL ANSWER: 2024 report",
+      "ground_truth": "2024 reports",
+      "expected": true,
+      "reason": "paper ANLS similarity is 0.916666666667, above 0.9",
+      "finding": true,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "2024 report",
+      "pass": false
+    },
+    {
+      "name": "multiple_ground_truth_variants",
+      "raw_prediction": "FINAL ANSWER: macadam gravel",
+      "ground_truth": "['macadam & gravel', 'macadam gravel']",
+      "expected": true,
+      "reason": "the best textual candidate is an exact match",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [
+        {
+          "candidates": [
+            "macadam gravel",
+            "macadam gravel"
+          ],
+          "threshold": 0.9
+        }
+      ],
+      "extracted": "macadam gravel",
+      "pass": true
+    },
+    {
+      "name": "malformed_ground_truth_literal",
+      "raw_prediction": "FINAL ANSWER: answer",
+      "ground_truth": "['answer'",
+      "expected": true,
+      "reason": "literal parsing falls back to the raw ground-truth string",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [
+        {
+          "candidates": [
+            "answer"
+          ],
+          "threshold": 0.9
+        }
+      ],
+      "extracted": "answer",
+      "pass": true
+    },
+    {
+      "name": "empty_answer",
+      "raw_prediction": "FINAL ANSWER: ",
+      "ground_truth": "",
+      "expected": true,
+      "reason": "both normalized strings are empty and ANLS is one",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [
+        {
+          "candidates": [
+            ""
+          ],
+          "threshold": 0.9
+        }
+      ],
+      "extracted": "",
+      "pass": true
+    },
+    {
+      "name": "missing_marker",
+      "raw_prediction": "answer without marker",
+      "ground_truth": "answer without marker",
+      "expected": false,
+      "reason": "the required extraction tag is absent",
+      "finding": false,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "answer without marker",
+      "pass": true
+    },
+    {
+      "name": "non_string_prediction",
+      "raw_prediction": 123,
+      "ground_truth": "123",
+      "expected": false,
+      "reason": "non-string prediction is converted, then has no extraction tag",
+      "finding": false,
+      "actual": false,
+      "relaxed_calls": [],
+      "extracted": "123",
+      "pass": true
+    },
+    {
+      "name": "invalid_date_falls_through",
+      "raw_prediction": "FINAL ANSWER: not a date",
+      "ground_truth": "not a date",
+      "expected": true,
+      "reason": "date parser raises and relaxed text matching handles the text",
+      "finding": false,
+      "actual": true,
+      "relaxed_calls": [
+        {
+          "candidates": [
+            "not date"
+          ],
+          "threshold": 0.9
+        }
+      ],
+      "extracted": "not a date",
+      "pass": true
+    }
+  ]
+}
