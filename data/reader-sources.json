@@ -173,5 +173,6 @@
   "EVID-000287": "submissions/terminal-bench-pytest-skip/README.md",
   "EVID-000288": "submissions/tora-grader-false-positives/README.md",
   "EVID-000289": "submissions/simpleqa-grader-format/README.md",
-  "EVID-000290": "submissions/seedbench-eval-keyerror/README.md"
+  "EVID-000290": "submissions/seedbench-eval-keyerror/README.md",
+  "EVID-000291": "submissions/hle-calibration-last-bin/README.md"
 }

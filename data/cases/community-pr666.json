@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000042",
+    "title": "Humanity's Last Exam",
+    "journal": "arXiv:2501.14249v12",
+    "published": "2026-10-19",
+    "paperUrl": "https://arxiv.org/abs/2501.14249v12",
+    "category": "评分实现",
+    "claim": "HLE 官方评估脚本 hle_eval/run_judge_results.py（固定提交 22ed3074）沿用 hendrycks/outlier-exposure 的 calib_err 实现，按置信度升序以每 100 条构造分箱并将末箱右端延伸至 len(confidence)，但汇总循环写为 range(len(bins) - 1)，导致最后 100 条（非整百样本时为末尾余数加 100 条）最高置信度样本从未计入 RMS 校准误差。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "若用论文各模型未公开的逐题预测与自报置信度补算最高置信度末箱，表 1 与表 2 的 Calibration Error 数值及“高于 70%”的概括会变化多少？",
+        "resolved": false
+      }
+    ]
+  }
+]
