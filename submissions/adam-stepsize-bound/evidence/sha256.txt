@@ -1,0 +1,11 @@
+935a5a15616961aff21529d86a754570028843407adfe858f1d18584b84293a7  adam-v1.pdf
+eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31  adam-v9.pdf
+bed22e29e5525e91329616ed8b9267afb77217e6eb1e5ac61e6ffff5d8384758  pytorch-adam.py
+2cb7579c54fe83b99ad6a9c5aaf032a5528c9125df2fb61b885a7f34129fa0f7  evidence/adam-stepsize-counterexample.png
+f6b47f2c5fcf5483b93a0907ebaf8ef12f7be8f4f23eb8cd4e8f1faeff0ff4c9  evidence/adam-v9-sec21-bound.png
+36af66ea49abf999167b097794767841a525a70e5c8a2b04eddc993b16b124c9  evidence/adam-v9-sec21-claim.png
+1c1ab8f1455bc1668fa7b42885a19a66284699c3ded48369d592b1be787ca86e  evidence/bounds-results.json
+098e2a2f3b6618a6c1185c2c7cac42eb6dc4c74df5b80601dcae4b31c49a57a3  evidence/stepsize_bounds.py
+6a161d3e87c19156891e40ec51a5d657fe5440c36f7cc8293a0a53332eae830a  evidence/stepsize_check.py
+cf98975994ab71a0ce3f6a4f86e257270721321bd5e610800fea072c112a90fc  evidence/version-comparison.json
+# 参考实现说明：pytorch-adam.py 为本地留档副本，正文引用其来源 https://github.com/pytorch/pytorch/blob/main/torch/optim/adam.py 第 404–412、416–432 行（BSD-3-Clause），本投稿不转发该文件。

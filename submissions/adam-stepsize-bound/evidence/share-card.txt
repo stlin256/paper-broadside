@@ -1,0 +1,5 @@
+【Paper Broadside 证据卡】
+论文：Adam: A Method for Stochastic Optimization (arXiv:1412.6980v9)
+发现：Adam 原论文 §2.1 关于有效步长上界的断言（Case B：|Δt| < α）在严格数学推导与数值反例下不成立。
+核心反例：当 β1=0.9, β2=0.99 时，构造梯度序列可使第 2 步有效步长达到 1.0011α；延长至 300 步可达 1.696α。
+授权：MITNC-1.0 / CC BY 4.0
