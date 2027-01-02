@@ -1,0 +1,5 @@
+Character CRF [83.38, 70.86, 79.38, 81.64] sum 315.26 mean 78.8150 reported 77.85 without-en 77.29333
+Byte CRF [83.79, 71.54, 79.43, 80.25] sum 315.01 mean 78.7525 reported 78.75 without-en 77.07333
+Byte minus Character per language 0.41 0.68 0.05 -1.39
+equal-weight gap -0.0625; reported +0.90
+common-weight upper bound 0.69; published lower bound 0.89
