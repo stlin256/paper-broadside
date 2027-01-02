@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000039",
+    "title": "ToRA: A Tool-Integrated Reasoning Agent for Mathematical Problem Solving",
+    "journal": "ICLR 2024 · arXiv:2309.17452v4",
+    "published": "2024-02-21",
+    "paperUrl": "https://arxiv.org/abs/2309.17452v4",
+    "category": "评分实现",
+    "claim": "ToRA 官方固定提交代码 src/eval/grader.py 的 math_equal 在数值百倍容差、去括号比对与 sympy 1.12 符号解析路径下会放行少解、多解、开闭区间不符与百倍误差；全量复算作者公开的四份模型输出（12,638 题）共有 48 道错题被判对，其中 ToRA-Code-34B MATH 占 26 题（剔除后由 51.0% 降至 50.4%，仍超过 50%）。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "ToRA 其余 8 个数学数据集及 7B/13B 模型未公开的逐题输出中，这四类评分器误判路径及约 5% 漏判各自影响了多少题？",
+        "resolved": false
+      }
+    ]
+  }
+]

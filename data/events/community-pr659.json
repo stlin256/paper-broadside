@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000285",
+    "caseId": "PIR-2027-000039",
+    "date": "2027-01-02",
+    "description": "登记 PR #659（7d0c9612）的 EVID-000288。锁定 ToRA 官方 math_equal 四类放行路径并在四份公开输出 12,638 题中核实 48 题误判（34B MATH 26 题，51.0%→50.4%，仍超 50%）；未评估漏判或未公开数据集。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/659"
+  }
+]
