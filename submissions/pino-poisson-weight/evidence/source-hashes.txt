@@ -1,0 +1,21 @@
+固定来源哈希（SHA-256）
+
+论文 PDF
+URL https://arxiv.org/pdf/2111.03794v2
+SHA-256 be511b5a14f966cc60bf7c56e708849c1cf772bfff24660b3038dc3beda77896
+版本 arXiv v2，访问日期 2026-12-31
+
+缺陷提交的上游源码
+URL https://raw.githubusercontent.com/neuraloperator/neuraloperator/c974096a91fe484ae4059810f6bdddc0c8922b0d/neuralop/losses/equation_losses.py
+固定提交 c974096a91fe484ae4059810f6bdddc0c8922b0d
+SHA-256 d5c3cade16ffba52ac4686a5f07b95745b3747ff7eb9fc84050d99682baf12e6
+
+修复提交的上游源码
+URL https://raw.githubusercontent.com/neuraloperator/neuraloperator/33c5f944e1575fe41927c0f2f0c9f9a4813df68c/neuralop/losses/equation_losses.py
+固定提交 33c5f944e1575fe41927c0f2f0c9f9a4813df68c
+SHA-256 eb14bf24c9580ddda33afdf2d71ef366fb86418259c7bf414fd5d3c0dfaf94b9
+
+当前主干源码
+URL https://raw.githubusercontent.com/neuraloperator/neuraloperator/a6648eeeb60fe0837f2d7d021517a945a159a0c8/neuralop/losses/equation_losses.py
+固定提交 a6648eeeb60fe0837f2d7d021517a945a159a0c8
+SHA-256 b9907a8ebfc5c39c0700cd314e9e97d2bc138ec1ddd668bda44b494fa178efa4

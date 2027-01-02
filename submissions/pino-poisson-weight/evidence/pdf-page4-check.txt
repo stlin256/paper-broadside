@@ -1,0 +1,7 @@
+PDF 原件核对
+
+来源 https://arxiv.org/pdf/2111.03794v2
+版本 arXiv v2，PDF 共 23 页，SHA-256 见 source-hashes.txt。
+执行方式 使用 pdftotext -f 4 -l 4 -layout 对第 4 页单页提取后人工核对，未复制整页文本。
+定位 第 4 页 §2.2，式 (3) 将 PDE 内部残差平方范数与边界误差平方范数相加，边界项带正权重 α。式 (4) 对动力学情形同样把内部、边界和初值项分别加权后相加。
+结论 论文给出的组合是加权项之和。代码 PoissonEqnLoss 的参数说明又明确写成 interior_weight 乘以 interior loss，因此旧版标量分支的加法把权重放错位置。

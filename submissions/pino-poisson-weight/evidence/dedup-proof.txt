@@ -1,0 +1,21 @@
+四重实时查重记录
+
+查重日期 2026-12-31
+候选唯一标识 arXiv:2111.03794v2，Physics-Informed Neural Operator，PoissonEqnLoss，neuraloperator/neuraloperator，整词 PINO。
+
+1. 本地 cases 与 submissions
+对 data/cases 和 submissions 做不区分大小写整词检索，以上五个标识均为 0 个文件命中。
+
+2. 在线登记库
+来源 https://stlin256.github.io/paper-broadside/registry.json，HTTP 200。
+对完整 JSON 检索以上五个标识，均为 0 次命中。
+
+3. GitHub 全量 PR 标题与正文
+来源 https://api.github.com/repos/stlin256/paper-broadside/pulls?state=all&per_page=100，HTTP 200。
+按 gh api --paginate 拉取全部 390 条 PR 后检索以上五个标识，均为 0 次命中。
+
+4. 排除清单复核
+用户给出的 47 篇排除项逐项检索未命中。本稿对象与既有 WeatherBench、TimeMixer、DLinear、DCRNN、MMAU、StreamSpeech 等案件无同论文或同代码对象重合。
+
+参考仓库只读状态
+查重与证据生成期间未在参考仓库写入、切换分支、启动浏览器或提交修改。最终状态仍为 main 分支工作区干净。

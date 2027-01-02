@@ -1,0 +1,11 @@
+PINO 旧版非字典分支在权重为零时仍计入内部损失
+PINO 训练时会合并方程内部和边界上的误差。假设内部损失是 100，边界损失是 0，想暂时关掉内部项，就把它的权重设成 0。旧版 PoissonEqnLoss 对非字典输入用加法，结果仍是 100。字典输入和修复版都得到 0。
+原说法 · 论文第 4 页式（3）组合内部残差和带权边界项。内部权重要乘到内部损失上这一具体约定，来自 PoissonEqnLoss 的参数说明。
+动手核对 · 固定内部损失 100、边界损失 0、边界权重 1。内部权重先取 0，再取 0.01。分别把权重与内部损失相加、相乘。两种输入分支能否都关掉内部项？
+核对结果 · 权重为 0 时，旧版非字典分支算出 100，修复版及两版字典分支均为 0。权重改成 0.01 时，非字典分支旧版为 100.01，修复版为 1。
+证据边界 · 上游已把加法改成乘法。这里用固定损失替身执行两版调用函数，验证数值组合。若始终传字典就不会触发该差异。未运行训练或测量梯度，也不能据此推算论文成绩。
+来源定位 · 论文 https://arxiv.org/pdf/2111.03794v2 arXiv v2，PDF 第 4 页 §2.2 式 (3)(4)。旧代码 https://github.com/neuraloperator/neuraloperator/blob/c974096a91fe484ae4059810f6bdddc0c8922b0d/neuralop/losses/equation_losses.py#L217-L224，固定提交 c974096。修复代码 https://github.com/neuraloperator/neuraloperator/blob/33c5f944e1575fe41927c0f2f0c9f9a4813df68c/neuralop/losses/equation_losses.py#L217-L224，固定提交 33c5f94。
+原文 · 代码
+            interior_loss = ⟦self.interior_weight +⟧ self.interior_loss(out, **kwargs)
+批注　非字典分支将权重与内部损失相加。第 219 行的字典分支使用乘法。
+c974096a，equation_losses.py 第 222 行　https://github.com/neuraloperator/neuraloperator/blob/c974096a91fe484ae4059810f6bdddc0c8922b0d/neuralop/losses/equation_losses.py#L222

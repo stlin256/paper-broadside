@@ -1,0 +1,37 @@
+{
+  "paper": {
+    "url": "https://arxiv.org/pdf/2111.03794v2",
+    "version": "arXiv v2",
+    "location": "PDF p.4, section 2.2, equations (3) and (4)",
+    "sha256": "be511b5a14f966cc60bf7c56e708849c1cf772bfff24660b3038dc3beda77896",
+    "license_note": "论文仅以公开链接作为定位，不在附件转载正文"
+  },
+  "bad_source": {
+    "url": "https://github.com/neuraloperator/neuraloperator/blob/c974096a91fe484ae4059810f6bdddc0c8922b0d/neuralop/losses/equation_losses.py#L217-L224",
+    "raw_url": "https://raw.githubusercontent.com/neuraloperator/neuraloperator/c974096a91fe484ae4059810f6bdddc0c8922b0d/neuralop/losses/equation_losses.py",
+    "commit": "c974096a91fe484ae4059810f6bdddc0c8922b0d",
+    "sha256": "d5c3cade16ffba52ac4686a5f07b95745b3747ff7eb9fc84050d99682baf12e6",
+    "location": "PoissonEqnLoss.__call__, scalar else branch, source line 222",
+    "license_note": "第 222 行短摘抄保留原许可与语境，不重新授权"
+  },
+  "fix_source": {
+    "url": "https://github.com/neuraloperator/neuraloperator/blob/33c5f944e1575fe41927c0f2f0c9f9a4813df68c/neuralop/losses/equation_losses.py#L217-L224",
+    "raw_url": "https://raw.githubusercontent.com/neuraloperator/neuraloperator/33c5f944e1575fe41927c0f2f0c9f9a4813df68c/neuralop/losses/equation_losses.py",
+    "commit": "33c5f944e1575fe41927c0f2f0c9f9a4813df68c",
+    "sha256": "eb14bf24c9580ddda33afdf2d71ef366fb86418259c7bf414fd5d3c0dfaf94b9",
+    "location": "PoissonEqnLoss.__call__, scalar else branch, source line 222",
+    "license_note": "第 222 行短摘抄保留原许可与语境，不重新授权"
+  },
+  "upstream_fix": {
+    "url": "https://github.com/neuraloperator/neuraloperator/pull/619",
+    "location": "merged PR #619 titled Fix the small bug for PINO loss",
+    "license_note": "公开上游修复记录，仅作版本证据"
+  },
+  "current_main": {
+    "url": "https://github.com/neuraloperator/neuraloperator/blob/a6648eeeb60fe0837f2d7d021517a945a159a0c8/neuralop/losses/equation_losses.py#L279-L285",
+    "commit": "a6648eeeb60fe0837f2d7d021517a945a159a0c8",
+    "sha256": "b9907a8ebfc5c39c0700cd314e9e97d2bc138ec1ddd668bda44b494fa178efa4",
+    "location": "current main scalar branch uses multiplication",
+    "license_note": "公开当前代码定位"
+  }
+}
