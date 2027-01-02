@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000288",
+    "caseId": "PIR-2027-000042",
+    "date": "2027-01-02",
+    "description": "登记 PR #666（920526c6）的 EVID-000291。锁定 HLE 官方 run_judge_results.py 沿用 Hendrycks calib_err 的 range(len(bins) - 1) 跳过最高置信度末箱（n=2,500 末箱 100 条高置信全错返回 0.0 vs 0.180，n=2,158 末箱 158 条返回 0.0 vs 0.243526）；未取得论文逐题预测重算表值。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/666"
+  }
+]
