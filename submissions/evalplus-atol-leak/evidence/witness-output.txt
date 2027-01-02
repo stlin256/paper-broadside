@@ -1,0 +1,17 @@
+HTTP_STATUS 200
+SOURCE_SHA256 3c833c39b842e33f251c83db4347e0a95191909f23b390c12d73ab29a28a4daf
+FUNCTION_LINES {'is_floats': 111, 'unsafe_execute': 122}
+ATOL_REBIND_LINE 196
+FLOAT_ARMS_ATOL 1e-06
+INTEGER_ERROR 50
+RTOL_SLACK 100.0
+SINGLE_INT_CONTROL {'details': [False], 'stat': 0, 'progress': 1}
+FLOAT_FIRST_ORDER {'details': [True, True], 'stat': 0, 'progress': 2}
+INT_FIRST_ORDER {'details': [False, True], 'stat': 0, 'progress': 2}
+FLOAT_FIRST_FAST_CHECK {'details': [True, True], 'stat': 0, 'progress': 2}
+INT_FIRST_FAST_CHECK {'details': [False], 'stat': 1, 'progress': 1}
+BOUNDARY 100 fast_check False float_first {'details': [True, True], 'stat': 0, 'progress': 2} integer_first {'details': [False, True], 'stat': 0, 'progress': 2}
+BOUNDARY 100 fast_check True float_first {'details': [True, True], 'stat': 0, 'progress': 2} integer_first {'details': [False], 'stat': 1, 'progress': 1}
+BOUNDARY 101 fast_check False float_first {'details': [True, False], 'stat': 0, 'progress': 2} integer_first {'details': [False, True], 'stat': 0, 'progress': 2}
+BOUNDARY 101 fast_check True float_first {'details': [True, False], 'stat': 1, 'progress': 2} integer_first {'details': [False], 'stat': 1, 'progress': 1}
+Only executed inputs are listed. With fast_check off, stat=0 means completion, not all passed.

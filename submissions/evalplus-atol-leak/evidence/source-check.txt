@@ -1,0 +1,16 @@
+Upstream source checked
+https://github.com/evalplus/evalplus/tree/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e
+https://raw.githubusercontent.com/evalplus/evalplus/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus/eval/__init__.py
+
+Pinned commit
+26d6d00bb1fd0fa37f39c99d5290da67891d1c5e
+Commit subject: feat: enable Intel Gaudi platform (#283)
+
+Fetch and integrity
+HTTP status 200
+SHA-256 3c833c39b842e33f251c83db4347e0a95191909f23b390c12d73ab29a28a4daf
+
+Code locations
+unsafe_execute begins at line 122. Its per-input loop begins at line 150. The float check is at lines 195-196, where the function parameter atol is rebound to 1e-6. The subsequent comparison is at lines 197-205 and reuses that same variable for later inputs. The witness extracts and runs the upstream unsafe_execute AST from the pinned URL.
+
+No upstream source text is copied into this evidence file.

@@ -1,0 +1,12 @@
+Paper source
+https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf
+
+Pinned artifact
+SHA-256 d093684d4fad09ee372bd5195c2f040819b518549915033d9d5289be9a7b53ad
+Pages 15 total, checked with pdftotext -f 15 -l 15 -layout
+
+Location checked
+Appendix A, “Detailed Experimental Setup”, paragraph “Test oracles.”, page 15. The paper states that an LLM-produced solution is regarded to be correct if for all test inputs it returns values that match the expected outputs within a reasonable run time, that exact matching is performed by default, and that for floating-point comparisons absolute differences are tolerated to the degrees annotated in HumanEval or 10^-6 if not annotated.
+
+Interpretation used in this submission
+The page-level rule distinguishes the floating-point exception from the default exact-match path. It does not authorize mutating function-scoped `atol` across loop iterations so later integer test cases switch from exact matching to `np.allclose(..., rtol=1e-07, atol=1e-6)`.

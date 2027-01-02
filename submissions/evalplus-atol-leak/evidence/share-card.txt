@@ -1,0 +1,13 @@
+EvalPlus 先测浮点数，可能让有误差的整数也通过
+EvalPlus 用测试用例判断生成的程序是否正确。固定版本遇到浮点期望值会放宽误差，进入下一例时没恢复。假设整数应为十亿，程序多算了 50。先测这道整数题会失败，先测一个答对的浮点数再测它却能通过。这个例子用替身复算近似比较，未重算榜单。
+原说法 · EvalPlus 论文 NeurIPS 2023 版附录 A 第 15 页「Test oracles」称，生成程序须对所有测试输入返回匹配期望值的结果，默认精确匹配；仅浮点比较按标注值或未标注时的 `10^-6` 绝对误差处理。
+动手核对 · 初始绝对容差为 0。浮点例期望和输出均为 0.5，整数例期望为十亿，输出分别多 50、100、101。每组都交换两例顺序。按相对容差 10⁻⁷ 乘十亿，再加 10⁻⁶，判断哪些偏差能通过。
+核对结果 · 执行固定函数并用替身计算近似比较。浮点例在前时，整数误差 50、100 通过，101 失败，阈值为 100.000001。整数例在前时三者都失败。快速检查遇错即停，未执行项不计入结果。
+证据边界 · 本例只针对初始容差为零、同一次调用中混合浮点和整数期望值的路径。纯整数列表不会触发这次容差变化。未运行完整评测器或核查历史榜单样本。
+来源定位 · [NeurIPS 2023 论文 PDF](https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf#page=15)（arXiv:2305.01210）附录 A「Test oracles」第 15 页；[固定代码提交](https://github.com/evalplus/evalplus/tree/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e) `evalplus/eval/__init__.py` 第 122、150、195–205、274–281 行及 `evalplus/evaluate.py` 第 97–118 行。原件 SHA-256 见附件。
+原文 · 代码
+                    if atol == 0 and is_floats(exp):
+                        ⟦atol = 1e-6⟧  # enforce atol for float comparison
+                    if not exact_match and atol != 0:
+批注　逐例循环把函数参数改成非零值，下一轮比较仍读取它。
+26d6d00b，__init__.py 第 195–197 行　https://github.com/evalplus/evalplus/blob/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus/eval/__init__.py#L195-L197
