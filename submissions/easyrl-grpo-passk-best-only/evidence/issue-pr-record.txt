@@ -1,0 +1,7 @@
+Issue/PR verification via GitHub REST API (2026-12-31):
+- Issue #585 exact title: “GRPO_PASSK implementation mismatch with paper causes training collapse”; state closed; opened 2025-12-15; issue author TianjiaoTsao; author_association NONE; URL https://github.com/hiyouga/EasyR1/issues/585.
+- Issue #585 explicitly says only the best response should have non-zero advantage and identifies stale non-best scores in `compute_grpo_passk_outcome_advantage` at commit `4d13ebe`, lines 220–266.
+- PR #586 exact title: “[algo] fix grpo passk”; state closed, merged=true; merged_at 2025-12-28T16:15:09Z; author hiyouga; author_association OWNER; URL https://github.com/hiyouga/EasyR1/pull/586.
+- PR #586 modifies `verl/trainer/core_algos.py` lines 220–267 by adding `advantages = torch.zeros_like(scores)`, writing the best-only value into `advantages[i_max]`, and returning `advantages * response_mask`.
+- Old source commit: `4d13ebe55ad75230305e58a3e9cf48cd58042258`; SHA-256 of fetched upstream `core_algos.py` at the old commit: 6ceafc31738f423910b1cb99ecda4e1a023a08068b32b6eb843c24c67f7980b2.
+- Fix source commit (PR head): `4c04e9d68a1882fe7ddcd6e853cb414017d9e247`; SHA-256 of fetched upstream `core_algos.py` at the fix commit: 9d0bd0ff116f8cfe554022d79e76d8cdc6bf5f31c7cae67e384fa59d2ce72733.

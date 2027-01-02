@@ -1,0 +1,13 @@
+EasyR1 旧版 Pass@k 把非最佳回报带入优势
+论文只让组内最佳生成有非零优势。EasyR1 旧版把每行 2 个有效位置、掩码全为 1 的 `scores` 直接返回，输入每个有效 token 为 `1.309/0.5/0.25`，所以行和是 `2.6186/1/0.5`；修复版仅最佳行保留 `1.309`，其余行清零。固定提交见证证明路径差异，不等同成绩变化。
+原说法 · 论文 §3.1 第 3 页的 Pass@k 段落将优势定义为 `max(r1:k)−max(r−i)`，明确只有最佳生成有非零优势，最佳与次佳相等时不更新。EasyR1 旧函数文档字符串亦写着 “Only the best response per group gets a non-zero advantage”。
+动手核对 · 在本目录运行 `python3 evidence/witness.py`。输入三行各 2 个有效位置，`response_mask` 全为 1，逐有效 token 回报为 `1.309/0.5/0.25`。脚本抓取旧、修复提交，校验整文件 SHA-256，用 AST 执行同一函数并比较每行和。
+核对结果 · 实测旧提交每行优势和为 `[2.6186078257, 1.0, 0.5]`，对应逐 token 的 `[1.3093039129, 0.5, 0.25]`；修复提交为 `[2.6186078257, 0.0, 0.0]`。旧实现带入非最佳原始回报，PR #586 的零初始化修复消除了该差异。
+证据边界 · 这证明固定旧提交与论文公式不一致，也复核了上游已合并修复。它没有重跑语言模型训练，不能单独推断历史成绩下降幅度，也不能证明所有实验都使用该旧提交。若另有未公开的调用方先清零优势，影响需另查。
+来源定位 · 论文 https://arxiv.org/pdf/2503.19595v2 第 3 页 §3.1 Pass@k 段；旧码 https://github.com/hiyouga/EasyR1/blob/4d13ebe55ad75230305e58a3e9cf48cd58042258/verl/trainer/core_algos.py ；修复 https://github.com/hiyouga/EasyR1/blob/4c04e9d68a1882fe7ddcd6e853cb414017d9e247/verl/trainer/core_algos.py ；Issue #585 与已合并 PR #586（https://github.com/hiyouga/EasyR1/pull/586）。
+原文 · 代码
+        scores[i_max] = (r_max - r_second_max) / (torch.std(torch.tensor(id2score[idx])) + eps)
+
+        returns = ⟦scores.unsqueeze(-1)⟧ * response_mask
+批注　旧版只改最佳索引，其他行沿用 `scores` 的逐行和；随后把同一行值复制到每个有效位置。
+4d13ebe5，core_algos.py 第 261–263 行　https://github.com/hiyouga/EasyR1/blob/4d13ebe55ad75230305e58a3e9cf48cd58042258/verl/trainer/core_algos.py#L261-L263

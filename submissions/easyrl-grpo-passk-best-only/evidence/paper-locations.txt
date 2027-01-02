@@ -1,0 +1,6 @@
+Fixed paper PDF: arXiv:2503.19595v2, downloaded 2026-12-31 from https://arxiv.org/pdf/2503.19595v2
+Title: Optimizing Language Models for Inference Time Objectives using Reinforcement Learning
+PDF SHA-256: 735eb7e29c1313af341c4d38292d90b27cfd9788c074b2a6e51f9492c5a88dbf
+`pdftotext -layout` page audit:
+- PDF p. 3, Sec. 3.1, paragraph beginning “Pass@k: f(y) = max(r1 ... rk)”. It states Ai = max(r1:k) − max(r−i), followed by the unnumbered rewrite `(r_(k) − r_(k−1)) ∇θ log πθ(y_(k)|x)` and explicitly notes: “i.e., the advantage is non-zero only for the best generation y_(k)” and “if the second best and the best reward are the same, there is no incentive in updating the policy.”
+- PDF p. 3, Sec. 3.2 (right column), reiterates that “for the pass@k, Ai is only non-zero for the reward maximizing generation.”

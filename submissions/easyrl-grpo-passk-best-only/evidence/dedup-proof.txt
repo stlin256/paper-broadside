@@ -1,0 +1,7 @@
+Candidate: GRPO-Pass@k (arXiv:2503.19595), EasyR1 `compute_grpo_passk_outcome_advantage` non-best advantages.
+Timestamp: 2026-12-31 UTC; four-way dedup performed immediately after candidate selection.
+Local `paper-broadside/data/cases`: zero matches for terms GRPO_PASSK, GRPO Pass@k, Pass@k advantage, 2503.19595, EasyR1, compute_grpo_passk_outcome_advantage.
+Local `paper-broadside/submissions`: zero matches for the same terms. Existing `cruxeval-passk-omission-denominator` is a different paper and denominator issue.
+Online registry `https://stlin256.github.io/paper-broadside/registry.json`: zero matches for the same terms (verified by exact case-insensitive substring scan).
+GitHub PR API `gh api --paginate --slurp repos/stlin256/paper-broadside/pulls?state=all&per_page=100`: zero title/body matches for the same terms across all returned PRs.
+Conclusion: no duplicate title/topic hit in the four required sources.
