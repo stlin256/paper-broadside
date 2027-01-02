@@ -1,0 +1,120 @@
+{
+  "method": "AST extract and execute",
+  "commits": {
+    "initial": {
+      "commit": "9b944c4b432d3cea5d5995fa65b8235a0edd686d",
+      "ast_function": "get_magnetic_signed_Laplacian",
+      "source_sha256": "bace330a06dc3ec99391aac16c607a0478ad0f66fd7d2ec2186f9d590ce43511",
+      "q0": 0.5,
+      "q0_over_two": 0.25,
+      "zero_control": {
+        "real": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "imag": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "at_paper_q0": {
+        "real": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "imag": [
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.0,
+          0.0
+        ]
+      },
+      "at_half_q0": {
+        "real": [
+          -3.061616997868383e-17,
+          -3.061616997868383e-17,
+          0.5,
+          0.5
+        ],
+        "imag": [
+          -0.5,
+          0.5,
+          0.0,
+          0.0
+        ]
+      },
+      "phase_rad_paper_q0": [
+        3.141592653589793,
+        -3.141592653589793
+      ],
+      "phase_rad_half_q0": [
+        1.5707963267948966,
+        -1.5707963267948966
+      ]
+    },
+    "latest": {
+      "commit": "da5cfd40ba10f21d3843b6c00e3ab29773d5f042",
+      "ast_function": "get_magnetic_signed_Laplacian",
+      "source_sha256": "1925fa8241f207030c89ceed70e8768aad412a774527d46411fb9ec959887b65",
+      "q0": 0.5,
+      "q0_over_two": 0.25,
+      "zero_control": {
+        "real": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "imag": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "at_paper_q0": {
+        "real": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "imag": [
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.0,
+          0.0
+        ]
+      },
+      "at_half_q0": {
+        "real": [
+          -3.061616997868383e-17,
+          -3.061616997868383e-17,
+          0.5,
+          0.5
+        ],
+        "imag": [
+          -0.5,
+          0.5,
+          0.0,
+          0.0
+        ]
+      },
+      "phase_rad_paper_q0": [
+        3.141592653589793,
+        -3.141592653589793
+      ],
+      "phase_rad_half_q0": [
+        1.5707963267948966,
+        -1.5707963267948966
+      ]
+    }
+  },
+  "conclusion": "For the unit edge, q0/2=0.25 preserves direction at +/-pi/2. At q0=0.5 the phases +/-pi coincide after exponentiation."
+}

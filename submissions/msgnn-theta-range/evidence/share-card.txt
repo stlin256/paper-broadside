@@ -1,0 +1,11 @@
+MSGNN 相位可为负，单位边在上限处失去方向
+MSGNN 用复数相位区分一条边的两个方向。论文写相位在 0 到 π 之间，上游已更正为 −π 到 π。对单条单位边，按论文上限取值时，正、反方向分别转了半圈，落在同一个点。把上限减半后各转四分之一圈，虚部一正一负，又能区分方向。
+原说法 · LoG 论文第 4 页第 3.2 节定义 `q₀=1/[2 maxᵢⱼ(Aᵢⱼ−Aⱼᵢ)]`，声称 `Θ⁽q⁾` 元素属于 `[0,π]`，同时又声明 `Θ⁽q⁾` 反对称并用 `Θᵢⱼ⁽q⁾=2πq(Aᵢⱼ−Aⱼᵢ)` 编码边方向。
+动手核对 · 取单条单位边，两个方向的权重分别为 1 和 0，故 q₀=1/2。把 q=0、q₀/2、q₀ 代入相位公式 2πq(±1)。比较两个方向的复指数，再核对见证里的拉普拉斯矩阵非对角项。
+核对结果 · 两版函数在替身上结果一致。q=0 时虚部为零。上游建议的 q₀/2 正是 0.25，相位 ±π/2，非对角项虚部为 (−0.5,+0.5)，可区分方向。q₀=0.5 时相位 ±π，复指数同为 −1，虚部绝对值约 6.12×10⁻¹⁷。
+证据边界 · 在 0<q≤q₀、方向权重差非零时，正反相位只有达到 ±π 才会这样重合。取 q₀ 时只有绝对权重差最大的边达到端点。q=0 则根本不编码方向。未重训或比较论文成绩。
+来源定位 · 论文 https://proceedings.mlr.press/v198/he22c/he22c.pdf （PMLR 198）PDF 第 4 页 §3.2 `q₀` 与式 (1)–(2)；代码 https://github.com/SherylHYX/MSGNN/blob/da5cfd40ba10f21d3843b6c00e3ab29773d5f042/src/get_magnetic_signed_Laplacian.py#L80 ；更正 https://github.com/SherylHYX/MSGNN/blob/da5cfd40ba10f21d3843b6c00e3ab29773d5f042/README.md#L115 。
+原文 · 代码
+    edge_weight_q = torch.exp(1j * ⟦2* np.pi * q * edge_attr[:, 1]⟧)
+批注　复指数中的相位随 q 和两个方向的边权差共同变化。
+da5cfd40，get_magnetic_signed_Laplacian.py 第 80 行　https://github.com/SherylHYX/MSGNN/blob/da5cfd40ba10f21d3843b6c00e3ab29773d5f042/src/get_magnetic_signed_Laplacian.py#L80

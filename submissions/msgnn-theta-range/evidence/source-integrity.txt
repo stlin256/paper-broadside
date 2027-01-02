@@ -1,0 +1,18 @@
+Official repository: https://github.com/SherylHYX/MSGNN
+Target: src/get_magnetic_signed_Laplacian.py
+
+Online fixed commits fetched and SHA-256 checked by evidence/witness.py:
+- initial 9b944c4b432d3cea5d5995fa65b8235a0edd686d
+  SHA-256 bace330a06dc3ec99391aac16c607a0478ad0f66fd7d2ec2186f9d590ce43511
+- latest da5cfd40ba10f21d3843b6c00e3ab29773d5f042
+  SHA-256 1925fa8241f207030c89ceed70e8768aad412a774527d46411fb9ec959887b65
+
+Repository history check:
+  git log --oneline --follow -- src/get_magnetic_signed_Laplacian.py
+  da5cfd4 complex computation fdirectly, trainable q fixes, and target_to_sources fixes
+  9b944c4 initial code base
+
+No separate upstream repair commit for this paper range typo was found in that file history.
+The current upstream README explicitly calls the LoG published range a minor error and states
+that the entries are [-pi,pi]. The witness compares both code commits and executes the same
+upstream function AST on a normal q=0 control and q=0.25 trigger.

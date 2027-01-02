@@ -1,0 +1,30 @@
+Four-way deduplication proof for candidate: MSGNN / magnetic signed Laplacian phase-range typo
+Search terms are the exact candidate title and method name. A zero match is required before drafting.
+
+[1] Local data/cases and submissions
+Command:
+  rg -n -i -e 'MSGNN' -e 'magnetic signed Laplacian' paper-broadside/data/cases paper-broadside/submissions
+Result:
+  exit status 1, no matching lines.
+
+[2] Local submissions-only title/body check
+Command:
+  rg -n -i -e 'MSGNN' -e 'magnetic signed Laplacian' paper-broadside/submissions
+Result:
+  exit status 1, no matching lines.
+
+[3] Online registry
+Command:
+  curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | python3 -c 'import json,sys; d=json.load(sys.stdin); s=json.dumps(d,ensure_ascii=False).lower(); terms=("msgnn","magnetic signed laplacian"); print("registry_type="+type(d).__name__); print("matches="+str(sum(t in s for t in terms)))'
+Result:
+  registry_type=dict
+  matches=0
+
+[4] All GitHub pull requests, title and body
+Command:
+  gh api --paginate --slurp "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" | python3 -c 'import json,sys; d=json.load(sys.stdin); prs=[p for page in d for p in page]; terms=("msgnn","magnetic signed laplacian"); hits=[p for p in prs if any(t in ((p.get("title","")+"\n"+p.get("body","")).lower()) for t in terms)]; print("pull_requests_scanned="+str(len(prs))); print("matching="+str(len(hits)))'
+Result:
+  pull_requests_scanned=437
+  matching=0
+
+Conclusion: zero candidate matches across all four required routes at the time of check.
