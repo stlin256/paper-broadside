@@ -1,0 +1,14 @@
+MMDetection 过滤掉全部框后，有掩码时可能先报错
+图像增强可能删掉全部目标框。MMDetection 的 Albu 后处理可以跳过没有标注的图片。但当它按空索引筛选掩码，再读取第一张掩码的尺寸时，跳过图片的判断还没执行。相同空索引下，去掉掩码字段就能正常跳过。
+原说法 · 固定版源码文档第 1598–1599 行把 skip_img_without_anno 定义为增强后没有标注时跳过图片。MMDetection 论文 arXiv:1906.07155v1 第 1 页把工具箱定位为目标检测与实例分割的训练、推理和基准平台。按该接口约定，全部框被过滤时应返回空结果或跳过图片，而不应先索引不存在的掩码。
+动手核对 · 开启 filter_lost_elements 和 skip_img_without_anno。令框和 idx_mapper 都为空。一次提供掩码和原掩码对象，一次省略 masks。按索引筛完后，哪次还会尝试读取第一张掩码的尺寸？
+核对结果 · 固定版带掩码时，筛选得到空数组，读取首项抛出 IndexError。省略 masks 时返回 None。旧版两次都返回 None。保留一个框、掩码从 2×3 转为 3×2 时，固定版正确记录 3×2，旧版仍记 2×3。
+证据边界 · 仅限存在框字段、开启丢失元素过滤、提供掩码并按空索引重建的路径。测试执行真实后处理函数，数组和掩码对象用替身，未跑完整增强流水线，无法估算触发频率或训练影响。
+来源定位 · 论文 https://arxiv.org/abs/1906.07155v1 第1页。源码 https://github.com/open-mmlab/mmdetection/blob/cfd5d3a985b0249de009b67d04f37263e11cdf3d/mmdet/datasets/transforms/transforms.py#L1598-L1775，对照 https://github.com/open-mmlab/mmdetection/blob/dfffb992b5f9cd668f8b813c0e3aeb35e4374187/mmdet/datasets/transforms/transforms.py#L1751-L1777。形状修复见 https://github.com/open-mmlab/mmdetection/pull/11280。SHA-256 见附件。
+原文 · 代码
+                    results['masks'] = ori_masks.__class__(
+                        results['masks'],
+                        ⟦results['masks'][0]⟧.shape[0],
+                        results['masks'][0].shape[1],
+批注　重建掩码要读取首项。空索引检查在下方第 1773 行。
+cfd5d3a9，transforms.py 第 1768–1771 行　https://github.com/open-mmlab/mmdetection/blob/cfd5d3a985b0249de009b67d04f37263e11cdf3d/mmdet/datasets/transforms/transforms.py#L1768-L1771

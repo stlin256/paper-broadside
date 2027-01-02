@@ -1,0 +1,21 @@
+四重实时查重记录
+候选短 slug：mmdet-albu-empty-mask
+候选主题：MMDetection Albu 后处理在空框过滤时先索引空掩码
+
+1. 本地 cases 与 submissions
+命令：grep -RniE 'MMDetection|mmdetection|Albu|Albumentations|skip_img_without_anno|idx_mapper|empty mask' data/cases submissions
+结果：匹配行数 0
+
+2. 在线 registry.json
+地址：https://stlin256.github.io/paper-broadside/registry.json
+HTTP 状态：200
+扫描词：mmdetection、albumentations、skip_img_without_anno、idx_mapper、empty mask
+结果：命中总数 0
+
+3. GitHub 全量 PR 标题与正文
+命令：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+扫描词：mmdetection、albumentations、skip_img_without_anno、idx_mapper、empty mask
+结果：命中总数 0
+
+4. 排除清单复核
+候选不是 48 篇排除论文中的任何一篇。未使用 PhysioWave、LIBERO-Plus、ACT、Anomaly Transformer、MMTEB/WebLINX、MultiMedEval、PolyMath、RDT-1B、MLVU、SWE-bench、TIFA、TFB、IFEval-Audio、PDEBench、PPO、SEED-Bench、APPS、PointNet、SparseGPT、Natural Questions、OmniAnomaly、D4RL、Video-ChatGPT、ToolLLM/ToolBench、NGCF、BrowseComp、HealthBench、Microsoft COCO、KTO、WeatherBench 2、AdaLoRA、MCP-Bench、DAVIS 2017、DCRNN、LiveCodeBench、APPLE、Video-Bench、PDE-Net、AgentDojo、DocVQA2026、OLoRA、TimeMixer、MMOCR、CodeScope、Stable-Baselines、PNA、ChartQA、LLMBar、REINFORCE++、SASRec、Ego3D-Bench、IFEval、HumanEval、MMMU、POPE、ORPO、DPO、SimPO、Diffusion Policy、ST-VQA、BLINK、StreamSpeech、WavTokenizer、MMAudio、EmoBox、ASVspoof 5、Full-Duplex-Bench。

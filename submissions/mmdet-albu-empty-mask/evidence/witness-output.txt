@@ -1,0 +1,11 @@
+parent _postprocess_results AST line=1735
+current _postprocess_results AST line=1735
+idx_mapper=[0], masks=True, skip_img_without_anno=True
+parent: returns mask metadata height=2, width=3
+current: returns mask metadata height=3, width=2
+idx_mapper=[], masks=True, skip_img_without_anno=True
+parent: returns None
+current: raises IndexError: list index out of range
+idx_mapper=[], masks=False, skip_img_without_anno=True
+parent: returns None
+current: returns None

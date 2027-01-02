@@ -1,0 +1,13 @@
+上游源码核对
+
+项目：MMDetection
+当前固定提交：https://github.com/open-mmlab/mmdetection/commit/cfd5d3a985b0249de009b67d04f37263e11cdf3d
+当前文件：https://github.com/open-mmlab/mmdetection/blob/cfd5d3a985b0249de009b67d04f37263e11cdf3d/mmdet/datasets/transforms/transforms.py#L1598-L1775
+当前 raw 文件 SHA-256：ee346a579cc839a45a9d3c54be19237a25342f4dae4a02bb315172b390c85b94
+
+合并前对照提交：https://github.com/open-mmlab/mmdetection/commit/dfffb992b5f9cd668f8b813c0e3aeb35e4374187
+对照 raw 文件：https://raw.githubusercontent.com/open-mmlab/mmdetection/dfffb992b5f9cd668f8b813c0e3aeb35e4374187/mmdet/datasets/transforms/transforms.py
+对照文件 SHA-256：05a0c893cc951b234ab4ad70eada85b7241ca22431aeae7a31d2f81e4890c7d2
+
+原始修复提交：https://github.com/open-mmlab/mmdetection/pull/11280
+当前 Albu 类文档在第 1598–1599 行说明 skip_img_without_anno 表示增强后没有标注时跳过图片。当前 _postprocess_results 在第 1764–1775 行先重建掩码并读取第一个掩码的 shape，随后才检查 idx_mapper 是否为空。见证脚本通过 AST 取得上述固定提交的真实函数体，未导入 MMDetection、NumPy 或 Albumentations。
