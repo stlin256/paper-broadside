@@ -1,0 +1,7 @@
+N sum 1060.8 mean 70.72000 published 71.3 without-en 69.79286
+1 sum 1068.9 mean 71.26000 published 70.7 without-en 70.40714
+XLM-R sum 1213.4 mean 80.89333 published 80.9 without-en 80.30714
+positive, equal, negative: 13 1 1
+delta reported -0.60, recomputed +0.54, rounded-input interval [0.44, 0.64]
+same language dropped, delta range: 0.50000 to 0.61429
+max en weight 0.5214008, lower bound on weighted delta -0.3607004, reported upper bound -0.50
