@@ -1,0 +1,7 @@
+BigCodeBench 完整性检查把少样本算完成、多样本算不足
+BigCodeBench 会为每道题生成多个代码样本。指定预期样本数后，syncheck 工具会检查样本是否齐全，原本应在样本少于预期时报警。我们合成场景：预期 2 个样本时，只有 1 个样本的题被报“全部任务完成”，有 3 个样本的题反被报“只有 3 个样本，但预期 2 个”并记为不完整。按告警文案的语义，判定方向很可能写反了。这是最小实测，不是真实模型结果；影响限于完整性诊断，不改写已保存的评测分数。
+原说法 · ADVANCED_USAGE.md 说 syncheck 用于在清洗前后检查代码是否有效，并打印有问题的代码。syncheck.py 第 66 行的告警是“only has N samples! But K are expected.”，第 71 行注释说这里检查样本是否足够。按此，nfiles 少于 nsample_check 才应判为不完整。
+动手核对 · 跑 evidence/verify_syncheck_inverted.py：它从 git 对象读取固定提交的真实 syncheck.py，调用 script()；数据集和 load_solutions 用合成桩。设 nsample_check=2，给单道题 1、2、3 个可编译解，观察告警与“complete/incomplete”汇总。对照组设 nsample_check=None。
+核对结果 · 实测：nfiles=1 无告警，报“All 1 tasks complete!”；nfiles=2 完成；nfiles=3 报“only has 3 samples! But 2 are expected.”及“1/1 tasks incomplete!”。三题同跑时只告警 3 样本题，汇总“1/3 tasks incomplete!”，1 样本题仍算完成。
+证据边界 · 按 enough 与 only has 语境，预期数更自然是下限：1 个应判不足、3 个不应判不足，实际相反。若要求恰好 2 个，1 个仍被错误放行；若只作上限且要求题目存在，数量判定可自洽但与措辞难合。样本为 0 时先走 missing 分支，不在此列。该完整性判断不被 evaluate 或 sanitize 调用，不改写已保存分数。未跑真实数据。
+来源定位 · https://github.com/bigcode-project/bigcodebench/blob/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/syncheck.py#L58-L77 提交 09dd993f46c3（main，2025-10-15）第 60–66、71–77 行；用法见同提交 ADVANCED_USAGE.md 第 185–196 行，入口见 setup.cfg 第 47 行。
