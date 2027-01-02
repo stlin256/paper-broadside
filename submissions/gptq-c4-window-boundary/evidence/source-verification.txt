@@ -1,0 +1,20 @@
+固定源码核验
+
+项目：IST-DASLab/gptq
+固定 commit：2d65066eeb06a5c9ff5184d8cebdf33662c67faf
+文件：datautils.py
+固定源码 URL：https://github.com/IST-DASLab/gptq/blob/2d65066eeb06a5c9ff5184d8cebdf33662c67faf/datautils.py#L54-L100
+原始下载 URL：https://raw.githubusercontent.com/IST-DASLab/gptq/2d65066eeb06a5c9ff5184d8cebdf33662c67faf/datautils.py
+文件字节数：6239
+文件 SHA-256：e1e32aac037b0080aac946adb44a254f59692923ea514609ddad9242f1695a3b
+
+代码位置
+- get_c4 的固定函数体是第 54–100 行。
+- 训练窗口下界表达式在第 75 行：random.randint(0, trainenc.input_ids.shape[1] - seqlen - 1)。
+- 验证窗口同形表达式在第 91 行：random.randint(0, tmp.input_ids.shape[1] - seqlen - 1)。
+- Python randint 两端均包含，长度 n、窗口 seqlen 的合法起点应为 0..n-seqlen。
+
+上游记录
+- Issue #59 标题逐字为 “Problem about value range of valenc in func get_c4()”，当前状态 open。
+- Issue 页面：https://github.com/IST-DASLab/gptq/issues/59
+- 本稿没有引用评论内容，也没有把 Issue 视为修复依据。缺陷由固定函数的 AST 实跑和边界算术独立证明。

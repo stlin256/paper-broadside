@@ -1,0 +1,10 @@
+Candidate: GPTQ / C4 calibration window boundary
+Checked date (UTC): 2026-12-31
+Local data/cases: 45 files scanned, 0 candidate hits
+Local submissions: 735+ files scanned, 0 candidate hits
+Online registry URL: https://stlin256.github.io/paper-broadside/registry.json (HTTP 200)
+Online registry candidate hit counts: {'gptq': 0, '2210.17323': 0, 'ist-daslab/gptq': 0, 'gptq c4': 0, 'gptq calibration': 0}
+GitHub PR API: gh api --paginate --slurp repos/stlin256/paper-broadside/pulls?state=all&per_page=100
+GitHub PR count: 461
+GitHub PR candidate hits: 0
+Result: zero candidate-specific hits in all four required sources.

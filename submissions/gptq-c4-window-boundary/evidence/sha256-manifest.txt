@@ -1,0 +1,11 @@
+1d6e90c6248288c84c262709aa1cf56e15b10887937dc799a04251cbe1ac6c68  ./README.md
+267dd8d26f5acda4354a9fd74f039c94f65bb7adc2448f1bfd6a9fa4d047ad80  ./evidence/LICENSE.txt
+7ab986c32688fdb32465bb7114bdbb337646bbcf67b347cd85f438e78d1ae197  ./evidence/dedup-proof.txt
+67e370992760dd6e88610e195cd7d6e4ffee768a41d72d90f8fb3989a7d848db  ./evidence/interactive-card-record.md
+17a38526382f68f5eeda41612e3e9c8d7ccf7ae5a9bcc88dcc135deb577c2f62  ./evidence/link-status.txt
+f6e9e366b39c9b4ed256392dc40d76f402d001e6037fac2a9d7499eaed488ad5  ./evidence/paper-verification.txt
+e33f3165993e493497fae00aeccf91cdcb4d81176357239278d457ee5dfc53e6  ./evidence/share-card.txt
+0bda83c9baa26eff2a17fb66654a1fe357fa40283b7a32648de6c26f7ec06808  ./evidence/source-verification.txt
+e7ab04e889234dd0f95df0e2d2f116b38762de92f820c4d68f4ca9b9871d8f7e  ./evidence/witness-output.txt
+c2f60ee4fb15a62dd63b5b3fdbdaf17110f4300ffcbc97589b5f57da2a01c777  ./evidence/witness.py
+4556aecd71ae0bcff22b8f41f5ff9f1b4f839dae55093191a7f2f87a547ce71d  ./evidence/word-counts.json

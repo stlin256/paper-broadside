@@ -1,0 +1,12 @@
+固定论文核验
+
+论文：GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers
+版本：arXiv:2210.17323v2（ICLR 2023）
+PDF：https://arxiv.org/pdf/2210.17323v2
+PDF SHA-256：35e339171cd48bbf8dda246bd018b11aa33a5cda0c4a1587cdae574208f56396
+临时文件已在核对后删除，交付目录不含 PDF。
+
+逐页核对
+- `pdftotext -f 6 -l 6 -layout`：第 6 页 §5 “Experimental Validation” 的 “Setup” 段写明，GPTQ 校准数据是 C4 的 128 个随机 2048-token 片段。
+- `pdftotext -f 14 -l 14 -layout`：第 14 页 §A.3 “Additional Language Generation Results”，Table 11/12 的注释再次写明校准数据从 C4 训练集采样。
+- 本稿没有声称论文存在未编号公式失配，边界结论来自 Python `randint` 的闭区间语义与切片长度约束。

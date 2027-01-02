@@ -1,0 +1,13 @@
+GPTQ 的 C4 采样把最后窗口排除，等长文本直接崩溃
+GPTQ 论文用 C4 校准量化器，说明取 128 段、每段 2048 token。官方固定代码却把随机起点写成 `randint(0, token_count-seqlen-1)`。由于两端都包含，长度刚好等于窗口时会调用 `randint(0,-1)` 并抛错，长度更长时也永远取不到最后一个合法窗口。标准库 AST 见证在真实函数体上复现了两种边界。证据只说明校准加载器的确定性边界缺陷，不统计真实 C4 中命中边界的频率，也不改写论文表格分数。
+原说法 · 论文第 6 页 §5 的 Setup 写明，GPTQ 使用 C4 的 128 个随机 2048-token 片段，并把该校准描述为通用、零任务数据。第 14 页 §A.3 的 Table 11/12 注释再次说明校准数据来自 C4 训练集。
+动手核对 · 运行 `python3 evidence/witness.py`。脚本在线下载固定 commit 的 `datautils.py`，校验 SHA-256，用 AST 执行真实 `get_c4` 并沿用标准库 `random`。分别对 `length=5,6,4`、`seqlen=4` 运行多次采样，观察起点集合与等长异常。
+核对结果 · `length=5` 采样 8 次均返回起点 `0`、窗长 `4` 正常；`length=6` 采样 32 次起点集合为 `{0,1}`，合法最大起点 `2` 永不可达；`length=4` 通过第 73 行 `>= seqlen` 过滤后在第 75 行抛 `ValueError: empty range in randrange(0, 0)`。
+证据边界 · 这证明固定版本 `get_c4` 的索引边界错误，不能证明作者实际抽到过等长样本，也不能量化 C4 真实文本触发率或校准后模型分数变化。`get_c4_new`、其他数据集入口和完整 GPU 量化流程没有在本稿中宣称已复核。若 C4 文本始终远长于 2048 token，影响可能只表现为末窗口分布缺失。
+来源定位 · 论文 https://arxiv.org/pdf/2210.17323v2 （v2）第 6 页 §5 Setup、第 14 页 §A.3 表 11/12 注释；源码 https://github.com/IST-DASLab/gptq/blob/2d65066eeb06a5c9ff5184d8cebdf33662c67faf/datautils.py#L54-L100 （第 73–75、89–91 行）；Issue https://github.com/IST-DASLab/gptq/issues/59 （open）。哈希见附件。
+原文 · 代码
+            if trainenc.input_ids.shape[1] >= seqlen:
+                break
+        i = random.randint(0, ⟦trainenc.input_ids.shape[1] - seqlen - 1⟧)
+批注　长度检查允许等长文本，但随机起点上界仍减一，长度等于窗口时闭区间为空且最后合法起点永远不会被抽到。
+2d65066e，datautils.py 第 73–75 行　https://github.com/IST-DASLab/gptq/blob/2d65066eeb06a5c9ff5184d8cebdf33662c67faf/datautils.py#L73-L75
