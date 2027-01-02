@@ -1,0 +1,35 @@
+DrQ-v2 RandomShiftsAug Bilinear Interpolation Verification
+Pinned commit:   c0c650b76c6e5d22a7eb5f2edffd1440fe94f8ef
+Execution mode:  upstream_verbatim_pytorch
+Python:          3.14.10 | PyTorch: 2.16.0+cpu
+drqv2.py sha256: e946bf201f6bb3587d0fba20a88b8afca407c5eb6099f7a2283596ae7b6c6273
+Extracted lines: drqv2.py:14-45
+
+[1] Minimal 4x4 checkerboard (0/100), pad=2 (padded H=8, eps=1/8=0.125, step=2/8=0.25)
+  Normal control (half-pixel shift s=2.5): grid[0,0]=[-0.25, -0.25] -> u=[2.5, 2.5] -> out[0,0]=50.0 (interior 3x3 all 50.0: True; max |out - 4-neighbor avg|: 0.000e+00)
+  DrQ-v2 integer shift (s=2):              grid[0,0]=[-0.375, -0.375] -> u=[2.0, 2.0] -> out[0,0]=100.0 (max |out - integer crop|: 0.000e+00; max |out - 4-neighbor avg|: 50.0)
+
+[2] Paper DMC config: 84x84, pad=4 (padded H=92), all 9x9=81 integer shifts
+  float32 max |u - (k + s)| across 84x84x81 coords:  7.629e-06
+  float32 min 2D primary-pixel bilinear weight:      0.99998474
+  float64 max |u - (k + s)| (precision control):     1.421e-14
+  84x84 checkerboard (0/255) max |aug - int crop|:   0.003891 (float64: 7.248e-12)
+  9x84x84 random uint8 max |aug - int crop| [0,255]: 0.003281
+  9x84x84 random after obs/255-0.5 max diff:         1.287e-05
+  84x84 checkerboard interior |aug - 4-avg| [0,255]: 127.5 (0.5000 normalized)
+
+[3] Unmodified RandomShiftsAug(pad=4) on batch_size=256 x (9, 84, 84)
+  Samples matching an exact integer crop (<1e-2):    256/256
+  Distinct integer shifts observed:                  79/81
+  Max |aug - matched integer crop| [0,255]:          0.003281 (1.287e-05 after /255)
+  Output requires_grad:                              False
+
+[4] Counter-evidence checks (alternative grid / shift variants on 84x84, pad=4)
+  align_corners=True (same grid, s=4): edge u=4.4511 (px=128.72), center u=45.0054 (px=252.24)
+  Continuous uniform shift (torch.rand): min |out - any int crop| on 0/255 checkerboard = 36.03
+
+[5] Secondary note: arXiv:2107.09645v1 Eq. (3) (p.5) vs utils.py:137
+  Paper Eq. (3): sigma(0)=0.10, sigma(T)=1.00 (inverted)
+  Code utils.py: sigma(0)=1.00, sigma(T)=0.10 (correct decay)
+
+Wrote JSON results to results.json

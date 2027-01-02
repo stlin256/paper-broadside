@@ -1,0 +1,81 @@
+{
+  "pinned_commit": "c0c650b76c6e5d22a7eb5f2edffd1440fe94f8ef",
+  "execution_mode": "upstream_verbatim_pytorch",
+  "python_version": "3.14.10",
+  "torch_version": "2.16.0+cpu",
+  "verified_upstream": {
+    "drqv2_sha256": "e946bf201f6bb3587d0fba20a88b8afca407c5eb6099f7a2283596ae7b6c6273",
+    "class_lines": [
+      14,
+      45
+    ]
+  },
+  "minimal_4x4_pad2": {
+    "h": 4,
+    "pad": 2,
+    "padded_size": 8,
+    "eps": 0.125,
+    "shift_step": 0.25,
+    "control_half_pixel_s2_5": {
+      "grid_00": [
+        -0.25,
+        -0.25
+      ],
+      "unnorm_00": [
+        2.5,
+        2.5
+      ],
+      "out_pixel_00": 50.0,
+      "out_interior_3x3_all_50": true,
+      "max_abs_diff_vs_4neighbor_avg": 0.0
+    },
+    "drqv2_integer_s2": {
+      "grid_00": [
+        -0.375,
+        -0.375
+      ],
+      "unnorm_00": [
+        2.0,
+        2.0
+      ],
+      "out_pixel_00": 100.0,
+      "max_abs_diff_vs_integer_crop": 0.0,
+      "max_abs_diff_vs_4neighbor_avg": 50.0
+    }
+  },
+  "dmc_84x84_pad4_all_81_shifts": {
+    "h": 84,
+    "pad": 4,
+    "padded_size": 92,
+    "max_coord_error_float32": 7.62939453125e-06,
+    "min_2d_primary_pixel_weight_float32": 0.9999847412109375,
+    "max_coord_error_float64": 1.4210854715202004e-14,
+    "checkerboard_max_abs_diff_vs_integer_crop_0_255": 0.0038909912109375,
+    "checkerboard_max_abs_diff_vs_integer_crop_float64": 7.247535904753022e-12,
+    "random_9ch_max_abs_diff_vs_integer_crop_0_255": 0.0032806396484375,
+    "random_9ch_max_abs_diff_after_encoder_norm": 1.2874603271484375e-05,
+    "checkerboard_interior_diff_vs_4neighbor_avg_0_255": 127.5,
+    "checkerboard_interior_diff_vs_4neighbor_avg_after_norm": 0.5
+  },
+  "verbatim_unmodified_batch256": {
+    "batch_size": 256,
+    "matched_exact_integer_crop_count": 256,
+    "distinct_shifts_observed_out_of_81": 79,
+    "max_abs_diff_vs_matched_integer_crop_0_255": 0.0032806396484375,
+    "max_abs_diff_after_encoder_norm": 1.2865253523284314e-05,
+    "output_requires_grad": false
+  },
+  "counter_evidence_alternatives": {
+    "align_corners_true_edge_u": 4.451086044311523,
+    "align_corners_true_center_u": 45.005435943603516,
+    "align_corners_true_edge_checkerboard_px": 128.72021484375,
+    "align_corners_true_center_checkerboard_px": 252.2427520751953,
+    "continuous_rand_shift_min_diff_vs_any_int_crop_0_255": 36.03094482421875
+  },
+  "secondary_note_eq3_noise_schedule": {
+    "paper_eq3_t0": 0.09999999999999998,
+    "paper_eq3_tT": 1.0,
+    "code_utils_t0": 1.0,
+    "code_utils_tT": 0.1
+  }
+}
