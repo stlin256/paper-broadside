@@ -1,0 +1,10 @@
+Related upstream report checked with gh api.
+Number 145
+Title Bug in relative pose estimation?
+State open
+Merged null because this is an Issue, not a Pull Request.
+Issue author association NONE
+Comment author association NONE
+URL https://github.com/magicleap/SuperGluePretrainedNetwork/issues/145
+The report points to the same duplicate focal-length expression. It is retained as a lead only. The witness is an independent AST execution of the fixed source commit.
+The repository has 16 all-state pull requests; title/body search for f_mean, focal, relative pose, and estimate_pose found no match.

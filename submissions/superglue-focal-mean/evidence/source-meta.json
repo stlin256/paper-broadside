@@ -1,0 +1,35 @@
+{
+  "repository": "magicleap/SuperGluePretrainedNetwork",
+  "stargazers_count": 4121,
+  "default_branch": "master",
+  "source_commit": "ddcf11f42e7e0732a0c4607648f9448ea8d73590",
+  "source_file": "models/utils.py",
+  "source_lines": "288-312",
+  "source_url": "https://github.com/magicleap/SuperGluePretrainedNetwork/blob/ddcf11f42e7e0732a0c4607648f9448ea8d73590/models/utils.py#L288-L312",
+  "raw_url": "https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/ddcf11f42e7e0732a0c4607648f9448ea8d73590/models/utils.py",
+  "source_sha256": "6563520230a07e62a3332e7b3aba605caa238383b6d38a03bec88ec6b13f5b60",
+  "related_issue": {
+    "number": 145,
+    "title": "Bug in relative pose estimation?",
+    "state": "open",
+    "merged": null,
+    "author_association": "NONE",
+    "html_url": "https://github.com/magicleap/SuperGluePretrainedNetwork/issues/145",
+    "comment_authors": [
+      {
+        "login": "zhangsngood",
+        "author_association": "NONE",
+        "html_url": "https://github.com/magicleap/SuperGluePretrainedNetwork/issues/145#issuecomment-1902094279"
+      }
+    ]
+  },
+  "related_pull_requests_checked": 16,
+  "related_pull_requests_matches": [],
+  "source_license": {
+    "url": "https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/ddcf11f42e7e0732a0c4607648f9448ea8d73590/LICENSE",
+    "description": "SuperGlue Software License Agreement, academic or non-profit organization noncommercial research use only",
+    "sha256": "8780b2b1202d7011a5bd76046fb691d04725b08aaa83ec1887a4c3136c3fe898",
+    "bytes": 7009,
+    "note": "Third-party source remains under its original license; this package does not relicense it."
+  }
+}
