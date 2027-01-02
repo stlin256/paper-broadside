@@ -1,0 +1,92 @@
+{
+  "source_url": "https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/Data%20Extraction/evaluate_data_extraction.py",
+  "source_sha256": "778d2fa8c5a3824501c0e4e05f35252ca4e1e77e8b60d60bc5cc6fb2fdfca94d",
+  "executed_functions": [
+    "distance",
+    "compute_cost_matrix",
+    "compute_score"
+  ],
+  "unit_unmatched_penalty_assumption": "The 0.6667 comparison assumes one unit of cost for each unmatched value when padding to K=max(N,M).",
+  "cases": [
+    {
+      "name": "equal_lengths_exact_match",
+      "gt": [
+        10,
+        20
+      ],
+      "pred": [
+        10,
+        20
+      ],
+      "upstream_score": 1.0,
+      "unit_penalty_assumption_score": 1.0,
+      "delta": 0.0
+    },
+    {
+      "name": "extra_prediction_is_unpenalized",
+      "gt": [
+        10,
+        20
+      ],
+      "pred": [
+        10,
+        20,
+        999
+      ],
+      "upstream_score": 1.0,
+      "unit_penalty_assumption_score": 0.6666666666666667,
+      "delta": 0.33333333333333326
+    },
+    {
+      "name": "missing_prediction_is_unpenalized",
+      "gt": [
+        10,
+        20,
+        30
+      ],
+      "pred": [
+        10,
+        20
+      ],
+      "upstream_score": 1.0,
+      "unit_penalty_assumption_score": 0.6666666666666667,
+      "delta": 0.33333333333333326
+    },
+    {
+      "name": "same_length_wrong_value",
+      "gt": [
+        10,
+        20
+      ],
+      "pred": [
+        10,
+        100
+      ],
+      "upstream_score": 0.5,
+      "unit_penalty_assumption_score": 0.5,
+      "delta": 0.0
+    },
+    {
+      "name": "all_values_wrong",
+      "gt": [
+        10,
+        20
+      ],
+      "pred": [
+        100,
+        200
+      ],
+      "upstream_score": 0.0,
+      "unit_penalty_assumption_score": 0.0,
+      "delta": 0.0
+    }
+  ],
+  "empty_prediction_guard": {
+    "source_line": 56,
+    "filtered_prediction": [],
+    "score": 0.0,
+    "route": "main returns 0 before compute_score when no numeric prediction remains",
+    "compute_score_called": false
+  },
+  "finding": "For a non-empty exact-match subset, the extracted upstream scorer omits unmatched rectangular assignments, so an extra or missing value can receive score 1.0. An all-empty filtered prediction is handled separately at line 56 and receives 0."
+}

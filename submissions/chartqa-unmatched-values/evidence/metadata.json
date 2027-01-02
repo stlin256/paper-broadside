@@ -1,0 +1,11 @@
+{
+  "slug": "chartqa-unmatched-values",
+  "title": "ChartQA 表格多余数值可零惩罚得满分",
+  "paper": "https://arxiv.org/abs/2203.10244v1",
+  "upstream": "https://github.com/vis-nlp/ChartQA/tree/044eabfc306abfe9340c5741f0093aefc5973d06",
+  "category": "视觉 / 图表问答 / 评测代码",
+  "finding": "Rectangular assignment omits unmatched values while normalizing by max length",
+  "license": "CC BY 4.0",
+  "ai_disclosure": "Codex GPT-6.3 Astra, no Claude",
+  "external_submission": false
+}

@@ -1,0 +1,7 @@
+Paper: ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning
+Fixed PDF: https://arxiv.org/pdf/2203.10244v1
+Version: v1
+Downloaded PDF SHA-256: 3b1d863e6f9ca45e84131bc51c8e47c8026faf6a6875edb9032bce2b9fadf0f9
+PDF pages: 17
+Verified with pdftotext -f 14 -l 14. Appendix A.3, “Automatic Chart Data Extraction”, defines D(gt, pr), says K=max(N,M), writes the assignment cost as a K-by-K sum, and divides the per-chart cost by K in Overall Score. This is the page-level basis for charging an unmatched value one unit of cost.
+No PDF page image or long quotation is included here.

@@ -1,0 +1,6 @@
+Upstream project: https://github.com/vis-nlp/ChartQA
+Fixed commit: 044eabfc306abfe9340c5741f0093aefc5973d06
+File: Data Extraction/evaluate_data_extraction.py
+File SHA-256: 778d2fa8c5a3824500c1e0e4e05f35252ca4e1e77e8b60d60bc5cc6fb2fdfca94d
+Relevant lines: 13-18 build the rectangular cost matrix; 21-26 call scipy's rectangular assignment and divide only the matched cost by max(len(gt), len(pred)).
+The witness extracts distance, compute_cost_matrix, and compute_score from that fixed file with Python ast and executes them. It does not copy upstream source into this package.
