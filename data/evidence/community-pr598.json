@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000287",
+    "caseId": "PIR-2027-000038",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2601.11868v1",
+    "code": "https://github.com/laude-institute/terminal-bench/blob/d28711d0da2675d0bb1d56de45ae5df6082438a3/terminal_bench/parsers/pytest_parser.py#L19-L35",
+    "description": "实测固定提交 d28711d0（v0.2.18）的 PytestParser.parse 与 harness._is_resolved：输入 1 passed、4 skipped 的 pytest 摘要被解析为 5 个 PASSED，_is_resolved 返回 True；5 项全通过为 True、4 项失败为 False、空摘要 {} 的 all([]) 为 True。按源码推演，registry 0.1.0/0.1.1 登记的旧任务 get-bitcoin-nodes 若在 60 秒超时前启动空转 bitcoin_service.py 进程使 4 项接口测试因端口未就绪触发 pytest.skip，整题可被判解决。",
+    "method": "对照 arXiv:2601.11868v1 §2.3 与附录 H、固定提交 d28711d0 的 pytest_parser.py（L19-35、L71-97）、harness.py（L536-542）及 registry.json 指向的 0.1.0/0.1.1 get-bitcoin-nodes 配置与 test_outputs.py。投稿方编写并运行 audit.py（Python 3.12）核验原解析器与 _is_resolved；维护侧核对上游源码摘抄、格式与脱敏，并逐字节比对 copied-evidence-card.txt（1971 字 / 3026 字节）一致。",
+    "limitations": "解析器摘要经实测验证，但未运行原 Docker 容器或完整 harness，get-bitcoin-nodes 判分仅为源码推演（60 秒配置含等待耗时也可能先触发 TEST_TIMEOUT）。该题属于 core 0.1.x 旧任务，不在论文 2.0 主表 89 题中，不能据此断言 2.0 主表成绩有误；另 0.1.0 限定 terminal_bench_version <0.2.4 而固定提交为 0.2.18。维护侧本机为 Python 3.11 未实跑需 3.12 的 audit.py。",
+    "group": "arxiv-2601-11868-terminal-bench-d28711d0",
+    "model": "投稿人披露豆包工作模式（底层版本未提供）辅助检索、构造样例、编写运行脚本与起草，本人确认最终 40 位提交 2216d54b 及全部三件附件，声明无利益关系。维护侧使用 Gemini 辅助核对上游源码摘抄、解析器格式与逐字节比对分享卡。",
+    "independence": "投稿实测与维护侧源码核对共用同一论文预印本与官方固定提交，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@Canscx 核查并投稿（PR #598）",
+    "contributor": "@Canscx",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。第三方论文、Terminal-Bench 源码与任务测试仅作固定提交定位引用并保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/2216d54b876c5c66e6e3a9a023fbbd523d4df9de/submissions/terminal-bench-pytest-skip/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2216d54b876c5c66e6e3a9a023fbbd523d4df9de/submissions/terminal-bench-pytest-skip/evidence/audit.py"
+      },
+      {
+        "label": "copied-evidence-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2216d54b876c5c66e6e3a9a023fbbd523d4df9de/submissions/terminal-bench-pytest-skip/evidence/copied-evidence-card.txt"
+      },
+      {
+        "label": "interaction-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2216d54b876c5c66e6e3a9a023fbbd523d4df9de/submissions/terminal-bench-pytest-skip/evidence/interaction-record.md"
+      }
+    ]
+  }
+]

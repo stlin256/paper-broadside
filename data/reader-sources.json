@@ -169,5 +169,6 @@
   "EVID-000283": "submissions/superglue-focal-mean/README.md",
   "EVID-000284": "submissions/longbench-synthetic-em-metric/README.md",
   "EVID-000285": "submissions/hamt-rxr-spl/README.md",
-  "EVID-000286": "submissions/toolbench-tooleval-status-shuffle/README.md"
+  "EVID-000286": "submissions/toolbench-tooleval-status-shuffle/README.md",
+  "EVID-000287": "submissions/terminal-bench-pytest-skip/README.md"
 }

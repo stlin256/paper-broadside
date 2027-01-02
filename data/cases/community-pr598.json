@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000038",
+    "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+    "journal": "ICLR 2026 · arXiv:2601.11868v1",
+    "published": "2026-01-17",
+    "paperUrl": "https://arxiv.org/abs/2601.11868v1",
+    "category": "评分实现",
+    "claim": "Terminal-Bench 固定提交 v0.2.18 的旧版 PytestParser 将 PytestTestStatus.SKIPPED 映射为 UnitTestStatus.PASSED，导致 1 项通过、4 项跳过的 pytest 摘要被判为 5 项全通过且 _is_resolved 返回 True；对照论文 §2.3 的 Specificity 与 Integrity 验收标准回看 registry 0.1.x 旧任务 get-bitcoin-nodes 存在判定缺口。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "Terminal-Bench core 0.1.0 / 0.1.1 历史评测日志中，get-bitcoin-nodes 或其他含 pytest.skip 的旧任务是否实际出现过因跳过测试而被误判解决的记录？",
+        "resolved": false
+      }
+    ]
+  }
+]
