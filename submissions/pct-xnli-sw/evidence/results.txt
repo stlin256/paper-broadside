@@ -1,0 +1,9 @@
+PCT-XLM-Rbase [65.2, 65.9, 65.7, 66.9, 65.7]
+mean 65.880 reported 65.9; population sd 0.560000 sample sd 0.626099
+range <= 1.800, sd <= 1.0062306, reported sd 2.34 (lower 2.335), exceeds bound: True
+PCT-XLM-Rlarge [73.0, 73.8, 73.6, 73.6, 73.8]
+mean 73.560 reported 73.6; population sd 0.293939 sample sd 0.328634
+range <= 0.900, sd <= 0.5031153, reported sd 0.33 (lower 0.325), exceeds bound: False
+INFOXLM-Rlarge [75.4, 75.9, 75.7, 75.9, 75.2]
+mean 75.620 reported 75.6; population sd 0.278568 sample sd 0.311448
+range <= 0.800, sd <= 0.4472136, reported sd 0.31 (lower 0.305), exceeds bound: False
