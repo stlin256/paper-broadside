@@ -1,0 +1,24 @@
+论文里的 44 组成绩
+  甲 RMSE 的平方等于 MSE，成立 0 组（已计入两位小数的舍入）
+     相差 5% 以内 0 组，10% 以内 4 组
+     RMSE 的平方大于 MSE 的 37 组，大于全文最大 MSE 30.32 的 26 组
+  乙 RMSE 不小于 MAE，成立 0 组，MAE 是 RMSE 的 3.12 到 10.53 倍
+
+逐个数据集，MSE 除以 RMSE 的平方，按公式应当全是 1
+  Table 1 LendingClub Loan Data，7 组，0.40 到 1.40，排名相反 6/21 对
+  Table 1 German Credit Data，7 组，0.26 到 1.21，排名相反 12/21 对
+  Table 2 Taiwan Credit Default Data，7 组，0.33 到 0.94，排名相反 5/21 对
+  Table 2 Home Credit Default Risk Data，7 组，0.28 到 0.68，排名相反 9/21 对
+  Table 5 LendingClub Loan Data，4 组，0.23 到 0.69，排名相反 2/6 对
+  Table 5 German Credit Data，4 组，0.28 到 1.12，排名相反 2/6 对
+  Table 6 Taiwan Credit Default Data，4 组，0.32 到 0.88，排名相反 2/6 对
+  Table 6 Home Credit Default Risk Data，4 组，0.38 到 1.79，排名相反 1/6 对
+  合计排名相反 39/108 对，按公式应当是 0
+
+对照，另外 755 篇论文 13175 行，程序自动取数，没有逐篇人工核对
+  RMSE 不小于 MAE 91.9%
+  MSE 与 RMSE 的平方相差 5% 以内 75.1%
+  至少有 10 行的 388 篇，这个比例的中位数是 93%
+  其中没有一行满足甲、也没有一行满足乙的 7 篇
+
+重新下载的原文与 numbers.csv 逐格核对，全部一致
