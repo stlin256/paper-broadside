@@ -1,0 +1,8 @@
+Method: curl and Python standard library json, parsed each batch in memory.
+Commit: cf89797d82812c23b5d5e5c121f1d9b8983bbbce
+Source pattern: https://raw.githubusercontent.com/vectara/FaithBench/cf89797d82812c23b5d5e5c121f1d9b8983bbbce/data_for_release/batch_{1..16 except 13}.json
+Result: 15 batch files, 750 samples, 175 samples with annotations=[]
+Per batch (batch, samples, empty annotations): [(1, 50, 19), (2, 50, 9), (3, 50, 19), (4, 50, 19), (5, 50, 7), (6, 50, 15), (7, 50, 11), (8, 50, 5), (9, 50, 10), (10, 50, 3), (11, 50, 18), (12, 50, 18), (14, 50, 2), (15, 50, 13), (16, 50, 7)]
+Additional check: among samples with nonempty annotations, counted those where no annotation had a nonempty label list. Observed 0 of 575 (all 15 batches checked). The synthetic example probes control flow only.
+175/750 measures empty-annotation coverage, not total incorrect labels in any reported evaluation.
+Interpretation: the empty-label early-return path is reachable in the released data. This count is a fixed-commit data probe, not a recomputation of any paper table.

@@ -1,0 +1,12 @@
+FaithBench 把无标注的一致样本写成了负类
+FaithBench 评估摘要是否忠实。按论文分组和脚本映射，一致样本应与良性偏差同为正类 1。固定脚本却在合并后的标签集合为空时直接返回 0，并把它写进样本。发布数据中有 175/750 条没有标注。这是查到的空标注覆盖量，不能据此断定论文评测错标了多少条。
+原说法 · 论文第 3.3 节说样本级二分类将 Unwanted、Questionable 视为负类，Benign、Consistent 视为正类。脚本把负类映射到 0，正类映射到 1。其注释将合并标签为空的样本称为一致，故无标注时预期为 1。
+动手核对 · 用 worst 聚合，将 Questionable、Unwanted 及其两个子类列为负类。依次试无标注、有标注但标签列表全空、Unwanted 和 Benign。对照辅助函数的返回值与写入样本的标签。
+核对结果 · 替身执行固定代码，四组返回值和写入值均依次为 0、0、0、1。无标注按一致类应为 1。有标注但标签全空的合成输入也走提前返回分支。发布数据 750 条中查到 175 条无标注。
+证据边界 · 175/750 仅为空标注覆盖量，不能当作全部错标数。合成输入用于验证条件，未验证数据格式是否允许它。未确认论文表 2 使用了这份脚本，也未重跑检测器或排名。
+来源定位 · [论文 PDF](https://aclanthology.org/2025.naacl-short.38.pdf) SHA-256 `3445fcdd204ce5f61cfd1fca1d73c0323e35a7ae9a7a8071a1d1df5788e47778`；印刷页 449–452（PDF 第 2–5 页，§2.2、§3.1、§3.3 与表 2）。[固定提交](https://github.com/vectara/FaithBench/tree/cf89797d82812c23b5d5e5c121f1d9b8983bbbce) `scripts/binarize.py` 第 17–73 行，SHA-256 `8d89ef1272ff03605bbd710ef5b56753238ee8c480eae64a6416601d39955562`。
+原文 · 代码
+    if len(labels) == 0:
+        ⟦return 0⟧ # the sample is consistent
+批注　合并标签为空时提前返回 0，注释将样本称作一致。
+cf89797d，binarize.py 第 30–31 行　https://github.com/vectara/FaithBench/blob/cf89797d82812c23b5d5e5c121f1d9b8983bbbce/scripts/binarize.py#L30-L31

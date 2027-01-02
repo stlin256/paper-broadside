@@ -1,0 +1,26 @@
+Fixed paper: FaithBench: A Diverse Hallucination Benchmark for Summarization by Modern LLMs
+Public PDF: https://aclanthology.org/2025.naacl-short.38.pdf
+Temporary download path was outside the staging directory and was deleted after text extraction.
+
+$ curl -fsSL https://aclanthology.org/2025.naacl-short.38.pdf -o <temporary>.pdf
+$ shasum -a 256 <temporary>.pdf
+3445fcdd204ce5f61cfd1fca1d73c0323e35a7ae9a7a8071a1d1df5788e47778  <temporary>.pdf
+$ pdfinfo <temporary>.pdf | rg 'Pages|PDF version'
+Pages:           14
+PDF version:     1.5
+$ pdftotext -layout <temporary>.pdf <temporary>.txt
+$ rg -n -i -C 4 'sample-level|binary classification|worst-pooled|hallucinated if|negative class' <temporary>.txt
+
+Page-level verification from the extracted text
+- Printed page 449, Section 2.2 “Hallucination Taxonomy”, defines Questionable, Benign and Unwanted, with Intrinsic and Extrinsic subtypes.
+- Printed page 450, Section 3.1 “Annotation quality”, says span labels are worst-pooled and orders consistent, benign, questionable, unwanted from best to worst.
+- Printed page 451, Section 3.3 “Ranking Hallucination Detectors”, states that a sample is hallucinated when it is Unwanted or Questionable.
+- Printed page 452, Table 2 caption, defines the negative class as Unwanted + Questionable and the positive class as Benign + Consistent. This is the expected binary mapping used in the witness: 0 for the negative class and 1 for the positive class.
+
+The relevant check is a label-boundary definition rather than a numerical equation. The staging package contains no PDF or extracted full-page text. The temporary PDF was removed after this check.
+
+Fixed upstream source checked separately
+- URL: https://raw.githubusercontent.com/vectara/FaithBench/cf89797d82812c23b5d5e5c121f1d9b8983bbbce/scripts/binarize.py
+- Commit: cf89797d82812c23b5d5e5c121f1d9b8983bbbce
+- SHA-256: 8d89ef1272ff03605bbd710ef5b56753238ee8c480eae64a6416601d39955562
+- Target: get_sample_level_label, source lines 17–58

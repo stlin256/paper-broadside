@@ -1,0 +1,56 @@
+{
+  "source_url": "https://raw.githubusercontent.com/vectara/FaithBench/cf89797d82812c23b5d5e5c121f1d9b8983bbbce/scripts/binarize.py",
+  "commit": "cf89797d82812c23b5d5e5c121f1d9b8983bbbce",
+  "source_sha256": "8d89ef1272ff03605bbd710ef5b56753238ee8c480eae64a6416601d39955562",
+  "extraction": "ast FunctionDef get_sample_level_label and binarize_sample, executed with stdlib-only stubs",
+  "hallucinated_classes": [
+    "Questionable",
+    "Unwanted",
+    "Unwanted.Intrinsic",
+    "Unwanted.Extrinsic"
+  ],
+  "cases": [
+    {
+      "case": "consistent/no annotation",
+      "paper_expected": 1,
+      "helper": 0,
+      "written_label": 0,
+      "empty_union": true,
+      "matches_paper": false
+    },
+    {
+      "case": "synthetic: annotations present, labels all empty",
+      "paper_expected": null,
+      "helper": 0,
+      "written_label": 0,
+      "empty_union": true,
+      "matches_paper": null
+    },
+    {
+      "case": "unwanted",
+      "paper_expected": 0,
+      "helper": 0,
+      "written_label": 0,
+      "empty_union": false,
+      "matches_paper": true
+    },
+    {
+      "case": "benign",
+      "paper_expected": 1,
+      "helper": 1,
+      "written_label": 1,
+      "empty_union": false,
+      "matches_paper": true
+    },
+    {
+      "case": "unwanted + benign, worst",
+      "paper_expected": 0,
+      "helper": 0,
+      "written_label": 0,
+      "empty_union": false,
+      "matches_paper": true
+    }
+  ],
+  "synthetic_boundary": "No paper label assigned to the synthetic empty-list case. Schema acceptance untested.",
+  "finding": "The upstream helper returns 0 for an unannotated consistent sample, although the paper defines the positive class as benign plus consistent. The same helper returns 0 for Unwanted and 1 for Benign, and binarize_sample propagates each return value."
+}

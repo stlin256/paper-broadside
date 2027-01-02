@@ -1,0 +1,36 @@
+Four-way deduplication was run on 2026-12-31 08:23:40 UTC from the workspace root. Candidate terms were FaithBench, faithbench, binarize.*halluc, Unwanted_Intrinsic and Unwanted.Extrinsic.
+
+$ cd paper-broadside
+$ rg -n -i --hidden --glob '!node_modules/**' --glob '!.git/**' 'FaithBench|faithbench|binarize.*halluc|Unwanted[_.]Intrinsic|Unwanted[.]Extrinsic' data/cases
+(no output, exit 1)
+$ rg -n -i --hidden --glob '!node_modules/**' --glob '!.git/**' 'FaithBench|faithbench|binarize.*halluc|Unwanted[_.]Intrinsic|Unwanted[.]Extrinsic' submissions
+(no output, exit 1)
+
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json -o pb-registry.json
+$ python3 - <<'PY'
+import json, re
+x = json.load(open('pb-registry.json'))
+s = json.dumps(x, ensure_ascii=False)
+pat = re.compile(r'FaithBench|faithbench|binarize.*halluc|Unwanted[_.]Intrinsic|Unwanted[.]Extrinsic', re.I)
+print('matches=', len(pat.findall(s)))
+PY
+matches= 0
+
+$ gh api --paginate --slurp 'repos/stlin256/paper-broadside/pulls?state=all&per_page=100' > pb-prs.json
+$ python3 - <<'PY'
+import json, re
+x = json.load(open('pb-prs.json'))
+rows = [r for page in x for r in page]
+pat = re.compile(r'FaithBench|faithbench|binarize.*halluc|Unwanted[_.]Intrinsic|Unwanted[.]Extrinsic', re.I)
+hits = []
+for r in rows:
+    text = (r.get('title') or '') + '\n' + (r.get('body') or '')
+    if pat.search(text):
+        hits.append((r['number'], r['state'], r['title'], r['html_url']))
+print('pages=', len(x), 'prs=', len(rows), 'matches=', len(hits))
+for hit in hits:
+    print(hit)
+PY
+pages= 5 prs= 439 matches= 0
+
+Conclusion: zero candidate-term hits in both local trees, the published registry JSON, and all paginated PR title/body text. This is a title/topic dedup proof only, not evidence about the upstream FaithBench code defect.
