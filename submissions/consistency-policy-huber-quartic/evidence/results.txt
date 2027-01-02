@@ -1,0 +1,51 @@
+[SOURCE] Verified diffusion.py SHA-256 = 1adf30786f5fd48933674db316602a8893ebf6b744db286216b7969a37db8dac
+[SOURCE] Confirmed Huber_Loss lines 702-724 (mse**2 inside sqrt).
+=== 1. 1D Exact Controls & Minimal Counterexamples (D=1, delta=-1) ===
+c(D=1) = 0.00054000, crossover sqrt(c) = 0.02323790
+CONTROL  e=0.00 : paper=0.0000000000  elem=0.0000000000  repo=0.0000000000
+CONTROL  e=1.00 : paper=0.9994601458  elem=0.9994601458  repo=0.9994601458  (identical)
+1D       e=0.01 : paper=9.4745693866e-03  elem=9.4745693866e-03  repo=9.1812087098e-06  repo/paper=0.0010x
+1D       e=0.02 : paper=1.9467288672e-02  elem=1.9467288672e-02  repo=1.3201190466e-04  repo/paper=0.0068x
+1D       e=2.00 : paper=1.9994600729e+00  elem=1.9994600729e+00  repo=3.9994600364e+00  repo/paper=2.0003x
+1D       e=4.00 : paper=3.9994600364e+00  elem=3.9994600364e+00  repo=1.5999460009e+01  repo/paper=4.0004x
+1D small-error ratio (e=0.02 / e=0.01): paper=2.0547x, repo=14.3785x
+1D outlier ratio     (e=4.00 / e=2.00): paper=2.0003x, repo=4.0004x
+
+=== 2. Robomimic Square / Tool Hang Shape (B=1, T=16, D_a=10, D=160, delta=-1) ===
+c(D=160) = 0.0068305197 (matches YAML comment 0.0068305197), crossover sqrt(c) = 0.082647
+
+-- Case A: Single-coordinate outlier e0, remaining 159 coords = 0 --
+e0=1.0 : paper=0.99319281  elem=0.00620746  repo=0.00620746
+e0=2.0 : paper=1.99318114  elem=0.01245738  repo=0.02495735
+e0=4.0 : paper=3.99317531  elem=0.02495735  repo=0.09995732
+Ratio e0=4 / e0=2: paper=2.0034x, elem=2.0034x, repo=4.0051x
+
+-- Case B: Uniform small error across all 160 coordinates --
+e=0.01 : paper=1.19844876e-01  elem=5.27964128e-03  repo=7.31969498e-07
+e=0.02 : paper=2.46243888e-01  elem=1.43037179e-02  repo=1.17021154e-05
+e=0.05 : paper=6.25661896e-01  elem=4.36338835e-02  repo=4.43131332e-04
+Ratio e=0.02 / e=0.01: paper=2.0547x, elem=2.7092x, repo=15.9872x (2^4 = 16.0000)
+
+-- Case C: Default delta=0 (D=160, single coord e0=2.0) --
+delta=0, e0=2.0: paper(L2 norm)=2.000000  elem(L1 MAE)=0.012500  repo=0.025000 == MSE(0.025000)
+
+-- Case D: Karras weight w(t=0.5, data_std=0.5)=8.0 preserves outlier ratio 4.0051x --
+
+=== 3. Analytic Gradients vs Central Finite Differences (D=160, delta=-1) ===
+
+Point: small_uniform_0.01
+  paper: dL/de0 = 7.8941927957e-02  (max FD err over h=1e-5..1e-7: 2.44e-10)
+  elem : dL/de0 = 5.1609553235e-03  (max FD err over h=1e-5..1e-7: 5.60e-10)
+  repo : dL/de0 = 1.8298257070e-06  (max FD err over h=1e-5..1e-7: 1.83e-12)
+
+Point: outlier_single_2.0
+  paper: dL/de0 = 9.9999416805e-01  (max FD err over h=1e-5..1e-7: 5.79e-10)
+  elem : dL/de0 = 6.2499635503e-03  (max FD err over h=1e-5..1e-7: 1.02e-12)
+  repo : dL/de0 = 2.4999963550e-02  (max FD err over h=1e-5..1e-7: 2.71e-11)
+
+Point: outlier_single_4.0
+  paper: dL/de0 = 9.9999854200e-01  (max FD err over h=1e-5..1e-7: 4.19e-09)
+  elem : dL/de0 = 6.2499908875e-03  (max FD err over h=1e-5..1e-7: 3.66e-11)
+  repo : dL/de0 = 4.9999995444e-02  (max FD err over h=1e-5..1e-7: 8.90e-11)
+
+ALL ASSERTIONS PASSED.
