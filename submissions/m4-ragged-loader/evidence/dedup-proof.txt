@@ -1,0 +1,11 @@
+四重实时查重（2026-12-31 UTC）
+
+唯一指纹：m4-ragged-loader；arXiv:2210.02186；Dataset_M4；variable-length M4；Time-Series-Library PR #857。
+
+1. 本地 cases 与 submissions：逐项搜索上述五个指纹，零命中。
+2. 在线 registry 根路径 https://stlin256.github.io/paper-broadside/registry.json
+   HTTP 200，SHA-256 70b2f7e1f35bbe76762fda241500fa72d35c719542ec50612647e1e6059a8a9c；五个指纹零命中。
+3. GitHub PR 全量标题与正文：执行 `gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"`，读取 419 条 PR；上述五个指纹零命中。原始响应 SHA-256 f80bc29f46dcd6e2595d4ba0233671a7bc251a5c2c014acee7282af5de9d4e6b。
+4. 公开排除清单与本地登记标题：逐项对照，未命中列出的 61 篇论文；DLinear、WeatherBench 2、PatchTST、Informer 等相邻题目不复用。
+
+查重边界：不把通用词 M4 或 TimesNet 的无关出现当作同题命中，唯一指纹由论文编号、类名、缺陷表述和上游 PR 组合定义。

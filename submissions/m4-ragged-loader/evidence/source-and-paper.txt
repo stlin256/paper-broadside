@@ -1,0 +1,28 @@
+固定原件摘要（仅链接、定位和摘要，不含第三方源码或整页 PDF 文本）
+
+论文
+- TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis
+- 固定版本：https://arxiv.org/pdf/2210.02186v3
+- SHA-256：a45cb3d35c7b4db7091439ee714fd43dd6cd9e8f2fb1867f5463ae0433aebbd1
+- pdftotext -f 6 -l 6：Table 1 把 Short-term Forecasting 指向 M4（6 subsets），指标为 SMAPE、MASE、OWA，预测长度 6–48；同页设置段说明 M4 含不同频率的 100,000 条时间序列。
+- pdftotext -f 7 -l 7：Table 3 报告 M4 短期预测结果，并声称 TimesNet 在该任务表现最好。
+- pdftotext -f 14 -l 14：数据表列出 M4-Yearly、Quarterly、Monthly、Weekly、Daily、Hourly 六个子集及各自样本数。
+
+上游代码
+- 原稿采集时的主干提交：https://github.com/thuml/Time-Series-Library/tree/6e01110dba954b293e5864b9aef79194a5d780f3
+- 文件定位：https://github.com/thuml/Time-Series-Library/blob/6e01110dba954b293e5864b9aef79194a5d780f3/data_provider/data_loader.py#L358-L368
+- 文件 SHA-256：3fcf59f01f1889a9d9436964ba0d1190e61453f82819049f85d2a58b4cae508f
+- `Dataset_M4.__read_data__` 第 364–366 行调用 `np.array` 收集清除 NaN 后的每条序列，但未指定 `dtype=object`。对本稿长度为 2、3 的样例，真实 NumPy 2.1.2 抛出 ValueError。
+
+上游修复
+- PR：https://github.com/thuml/Time-Series-Library/pull/857
+- 标题逐字为：Fix variable-length M4 series loading
+- 修复提交：https://github.com/thuml/Time-Series-Library/commit/e32e4d6229d5a3a7aedd64d9669027b2cc788524
+- 修复文件定位：https://github.com/thuml/Time-Series-Library/blob/e32e4d6229d5a3a7aedd64d9669027b2cc788524/data_provider/data_loader.py#L358-L368
+- 文件 SHA-256：e83331dfb8f0b87a08e198a87b4b44937bda73a1e44ef1823a9e519f03db7318
+- 修复只在构造 `training_values` 的 `np.array` 调用中增加 `dtype=object`，保留后续逐序列采样逻辑。
+- 关联议题：https://github.com/thuml/Time-Series-Library/issues/850
+
+依赖锁版本核对（同一提交 6e01110d）
+- URL: https://github.com/thuml/Time-Series-Library/blob/6e01110dba954b293e5864b9aef79194a5d780f3/requirements.txt#L5
+- 第 5 行明确固定 `numpy==2.1.2`（SHA-256: 1467f08eca3f4b749addf69042955eeb547dfb13a8a569e7e881b545c696df9f），真实依赖下的直接构造与加载器对照见 numpy-control.json。默认 witness-output.json 使用替身模拟异常。

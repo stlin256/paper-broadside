@@ -1,0 +1,13 @@
+TimesNet 的 M4 加载器在 NumPy 2.1.2 下遇不等长序列报错
+TimesNet 用 M4 测试短期预测。给固定版加载器两条同频序列，去掉缺失值后分别长 2 和 3。用项目指定的 NumPy 2.1.2 实跑，默认构造数组时报错，PR #857 指定对象类型后两条都保留下来。另有标准库模拟用来检查参数。这里没有运行完整 M4 评测。
+原说法 · TimesNet v3 第 6 页 Table 1 把 M4 列为短期预测基准，说明它含六个子集和不同频率的 100,000 条序列。第 7 页 Table 3 报告 TimesNet 的 M4 结果并称其在该任务表现最好。第 14 页列出六个 M4 子集。
+动手核对 · 用 NumPy 2.1.2 分别创建 `[1,2]` 和 `[3,4,5]` 两个数组，再把二者作为列表交给 `np.array`。先不传类型，再加 `dtype=object`，最后把第二条截到长度 2 后用默认类型。对照两版加载器第 364–366 行。
+核对结果 · 真实 NumPy 2.1.2 默认构造不等长数组触发 ValueError，指定对象类型后得到长度为 2 的对象数组，内含长度 2、3 的序列。等长对照得到 2×2 数组。两版加载方法在真实 NumPy 下也分别报错和通过。默认标准库见证中的异常由替身模拟。
+证据边界 · 输入是两条合成序列。未下载全量 M4，未运行训练，也未判断论文当年使用哪一版。结论限于固定代码和所测依赖，PR #857 仅用作对照，不推断其他版本或主干现状。
+来源定位 · 论文固定版 https://arxiv.org/pdf/2210.02186v3  第 6、7、14 页；固定基线文件 https://github.com/thuml/Time-Series-Library/blob/6e01110dba954b293e5864b9aef79194a5d780f3/data_provider/data_loader.py#L358-L368 修复提交 https://github.com/thuml/Time-Series-Library/commit/e32e4d6229d5a3a7aedd64d9669027b2cc788524 上游 PR https://github.com/thuml/Time-Series-Library/pull/857
+原文 · 代码
+        training_values = ⟦np.array⟧(
+            [v[~np.isnan(v)] for v in
+             dataset.values[dataset.groups == self.seasonal_patterns]])  # split different frequencies
+批注　按频率筛选并去掉缺失值后，数组构造没有显式指定对象类型。
+6e01110d，data_loader.py 第 364–366 行　https://github.com/thuml/Time-Series-Library/blob/6e01110dba954b293e5864b9aef79194a5d780f3/data_provider/data_loader.py#L364-L366

@@ -1,0 +1,65 @@
+{
+  "base": {
+    "ast": {
+      "assignment_end_line": 366,
+      "assignment_line": 364,
+      "has_object_dtype": false
+    },
+    "run": {
+      "exception": "ValueError",
+      "message": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.",
+      "method_line": 358,
+      "status": "raises"
+    },
+    "sha256": "3fcf59f01f1889a9d9436964ba0d1190e61453f82819049f85d2a58b4cae508f",
+    "url": "https://raw.githubusercontent.com/thuml/Time-Series-Library/6e01110dba954b293e5864b9aef79194a5d780f3/data_provider/data_loader.py"
+  },
+  "direct_construction": {
+    "default_error": "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.",
+    "equal_length_control": [
+      2,
+      2
+    ],
+    "input": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        4.0,
+        5.0
+      ]
+    ],
+    "object_lengths": [
+      2,
+      3
+    ],
+    "object_shape": [
+      2
+    ],
+    "version": "2.1.2"
+  },
+  "pr857": {
+    "ast": {
+      "assignment_end_line": 366,
+      "assignment_line": 364,
+      "has_object_dtype": true
+    },
+    "run": {
+      "ids": [
+        "Y1",
+        "Y2"
+      ],
+      "method_line": 358,
+      "series_count": 2,
+      "series_lengths": [
+        2,
+        3
+      ],
+      "status": "ok"
+    },
+    "sha256": "e83331dfb8f0b87a08e198a87b4b44937bda73a1e44ef1823a9e519f03db7318",
+    "url": "https://raw.githubusercontent.com/thuml/Time-Series-Library/e32e4d6229d5a3a7aedd64d9669027b2cc788524/data_provider/data_loader.py"
+  }
+}

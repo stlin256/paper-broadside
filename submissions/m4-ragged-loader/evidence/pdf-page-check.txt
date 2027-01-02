@@ -1,0 +1,11 @@
+逐页 PDF 核对记录
+
+固定文件：https://arxiv.org/pdf/2210.02186v3
+SHA-256：a45cb3d35c7b4db7091439ee714fd43dd6cd9e8f2fb1867f5463ae0433aebbd1
+
+执行方式（只保留命中摘要，不保存整页文本）
+- `pdftotext -f 6 -l 6 paper.pdf -`：命中 “Short-term: M4 (6 subsets)”、 “SMAPE, MASE, OWA”、 “100,000 different time series collected in different frequencies”。
+- `pdftotext -f 7 -l 7 paper.pdf -`：命中 “Table 3: Short-term forecasting task on M4” 和 TimesNet 结果行。
+- `pdftotext -f 14 -l 14 paper.pdf -`：命中 “M4-Yearly”、 “M4-Quarterly”、 “M4-Monthly”、 “M4-Weekly”、 “M4-Daily”、 “M4-Hourly”。
+
+每次只读对应单页并以关键词定位，未把 PDF 文本复制进交付包。

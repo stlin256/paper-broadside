@@ -1,0 +1,13 @@
+链接可达性核对（2026-12-31 UTC）
+
+以下交付包内的公开链接均以 HTTP GET 实测返回 200
+- https://arxiv.org/pdf/2210.02186v3
+- https://github.com/thuml/Time-Series-Library/tree/6e01110dba954b293e5864b9aef79194a5d780f3
+- https://github.com/thuml/Time-Series-Library/blob/6e01110dba954b293e5864b9aef79194a5d780f3/data_provider/data_loader.py#L358-L368
+- https://github.com/thuml/Time-Series-Library/blob/e32e4d6229d5a3a7aedd64d9669027b2cc788524/data_provider/data_loader.py#L358-L368
+- https://github.com/thuml/Time-Series-Library/commit/e32e4d6229d5a3a7aedd64d9669027b2cc788524
+- https://github.com/thuml/Time-Series-Library/pull/857
+- https://github.com/thuml/Time-Series-Library/issues/850
+- https://raw.githubusercontent.com/thuml/Time-Series-Library/6e01110dba954b293e5864b9aef79194a5d780f3/data_provider/data_loader.py
+- https://raw.githubusercontent.com/thuml/Time-Series-Library/e32e4d6229d5a3a7aedd64d9669027b2cc788524/data_provider/data_loader.py
+- https://stlin256.github.io/paper-broadside/registry.json

@@ -1,0 +1,10 @@
+上游 PR 核验摘要
+
+URL：https://github.com/thuml/Time-Series-Library/pull/857
+标题：Fix variable-length M4 series loading
+状态：open（截至核查时仍未合并）
+base：4e938a1767106324dd753b2a44832bf870a0252e
+head：e32e4d6229d5a3a7aedd64d9669027b2cc788524
+关联议题：https://github.com/thuml/Time-Series-Library/issues/850
+
+PR 说明的核心修复是以 object dtype 构造经过频率筛选的 M4 序列数组，并保持原有逐序列列表、采样和批处理行为。本文见证脚本重新执行固定基线与该修复提交的同一方法。默认见证的 ValueError 为模拟。另以 NumPy 2.1.2 实跑，基线抛出 ValueError，修复版保留两条不等长序列。
