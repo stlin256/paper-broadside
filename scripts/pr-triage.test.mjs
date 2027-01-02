@@ -11,13 +11,14 @@ import {
   findDuplicates,
   findExistingBotComment,
   inspectSubmissionMarkdown,
+  isInFlightSubmissionPath,
   loadConfig,
   matchShaPrefix,
   renderTriageComment,
   runForPr,
 } from "./pr-triage.mjs";
 
-const VALID_SUBMISSION = `# 新主张 · 示例论文
+const LEGACY_EIGHT_SECTION = `# 新主张 · 示例论文
 
 ## 一句话标题
 示例基准脚本在过滤空值时漏掉了一半样本。
@@ -44,6 +45,29 @@ https://arxiv.org/abs/2501.12345v1 表 1 第 4 页；https://github.com/example/
 复算脚本见附件，采用最小样例验证。
 `;
 
+const VALID_EXCERPTS_BLOCK = `
+## 证据摘抄
+
+### 差异 · 代码
+来源 https://github.com/example/repo/blob/abc1234/eval.py#L42
+定位 提交 abc1234 eval.py 第 42 行
+批注 这里直接跳过空输出，缩小了平均分母。
+~~~
+scores = [s for s in raw if ⟦s is not None⟧]
+~~~
+`;
+
+const VALID_SUBMISSION = LEGACY_EIGHT_SECTION + VALID_EXCERPTS_BLOCK;
+
+const BAD_EXCERPTS_SUBMISSION =
+  LEGACY_EIGHT_SECTION +
+  `
+## 证据摘抄
+
+### 差异 · 代码
+没有来源的一行文字
+`;
+
 function mockResponse(status, body, isText = false) {
   return {
     ok: status >= 200 && status < 300,
@@ -57,22 +81,158 @@ function mockResponse(status, body, isText = false) {
   };
 }
 
-test("空正文与合法八段稿件校验区分清晰", () => {
+test("空正文、在途缺摘抄、新稿缺摘抄、坏摘抄与完整含摘抄稿件校验区分清晰", () => {
   const emptyRes = inspectSubmissionMarkdown("\n", "submissions/demo/README.md");
   assert.equal(emptyRes.ok, false);
   assert.equal(emptyRes.empty, true);
   assert.match(emptyRes.errors[0], /正文为空/);
 
-  const okRes = inspectSubmissionMarkdown(VALID_SUBMISSION, "submissions/demo/README.md");
+  // 1) 新稿（inTransit=false）缺摘抄 => 必须报错
+  const newMissingExcerpt = inspectSubmissionMarkdown(
+    LEGACY_EIGHT_SECTION,
+    "submissions/demo/README.md",
+    { inTransit: false },
+  );
+  assert.equal(newMissingExcerpt.ok, false);
+  assert.match(newMissingExcerpt.errors.join(" "), /至少需要一条证据摘抄/);
+
+  // 2) 在途旧稿（inTransit=true）缺摘抄 => 放行并附提示
+  const inFlightMissingExcerpt = inspectSubmissionMarkdown(
+    LEGACY_EIGHT_SECTION,
+    "submissions/terminal-bench-pytest-skip/README.md",
+    { inTransit: true },
+  );
+  assert.equal(inFlightMissingExcerpt.ok, true);
+  assert.equal(inFlightMissingExcerpt.hasExcerpts, false);
+  assert.match(inFlightMissingExcerpt.warnings.join(" "), /在途旧稿/);
+
+  // 3) 坏摘抄（缺来源）：无论新稿还是在途旧稿都必须报错
+  const badNew = inspectSubmissionMarkdown(BAD_EXCERPTS_SUBMISSION, "submissions/demo/README.md", {
+    inTransit: false,
+  });
+  const badInFlight = inspectSubmissionMarkdown(
+    BAD_EXCERPTS_SUBMISSION,
+    "submissions/terminal-bench-pytest-skip/README.md",
+    { inTransit: true },
+  );
+  assert.equal(badNew.ok, false);
+  assert.equal(badInFlight.ok, false);
+  assert.match(badNew.errors.join(" "), /摘抄缺少「来源」/);
+  assert.match(badInFlight.errors.join(" "), /摘抄缺少「来源」/);
+
+  // 4) 合法含摘抄稿件 => 新旧模式均通过
+  const okRes = inspectSubmissionMarkdown(VALID_SUBMISSION, "submissions/demo/README.md", {
+    inTransit: false,
+  });
   assert.equal(okRes.ok, true);
-  assert.equal(okRes.empty, false);
+  assert.equal(okRes.hasExcerpts, true);
+  assert.equal(okRes.excerptCount, 1);
   assert.equal(okRes.errors.length, 0);
+});
+
+test("按冻结快照区分在途 PR 与新 PR，且确认声明区分仅确认正文 vs 明确覆盖摘抄", () => {
+  const config = loadConfig();
+  const sha = "abcd123" + "0".repeat(33);
+
+  // 快照判定：#598 原冻结路径为在途，同 PR 新增非冻结路径不豁免，新 PR #9999 不豁免
+  assert.equal(
+    isInFlightSubmissionPath({
+      prNumber: 598,
+      filePath: "submissions/terminal-bench-pytest-skip/README.md",
+    }),
+    true,
+  );
+  assert.equal(
+    isInFlightSubmissionPath({
+      prNumber: 598,
+      filePath: "submissions/another-new-file/README.md",
+    }),
+    false,
+  );
+  assert.equal(
+    isInFlightSubmissionPath({
+      prNumber: 9999,
+      prCreatedAt: "2027-01-02T01:00:00Z",
+      filePath: "submissions/brand-new/README.md",
+    }),
+    false,
+  );
+
+  // 1) 在途旧稿（#598 原路径，无摘抄）+ 已确认正文和 SHA => 保持 ok，不重新催告
+  const inFlightOldConfirmed = evaluateSubmissionPr({
+    prNumber: 598,
+    prTitle: "[新主张] Terminal-Bench 示例",
+    prAuthor: "alice",
+    authorAssociation: "NONE",
+    headSha: sha,
+    isDraft: false,
+    prBody: `本人已亲自核对 ${sha} 的正文与附件并同意公开。`,
+    authorComments: [],
+    changedFiles: ["submissions/terminal-bench-pytest-skip/README.md"],
+    submissionContents: new Map([
+      ["submissions/terminal-bench-pytest-skip/README.md", LEGACY_EIGHT_SECTION],
+    ]),
+    openCountByAuthor: 1,
+    registeredCases: [],
+    openPrSummaries: [],
+    config,
+  });
+  assert.equal(inFlightOldConfirmed.formatStatus, "ok");
+  assert.equal(inFlightOldConfirmed.hasExcerpts, false);
+  assert.equal(inFlightOldConfirmed.confirmation.status, "ok");
+  assert.ok(!decideLabels(inFlightOldConfirmed, config).add.includes(config.labels.needsConfirm));
+
+  // 2) 含证据摘抄的新稿：确认句只写正文和 SHA 未提摘抄 => 返回 partial（⚠️ 且挂 triage:needs-confirm）
+  const partialConfirm = evaluateSubmissionPr({
+    prNumber: 9999,
+    prTitle: "[新主张] 含摘抄新稿",
+    prAuthor: "alice",
+    prCreatedAt: "2027-01-02T02:00:00Z",
+    authorAssociation: "NONE",
+    headSha: sha,
+    isDraft: false,
+    prBody: `本人已亲自核对 ${sha} 的正文与附件并同意公开。`,
+    authorComments: [],
+    changedFiles: ["submissions/new-case/README.md"],
+    submissionContents: new Map([["submissions/new-case/README.md", VALID_SUBMISSION]]),
+    openCountByAuthor: 1,
+    registeredCases: [],
+    openPrSummaries: [],
+    config,
+  });
+  assert.equal(partialConfirm.formatStatus, "ok");
+  assert.equal(partialConfirm.hasExcerpts, true);
+  assert.equal(partialConfirm.confirmation.status, "partial");
+  assert.ok(decideLabels(partialConfirm, config).add.includes(config.labels.needsConfirm));
+  assert.match(renderTriageComment(partialConfirm), /未明确覆盖「证据摘抄」/);
+
+  // 3) 含证据摘抄的新稿：确认句明确覆盖正文与证据摘抄 => 返回 ok（✅）
+  const fullConfirm = evaluateSubmissionPr({
+    prNumber: 9999,
+    prTitle: "[新主张] 含摘抄新稿",
+    prAuthor: "alice",
+    prCreatedAt: "2027-01-02T02:00:00Z",
+    authorAssociation: "NONE",
+    headSha: sha,
+    isDraft: false,
+    prBody: `本人已亲自核对 ${sha} 的正文、附件和证据摘抄并同意公开。`,
+    authorComments: [],
+    changedFiles: ["submissions/new-case/README.md"],
+    submissionContents: new Map([["submissions/new-case/README.md", VALID_SUBMISSION]]),
+    openCountByAuthor: 1,
+    registeredCases: [],
+    openPrSummaries: [],
+    config,
+  });
+  assert.equal(fullConfirm.confirmation.status, "ok");
+  assert.equal(fullConfirm.confirmation.excerptsCovered, true);
+  assert.ok(decideLabels(fullConfirm, config).remove.includes(config.labels.needsConfirm));
+  assert.match(renderTriageComment(fullConfirm), /已覆盖正文与证据摘抄/);
 });
 
 test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧混写与长 SHA 第 8 位不符，并保留逐稿清单与沿用正例", () => {
   const headSha = "abcd123" + "0".repeat(33);
 
-  // 反例 1：旧版正文已确认 + 新评论尚未核对 => pending
   const crossVersion = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -81,7 +241,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(crossVersion.status, "pending");
 
-  // 反例 2：正文已确认当前完整 SHA，随后评论撤回公开授权/暂缓合并 => 必须转 pending
   const withdrawnWithSha = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -90,7 +249,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(withdrawnWithSha.status, "pending");
 
-  // 反例 3：后续评论未重复写 SHA 但明确暂缓合并/撤回 => 同样转 pending
   const withdrawnNoSha = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -99,7 +257,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(withdrawnNoSha.status, "pending");
 
-  // 反例 4：同一条消息里把旧版确认和「新版 abcd123 仍在核对中」写在一起 => pending
   const sameMsgInProgress = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -108,7 +265,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(sameMsgInProgress.status, "pending");
 
-  // 反例 5：同一条消息混写两个不同 SHA 且未明确确认当前 SHA（含逗号连写，非批次清单也非沿用）=> pending
   const ambiguousMixed = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -117,7 +273,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(ambiguousMixed.status, "pending");
 
-  // 反例 5b：多稿清单只列了别的 PR 编号，未把当前 PR #503 与当前 SHA 绑定 => pending
   const wrongPrInBatch = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -129,7 +284,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(wrongPrInBatch.status, "pending");
 
-  // 反例 6：长 SHA 前 7 位相同但第 8 位不符（abcd123f vs abcd1230...）=> stale
   assert.equal(matchShaPrefix(headSha, "abcd123f"), false);
   assert.equal(matchShaPrefix(headSha, "abcd1230"), true);
   const wrong8th = checkSelfConfirmation({
@@ -140,7 +294,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(wrong8th.status, "stale");
 
-  // 正例 1：完整 SHA 确认
   const exactFull = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -149,7 +302,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(exactFull.status, "ok");
 
-  // 正例 2：明确逐稿批次确认清单
   const batchOk = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -161,7 +313,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(batchOk.status, "ok");
 
-  // 正例 3：无实质变化沿用原有确认
   const carryOver = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -170,7 +321,6 @@ test("本人确认声明拦截旧确认拼串、撤回暂停、同消息新旧�
   });
   assert.equal(carryOver.status, "ok");
 
-  // 正例 4：早期评论尚未核对，但更新后的最新评论已完成本人核对 => ok
   const confirmedLater = checkSelfConfirmation({
     headSha,
     prAuthor: "alice",
@@ -223,8 +373,9 @@ test("多目录混合与仅附件投稿按目录合并检查：缺件/空正文�
         return mockResponse(200, {
           number: 610,
           title: "[新主张] 多目录模拟测试",
+          created_at: "2027-01-02T01:00:00Z",
           draft: false,
-          body: `本人已亲自核对 ${headSha} 并同意公开。`,
+          body: `本人已亲自核对 ${headSha} 的正文、附件和证据摘抄并同意公开。`,
           author_association: "NONE",
           user: { login: "alice" },
           head: { sha: headSha, repo: { full_name: "alice/paper-broadside" } },
@@ -245,7 +396,6 @@ test("多目录混合与仅附件投稿按目录合并检查：缺件/空正文�
     };
   }
 
-  // 场景 1：改了 A/README.md（合法）+ 改了 B/evidence/output.csv，但 B/README.md 404 缺失 => 必须报错且加 triage:needs-fix
   const case1 = await runForPr({
     repo: "stlin256/paper-broadside",
     prNumber: 610,
@@ -266,7 +416,6 @@ test("多目录混合与仅附件投稿按目录合并检查：缺件/空正文�
   assert.ok(case1.labelPlan.add.includes("triage:needs-fix"));
   assert.ok(!case1.labelPlan.remove.includes("triage:needs-fix"));
 
-  // 场景 2：改了 A/README.md（合法）+ 改了 B/evidence/output.csv，且 B/README.md 为空 => 必须报空正文错误
   const case2 = await runForPr({
     repo: "stlin256/paper-broadside",
     prNumber: 610,
@@ -288,7 +437,6 @@ test("多目录混合与仅附件投稿按目录合并检查：缺件/空正文�
   assert.equal(case2.result.hasEmptyMain, true);
   assert.ok(case2.labelPlan.add.includes("triage:needs-fix"));
 
-  // 场景 3：A/B 两目录都仅改附件，A 的 README 合法，B 的 README 返回 503 => 必须为 unchecked 且不得清除 triage:needs-fix
   const case3 = await runForPr({
     repo: "stlin256/paper-broadside",
     prNumber: 610,
@@ -310,7 +458,6 @@ test("多目录混合与仅附件投稿按目录合并检查：缺件/空正文�
   assert.ok(!case3.labelPlan.add.includes("triage:needs-fix"));
   assert.ok(!case3.labelPlan.remove.includes("triage:needs-fix"));
 
-  // 场景 4：A/B 两目录都仅改附件，且两目录的已有 README 均合法 => 通过并可移除 triage:needs-fix
   const case4 = await runForPr({
     repo: "stlin256/paper-broadside",
     prNumber: 610,
@@ -338,13 +485,14 @@ test("专属标签不误删维护者手动 question 标签，且只更新实际�
   assert.notEqual(config.labels.needsConfirm, "question");
 
   const okSub = evaluateSubmissionPr({
-    prNumber: 602,
+    prNumber: 9001,
     prTitle: "[新主张] 正常稿件",
     prAuthor: "alice",
+    prCreatedAt: "2027-01-02T01:00:00Z",
     authorAssociation: "NONE",
     headSha: "abcdef1234567890",
     isDraft: false,
-    prBody: "本人已亲自核对 abcdef1234567890 并同意公开。",
+    prBody: "本人已亲自核对 abcdef1234567890 的正文、附件和证据摘抄并同意公开。",
     authorComments: [],
     changedFiles: ["submissions/demo/README.md"],
     submissionContents: new Map([["submissions/demo/README.md", VALID_SUBMISSION]]),
@@ -373,7 +521,6 @@ test("专属标签不误删维护者手动 question 标签，且只更新实际�
     body: `${COMMENT_MARKER}\n### 自动体检摘要`,
     user: { login: "github-actions[bot]", type: "Bot" },
   };
-  // 即使第三方 bot 引用标记排在前面，也必须只选中 github-actions[bot] 自己的评论
   assert.equal(findExistingBotComment([humanQuoted, thirdPartyBotQuoted]), null);
   assert.equal(findExistingBotComment([humanQuoted, thirdPartyBotQuoted, ownBot])?.id, 202);
 });

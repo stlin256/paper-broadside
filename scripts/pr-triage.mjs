@@ -14,6 +14,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseSubmission } from "../src/submission.mjs";
 import { parseFigures } from "../src/figures.mjs";
+import { parseExcerpts } from "../src/excerpts.mjs";
+import inFlight from "./in-flight-submissions.json" with { type: "json" };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_CONFIG_PATH = path.join(ROOT, ".github", "triage-config.json");
@@ -58,6 +60,29 @@ export function isSubmissionFile(filePath) {
 
 export function isMainSubmissionFile(filePath) {
   return isSubmissionFile(filePath) && MAIN_SUBMISSION_RE.test(filePath);
+}
+
+/**
+ * 复用 scripts/in-flight-submissions.json 的冻结快照区分在途旧稿与新稿：
+ * - 若快照记录了该 PR 号，仅对其冻结清单中的正文路径放行缺摘抄；
+ * - 若快照中无该 PR 号，仅当 prCreatedAt 明确早于 capturedAt（如关闭后重开的历史 PR）视为在途；
+ * - 新投稿或快照之外新增的正文路径一律按新规校验证据摘抄。
+ */
+export function isInFlightSubmissionPath({
+  prNumber,
+  prCreatedAt,
+  filePath,
+  inFlightSnapshot = inFlight,
+}) {
+  const key = prNumber != null ? String(prNumber) : "";
+  if (key && Object.prototype.hasOwnProperty.call(inFlightSnapshot.paths || {}, key)) {
+    const allowed = inFlightSnapshot.paths[key];
+    return Array.isArray(allowed) && allowed.includes(filePath);
+  }
+  if (!prCreatedAt) return false;
+  const opened = Date.parse(prCreatedAt);
+  const captured = Date.parse(inFlightSnapshot.capturedAt);
+  return Number.isFinite(opened) && Number.isFinite(captured) && opened < captured;
 }
 
 export function deriveExpectedMainFiles(changedFiles) {
@@ -108,7 +133,8 @@ export function matchShaPrefix(headSha, token) {
 }
 
 const CONFIRM_POSITIVE_RE =
-  /本人已亲自核对|操作者本人已亲自核对|操作者已亲自核对|本人已逐项核对|已逐项核对.*(?:并|确认|同意公开)|亲自核对.*同意公开|已亲自核对.*(?:正文|附件|清单|版本)|沿用(?:原有|此前|先前)?确认|无实质变化.*沿用/;
+  /本人已亲自核对|操作者本人已亲自核对|操作者已亲自核对|本人已逐项核对|已逐项核对.*(?:并|确认|同意公开)|亲自核对.*同意公开|已亲自核对.*(?:正文|附件|清单|版本|摘抄)|沿用(?:原有|此前|先前)?确认|无实质变化.*沿用/;
+const CONFIRM_EXCERPTS_RE = /证据摘抄|摘抄|全部确认|全量确认/;
 const CONFIRM_CARRYOVER_RE = /沿用(?:原有|此前|先前)?确认|无实质变化.*沿用/;
 const CONFIRM_WITHDRAW_RE =
   /撤回(?:对[^\n。；;]{0,60})?(?:公开|授权|确认|投稿|提交|合并|合入)|撤销(?:对[^\n。；;]{0,60})?(?:公开|授权|确认)|取消公开|暂缓合[并入]|暂停合[并入]|停止合[并入]|暂不合[并入]|先别合|不要合[并入]|不请求合入|不得请求合入/;
@@ -157,7 +183,14 @@ function hasAmbiguousMixedVersions(msg, headSha, tokens, prNumber) {
  * - 任一条提及当前 head SHA 的消息含否定/待核对/核对中表述，或同条混写新旧版本范围不清时，转人工复核（pending）；
  * - 保留明确逐稿批次确认清单及无实质变化沿用说明的正向通过。
  */
-export function checkSelfConfirmation({ headSha, prAuthor, prBody, authorComments = [], prNumber = null }) {
+export function checkSelfConfirmation({
+  headSha,
+  prAuthor,
+  prBody,
+  authorComments = [],
+  prNumber = null,
+  hasExcerpts = false,
+}) {
   const sha = String(headSha || "").toLowerCase();
   const shortSha = sha.slice(0, 7);
   // 按时间倒序检查（最新评论优先于较早评论与正文）
@@ -177,6 +210,7 @@ export function checkSelfConfirmation({ headSha, prAuthor, prBody, authorComment
     if (hasWithdraw) {
       return {
         status: "pending",
+        excerptsCovered: false,
         detail: `检测到操作者撤回授权或暂缓合并说明（涉及当前提交 \`${shortSha}\`），已转人工复核`,
       };
     }
@@ -185,20 +219,38 @@ export function checkSelfConfirmation({ headSha, prAuthor, prBody, authorComment
     if (hasCurrentSha && hasNegative) {
       return {
         status: "pending",
+        excerptsCovered: false,
         detail: `检测到涉及当前提交 \`${shortSha}\` 的待核对/核对中说明，需操作者完成核对后再由人工复核`,
       };
     }
 
-    // 3. 涉及当前 SHA 且有正向确认词：再核查是否混写新旧版本导致范围不清
+    // 3. 涉及当前 SHA 且有正向确认词：再核查是否混写新旧版本、以及含摘抄时是否明确覆盖摘抄
     if (hasCurrentSha && hasPositive) {
       if (hasAmbiguousMixedVersions(msg, sha, tokens, prNumber)) {
         return {
           status: "pending",
+          excerptsCovered: false,
           detail: `同条消息混写多个不同提交 SHA 且未明确区分旧版与当前提交 \`${shortSha}\` 的核对范围，已转人工复核`,
+        };
+      }
+      if (hasExcerpts) {
+        const coversExcerpts = CONFIRM_EXCERPTS_RE.test(msg);
+        if (!coversExcerpts) {
+          return {
+            status: "partial",
+            excerptsCovered: false,
+            detail: `已检测到 @${prAuthor} 对提交 \`${shortSha}\` 正文的确认声明，但未明确覆盖「证据摘抄」部分（请补充确认摘抄或交维护者核对）`,
+          };
+        }
+        return {
+          status: "ok",
+          excerptsCovered: true,
+          detail: `已检测到 @${prAuthor} 对应当前提交 \`${shortSha}\` 的本人确认声明（已覆盖正文与证据摘抄）`,
         };
       }
       return {
         status: "ok",
+        excerptsCovered: false,
         detail: `已检测到 @${prAuthor} 对应当前提交 \`${shortSha}\` 的本人确认声明`,
       };
     }
@@ -211,11 +263,13 @@ export function checkSelfConfirmation({ headSha, prAuthor, prBody, authorComment
   if (sawHistoricalPositive) {
     return {
       status: "stale",
+      excerptsCovered: false,
       detail: `存在历史确认声明，但无单条声明精确匹配当前最新提交 \`${shortSha}\`（请核对新 SHA 位数并补充确认或沿用说明）`,
     };
   }
   return {
     status: "missing",
+    excerptsCovered: false,
     detail: `未检测到对应当前提交 \`${shortSha}\` 的操作者本人确认声明（按 CONTRIBUTING 规则须由操作者亲自核对后声明，AI 自查不能替代）`,
   };
 }
@@ -329,30 +383,57 @@ export function findDuplicates({ prNumber, prTitle, identifiers, registeredCases
   return hits;
 }
 
-export function inspectSubmissionMarkdown(md, filePath) {
+export function inspectSubmissionMarkdown(md, filePath, { inTransit = false } = {}) {
   const errors = [];
   const warnings = [];
   const raw = String(md ?? "");
   if (!raw.trim()) {
-    return { ok: false, empty: true, errors: [`\`${filePath}\` 正文为空（可能是自动化提交漏写内容）`], warnings };
+    return {
+      ok: false,
+      empty: true,
+      hasExcerpts: false,
+      excerptCount: 0,
+      inTransit: Boolean(inTransit),
+      errors: [`\`${filePath}\` 正文为空（可能是自动化提交漏写内容）`],
+      warnings,
+    };
   }
   try {
     parseSubmission(raw);
   } catch (err) {
     errors.push(`\`${filePath}\` 八段格式校验未通过：${err.message}`);
   }
+  let figures = [];
   try {
-    parseFigures(raw);
+    figures = parseFigures(raw);
   } catch (err) {
     errors.push(`\`${filePath}\` 配图格式校验未通过：${err.message}`);
   }
-  return { ok: errors.length === 0, empty: false, errors, warnings };
+  let excerpts = [];
+  try {
+    excerpts = parseExcerpts(raw, figures, { historical: Boolean(inTransit) });
+    if (inTransit && excerpts.length === 0) {
+      warnings.push(`\`${filePath}\` 属在途旧稿且暂缺「证据摘抄」，已按冻结名单放行（已确认未改的旧稿无需重复催告）`);
+    }
+  } catch (err) {
+    errors.push(`\`${filePath}\` 证据摘抄校验未通过：${err.message}`);
+  }
+  return {
+    ok: errors.length === 0,
+    empty: false,
+    hasExcerpts: excerpts.length > 0,
+    excerptCount: excerpts.length,
+    inTransit: Boolean(inTransit),
+    errors,
+    warnings,
+  };
 }
 
 export function evaluateSubmissionPr({
   prNumber,
   prTitle,
   prAuthor,
+  prCreatedAt = null,
   authorAssociation,
   headSha,
   isDraft,
@@ -369,6 +450,7 @@ export function evaluateSubmissionPr({
   registeredCases,
   openPrSummaries,
   config,
+  inFlightSnapshot = inFlight,
 }) {
   const subFiles = changedFiles.filter(isSubmissionFile);
   const changedMainFiles = subFiles.filter(isMainSubmissionFile);
@@ -421,15 +503,23 @@ export function evaluateSubmissionPr({
     formatErrors.push("缺少投稿主 Markdown 正文，仅提交附件无法生成通俗导读与证据卡");
   }
 
-  // 2) 逐份校验所有已获取的主正文
+  // 2) 逐份校验所有已获取的主正文（结合在途冻结名单区分缺摘抄与坏摘抄）
+  let anyHasExcerpts = false;
   for (const f of mainsToCheck) {
     const content = submissionContents.get(f);
     if (content === undefined) {
       unreadableSet.add(f);
       continue;
     }
-    const res = inspectSubmissionMarkdown(content, f);
+    const inTransit = isInFlightSubmissionPath({
+      prNumber,
+      prCreatedAt,
+      filePath: f,
+      inFlightSnapshot,
+    });
+    const res = inspectSubmissionMarkdown(content, f, { inTransit });
     if (res.empty) hasEmptyMain = true;
+    if (res.hasExcerpts) anyHasExcerpts = true;
     formatErrors.push(...res.errors);
     formatWarnings.push(...res.warnings);
 
@@ -470,6 +560,7 @@ export function evaluateSubmissionPr({
     prBody,
     authorComments,
     prNumber,
+    hasExcerpts: anyHasExcerpts,
   });
   const duplicates = findDuplicates({
     prNumber,
@@ -496,6 +587,7 @@ export function evaluateSubmissionPr({
     missingMainFiles: [...missingSet],
     unreadableMainFiles: [...unreadableSet],
     hasEmptyMain,
+    hasExcerpts: anyHasExcerpts,
     formatStatus,
     formatOk: formatStatus === "ok" ? true : formatStatus === "unchecked" ? null : false,
     formatErrors,
@@ -575,7 +667,7 @@ export function renderTriageComment(result) {
     "",
     "| 检查项 | 状态 | 说明 |",
     "| --- | --- | --- |",
-    `| 正文与八段格式 | ${fmtIcon} | ${fmtDesc} |`,
+    `| 正文、八段与证据摘抄 | ${fmtIcon} | ${fmtDesc} |`,
     `| 本人确认声明（SHA） | ${confIcon} | ${escapeInline(result.confirmation.detail)} |`,
     `| 论文查重（库内 / Open PR） | ${dupIcon} | ${result.duplicates.length === 0 ? "未发现同 arXiv / DOI 或高度相似标题冲突（覆盖已登记库与当前开放 PR，未命中仍请人工检索）" : result.duplicates.slice(0, 5).map((d) => `${d.ref}（${escapeInline(d.reason)}）`).join("、")} |`,
     `| 单人并发配额 | ${quotaIcon} | ${result.quota.exempt ? `维护者豁免（当前开放投稿 ${result.quota.count} 个）` : result.quota.exceeded ? `当前同时挂起 **${result.quota.countAtLeast ? `至少 ${result.quota.count}` : result.quota.count}** 个开放投稿 PR，超过上限 **${result.quota.limit}** 个（请先完成或收拢旧稿再继续开新 PR）` : `正常（当前开放投稿 ${result.quota.count} / ${result.quota.limit}）`} |`,
@@ -781,6 +873,7 @@ export async function runForPr({
     prNumber: pr.number,
     prTitle: pr.title || "",
     prAuthor: authorLogin,
+    prCreatedAt: pr.created_at || null,
     authorAssociation: pr.author_association || "NONE",
     headSha,
     isDraft: pr.draft,
