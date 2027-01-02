@@ -1,0 +1,5 @@
+固定代码：https://github.com/cocodataset/cocoapi/blob/8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9/PythonAPI/pycocotools/cocoeval.py，cocodataset/cocoapi commit 8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9。
+SHA-256：e514af401848d5a4cc5d3512bd93d2c317f92272c6d30f218e0f00b7b4110534。
+调用边界：第 422 行公开方法签名为 summarize(self)，第 427 行的 _summarize 是其嵌套函数，不把 iouThr 传参写成公开接口。
+关键位置：第 506 行用 np.linspace(.5, .95, int(round(...)) + 1) 生成十个阈值，第 442–443 行以 iouThr == p.iouThrs 精确查找，第 452–454 行空选择返回 -1。
+官方文档：https://cocodataset.org/dataset/detection-eval.htm，Evaluation Metrics 与 Evaluation Code 段落写明 AP 使用 .50:.05:.95 十个 IoU 阈值，并指向 cocoeval.py。

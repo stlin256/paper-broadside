@@ -1,0 +1,11 @@
+COCO 内部摘要查不到字面量 0.90
+COCO 文档把 AP 定义为 .50 到 .95、步长 .05 的十档平均。固定版公开方法只有 `summarize(self)`，其嵌套内部 `_summarize` 用精确相等查 `p.iouThrs`。单独抽取内部函数后，字面量 `0.90` 查不到实际值 `0.8999999999999999`，AP 和 AR 返回 -1；传 `p.iouThrs[8]` 得 0.5。默认十档平均仍计入第九档，证据不称为公开 `summarize(iouThr=0.90)` 接口。
+原说法 · COCO 官方检测评测文档写明 AP 使用 .50:.05:.95 的十个 IoU 阈值，并把 `cocoeval.py` 列为评测代码。代码注释也写明 `iouThrs` 为十个阈值。
+动手核对 · 先比较字面量 `0.90` 与十档数组第 9 项 `0.8999999999999999` 能否精确相等命中；再设十档全 0.5 张量，对单独提取的内部 `_summarize` 分别传 `0.90` 与 `p.iouThrs[8]`，并把第 9 档置 0 对照默认 AP、AP50 与 AP75。
+核对结果 · 固定阈值第 9 个值是 `0.8999999999999999`。内部函数传字面量 `0.90` 时 AP、AR 均为 -1，传 `p.iouThrs[8]` 均为 0.5。只把第九档改为 0，默认均值由 0.50 变 0.45，AP50、AP75 仍为 0.50。
+证据边界 · 证据限于从固定代码单独提取嵌套 `_summarize` 的查字面量实验。公开入口签名是 `summarize(self)`，不把 `iouThr` 传参称为公开接口，也未据此断言默认 COCO 榜单改变。
+来源定位 · https://arxiv.org/abs/1405.0312v3 论文 v3，PDF 第 1 页、§1。 https://cocodataset.org/dataset/detection-eval.htm 官方文档的 Evaluation Metrics 与 Evaluation Code。 https://github.com/cocodataset/cocoapi/blob/8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9/PythonAPI/pycocotools/cocoeval.py 固定代码 `summarize(self)` 第 422–493 行、嵌套 `_summarize` 第 427–454 行、`Params` 第 502–507 行。
+原文 · 代码
+t = np.where(⟦iouThr == p.iouThrs⟧)[0]
+批注　内部按精确相等取指定阈值，第 449 行同理。默认多阈值均值仍包括第九档。
+8c9bcc3c，cocoeval.py 第 442 行　https://github.com/cocodataset/cocoapi/blob/8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9/PythonAPI/pycocotools/cocoeval.py#L442

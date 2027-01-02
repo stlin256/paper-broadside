@@ -1,0 +1,4 @@
+本隔离交付的原创 README、Python 见证脚本、证据文本和交互记录采用 MITNC-1.0 (No Claude)。
+本隔离交付的原创 JSON 元数据采用 CC BY 4.0，依据 Paper Broadside 的 DATA-LICENSE.md，转载时请保留作者、来源、许可链接和修改说明。
+
+第三方材料不随本交付重新授权。论文、官方评测文档和固定提交源码仅通过公开 HTTPS 直链定位，并在 evidence/sources.json 记录 SHA-256 与版本。

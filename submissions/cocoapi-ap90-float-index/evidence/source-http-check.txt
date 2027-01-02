@@ -1,0 +1,6 @@
+$ curl -sS -o /dev/null -w 'paper=%{http_code}\n' https://arxiv.org/pdf/1405.0312v3
+paper=200
+$ curl -sS -o /dev/null -w 'docs=%{http_code}\n' https://cocodataset.org/dataset/detection-eval.htm
+docs=200
+$ curl -sS -o /dev/null -w 'code=%{http_code}\n' https://github.com/cocodataset/cocoapi/blob/8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9/PythonAPI/pycocotools/cocoeval.py
+code=200

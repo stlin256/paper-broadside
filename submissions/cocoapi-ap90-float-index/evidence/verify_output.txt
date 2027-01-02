@@ -1,0 +1,124 @@
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.90      | area=   all | maxDets=100 ] = -1.000
+ Average Precision  (AP) @[ IoU=0.90      | area=   all | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.95      | area=   all | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.450
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.500
+ Average Recall     (AR) @[ IoU=0.90      | area=   all | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.90      | area=   all | maxDets=100 ] = 0.500
+{
+  "upstream_repo": "cocodataset/cocoapi",
+  "upstream_commit": "8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9",
+  "upstream_sha256": "e514af401848d5a4cc5d3512bd93d2c317f92272c6d30f218e0f00b7b4110534",
+  "execution_mode": "pure_python_stdlib_shim",
+  "real_numpy_used": false,
+  "iou_thresholds_repr": [
+    "0.5",
+    "0.55",
+    "0.6",
+    "0.65",
+    "0.7",
+    "0.75",
+    "0.8",
+    "0.85",
+    "0.8999999999999999",
+    "0.95"
+  ],
+  "threshold_090_exact_matches": [],
+  "threshold_090_tolerance_matches": [
+    8
+  ],
+  "cases": [
+    {
+      "case": "all_thresholds_none",
+      "iouThr": null,
+      "threshold_repr": "None",
+      "upstream_value": 0.5,
+      "expected_value": 0.5,
+      "matches_expected": true
+    },
+    {
+      "case": "first_endpoint_050",
+      "iouThr": 0.5,
+      "threshold_repr": "0.5",
+      "upstream_value": 0.5,
+      "expected_value": 0.5,
+      "matches_expected": true
+    },
+    {
+      "case": "middle_075",
+      "iouThr": 0.75,
+      "threshold_repr": "0.75",
+      "upstream_value": 0.5,
+      "expected_value": 0.5,
+      "matches_expected": true
+    },
+    {
+      "case": "affected_literal_090",
+      "iouThr": 0.9,
+      "threshold_repr": "0.9",
+      "upstream_value": -1,
+      "expected_value": -1,
+      "matches_expected": true
+    },
+    {
+      "case": "stored_threshold_index_8",
+      "iouThr": 0.8999999999999999,
+      "threshold_repr": "0.8999999999999999",
+      "upstream_value": 0.5,
+      "expected_value": 0.5,
+      "matches_expected": true
+    },
+    {
+      "case": "last_endpoint_095",
+      "iouThr": 0.95,
+      "threshold_repr": "0.95",
+      "upstream_value": 0.5,
+      "expected_value": 0.5,
+      "matches_expected": true
+    },
+    {
+      "case": "default_mean_with_ninth_zero",
+      "iouThr": null,
+      "threshold_repr": "None",
+      "upstream_value": 0.45,
+      "expected_value": 0.45,
+      "matches_expected": true
+    },
+    {
+      "case": "ap50_with_ninth_zero",
+      "iouThr": 0.5,
+      "threshold_repr": "0.5",
+      "upstream_value": 0.5,
+      "expected_value": 0.5,
+      "matches_expected": true
+    },
+    {
+      "case": "ap75_with_ninth_zero",
+      "iouThr": 0.75,
+      "threshold_repr": "0.75",
+      "upstream_value": 0.5,
+      "expected_value": 0.5,
+      "matches_expected": true
+    }
+  ],
+  "ar_branch_literal_090": -1,
+  "ar_branch_stored_threshold_index_8": 0.5,
+  "checks": {
+    "literal_090_ap_is_minus_one": true,
+    "literal_090_ar_is_minus_one": true,
+    "stored_threshold_ap_is_half": true,
+    "stored_threshold_ar_is_half": true,
+    "default_mean_with_ninth_zero_is_045": true,
+    "ap50_with_ninth_zero_stays_050": true,
+    "ap75_with_ninth_zero_stays_050": true,
+    "all_case_expectations_match": true
+  },
+  "verdict": {
+    "status": "verified",
+    "message": "The extracted internal _summarize distinguishes literal 0.90 from p.iouThrs[8], and the default mean includes the ninth bin."
+  }
+}

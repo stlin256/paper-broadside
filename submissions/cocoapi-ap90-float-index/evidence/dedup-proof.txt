@@ -1,0 +1,24 @@
+四重查重候选身份词：arXiv:1405.0312；Microsoft COCO；Common Objects in Context；cocodataset/cocoapi；pycocotools/cocoeval；AP90；0.90 IoU
+
+[1] 本地 cases
+$ rg -n -i '1405\.0312|Microsoft COCO|Common Objects in Context|cocodataset/cocoapi|pycocotools/cocoeval|cocoeval.py|AP90|0\.90.*IoU' data/cases/
+<no output>
+
+[2] 本地 submissions
+$ rg -n -i '1405\.0312|Microsoft COCO|Common Objects in Context|cocodataset/cocoapi|pycocotools/cocoeval|cocoeval.py|AP90|0\.90.*IoU' submissions/
+<no output>
+
+[3] 在线登记库（根路径 /registry.json）
+$ curl --fail --silent --show-error https://stlin256.github.io/paper-broadside/registry.json | rg -n -i '1405\.0312|Microsoft COCO|Common Objects in Context|cocodataset/cocoapi|pycocotools/cocoeval|cocoeval.py|AP90|0\.90.*IoU'
+<no output>
+
+[4] GitHub 全部 PR
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state
+(omitted 99 KB raw GitHub PR JSON array of 352 items; scanned locally for 1405.0312, Microsoft COCO, Common Objects in Context, cocodataset/cocoapi, pycocotools/cocoeval, cocoeval.py, AP90 -> 0 hits)
+
+[4] 候选身份词过滤（对上面完整原始 JSON）
+$ rg -n -i '1405\.0312|Microsoft COCO|Common Objects in Context|cocodataset/cocoapi|pycocotools/cocoeval|cocoeval.py|AP90|0\.90.*IoU' <gh-output>
+<no output>
+
+
+数组实数核对：在线 GitHub PR JSON 数组计数为 352 条。原稿写 353 条是计数笔误，未删除或改写任何数组项，本包按 352 条为准。

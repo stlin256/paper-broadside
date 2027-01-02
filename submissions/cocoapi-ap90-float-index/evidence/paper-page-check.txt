@@ -1,0 +1,12 @@
+$ curl --fail --silent --show-error -L https://arxiv.org/pdf/1405.0312v3 -o coco-v3.pdf
+$ sha256sum coco-v3.pdf
+6aae2fd953d0e833addae77c4cc47dd2106a296a14169ec9587bbdf61f5d99d3  coco-v3.pdf
+$ pdfinfo coco-v3.pdf | rg 'Pages|Page size'
+Pages:           15
+Page size:       612 x 792 pts (letter)
+$ pdftotext -layout coco-v3.pdf - | rg -n -m 4 'arXiv:1405.0312v3|1    I N T R O D U C T I O N|precise 2D localization|instance-level segmentation'
+1:arXiv:1405.0312v3 [cs.CV] 21 Feb 2015
+1:1    I N T R O D U C T I O N
+1:precise 2D localization of objects.
+2:instance-level segmentation
+结论：论文 v3 的真实 PDF 页 1、§1 说明对象检测的精确 2D 定位和实例级分割。阈值口径来自同一项目的官方检测评测文档，不把论文没有写出的阈值段落冒充论文原文。

@@ -1,0 +1,49 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_json_metadata": "CC BY 4.0",
+    "basis": "Paper Broadside DATA-LICENSE.md"
+  },
+  "third_party_sources": [
+    {
+      "kind": "paper",
+      "title": "Microsoft COCO: Common Objects in Context",
+      "url": "https://arxiv.org/pdf/1405.0312v3",
+      "version": "arXiv v3",
+      "pdf_pages_checked": [1],
+      "sha256": "6aae2fd953d0e833addae77c4cc47dd2106a296a14169ec9587bbdf61f5d99d3"
+    },
+    {
+      "kind": "official_evaluation_document",
+      "title": "COCO Detection Evaluation",
+      "url": "https://cocodataset.org/dataset/detection-eval.htm",
+      "sections_checked": ["Evaluation Metrics", "Evaluation Code"],
+      "http_status_checked": 200,
+      "sha256": "2e434ed6c2b5eebeef6cefc225f2e32fa2478a25d276679d7a37e975064ab579"
+    },
+    {
+      "kind": "official_code",
+      "repository": "cocodataset/cocoapi",
+      "commit": "8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9",
+      "path": "PythonAPI/pycocotools/cocoeval.py",
+      "url": "https://github.com/cocodataset/cocoapi/blob/8c9bcc3cf640524c4c20a9c40e89cb6a2f2fa0e9/PythonAPI/pycocotools/cocoeval.py",
+      "sha256": "e514af401848d5a4cc5d3512bd93d2c317f92272c6d30f218e0f00b7b4110534",
+      "http_status_checked": 200
+    }
+  ],
+  "evidence_files": [
+    "LICENSE.txt",
+    "dedup-proof.txt",
+    "interactive-card-record.md",
+    "paper-page-check.txt",
+    "share-card.txt",
+    "source-http-check.txt",
+    "sources.json",
+    "upstream-location.txt",
+    "verify_coco_ap90.py",
+    "verify_output.json",
+    "verify_output.txt",
+    "word-counts.json"
+  ],
+  "ai_disclosure": "Codex GPT-6.3 Astra，未使用 Claude。"
+}
