@@ -1,0 +1,13 @@
+上游源码固定版本
+
+仓库：https://github.com/amazon-science/RAGChecker
+提交：https://github.com/amazon-science/RAGChecker/commit/6091f08c00e676e87a970f2aeb4a23a484746348
+提交日期：2024-12-13T13:24:31Z
+文件：https://github.com/amazon-science/RAGChecker/blob/6091f08c00e676e87a970f2aeb4a23a484746348/ragchecker/computation.py
+文件 blob SHA：eb81a53dffc170f15534155cada7345b6142d386
+文件 SHA-256：18a92c5ef9e5a1d4a1e70d1203cbc281a3061908a247ab6c21411ea4ffa6d574
+
+关键位置：computation.py 第 103–124 行，evaluate_noise_sensitivity。
+第 111–114 行先分别找出被相关块和无关块蕴含的回答声明。
+第 115 行执行 `irrelevant_faithful &= ~relevant_faithful`，把两类强制设为互斥。
+第 117–121 行再按错误回答声明求均值。因此一个错误声明若同时被两类块蕴含，官方代码把无关噪声敏感度从论文公式的 1/1 降为 0/1。

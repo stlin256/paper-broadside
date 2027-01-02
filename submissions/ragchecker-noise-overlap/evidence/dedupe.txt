@@ -1,0 +1,10 @@
+四路查重（2026-12-31 UTC）
+
+检索词：RAGChecker；arXiv:2408.08067；amazon-science/RAGChecker；evaluate_noise_sensitivity；noise_sensitivity_in_irrelevant。
+
+本地 data/cases：JSON 解析后 0 条命中。
+本地 submissions：Markdown 解析后 0 条命中。
+在线 registry.json：JSON 解析 cases 后 0 条命中。
+全量 GitHub PR（state=all，gh api --paginate --slurp）：title+body 解析后 0 条命中。
+
+用户给定排除清单：未包含 RAGChecker。本案不使用第三方低星复现仓库。

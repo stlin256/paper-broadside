@@ -1,0 +1,13 @@
+{
+  "number": 36,
+  "title": "I got different relevant noise sensitivity and irrelevant noise sensitivity result between ragchecker result and paper's formula.",
+  "state": "closed",
+  "state_reason": "completed",
+  "author_association": "NONE",
+  "comments": 0,
+  "pull_request": null,
+  "merged": null,
+  "closed_at": "2025-06-03T09:18:04Z",
+  "url": "https://github.com/amazon-science/RAGChecker/issues/36",
+  "note": "The only event was the reporter xiezhuojin closing the issue. No maintainer or author comment was present. This issue is background evidence, not independent confirmation."
+}

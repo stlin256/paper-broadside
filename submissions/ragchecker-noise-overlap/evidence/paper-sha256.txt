@@ -1,0 +1,11 @@
+论文固定版本
+
+URL: https://proceedings.neurips.cc/paper_files/paper/2024/file/27245589131d17368cccdfa990cbf16e-Paper-Datasets_and_Benchmarks_Track.pdf
+版本：NeurIPS 2024，Datasets and Benchmarks Track
+PDF SHA-256: fbb9f84db779e4b1faeaa9e4839f5ca20b5000fe6df69232c941c03cd286f077
+页数：29
+
+pdftotext -layout 核对位置
+- 第 5 页，§3.3.3：相关噪声敏感度定义为“错误回答声明且被相关块蕴含”的回答声明数除以全部回答声明数。无关噪声敏感度定义为“错误回答声明且被无关块蕴含”的回答声明数除以全部回答声明数。
+- 第 16 页，附录 B.3：Relevant Noise Sensitivity 与 Irrelevant Noise Sensitivity 两式分别使用 {r-chunk_j} 与 {irr-chunk_j}，均以全部模型回答声明为分母，未声明两类互斥。
+- 第 5 页，§3.3.2：相关块只要求至少蕴含一个真实答案声明，且固定大小块可能同时含有相关、无关或误导信息。

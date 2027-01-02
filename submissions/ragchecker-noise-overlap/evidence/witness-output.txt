@@ -1,0 +1,44 @@
+{
+  "ast_targets": [
+    "to_bool",
+    "evaluate_noise_sensitivity"
+  ],
+  "cases": [
+    {
+      "case": "normal-exclusive",
+      "expected_from_paper": {
+        "noise_sensitivity_in_irrelevant": 1.0,
+        "noise_sensitivity_in_relevant": 0.0
+      },
+      "observed_official_code": {
+        "noise_sensitivity_in_irrelevant": 1.0,
+        "noise_sensitivity_in_relevant": 0.0
+      }
+    },
+    {
+      "case": "trigger-overlap",
+      "expected_from_paper": {
+        "noise_sensitivity_in_irrelevant": 1.0,
+        "noise_sensitivity_in_relevant": 1.0
+      },
+      "observed_official_code": {
+        "noise_sensitivity_in_irrelevant": 0.0,
+        "noise_sensitivity_in_relevant": 1.0
+      }
+    },
+    {
+      "case": "two-claims-mixed",
+      "expected_from_paper": {
+        "noise_sensitivity_in_irrelevant": 1.0,
+        "noise_sensitivity_in_relevant": 0.5
+      },
+      "observed_official_code": {
+        "noise_sensitivity_in_irrelevant": 0.5,
+        "noise_sensitivity_in_relevant": 0.5
+      }
+    }
+  ],
+  "commit": "6091f08c00e676e87a970f2aeb4a23a484746348",
+  "source_sha256": "18a92c5ef9e5a1d4a1e70d1203cbc281a3061908a247ab6c21411ea4ffa6d574",
+  "source_url": "https://raw.githubusercontent.com/amazon-science/RAGChecker/6091f08c00e676e87a970f2aeb4a23a484746348/ragchecker/computation.py"
+}
