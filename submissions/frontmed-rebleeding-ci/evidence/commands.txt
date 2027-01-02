@@ -1,0 +1,73 @@
+{
+  "source": "Front Med 2021;8:745931, DOI 10.3389/fmed.2021.745931",
+  "rows": [
+    {
+      "table": "Table 4",
+      "group": "Training Low risk",
+      "time": "12 months",
+      "p": 0.09,
+      "lo": 0.08,
+      "hi": 0.01,
+      "lower_le_point_le_upper": false,
+      "lower_le_upper": false,
+      "contains_point": false
+    },
+    {
+      "table": "Table 4",
+      "group": "Validation High risk",
+      "time": "3 months",
+      "p": 0.189,
+      "lo": 0.172,
+      "hi": 0.106,
+      "lower_le_point_le_upper": false,
+      "lower_le_upper": false,
+      "contains_point": false
+    },
+    {
+      "table": "Table 3",
+      "group": "EV size validation",
+      "time": "C-index",
+      "p": 0.533,
+      "lo": 0.503,
+      "hi": 0.6322,
+      "lower_le_point_le_upper": true,
+      "lower_le_upper": true,
+      "contains_point": true
+    }
+  ],
+  "impossible_intervals": [
+    {
+      "table": "Table 4",
+      "group": "Training Low risk",
+      "time": "12 months",
+      "p": 0.09,
+      "lo": 0.08,
+      "hi": 0.01,
+      "lower_le_point_le_upper": false,
+      "lower_le_upper": false,
+      "contains_point": false
+    },
+    {
+      "table": "Table 4",
+      "group": "Validation High risk",
+      "time": "3 months",
+      "p": 0.189,
+      "lo": 0.172,
+      "hi": 0.106,
+      "lower_le_point_le_upper": false,
+      "lower_le_upper": false,
+      "contains_point": false
+    }
+  ],
+  "text_table_p_mismatch": {
+    "variable": "Portal vein diameter",
+    "results_text_p": 0.002,
+    "table2_p": 0.022,
+    "HR": 1.114,
+    "CI": [
+      1.01,
+      1.22
+    ]
+  }
+}
+OK submissions\frontmed-rebleeding-ci\README.md | 一句话标题=28 一分钟读懂=198 原说法=141 动手核对=127 核对结果=154 证据边界=115 来源定位=192
