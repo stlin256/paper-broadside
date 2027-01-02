@@ -1,0 +1,22 @@
+Independent arithmetic, position indices 0 and 1
+d=4  pairs=2  common_exponents=['0']  different=1
+  paper     last_scale=100.000000000  sin_last(1)=0.00999983333417  dot(0,1)=1.540252306
+  inclusive last_scale=10000.000000000  sin_last(1)=9.99999998333e-05  dot(0,1)=1.540302301
+d=512  pairs=256  common_exponents=['0']  different=255
+  paper     last_scale=9646.616199112  sin_last(1)=0.000103663292658  dot(0,1)=249.102097827
+  inclusive last_scale=10000.000000000  sin_last(1)=9.99999998333e-05  dot(0,1)=249.128125159
+Upstream function execution
+Python 3.6.8  TensorFlow 1.2.1  NumPy 1.16.6  CPU float32
+transformer_base  hidden_size=512  pos=timing
+  encoder d=512  max_abs_error((timing-none)-direct)=5.96e-08
+  decoder d=512  max_abs_error((timing-none)-direct)=5.96e-08
+  d=4  p0_exact=yes  sin_last(1)=9.99999901978e-05  dot(0,1)=1.540302277
+  matches_any_paper_frequency=1/2  max_rel_error_inclusive=1.01e-07
+  max_drop_vs_same_index_paper=99.00000%  pair_index=1
+  max_timescale=100.000000000  aligned=2/2  max_rel_error_paper=1.77e-08
+  d=512  p0_exact=yes  sin_last(1)=9.99999901978e-05  dot(0,1)=249.128125429
+  matches_any_paper_frequency=1/256  max_rel_error_inclusive=5.71e-07
+  max_drop_vs_same_index_paper=3.53385%  pair_index=255
+  max_timescale=9646.616199112  aligned=256/256  max_rel_error_paper=5.28e-07
+  position=100  pair_index=128  sin_paper=0.841470985  sin_T2T=0.831666827
+  model_fn(train=True)  finite_loss=yes  matching_Sin_Cos_pairs=2/2
