@@ -113,3 +113,15 @@ ALL CHECKS PASSED.
 ### 八、结案与更新条件
 
 若上游合并修复提交同步打乱 `answer_statuss`（并修复 `eval_preference.py` 的 `KeyError('round_1')`、短路完成标记与 `or i >= 0` 条件，以及 `eval_pass_rate.py` 平票口径与分母），或说明论文实验采用的是另一套未受影响的代码快照，应据此更新本记录（既有历史版本 `d56fdd89faf8` 中的行为仅作为历史版本差异保留）。若后续在归档或重跑输出上量化各缺陷对排名的影响，亦应补充登记。
+
+## 证据摘抄
+
+### 原文 · 代码
+来源 https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/base.py#L89-L91
+定位 d56fdd89，base.py 第 89–91 行
+批注 第 82 行已按随机顺序重排答案，这里仍传原顺序的状态。标签为空时 rtl.py 会重新判断。
+~~~
+answers_projected,
+task_status,
+⟦answer_statuss⟧
+~~~
