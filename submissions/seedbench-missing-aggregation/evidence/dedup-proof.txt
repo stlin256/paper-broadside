@@ -1,0 +1,20 @@
+四重查重（2026-12-31，目标字符串：SEED-Bench / SEED Bench / AILab-CVC/SEED）
+
+[1] 本地 cases
+$ cd <PAPER_BROADSIDE_ROOT>
+$ rg -n -i 'SEED[- ]?Bench|SEED Bench|AILab-CVC/SEED' data/cases/
+<无输出>
+
+[2] 本地 submissions
+$ rg -n -i 'SEED[- ]?Bench|SEED Bench|AILab-CVC/SEED' submissions/
+<无输出>
+
+[3] 在线登记库（根路径）
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | rg -n -i 'SEED[- ]?Bench|SEED Bench|AILab-CVC/SEED'
+<无输出>
+
+[4] 全部 PR（精确命令加目标过滤）
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps([x for x in d if "seed-bench" in x["title"].lower() or "seed bench" in x["title"].lower()],ensure_ascii=False))'
+[]
+
+四项均为零命中。未采用登记库或 PR 中的其他论文作为本稿对象。

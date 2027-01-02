@@ -1,0 +1,10 @@
+固定来源 HTTP 核验（2026-12-31）
+
+$ curl -L -s -o /dev/null -w '%{http_code}\n' https://arxiv.org/pdf/2307.16125v2
+200
+
+$ curl -L -s -o /dev/null -w '%{http_code}\n' https://github.com/AILab-CVC/SEED-Bench/blob/77617150aa1f8606543b6976214efeafbaabe747/eval.py
+200
+
+$ curl -L -s -o /dev/null -w '%{http_code}\n' https://raw.githubusercontent.com/AILab-CVC/SEED-Bench/77617150aa1f8606543b6976214efeafbaabe747/eval.py
+200

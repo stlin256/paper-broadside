@@ -1,0 +1,13 @@
+许可边界
+
+1. 原创代码与文档
+本目录原创的 README.md、*.py、*.txt、*.md 采用 MITNC-1.0 (No Claude)。其中包含见证脚本、实跑记录、查重记录、证据卡和互动记录。
+
+2. 原创数据与结构化元数据
+本目录原创的结构化 JSON 元数据，包括 sources.json、word-counts.json 及可能的 results.json，采用 CC BY 4.0，依据项目 DATA-LICENSE.md。转载时请保留来源、许可链接与改动说明。
+
+3. 第三方材料
+论文、上游代码、数据集和官方网站内容均为第三方材料。本目录只保留固定 HTTPS 链接、版本定位和 SHA-256 哈希，不重新授权，也不主张改变其原许可。
+
+4. AI 参与
+本稿由 Codex GPT-6.3 Astra 完成，未使用 Claude。

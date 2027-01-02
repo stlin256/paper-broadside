@@ -1,0 +1,11 @@
+SEED-Bench 评测脚本丢掉正确答案字段，汇总即报 KeyError
+这套公开评测用图像和视频多选题测量多模态模型，论文把准确率定义为答对题数除以总题数。固定提交的脚本确实写出题号和预测，却没把正确答案与题型写进记录；随后汇总时读取这两个不存在的字段。标准库见证用一题正常样例得到预测 A，原本应为 100%，却先报 KeyError；空输入还会除零。它说明这条公开复现入口不能完成汇总，不足以推出论文表格分数已改变。
+原说法 · 论文第 3.4 节规定按四个选项的似然选出预测，第 4.2 节称准确率是答对题数除以总题数。仓库脚本应执行该评测并输出准确率。
+动手核对 · 在投稿目录运行 `python3 evidence/reproduce.py --upstream <UPSTREAM_ROOT>/eval.py`。脚本先验 SHA-256，再用一条 `answer=A` 图像题与返回 A 的假模型直跑 `run_inference`，再改为空列表核对边界。
+核对结果 · 实测记录只有 `question_id` 和 `prediction`。非空样例在汇总第一条时抛出 `KeyError: 'gt'`，没有准确率；空列表跳过循环后抛出 `ZeroDivisionError`。独立对照的单题准确率是 100%。
+证据边界 · 这证明固定 `eval.py` 的公开入口在非空和空输入都不能完成汇总。未运行模型、数据集或全量表格，不能据此改写论文分数、排名或已发布结果。另有未公开包装器或历史脚本时，需拿到对应版本再对账。
+来源定位 · https://arxiv.org/pdf/2307.16125v2 论文 v2，PDF 第 9 页第 3.4 节与第 4.2 节；https://github.com/AILab-CVC/SEED-Bench/blob/77617150aa1f8606543b6976214efeafbaabe747/eval.py 固定提交，`run_inference` 第 80–147 行；原文件 SHA-256 见 `evidence/replication-output.txt`。
+原文 · 代码
+pred, gt, data_type = item['prediction'], ⟦item['gt'], item['q_type_id']⟧
+批注　对照第 116–119 行，写出的记录只有题号和预测。这里先取不到 gt，随后还要读 q_type_id。
+77617150，eval.py 第 130 行　https://github.com/AILab-CVC/SEED-Bench/blob/77617150aa1f8606543b6976214efeafbaabe747/eval.py#L130

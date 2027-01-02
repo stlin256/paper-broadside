@@ -1,0 +1,88 @@
+{
+  "title": "SEED-Bench evaluation entry missing aggregation fields",
+  "accessed_utc": "2026-12-31",
+  "third_party_sources": [
+    {
+      "kind": "paper_pdf",
+      "url": "https://arxiv.org/pdf/2307.16125v2",
+      "version": "arXiv v2",
+      "location": "PDF page 9, sections 3.4 and 4.2",
+      "sha256": "666f55d6de73479489a24a38783bf3a4c9e1a5ce5554dfa48b161e095778a113",
+      "license": "Third-party material. Link and hash only. No relicensing."
+    },
+    {
+      "kind": "upstream_code",
+      "url": "https://github.com/AILab-CVC/SEED-Bench/blob/77617150aa1f8606543b6976214efeafbaabe747/eval.py",
+      "raw_url": "https://raw.githubusercontent.com/AILab-CVC/SEED-Bench/77617150aa1f8606543b6976214efeafbaabe747/eval.py",
+      "version": "commit 77617150aa1f8606543b6976214efeafbaabe747",
+      "location": "run_inference lines 80-147",
+      "sha256": "daa0673370cf8e7600974fc7674f1f7b044573de22d50ace7f8c5b61dc594863",
+      "license": "Third-party material. Link and hash only. No relicensing."
+    },
+    {
+      "kind": "dedup_registry",
+      "url": "https://stlin256.github.io/paper-broadside/registry.json",
+      "version": "response checked 2026-12-31",
+      "sha256": "ba0e7e5b05feff999fcba524d545d5238470a57ef8465ca74f8d3afe41ee51ac",
+      "license": "Third-party material. Link and hash only. No relicensing."
+    }
+  ],
+  "fixed_commit_http_status": {
+    "paper_pdf": 200,
+    "github_blob": 200,
+    "raw_file": 200
+  },
+  "attachments": [
+    {
+      "path": "reproduce.py",
+      "purpose": "stdlib-only AST loader and execution witness",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "replication-output.txt",
+      "purpose": "raw witness output",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "dedup-proof.txt",
+      "purpose": "four zero-hit duplicate checks",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "word-counts.json",
+      "purpose": "section character counts",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "sources.json",
+      "purpose": "structured source metadata",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "LICENSE.txt",
+      "purpose": "license boundary statement",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "share-card.txt",
+      "purpose": "standalone evidence card",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "interactive-card-record.md",
+      "purpose": "GenUI interaction record",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "http-check.txt",
+      "purpose": "HTTP 200 checks for fixed sources",
+      "license": "MITNC-1.0 (No Claude)"
+    }
+  ],
+  "license_declarations": {
+    "original_code_and_docs": "README.md and original *.py, *.txt, *.md use MITNC-1.0 (No Claude).",
+    "original_json_metadata": "Original structured JSON metadata such as results.json, sources.json and word-counts.json use CC BY 4.0 under DATA-LICENSE.md.",
+    "third_party": "Third-party paper, code and data are retained only as fixed HTTPS links and SHA-256 hashes and are not relicensed."
+  },
+  "ai_participation": "Codex GPT-6.3 Astra prepared this staging artifact. Claude was not used."
+}

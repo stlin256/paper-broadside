@@ -1,0 +1,188 @@
+evaluation finished! Calculating accuracy...
+evaluation finished! Calculating accuracy...
+evaluation finished! Calculating accuracy...
+evaluation finished! Calculating accuracy...
+evaluation finished! Calculating accuracy...
+Accuracy for each data type:
+{
+  "upstream_sha256": "daa0673370cf8e7600974fc7674f1f7b044573de22d50ace7f8c5b61dc594863",
+  "source": "<UPSTREAM_ROOT>/eval.py",
+  "static_field_check": {
+    "answer_record_keys": [
+      "question_id",
+      "prediction"
+    ],
+    "aggregation_lookup_keys": [
+      "gt",
+      "prediction",
+      "q_type_id"
+    ]
+  },
+  "filter_checks": {
+    "image": [
+      "image-1",
+      "image-9"
+    ],
+    "video": [
+      "video-10",
+      "video-11",
+      "video-12"
+    ],
+    "all": [
+      "image-1",
+      "image-9",
+      "video-10",
+      "video-11",
+      "video-12"
+    ],
+    "integer_11": [
+      "video-11"
+    ],
+    "invalid": {
+      "type": "ValueError",
+      "message": "Invalid task: invalid"
+    }
+  },
+  "expected_single_item_accuracy_percent": 100.0,
+  "cases": [
+    {
+      "label": "normal nonempty image",
+      "status": "raised",
+      "error": {
+        "type": "KeyError",
+        "message": "'gt'"
+      },
+      "records_written": [
+        "{\"question_id\": \"normal-image\", \"prediction\": \"A\"}"
+      ],
+      "model_calls": [
+        {
+          "question": "synthetic control",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "data_type": "image",
+          "data_path": "<derived path>"
+        }
+      ]
+    },
+    {
+      "label": "video type 10",
+      "status": "raised",
+      "error": {
+        "type": "KeyError",
+        "message": "'gt'"
+      },
+      "records_written": [
+        "{\"question_id\": \"video-10\", \"prediction\": \"A\"}"
+      ],
+      "model_calls": [
+        {
+          "question": "synthetic control",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "data_type": "video",
+          "data_path": "<derived path>"
+        }
+      ]
+    },
+    {
+      "label": "video type 11 with segment",
+      "status": "raised",
+      "error": {
+        "type": "KeyError",
+        "message": "'gt'"
+      },
+      "records_written": [
+        "{\"question_id\": \"video-11\", \"prediction\": \"A\"}"
+      ],
+      "model_calls": [
+        {
+          "question": "synthetic control",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "data_type": "video",
+          "segment": [
+            0.0,
+            1.0
+          ],
+          "data_path": "<derived path>"
+        }
+      ]
+    },
+    {
+      "label": "video type 12 with segment",
+      "status": "raised",
+      "error": {
+        "type": "KeyError",
+        "message": "'gt'"
+      },
+      "records_written": [
+        "{\"question_id\": \"video-12\", \"prediction\": \"A\"}"
+      ],
+      "model_calls": [
+        {
+          "question": "synthetic control",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "data_type": "video",
+          "segment": [
+            0.0,
+            1.0
+          ],
+          "data_path": "<derived path>"
+        }
+      ]
+    },
+    {
+      "label": "empty input boundary",
+      "status": "raised",
+      "error": {
+        "type": "ZeroDivisionError",
+        "message": "division by zero"
+      },
+      "records_written": [],
+      "model_calls": []
+    },
+    {
+      "label": "invalid data_type branch",
+      "status": "raised",
+      "error": {
+        "type": "ValueError",
+        "message": "The data type is not valid."
+      },
+      "records_written": [],
+      "model_calls": []
+    },
+    {
+      "label": "invalid video question_type_id branch",
+      "status": "raised",
+      "error": {
+        "type": "ValueError",
+        "message": "The question type id is not valid."
+      },
+      "records_written": [],
+      "model_calls": []
+    }
+  ],
+  "interpretation": {
+    "nonempty": "each valid nonempty case writes a prediction record then raises before accuracy output",
+    "empty": "empty input skips the item loop and raises on zero denominator",
+    "invalid_branches": "invalid input is rejected before model inference"
+  }
+}
