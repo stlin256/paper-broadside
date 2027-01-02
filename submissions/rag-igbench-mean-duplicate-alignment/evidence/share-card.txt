@@ -1,0 +1,11 @@
+RAG-IGBench 五项均值把 Alignment 算了两次
+RAG-IGBench 用五项分数评估多模态 RAG 回答，并在表 3 给出它们的 Mean。论文中的 GPT-4o 五项是 57.42、51.28、46.50、38.81、36.04，算术平均为 46.01。固定提交中的聚合脚本把 Alignment 加了两次，漏掉 ROUGE-1，实跑得到 42.288。这个反例证明脚本不能复现表中均值，但暂不能判断表 3 是否由另一份脚本生成。
+原说法 · 论文第 3.4 节把 ROUGE-1、Edit Distance、Kendall Score、Alignment Score 和 CLIP Score 列为三类评估指标，表 3 的 Mean 汇总这五项。GPT-4o 行报告的 Mean 是 46.01。
+动手核对 · 按表 3 的顺序，先算 57.42、51.28、46.50、38.81、36.04 的平均值，再按脚本第 25 行计算。只交换 ROUGE-1 的 57.42 与 Alignment 的 38.81，重复两次计算。哪一种结果会变？
+核对结果 · 两行的五项均值都是 46.01。脚本在原行算出 42.288，低 3.722，交换两列后算出 49.732，高 3.722。偏差等于 (Alignment − ROUGE-1) / 5，两列相等时偏差为零。
+证据边界 · 证据确认当前固定提交的聚合函数存在确定的指标遗漏和重复。它不单独证明论文表 3 的数字由这份脚本生成，也不估计完整模型排名会改变多少。需要作者提供生成表 3 时使用的脚本或原始逐样本结果，才能判断影响范围。
+来源定位 · 论文 [arXiv 2512.05119v1](https://arxiv.org/abs/2512.05119v1)，第 3.4 节 PDF p.5 说明五项指标，第 3 表 PDF p.7 报告 GPT-4o 的五项与 Mean。源码固定提交 [10b39ee](https://github.com/USTC-StarTeam/RAG-IGBench/tree/10b39ee502de515b437d52c05b06fd3dd0078aa9)，文件 [`score/scores.py`](https://github.com/USTC-StarTeam/RAG-IGBench/blob/10b39ee502de515b437d52c05b06fd3dd0078aa9/score/scores.py) 第 11–25 行。论文 PDF 与源码 SHA-256、逐页定位见附件。
+原文 · 代码
+    print(f'integrated_score: {(total_align + total_ed + total_kendall + ⟦total_align⟧ + total_clip) / 5 / num}')
+批注　分子第二次使用 Alignment，没有加入 ROUGE-1。
+10b39ee5，scores.py 第 25 行　https://github.com/USTC-StarTeam/RAG-IGBench/blob/10b39ee502de515b437d52c05b06fd3dd0078aa9/score/scores.py#L25

@@ -1,0 +1,11 @@
+Upstream source
+URL: https://raw.githubusercontent.com/USTC-StarTeam/RAG-IGBench/10b39ee502de515b437d52c05b06fd3dd0078aa9/score/scores.py
+Commit: 10b39ee502de515b437d52c05b06fd3dd0078aa9
+Path and lines: score/scores.py:11-25
+SHA-256: efc67095663eeb37939ffab24b5d80043d1011c14c050fc05d1f6e74de0e1dd5
+
+Paper PDF
+URL: https://arxiv.org/pdf/2512.05119v1
+Version: arXiv 2512.05119v1
+Locations checked: Section 3.4, PDF p.5; Table 3, PDF p.7
+SHA-256: 5683ede33952b7bbd68bd2b806adb329f38458bd822a920ef7f1b19735eb2397

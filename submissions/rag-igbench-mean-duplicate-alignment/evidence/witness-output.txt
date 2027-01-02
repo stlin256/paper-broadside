@@ -1,0 +1,13 @@
+source_sha256 efc67095663eeb37939ffab24b5d80043d1011c14c050fc05d1f6e74de0e1dd5
+ast_function main
+table3_gpt4o observed 42.288 expected_arithmetic_mean 46.010000000000005
+table3_gpt4o raw ----------eval result of 1 valid cases----------- | rouge-1: 57.42 | edit distance: 51.28 | kendall score: 46.5 | alignment score: 38.81 | clip score: 36.04 | integrated_score: 42.288
+swapped_rouge_alignment observed 49.732 expected_arithmetic_mean 46.010000000000005
+swapped_rouge_alignment raw ----------eval result of 1 valid cases----------- | rouge-1: 38.81 | edit distance: 51.28 | kendall score: 46.5 | alignment score: 57.42 | clip score: 36.04 | integrated_score: 49.732
+script_minus_mean -3.722
+script_minus_mean +3.722
+rouge_only_minimal observed 0.0 expected_arithmetic_mean 0.2
+rouge_only_minimal raw ----------eval result of 1 valid cases----------- | rouge-1: 1.0 | edit distance: 0.0 | kendall score: 0.0 | alignment score: 0.0 | clip score: 0.0 | integrated_score: 0.0
+equal_control observed 1.0 expected_arithmetic_mean 1.0
+equal_control raw ----------eval result of 1 valid cases----------- | rouge-1: 1.0 | edit distance: 1.0 | kendall score: 1.0 | alignment score: 1.0 | clip score: 1.0 | integrated_score: 1.0
+verdict FAILS_ARITHMETIC_MEAN_WHEN_ROUGE_DIFFERS_FROM_ALIGNMENT

@@ -1,0 +1,12 @@
+ROOT cases
+TERM RAG-IGBench HITS 0
+TERM 2512.05119 HITS 0
+TERM USTC-StarTeam/RAG-IGBench HITS 0
+TERM duplicate alignment HITS 0
+TERM integrated_score HITS 0
+ROOT submissions
+TERM RAG-IGBench HITS 0
+TERM 2512.05119 HITS 0
+TERM USTC-StarTeam/RAG-IGBench HITS 0
+TERM duplicate alignment HITS 0
+TERM integrated_score HITS 0

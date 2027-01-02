@@ -1,0 +1,23 @@
+四重查重记录（2026-12-31 UTC）
+
+对象：RAG-IGBench: Innovative Evaluation for RAG-based Interleaved Generation in Open-domain Question Answering
+关键词：RAG-IGBench；2512.05119；USTC-StarTeam/RAG-IGBench；duplicate alignment；integrated_score
+
+1. 本地参考库
+命令范围：paper-broadside/data/cases 与 paper-broadside/submissions
+结果：上述五个关键词逐项检索均为 0 命中。
+原始输出：local-dedup-raw.txt
+
+2. 在线登记库
+URL：https://stlin256.github.io/paper-broadside/registry.json
+原摘要报告五词零命中，但存档只列前四个词且未列计数，无法据此复验原统计。
+原始输出：registry-dedup-raw.txt
+
+3. GitHub 全量 PR
+API：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+结果：读取 404 条 PR，标题与正文中上述五个关键词逐项检索均为 0 命中。
+dedup-input-sha256.txt 仅列本地与登记库查重记录的哈希，未保存 API 原响应。
+原始命中统计：github-dedup-raw.txt
+
+4. 已排除清单
+RAG-IGBench 不在用户给出的 56 篇排除清单中，且本记录的三处外部查重均未发现同题投稿。
