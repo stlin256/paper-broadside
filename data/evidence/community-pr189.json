@@ -1,0 +1,211 @@
+[
+  {
+    "id": "EVID-000285",
+    "caseId": "PIR-2027-000036",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2110.13309v2",
+    "code": "https://github.com/cshizhe/VLN-HAMT/blob/c8b9ee12125f9fe36c51d2ab928fde38f7d846bd/finetune_src/r2r/env.py#L332-L386",
+    "description": "核对固定提交 VLN-HAMT@c8b9ee12 的 env.py 第 346 行，其用参考路线相邻点最短距之和而非起终点最短距算 SPL。在合成图（最短 6 米、参考与实走 8 米）上最短路得 0.75，原程序得 1.0；用公开检查点复跑 RxR 已见 8,813 条与未见 13,652 条验证指令，换回起终点最短路后固定预测 SPL 分别由 55.6522 降至 51.6265（降 4.0257）、由 52.7220 降至 49.4592（降 3.2628），例如已见 770 号指令沿参考路走完 21.91 米原程序得 1、按最短路 12.73 米约得 0.58。",
+    "method": "对照 NeurIPS 2021 论文与 arXiv:2110.13309v2 §4.1、B.2、表 13（补充表 4）及 VLN-HAMT@c8b9ee12 源码，使用公开检查点在 RxR 全部 22,465 条验证指令上分别运行原评分、仅改第 346 行对照与 R2R 外部评测器，并附真人标注对照与 45 份逐条数表和脚本。维护侧核对上游源码、MIT 许可、45 项 SHA-256，并在隔离环境下独立运行 check.py 与 verify.py（全部 PASS）。",
+    "limitations": "复跑检查点得到的原版 SPL（55.65 / 52.72）低于论文表 4 所列 58.9 / 56.0，缺少当年逐条预测与评测日志，不能认定当年表 4 差异原因或改写测试排名；RxR 指令本身可能要求绕路，以参考路长作预算也可能是有意设计选择。",
+    "group": "neurips2021-hamt-c8b9ee12",
+    "model": "投稿人披露 OpenAI Codex（GPT-6，未使用 Claude）辅助检索、推导、在 AMD Radeon 8060S（ROCm 7.2）下推理及 CPU 复评起草，本人确认最终 40 位提交 9ae2b164 及全部 45 份附件，声明无利益关系。维护侧使用 Gemini 辅助核对上游源码、摘抄、45 项哈希并复跑 check.py 与 verify.py。",
+    "independence": "维护侧复跑复用投稿附件与公开固定源码，不计为独立团队印证；RxR 真人标注仅作外部基准对照。",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #189）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "rights": "投稿人确认自写代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。VLN-HAMT 摘抄代码按原 MIT 许可保留署名与全文，RxR 真人对照保留 CC BY 4.0 署名，相关衍生信息遵循 Matterport3D 学术使用协议。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/README.md",
+    "attachments": [
+      {
+        "label": "GUIDE.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/GUIDE.md"
+      },
+      {
+        "label": "SHA256SUMS.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/SHA256SUMS.txt"
+      },
+      {
+        "label": "benchmark.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/benchmark.csv"
+      },
+      {
+        "label": "benchmark.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/benchmark.py"
+      },
+      {
+        "label": "cases.tsv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/cases.tsv"
+      },
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/check.py"
+      },
+      {
+        "label": "entry-plan.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/entry-plan.txt"
+      },
+      {
+        "label": "entry.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/entry.py"
+      },
+      {
+        "label": "fixture.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/fixture.csv"
+      },
+      {
+        "label": "fixture.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/fixture.py"
+      },
+      {
+        "label": "gaps.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/gaps.csv"
+      },
+      {
+        "label": "graphs.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/graphs.py"
+      },
+      {
+        "label": "hamt.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/hamt.sha256"
+      },
+      {
+        "label": "inputs.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/inputs.py"
+      },
+      {
+        "label": "inputs.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/inputs.txt"
+      },
+      {
+        "label": "limits.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/limits.csv"
+      },
+      {
+        "label": "maps.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/maps.txt"
+      },
+      {
+        "label": "official.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/official.csv"
+      },
+      {
+        "label": "official.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/official.py"
+      },
+      {
+        "label": "plan.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/plan.txt"
+      },
+      {
+        "label": "predict.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/predict.py"
+      },
+      {
+        "label": "predictions.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/predictions.sha256"
+      },
+      {
+        "label": "replay.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/replay.py"
+      },
+      {
+        "label": "rxr.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/rxr.sha256"
+      },
+      {
+        "label": "seen-1.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/seen-1.csv"
+      },
+      {
+        "label": "seen-2.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/seen-2.csv"
+      },
+      {
+        "label": "seen-3.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/seen-3.csv"
+      },
+      {
+        "label": "seen-4.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/seen-4.csv"
+      },
+      {
+        "label": "seen-5.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/seen-5.csv"
+      },
+      {
+        "label": "seen-6.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/seen-6.csv"
+      },
+      {
+        "label": "sim.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/sim.sha256"
+      },
+      {
+        "label": "sources.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/sources.sha256"
+      },
+      {
+        "label": "summary.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/summary.csv"
+      },
+      {
+        "label": "tables.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/tables.py"
+      },
+      {
+        "label": "toy.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/toy.csv"
+      },
+      {
+        "label": "trace.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/trace.py"
+      },
+      {
+        "label": "unseen-1.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-1.csv"
+      },
+      {
+        "label": "unseen-2.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-2.csv"
+      },
+      {
+        "label": "unseen-3.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-3.csv"
+      },
+      {
+        "label": "unseen-4.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-4.csv"
+      },
+      {
+        "label": "unseen-5.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-5.csv"
+      },
+      {
+        "label": "unseen-6.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-6.csv"
+      },
+      {
+        "label": "unseen-7.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-7.csv"
+      },
+      {
+        "label": "unseen-8.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-8.csv"
+      },
+      {
+        "label": "unseen-9.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/unseen-9.csv"
+      },
+      {
+        "label": "verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9ae2b16459b51b40d3ba248d4c7e75e3ff81c1a6/submissions/hamt-rxr-spl/evidence/verify.py"
+      }
+    ]
+  }
+]

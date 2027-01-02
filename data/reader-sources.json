@@ -167,5 +167,7 @@
   "EVID-000281": "submissions/drqv2-random-shifts-bilinear/README.md",
   "EVID-000282": "submissions/ragchecker-noise-overlap/README.md",
   "EVID-000283": "submissions/superglue-focal-mean/README.md",
-  "EVID-000284": "submissions/longbench-synthetic-em-metric/README.md"
+  "EVID-000284": "submissions/longbench-synthetic-em-metric/README.md",
+  "EVID-000285": "submissions/hamt-rxr-spl/README.md",
+  "EVID-000286": "submissions/toolbench-tooleval-status-shuffle/README.md"
 }

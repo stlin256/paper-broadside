@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000283",
+    "caseId": "PIR-2027-000037",
+    "date": "2027-01-02",
+    "description": "登记 PR #407（635207b6）的 EVID-000286。锁定 ToolBench 固定代码在 --use_pass_rate true 路径下打乱候选答案但未同步打乱 answer_statuss 导致的判定反转（与 PIR-2026-000191 分母遗漏分开登记）；未重评表 4 日志。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/407"
+  }
+]

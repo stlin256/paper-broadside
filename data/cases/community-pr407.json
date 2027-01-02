@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000037",
+    "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+    "journal": "ICLR 2024 · arXiv:2307.16789v2",
+    "published": "2023-10-03",
+    "paperUrl": "https://arxiv.org/abs/2307.16789v2",
+    "category": "评分实现",
+    "claim": "ToolBench 的 ToolEval 偏好评测脚本在显式启用 --use_pass_rate true 时，base.py 第 82 行随机重排候选答案 answers_projected，但第 91 行仍按原顺序传入预设状态标签 answer_statuss，导致 rtl.py 直接依据状态标签判定时在排列 [1,0] 下反转胜负结果。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "ToolLLM ICLR 2024 论文表 4 的原始偏好评测运行是否启用了 --use_pass_rate true 以及对应代码快照是否包含 base.py 第 91 行未同步置换缺陷？",
+        "resolved": false
+      }
+    ]
+  }
+]
