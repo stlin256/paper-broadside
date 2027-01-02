@@ -1,0 +1,7 @@
+task,trials,octo_base_pct,openvla_pct,cogact_pct
+Close Oven,11,0.0,18.2,63.6
+Open Oven,11,0.0,0.0,72.7
+Pick Bowl,11,27.3,9.1,72.7
+Pick Brush,11,0.0,0.0,36.4
+Average_printed,,5.8,6.8,61.4
+Average_recomputed,,6.8,6.8,61.4
