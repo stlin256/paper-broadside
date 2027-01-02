@@ -1,0 +1,10 @@
+SHA256 a23eaae264aecf04ab5d8c8798e4c35c0ead1cd4096dcfce42d4d7e7e5ed2ad8
+SHA256 fce561d8d9b8e849428d050126a2745c1f55e5dc67154d003a1180d92e3c3551
+GCN Arxiv2023 Acc GM minus LLM4NG: -1.1 8.9
+GCN Arxiv2023 F1 GM minus LLM4NG: -14.9 5.1
+JKNet Arxiv2023 Acc GM minus LLM4NG: -2.5 6.5
+JKNet Arxiv2023 F1 GM minus LLM4NG: -6.5 3.9
+GraphSAGE Arxiv2023 Acc GM minus LLM4NG: -1.8 2.4
+GraphSAGE Arxiv2023 F1 GM minus LLM4NG: -11.9 4.1
+Unchanged (mean, SD) pairs out of 48: {'GraphMaster': 48, 'LLM4NG': 42}
+Reversals: 6
