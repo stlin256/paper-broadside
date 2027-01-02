@@ -1,0 +1,19 @@
+{
+  "source": "Nat Commun 2025;17:445, DOI 10.1038/s41467-025-67132-6",
+  "regions_total_claimed": 139,
+  "regions_composition": "122 MIST + PAG + RVM + 14 cervical horns + 1 average gray matter = 139",
+  "M1_nodes": 125,
+  "M1_features_reported": 7750,
+  "M1_features_calculated_C125_2": 7750,
+  "M2_if_15_nodes_features": 105,
+  "M2_if_14_nodes_features": 91,
+  "M2_features_reported": 91,
+  "M3_reported": 7841,
+  "M3_M1_plus_91": 7841,
+  "M3_M1_plus_105": 7855,
+  "M4_cross_edges_14_to_125": 1750,
+  "M4_cross_edges_if_126_nonspinal": 1764,
+  "claimed_region_partition": "125+14=139",
+  "verdict": "91 requires 14 M2 nodes; 15 nodes gives 105"
+}
+OK submissions\corticospinal-region-count\README.md | 一句话标题=30 一分钟读懂=174 原说法=101 动手核对=110 核对结果=126 证据边界=102 来源定位=111
