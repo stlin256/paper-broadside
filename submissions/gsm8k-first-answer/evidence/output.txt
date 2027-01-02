@@ -1,0 +1,4 @@
+normal 72 True
+corrected 999 False
+decimal 72.0 False
+comma 1000 True
