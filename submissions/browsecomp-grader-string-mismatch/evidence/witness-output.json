@@ -1,0 +1,80 @@
+{
+  "upstream_commit": "652c89d0ca9df547706735883097e9537d40dc47",
+  "upstream_sha256": "0bfb33cfdf5fa0e0d7da48068cc86c5a22acc755979be4a2b46f8a821cc44b74",
+  "source_file": "browsecomp_eval.py",
+  "extracted_nodes": [
+    "GRADER_TEMPLATE",
+    "BrowseCompEval.grade_sample",
+    "BrowseCompEval.__call__.is_correct",
+    "BrowseCompEval.__call__.is_incorrect"
+  ],
+  "expected_protocol": {
+    "correct: yes": {
+      "is_correct": true,
+      "is_incorrect": false
+    },
+    "correct: no": {
+      "is_correct": false,
+      "is_incorrect": true
+    }
+  },
+  "observed": [
+    {
+      "case": "normal_yes",
+      "grader_output": "correct: yes",
+      "upstream_grade_sample_return": "correct: yes",
+      "upstream_is_correct": false,
+      "upstream_is_incorrect": false
+    },
+    {
+      "case": "normal_no",
+      "grader_output": "correct: no",
+      "upstream_grade_sample_return": "correct: no",
+      "upstream_is_correct": false,
+      "upstream_is_incorrect": false
+    },
+    {
+      "case": "explanation_then_yes",
+      "grader_output": "reasoning text\ncorrect: yes\nconfidence: 100",
+      "upstream_grade_sample_return": "correct: yes",
+      "upstream_is_correct": false,
+      "upstream_is_incorrect": false
+    },
+    {
+      "case": "wrong_case_falls_back",
+      "grader_output": "Correct: yes",
+      "upstream_grade_sample_return": "no",
+      "upstream_is_correct": false,
+      "upstream_is_incorrect": true
+    },
+    {
+      "case": "no_match_falls_back",
+      "grader_output": "no label here",
+      "upstream_grade_sample_return": "no",
+      "upstream_is_correct": false,
+      "upstream_is_incorrect": true
+    },
+    {
+      "case": "empty_falls_back",
+      "grader_output": "",
+      "upstream_grade_sample_return": "no",
+      "upstream_is_correct": false,
+      "upstream_is_incorrect": true
+    }
+  ],
+  "protocol_check": {
+    "normal_yes": {
+      "is_correct": false,
+      "is_incorrect": false
+    },
+    "normal_no": {
+      "is_correct": false,
+      "is_incorrect": false
+    }
+  },
+  "all_observed_is_correct_false": true,
+  "normal_no_is_incorrect_false": true,
+  "normal_sample_print_accuracy": 0.0,
+  "fallback_cases_is_incorrect_true": true,
+  "conclusion": "grade_sample returns the full 'correct: yes/no' match via match.group(0), while the upstream is_correct and is_incorrect expressions compare that value against bare 'yes' and 'no'. Normal 'correct: yes' and 'correct: no' both yield is_correct=False and is_incorrect=False; only fallback unparsed strings return bare 'no'."
+}

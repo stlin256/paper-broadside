@@ -1,0 +1,24 @@
+# 四重查重原样记录
+# 记录日期：2026-12-31 UTC
+
+## 1. 本地 data/cases
+$ rg -n -i -e "browsecomp" -e "browsing competition" paper-broadside/data/cases || true
+OUTPUT_BEGIN
+OUTPUT_END
+
+## 2. 本地 submissions
+$ rg -n -i -e "browsecomp" -e "browsing competition" paper-broadside/submissions || true
+OUTPUT_BEGIN
+OUTPUT_END
+
+## 3. 在线 registry 根路径
+$ curl -L --fail --silent --show-error https://stlin256.github.io/paper-broadside/registry.json | rg -n -i -e "browsecomp" -e "browsing competition" || true
+OUTPUT_BEGIN
+OUTPUT_END
+
+## 4. GitHub 全部 PR
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | rg -n -i -e "browsecomp" -e "browsing competition" || true
+OUTPUT_BEGIN
+OUTPUT_END
+
+结论：四条过滤输出均为空，未发现 BrowseComp 或 Browsing Competition 命中。

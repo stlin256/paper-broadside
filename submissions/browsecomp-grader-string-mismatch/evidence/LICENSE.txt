@@ -1,0 +1,7 @@
+本交付物的原创代码与文档采用 MITNC-1.0 (No Claude)，以项目 LICENSE 为准：
+https://github.com/stlin256/paper-broadside/blob/main/LICENSE
+
+本交付物的原创 JSON 元数据采用 CC BY 4.0：
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+第三方论文、仓库文件与项目页面不随本交付物重新授权。第三方材料只保留固定 HTTPS 链接、版本或提交和 SHA-256，未复制上游源码或数据。详见 evidence/sources.json。

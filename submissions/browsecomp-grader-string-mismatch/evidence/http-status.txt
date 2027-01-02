@@ -1,0 +1,5 @@
+https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py 200
+https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md 200
+https://arxiv.org/pdf/2504.12516v1 200
+https://arxiv.org/abs/2504.12516v1 200
+https://openai.com/index/browsecomp/ 200

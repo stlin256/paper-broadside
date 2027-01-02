@@ -1,0 +1,52 @@
+{
+  "license_split": {
+    "original_code_and_documentation": {
+      "license": "MITNC-1.0 (No Claude)",
+      "url": "https://github.com/stlin256/paper-broadside/blob/main/LICENSE"
+    },
+    "original_json_metadata": {
+      "license": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    }
+  },
+  "sources": [
+    {
+      "kind": "paper_pdf",
+      "title": "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents",
+      "url": "https://arxiv.org/pdf/2504.12516v1",
+      "version": "arXiv v1",
+      "locations": [
+        "PDF p.1 abstract",
+        "PDF p.6 section 4.1 and Table 3 accuracy",
+        "PDF p.11 Appendix B grading prompt"
+      ],
+      "sha256": "8de2e7a024b43ff7fbab29e0bb6dbdc131ad07206e6c186c2122502d69477760"
+    },
+    {
+      "kind": "official_repository_file",
+      "title": "openai/simple-evals browsecomp_eval.py",
+      "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py",
+      "commit": "652c89d0ca9df547706735883097e9537d40dc47",
+      "locations": [
+        "lines 79-93 grader extraction",
+        "lines 105-111 metric comparison"
+      ],
+      "sha256": "0bfb33cfdf5fa0e0d7da48068cc86c5a22acc755979be4a2b46f8a821cc44b74"
+    },
+    {
+      "kind": "official_repository_readme",
+      "title": "openai/simple-evals README",
+      "url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md",
+      "commit": "652c89d0ca9df547706735883097e9537d40dc47",
+      "location": "BrowseComp listed as a reference evaluation",
+      "sha256": "d9647c4a0e34cd9b2b528ff6986141734aac6f5f2f18a068eeadb2af0b29786f"
+    },
+    {
+      "kind": "official_project_page",
+      "title": "BrowseComp project announcement",
+      "url": "https://openai.com/index/browsecomp/",
+      "location": "benchmark description and repository link"
+    }
+  ],
+  "third_party_material_policy": "第三方材料仅保留固定 HTTPS 链接、版本或提交与 SHA-256，不复制上游源码或数据。"
+}

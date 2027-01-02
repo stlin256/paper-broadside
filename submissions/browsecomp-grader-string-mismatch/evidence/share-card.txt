@@ -1,0 +1,11 @@
+BrowseComp grader 漏记规范的对错标签
+论文要求 grader 输出 `correct: yes/no`。固定公开代码用正则取出整段标签，却与裸 `yes/no` 比较，因此 `is_correct` 与 `is_incorrect` 均未命中。按这条路径，非空正常样本的打印准确率为零，未匹配回退到裸 `no` 才会标错。论文表 3 可能来自另一版本，本核查只断言固定提交。
+原说法 · 论文把 BrowseComp 作为浏览代理准确率基准，PDF 第 6 页表 3 报告多模型 accuracy。附录 B 规定 grader 字段为 `correct: yes` 或 `correct: no`。
+动手核对 · 把正则取出的整段字符串 `correct: yes` 分别与裸 `yes`、`no` 逐字比较，记录 `is_correct` 与 `is_incorrect` 两项布尔值；再把输入换成 `correct: no` 重做比较，最后与未匹配回退到裸 `no` 的分支对照。
+核对结果 · 正常 `correct: yes` 和 `correct: no` 都返回整段标签，`is_correct`、`is_incorrect` 均为 False。样本仍在分母内，所以固定路径的非空打印准确率为 0；只有未匹配回退到裸 `no` 才会标错。
+证据边界 · 这证明固定公开提交的 grader 统计路径失配，不证明论文作者当时使用了同一文件。若存在未公开修正版，需取得固定版本并重算表 3；本次未调用模型或重跑完整数据集。
+来源定位 · https://arxiv.org/abs/2504.12516v1 arXiv v1，PDF 第 6 页表 3、第 11 页附录 B。 https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py 固定提交，代码第 79–93、105–111 行。 https://openai.com/index/browsecomp/ 官方项目页。
+原文 · 代码
+return ⟦match.group(0)⟧ if match else "no"  # Default to "no" if no match
+批注　匹配成功时取出完整的 correct: yes 等标签。第 108–109 行比较的是单独的 yes 或 no。
+652c89d0，browsecomp_eval.py 第 93 行　https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py#L93

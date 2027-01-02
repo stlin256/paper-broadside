@@ -1,0 +1,8 @@
+运行目录：交付目录（相对仓库根目录）
+上游固定提交：652c89d0ca9df547706735883097e9537d40dc47
+上游文件：browsecomp_eval.py
+完整命令：
+export UPSTREAM_CHECKOUT='<external-fixed-checkout>'
+PYTHONDONTWRITEBYTECODE=1 python3 evidence/witness.py --upstream "$UPSTREAM_CHECKOUT/browsecomp_eval.py"
+
+本次实际等价执行使用外部固定检出目录，未复制或修改上游源码。见 witness-output.json。

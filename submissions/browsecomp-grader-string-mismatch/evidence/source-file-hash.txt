@@ -1,0 +1,5 @@
+source: browsecomp_eval.py
+commit: 652c89d0ca9df547706735883097e9537d40dc47
+sha256: 0bfb33cfdf5fa0e0d7da48068cc86c5a22acc755979be4a2b46f8a821cc44b74
+GitHub fixed file: https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/browsecomp_eval.py
+HTTP status checked: 200
