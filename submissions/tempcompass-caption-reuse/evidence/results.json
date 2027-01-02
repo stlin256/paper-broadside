@@ -1,0 +1,223 @@
+{
+  "groups": 501,
+  "groups_by_correct_count": {
+    "1": 444,
+    "2": 47,
+    "3": 10
+  },
+  "local_retention_choices": 1436,
+  "multi_question_only": {
+    "max_paired": 88,
+    "min_paired": 62,
+    "questions": 124
+  },
+  "natural_dimensions": {
+    "attribute_change": 5,
+    "direction": 4,
+    "order": 1
+  },
+  "natural_reverse_groups": 9,
+  "natural_video_ids": 9,
+  "original_hits": {
+    "denominator": 568,
+    "maximum": 437,
+    "mean_uniform": 261.5,
+    "minimum": 86
+  },
+  "paired_distribution": [
+    {
+      "hits": 506,
+      "probability_uniform": "1/8192",
+      "strict_wrong": 62
+    },
+    {
+      "hits": 508,
+      "probability_uniform": "13/8192",
+      "strict_wrong": 60
+    },
+    {
+      "hits": 510,
+      "probability_uniform": "39/4096",
+      "strict_wrong": 58
+    },
+    {
+      "hits": 512,
+      "probability_uniform": "143/4096",
+      "strict_wrong": 56
+    },
+    {
+      "hits": 514,
+      "probability_uniform": "715/8192",
+      "strict_wrong": 54
+    },
+    {
+      "hits": 516,
+      "probability_uniform": "1287/8192",
+      "strict_wrong": 52
+    },
+    {
+      "hits": 518,
+      "probability_uniform": "429/2048",
+      "strict_wrong": 50
+    },
+    {
+      "hits": 520,
+      "probability_uniform": "429/2048",
+      "strict_wrong": 48
+    },
+    {
+      "hits": 522,
+      "probability_uniform": "1287/8192",
+      "strict_wrong": 46
+    },
+    {
+      "hits": 524,
+      "probability_uniform": "715/8192",
+      "strict_wrong": 44
+    },
+    {
+      "hits": 526,
+      "probability_uniform": "143/4096",
+      "strict_wrong": 42
+    },
+    {
+      "hits": 528,
+      "probability_uniform": "39/4096",
+      "strict_wrong": 40
+    },
+    {
+      "hits": 530,
+      "probability_uniform": "13/8192",
+      "strict_wrong": 38
+    },
+    {
+      "hits": 532,
+      "probability_uniform": "1/8192",
+      "strict_wrong": 36
+    }
+  ],
+  "paired_hits": {
+    "denominator": 1136,
+    "maximum": 532,
+    "mean_uniform": 519.0,
+    "minimum": 506
+  },
+  "scenarios": {
+    "all_unique": {
+      "n": 1503,
+      "original": 767,
+      "paired": 1503,
+      "strict_right": 0,
+      "strict_wrong": 0,
+      "swapped": 736,
+      "ties": 1503
+    },
+    "keep_first": {
+      "n": 568,
+      "original": 248,
+      "paired": 510,
+      "strict_right": 0,
+      "strict_wrong": 58,
+      "swapped": 262,
+      "ties": 510
+    },
+    "keep_last": {
+      "n": 568,
+      "original": 263,
+      "paired": 528,
+      "strict_right": 0,
+      "strict_wrong": 40,
+      "swapped": 265,
+      "ties": 528
+    },
+    "naturally_unique_correct": {
+      "n": 30,
+      "original": 5,
+      "paired": 10,
+      "strict_right": 0,
+      "strict_wrong": 20,
+      "swapped": 5,
+      "ties": 10
+    },
+    "original": {
+      "n": 1503,
+      "original": 1375,
+      "paired": 2755,
+      "strict_right": 1309,
+      "strict_wrong": 57,
+      "swapped": 1380,
+      "ties": 137
+    },
+    "unique_correct": {
+      "n": 1503,
+      "original": 604,
+      "paired": 1175,
+      "strict_right": 0,
+      "strict_wrong": 328,
+      "swapped": 571,
+      "ties": 1175
+    },
+    "unique_wrong": {
+      "n": 1503,
+      "original": 1460,
+      "paired": 2929,
+      "strict_right": 1426,
+      "strict_wrong": 0,
+      "swapped": 1469,
+      "ties": 77
+    }
+  },
+  "sources": {
+    "caption_matching.json": {
+      "sha256": "ef8038edfbcd713e14a361cb617bc4fe815e3cafffe003cc024bcac86c9d764d",
+      "url": "https://raw.githubusercontent.com/llyx97/TempCompass/e1b463166400633e6061962d890a9ae85db29f70/questions/caption_matching.json"
+    },
+    "constants.py": {
+      "sha256": "80ce8b43c7c5de59ad1f68dd5926e9ec122cd599b8d03996bd63344c772148e5",
+      "url": "https://raw.githubusercontent.com/llyx97/TempCompass/e1b463166400633e6061962d890a9ae85db29f70/run_video_llava/llava/constants.py"
+    },
+    "constants_old.py": {
+      "sha256": "80ce8b43c7c5de59ad1f68dd5926e9ec122cd599b8d03996bd63344c772148e5",
+      "url": "https://raw.githubusercontent.com/llyx97/TempCompass/87d5cf377a235eb99b48624674ea74bee6414fc4/run_video_llava/llava/constants.py"
+    },
+    "conv.py": {
+      "sha256": "6e72c49606d2ea79fe24fb16663960cf123b92018fd367a7e49427d5eb831ae9",
+      "url": "https://raw.githubusercontent.com/llyx97/TempCompass/e1b463166400633e6061962d890a9ae85db29f70/run_video_llava/llava/conversation.py"
+    },
+    "conv_old.py": {
+      "sha256": "6e72c49606d2ea79fe24fb16663960cf123b92018fd367a7e49427d5eb831ae9",
+      "url": "https://raw.githubusercontent.com/llyx97/TempCompass/87d5cf377a235eb99b48624674ea74bee6414fc4/run_video_llava/llava/conversation.py"
+    },
+    "llava.py": {
+      "sha256": "6c926aff266239a11fa6b0faa82028fd257409d0a51cac0d98d73c25d5c981ac",
+      "url": "https://raw.githubusercontent.com/llyx97/TempCompass/e1b463166400633e6061962d890a9ae85db29f70/run_video_llava/inference_dataset.py"
+    },
+    "llava_old.py": {
+      "sha256": "8a2b37d909a6406c669c4202470dc0b647702a475dc3728900e23318b13599b0",
+      "url": "https://raw.githubusercontent.com/llyx97/TempCompass/87d5cf377a235eb99b48624674ea74bee6414fc4/run_video_llava/inference_dataset.py"
+    }
+  },
+  "text_only": [
+    {
+      "entry": "87d5cf377a235eb99b48624674ea74bee6414fc4",
+      "exact_single_question": 1503,
+      "input_collection": "empty predictions",
+      "prompts": 1503,
+      "stopped_before": "tokenization"
+    },
+    {
+      "entry": "e1b463166400633e6061962d890a9ae85db29f70",
+      "exact_single_question": 1503,
+      "input_collection": "empty predictions",
+      "prompts": 1503,
+      "stopped_before": "tokenization"
+    }
+  ],
+  "total_retention_choices": "9777929277364371018936882527811580067210468060751784665878906785034818404781544721027626419144839775031122959119983512059891678584743168186795895603341724390997071360454393388861596910974363809781542266006003647872340714323968",
+  "two_correct_share_wrong": {
+    "always": 8,
+    "depends": 13,
+    "never": 26
+  },
+  "videos": 410
+}
