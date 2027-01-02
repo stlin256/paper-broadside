@@ -1,0 +1,792 @@
+{
+  "paper": "https://arxiv.org/abs/2004.07219v4",
+  "guide": {
+    "url": "https://github.com/Farama-Foundation/D4RL/wiki/Tasks/7ac5f44a63a7acb5d57580c3f04b6a75cadef514",
+    "raw_Tasks_md_sha256": "2c246d864280e64c3613d3dff6988af2cb6fcbc4158917b864269de92a8f3867",
+    "section": "FrankaKitchen, lines 135-147",
+    "goal_in_guide": "microwave, kettle, light switch, slide cabinet"
+  },
+  "d4rl_revision": "89141a689b0353b0dac3da5cba60da4b1b16254d",
+  "inputs": {
+    "__init__.py": {
+      "url": "https://raw.githubusercontent.com/Farama-Foundation/D4RL/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/kitchen/__init__.py",
+      "sha256": "6b009beadb28620c440331506a1e425ffae3d0cabd99c7aa2d1b6889f1095bba",
+      "bytes": 1520
+    },
+    "kitchen_envs.py": {
+      "url": "https://raw.githubusercontent.com/Farama-Foundation/D4RL/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/kitchen/kitchen_envs.py",
+      "sha256": "28e838d6ddf7218e8bed9090e83c4b2cab0b8af4b87e61bec7314e41cdb2b21f",
+      "bytes": 3674
+    },
+    "generate_kitchen_datasets.py": {
+      "url": "https://raw.githubusercontent.com/Farama-Foundation/D4RL/89141a689b0353b0dac3da5cba60da4b1b16254d/scripts/generation/generate_kitchen_datasets.py",
+      "sha256": "ccae0b4f1da6f43ecf7f26836cf283e7bfeebfaa4406f13fa151b98cf7537d8c",
+      "bytes": 5546
+    },
+    "sequence.py": {
+      "url": "https://raw.githubusercontent.com/Farama-Foundation/D4RL/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/__init__.py",
+      "sha256": "e9ecb8876c592bd94af05ba206be960b8bf51652215acb47ee5859ef30ceb01a",
+      "bytes": 6898
+    },
+    "kitchen_parent.py": {
+      "url": "https://raw.githubusercontent.com/Farama-Foundation/D4RL/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/kitchen/adept_envs/franka/kitchen_multitask_v0.py",
+      "sha256": "c47acb4f6031eb1c7db3943d9153526d515da0c06bf13d0366e8bf55e279c0f9",
+      "bytes": 7063
+    },
+    "kitchen-complete-v0.hdf5": {
+      "url": "https://rail.eecs.berkeley.edu/datasets/offline_rl/kitchen/mini_kitchen_microwave_kettle_light_slider-v0.hdf5",
+      "sha256": "cd797c38cd52dfbe3f960cef73935cc724847abd189e47a703a7a2315ed60a81",
+      "bytes": 556544
+    },
+    "pinned-partial.hdf5": {
+      "url": "https://rail.eecs.berkeley.edu/datasets/offline_rl/kitchen/kitchen_microwave_kettle_light_slider-v0.hdf5",
+      "sha256": "57bfd9c5fe88a7cf702bbaf8b7cd800d30cd869e7f73416007238d26cd859800",
+      "bytes": 19558459
+    },
+    "pinned-mixed.hdf5": {
+      "url": "https://rail.eecs.berkeley.edu/datasets/offline_rl/kitchen/kitchen_microwave_kettle_bottomburner_light-v0.hdf5",
+      "sha256": "a30382a50278fdaea2e2d88e5f2836a95bcf9b581d252617872fd6537302721b",
+      "bytes": 19560760
+    }
+  },
+  "units": "Stored observations, not simulator transitions. Zero-based row and segment IDs.",
+  "methods": "Original registered goals, parent and child reward methods, generation array adapters and sequence_dataset. Replayed with completed-task removal disabled, checked with a vector count. No simulator step.",
+  "datasets": {
+    "complete": {
+      "rows": 3680,
+      "terminal_flags": 19,
+      "timeout_flags": 0,
+      "official_sequence_lengths_match": true,
+      "registered_class": "KitchenMicrowaveKettleLightSliderV0",
+      "slide": {
+        "elements": [
+          "microwave",
+          "kettle",
+          "light switch",
+          "slide cabinet"
+        ],
+        "matches_saved_goals_everywhere": true,
+        "matches_vector_count_everywhere": true,
+        "different_reward_rows": 0,
+        "higher_than_stored": 0,
+        "lower_than_stored": 0,
+        "minimum_distance_to_cutoff": 6.4582e-05,
+        "rows_with_reward_four": 255,
+        "terminals_only": {
+          "segments": 19,
+          "all_ever": 19,
+          "any_simultaneous": 19,
+          "all_at_last_observation": 19,
+          "strict_first_hit_order": 19,
+          "simultaneous_segment_ids_0based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        "official_sequences": {
+          "segments": 19,
+          "all_ever": 19,
+          "any_simultaneous": 19,
+          "all_at_last_observation": 19,
+          "strict_first_hit_order": 19,
+          "simultaneous_segment_ids_0based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      },
+      "burner": {
+        "elements": [
+          "microwave",
+          "kettle",
+          "bottom burner",
+          "light switch"
+        ],
+        "matches_saved_goals_everywhere": false,
+        "matches_vector_count_everywhere": true,
+        "different_reward_rows": 255,
+        "higher_than_stored": 0,
+        "lower_than_stored": 255,
+        "minimum_distance_to_cutoff": 0.000181437,
+        "rows_with_reward_four": 0,
+        "terminals_only": {
+          "segments": 19,
+          "all_ever": 0,
+          "any_simultaneous": 0,
+          "all_at_last_observation": 0,
+          "strict_first_hit_order": 0,
+          "simultaneous_segment_ids_0based": []
+        },
+        "official_sequences": {
+          "segments": 19,
+          "all_ever": 0,
+          "any_simultaneous": 0,
+          "all_at_last_observation": 0,
+          "strict_first_hit_order": 0,
+          "simultaneous_segment_ids_0based": []
+        }
+      }
+    },
+    "partial": {
+      "rows": 136950,
+      "terminal_flags": 601,
+      "timeout_flags": 12,
+      "official_sequence_lengths_match": true,
+      "registered_class": "KitchenMicrowaveKettleLightSliderV0",
+      "slide": {
+        "elements": [
+          "microwave",
+          "kettle",
+          "light switch",
+          "slide cabinet"
+        ],
+        "matches_saved_goals_everywhere": true,
+        "matches_vector_count_everywhere": true,
+        "different_reward_rows": 0,
+        "higher_than_stored": 0,
+        "lower_than_stored": 0,
+        "minimum_distance_to_cutoff": 4.768e-06,
+        "rows_with_reward_four": 255,
+        "terminals_only": {
+          "segments": 601,
+          "all_ever": 19,
+          "any_simultaneous": 19,
+          "all_at_last_observation": 19,
+          "strict_first_hit_order": 19,
+          "simultaneous_segment_ids_0based": [
+            515,
+            516,
+            517,
+            518,
+            519,
+            520,
+            521,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            531,
+            532,
+            533
+          ]
+        },
+        "official_sequences": {
+          "segments": 613,
+          "all_ever": 19,
+          "any_simultaneous": 19,
+          "all_at_last_observation": 19,
+          "strict_first_hit_order": 19,
+          "simultaneous_segment_ids_0based": [
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            531,
+            532,
+            533,
+            534,
+            535,
+            536,
+            537,
+            538,
+            539,
+            540,
+            541,
+            542,
+            543
+          ]
+        }
+      },
+      "burner": {
+        "elements": [
+          "microwave",
+          "kettle",
+          "bottom burner",
+          "light switch"
+        ],
+        "matches_saved_goals_everywhere": false,
+        "matches_vector_count_everywhere": true,
+        "different_reward_rows": 41919,
+        "higher_than_stored": 35387,
+        "lower_than_stored": 6532,
+        "minimum_distance_to_cutoff": 2.9296e-05,
+        "rows_with_reward_four": 0,
+        "terminals_only": {
+          "segments": 601,
+          "all_ever": 0,
+          "any_simultaneous": 0,
+          "all_at_last_observation": 0,
+          "strict_first_hit_order": 0,
+          "simultaneous_segment_ids_0based": []
+        },
+        "official_sequences": {
+          "segments": 613,
+          "all_ever": 0,
+          "any_simultaneous": 0,
+          "all_at_last_observation": 0,
+          "strict_first_hit_order": 0,
+          "simultaneous_segment_ids_0based": []
+        }
+      }
+    },
+    "mixed": {
+      "rows": 136950,
+      "terminal_flags": 601,
+      "timeout_flags": 12,
+      "official_sequence_lengths_match": true,
+      "registered_class": "KitchenMicrowaveKettleBottomBurnerLightV0",
+      "slide": {
+        "elements": [
+          "microwave",
+          "kettle",
+          "light switch",
+          "slide cabinet"
+        ],
+        "matches_saved_goals_everywhere": false,
+        "matches_vector_count_everywhere": true,
+        "different_reward_rows": 41919,
+        "higher_than_stored": 6532,
+        "lower_than_stored": 35387,
+        "minimum_distance_to_cutoff": 4.768e-06,
+        "rows_with_reward_four": 255,
+        "terminals_only": {
+          "segments": 601,
+          "all_ever": 19,
+          "any_simultaneous": 19,
+          "all_at_last_observation": 19,
+          "strict_first_hit_order": 19,
+          "simultaneous_segment_ids_0based": [
+            582,
+            583,
+            584,
+            585,
+            586,
+            587,
+            588,
+            589,
+            590,
+            591,
+            592,
+            593,
+            594,
+            595,
+            596,
+            597,
+            598,
+            599,
+            600
+          ]
+        },
+        "official_sequences": {
+          "segments": 613,
+          "all_ever": 19,
+          "any_simultaneous": 19,
+          "all_at_last_observation": 19,
+          "strict_first_hit_order": 19,
+          "simultaneous_segment_ids_0based": [
+            594,
+            595,
+            596,
+            597,
+            598,
+            599,
+            600,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606,
+            607,
+            608,
+            609,
+            610,
+            611,
+            612
+          ]
+        }
+      },
+      "burner": {
+        "elements": [
+          "microwave",
+          "kettle",
+          "bottom burner",
+          "light switch"
+        ],
+        "matches_saved_goals_everywhere": true,
+        "matches_vector_count_everywhere": true,
+        "different_reward_rows": 0,
+        "higher_than_stored": 0,
+        "lower_than_stored": 0,
+        "minimum_distance_to_cutoff": 2.9296e-05,
+        "rows_with_reward_four": 0,
+        "terminals_only": {
+          "segments": 601,
+          "all_ever": 0,
+          "any_simultaneous": 0,
+          "all_at_last_observation": 0,
+          "strict_first_hit_order": 0,
+          "simultaneous_segment_ids_0based": []
+        },
+        "official_sequences": {
+          "segments": 613,
+          "all_ever": 0,
+          "any_simultaneous": 0,
+          "all_at_last_observation": 0,
+          "strict_first_hit_order": 0,
+          "simultaneous_segment_ids_0based": []
+        }
+      },
+      "witness": {
+        "terminal_segment_0based": 582,
+        "row_range_0based_half_open": [
+          133270,
+          133454
+        ],
+        "first_hits_relative_0based_slide": [
+          42,
+          79,
+          139,
+          172
+        ],
+        "final_row_0based": 133453,
+        "stored_reward": 3,
+        "final_row_slide_reward": 4,
+        "final_row_distances_slide": [
+          0.04841572,
+          0.12402865,
+          0.00841208,
+          0.02015084
+        ],
+        "final_row_distances_burner": [
+          0.04841572,
+          0.12402865,
+          0.88008612,
+          0.00841208
+        ],
+        "burner_ever_in_this_segment": false
+      }
+    }
+  },
+  "matched_segments": {
+    "terminals_only": {
+      "complete_vs_mixed": {
+        "distinct_left": 19,
+        "distinct_right": 601,
+        "matched_exact_state_action_segments": 19,
+        "matched_rows": 3680,
+        "same_ordinal_index": 0,
+        "different_stored_reward_rows_after_pairing": 255,
+        "different_slide_rewards_after_pairing": 0,
+        "complete_to_other_segment_ids_0based": [
+          [
+            0,
+            582
+          ],
+          [
+            1,
+            583
+          ],
+          [
+            2,
+            584
+          ],
+          [
+            3,
+            585
+          ],
+          [
+            4,
+            586
+          ],
+          [
+            5,
+            587
+          ],
+          [
+            6,
+            588
+          ],
+          [
+            7,
+            589
+          ],
+          [
+            8,
+            590
+          ],
+          [
+            9,
+            591
+          ],
+          [
+            10,
+            592
+          ],
+          [
+            11,
+            593
+          ],
+          [
+            12,
+            594
+          ],
+          [
+            13,
+            595
+          ],
+          [
+            14,
+            596
+          ],
+          [
+            15,
+            597
+          ],
+          [
+            16,
+            598
+          ],
+          [
+            17,
+            599
+          ],
+          [
+            18,
+            600
+          ]
+        ]
+      },
+      "complete_vs_partial": {
+        "distinct_left": 19,
+        "distinct_right": 601,
+        "matched_exact_state_action_segments": 19,
+        "matched_rows": 3680,
+        "same_ordinal_index": 0,
+        "different_stored_reward_rows_after_pairing": 0,
+        "different_slide_rewards_after_pairing": 0,
+        "complete_to_other_segment_ids_0based": [
+          [
+            0,
+            515
+          ],
+          [
+            1,
+            516
+          ],
+          [
+            2,
+            517
+          ],
+          [
+            3,
+            518
+          ],
+          [
+            4,
+            519
+          ],
+          [
+            5,
+            520
+          ],
+          [
+            6,
+            521
+          ],
+          [
+            7,
+            522
+          ],
+          [
+            8,
+            523
+          ],
+          [
+            9,
+            524
+          ],
+          [
+            10,
+            525
+          ],
+          [
+            11,
+            526
+          ],
+          [
+            12,
+            527
+          ],
+          [
+            13,
+            528
+          ],
+          [
+            14,
+            529
+          ],
+          [
+            15,
+            530
+          ],
+          [
+            16,
+            531
+          ],
+          [
+            17,
+            532
+          ],
+          [
+            18,
+            533
+          ]
+        ]
+      },
+      "partial_vs_mixed": {
+        "distinct_left": 601,
+        "distinct_right": 601,
+        "matched_exact_state_action_segments": 601,
+        "matched_rows": 136950,
+        "same_ordinal_index": 0,
+        "different_stored_reward_rows_after_pairing": 41919,
+        "different_slide_rewards_after_pairing": 0,
+        "complete_to_other_segment_ids_0based": null
+      }
+    },
+    "official_sequences": {
+      "complete_vs_mixed": {
+        "distinct_left": 19,
+        "distinct_right": 613,
+        "matched_exact_state_action_segments": 19,
+        "matched_rows": 3680,
+        "same_ordinal_index": 0,
+        "different_stored_reward_rows_after_pairing": 255,
+        "different_slide_rewards_after_pairing": 0,
+        "complete_to_other_segment_ids_0based": [
+          [
+            0,
+            594
+          ],
+          [
+            1,
+            595
+          ],
+          [
+            2,
+            596
+          ],
+          [
+            3,
+            597
+          ],
+          [
+            4,
+            598
+          ],
+          [
+            5,
+            599
+          ],
+          [
+            6,
+            600
+          ],
+          [
+            7,
+            601
+          ],
+          [
+            8,
+            602
+          ],
+          [
+            9,
+            603
+          ],
+          [
+            10,
+            604
+          ],
+          [
+            11,
+            605
+          ],
+          [
+            12,
+            606
+          ],
+          [
+            13,
+            607
+          ],
+          [
+            14,
+            608
+          ],
+          [
+            15,
+            609
+          ],
+          [
+            16,
+            610
+          ],
+          [
+            17,
+            611
+          ],
+          [
+            18,
+            612
+          ]
+        ]
+      },
+      "complete_vs_partial": {
+        "distinct_left": 19,
+        "distinct_right": 613,
+        "matched_exact_state_action_segments": 19,
+        "matched_rows": 3680,
+        "same_ordinal_index": 0,
+        "different_stored_reward_rows_after_pairing": 0,
+        "different_slide_rewards_after_pairing": 0,
+        "complete_to_other_segment_ids_0based": [
+          [
+            0,
+            525
+          ],
+          [
+            1,
+            526
+          ],
+          [
+            2,
+            527
+          ],
+          [
+            3,
+            528
+          ],
+          [
+            4,
+            529
+          ],
+          [
+            5,
+            530
+          ],
+          [
+            6,
+            531
+          ],
+          [
+            7,
+            532
+          ],
+          [
+            8,
+            533
+          ],
+          [
+            9,
+            534
+          ],
+          [
+            10,
+            535
+          ],
+          [
+            11,
+            536
+          ],
+          [
+            12,
+            537
+          ],
+          [
+            13,
+            538
+          ],
+          [
+            14,
+            539
+          ],
+          [
+            15,
+            540
+          ],
+          [
+            16,
+            541
+          ],
+          [
+            17,
+            542
+          ],
+          [
+            18,
+            543
+          ]
+        ]
+      },
+      "partial_vs_mixed": {
+        "distinct_left": 613,
+        "distinct_right": 613,
+        "matched_exact_state_action_segments": 613,
+        "matched_rows": 136950,
+        "same_ordinal_index": 0,
+        "different_stored_reward_rows_after_pairing": 41919,
+        "different_slide_rewards_after_pairing": 0,
+        "complete_to_other_segment_ids_0based": null
+      }
+    }
+  },
+  "all_assertions_passed": true,
+  "limits": [
+    "This is a goal-definition discrepancy in the v0 guide, not evidence against the registered mixed objective.",
+    "No training, return reconstruction, leaderboard claim, or inference about later Minari releases."
+  ],
+  "rights": "Original code and writing MITNC-1.0. Original derived measurements CC BY 4.0. No upstream files included."
+}
