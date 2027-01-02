@@ -1,0 +1,33 @@
+{
+ "input": "src__outputs__llm-agents__tora-code-34b-v1.0__gsm8k__test_tora_-1_seed0_t0.0_s0_e1319.jsonl",
+ "input_sha256": "f5bec001fd6d1a9c29df8911939e7864b3a10e89d778d418def335481619271f",
+ "n": 1319,
+ "mirror_vs_original_mismatches": 0,
+ "overall": {
+  "v0_original": 80.7,
+  "v1_no_percentage": 80.5,
+  "v2_no_percentage_exact": 80.5,
+  "v3_exact_only": 80.7
+ },
+ "counts_correct": {
+  "v0_original": 1064,
+  "v1_no_percentage": 1062,
+  "v2_no_percentage_exact": 1062,
+  "v3_exact_only": 1064
+ },
+ "rule_counts": {
+  "num_ref_exact": 1062,
+  "num_mismatch": 254,
+  "incorrect": 1,
+  "num_ref_div100_exact": 2
+ },
+ "per_type_v0": {
+  "null": 80.7
+ },
+ "per_type_v1": {
+  "null": 80.5
+ },
+ "per_type_v2": {
+  "null": 80.5
+ }
+}

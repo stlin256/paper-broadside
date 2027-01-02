@@ -1,0 +1,58 @@
+{
+ "input": "src__outputs__llm-agents__tora-code-34b-v1.0__math__test_tora_-1_seed0_t0.0_s0_e5000.jsonl",
+ "input_sha256": "13ad8c861e57ff4d3872f3671a17367a430843b776bb24d41007f201526d357e",
+ "n": 5000,
+ "mirror_vs_original_mismatches": 0,
+ "overall": {
+  "v0_original": 51.0,
+  "v1_no_percentage": 50.9,
+  "v2_no_percentage_exact": 50.9,
+  "v3_exact_only": 50.9
+ },
+ "counts_correct": {
+  "v0_original": 2548,
+  "v1_no_percentage": 2544,
+  "v2_no_percentage_exact": 2543,
+  "v3_exact_only": 2547
+ },
+ "rule_counts": {
+  "num_mismatch": 1295,
+  "num_ref_exact": 1756,
+  "incorrect": 1155,
+  "str_equal": 612,
+  "sym_simplify": 81,
+  "num_ref_div100_exact": 66,
+  "list_elementwise": 8,
+  "sym_close_1e-3": 21,
+  "empty_pred": 2,
+  "num_ref_mul100_exact": 3,
+  "num_ref_close": 1
+ },
+ "per_type_v0": {
+  "Algebra": 67.3,
+  "Counting & Probability": 42.2,
+  "Geometry": 26.1,
+  "Intermediate Algebra": 40.0,
+  "Number Theory": 59.3,
+  "Prealgebra": 63.8,
+  "Precalculus": 34.2
+ },
+ "per_type_v1": {
+  "Algebra": 67.3,
+  "Counting & Probability": 42.0,
+  "Geometry": 26.1,
+  "Intermediate Algebra": 40.0,
+  "Number Theory": 59.1,
+  "Prealgebra": 63.6,
+  "Precalculus": 34.2
+ },
+ "per_type_v2": {
+  "Algebra": 67.3,
+  "Counting & Probability": 42.0,
+  "Geometry": 26.1,
+  "Intermediate Algebra": 40.0,
+  "Number Theory": 59.1,
+  "Prealgebra": 63.5,
+  "Precalculus": 34.2
+ }
+}

@@ -1,0 +1,12 @@
+control: same integer                              math_equal(     '90',      '90', {}) -> True
+minimal: 100x prediction                           math_equal(   '9000',      '90', {}) -> True
+minimal: 100x prediction, no percentage rule       math_equal(   '9000',      '90', {'include_percentage': False}) -> False
+minimal: 1/100 prediction                          math_equal(      '4',     '400', {}) -> True
+minimal: 1/100 prediction, no percentage rule      math_equal(      '4',     '400', {'include_percentage': False}) -> False
+intended use of rule: percent vs fraction          math_equal(    '0.5',      '50', {}) -> True
+control: same 5-digit integer                      math_equal(  '10090',   '10090', {}) -> True
+minimal: off-by-one at 10090                       math_equal(  '10091',   '10090', {}) -> True
+minimal: off-by-one at 10090, exact only           math_equal(  '10091',   '10090', {'is_close': False}) -> False
+control: off-by-one at 990 (below 1e-4 window)     math_equal(    '991',     '990', {}) -> False
+control: off-by-one at 5000 (boundary)             math_equal(   '5001',    '5000', {}) -> False
+control: off-by-one at 4999 (boundary)             math_equal(   '5000',    '4999', {}) -> False

@@ -1,0 +1,41 @@
+Original eval/evaluate.py (microsoft/ToRa @ 213c1c995038c73fab10343814df7a42f990f026, unmodified) run on the four released
+output files with the stored predictions (no --execute). pebble.ProcessPool replaced by a single-worker stand-in with the
+same 3 s per-item timeout; 0 timeouts in all four runs. np.float64(...) wrappers come from numpy 2.x repr.
+
+### 34b_math
+$ python -I scripts/run_tora_eval_seq.py tora_code/src --data_name math --prompt_type tora --file_path <34b_math outputs.jsonl>
+Num samples: 5000
+Num scores: 5000
+Timeout samples: 0
+Empty samples: 2
+Mean score: [np.float64(51.0)]
+Type scores: {'Algebra': np.float64(67.3), 'Counting & Probability': np.float64(42.2), 'Geometry': np.float64(26.1), 'Intermediate Algebra': np.float64(40.0), 'Number Theory': np.float64(59.3), 'Prealgebra': np.float64(63.8), 'Precalculus': np.float64(34.2)}
+
+
+### 70b_math
+$ python -I scripts/run_tora_eval_seq.py tora_code/src --data_name math --prompt_type tora --file_path <70b_math outputs.jsonl>
+Num samples: 5000
+Num scores: 5000
+Timeout samples: 0
+Empty samples: 1
+Mean score: [np.float64(49.7)]
+Type scores: {'Algebra': np.float64(66.6), 'Counting & Probability': np.float64(40.3), 'Geometry': np.float64(30.1), 'Intermediate Algebra': np.float64(37.1), 'Number Theory': np.float64(54.6), 'Prealgebra': np.float64(64.9), 'Precalculus': np.float64(30.4)}
+
+
+### 34b_gsm8k
+$ python -I scripts/run_tora_eval_seq.py tora_code/src --data_name gsm8k --prompt_type tora --file_path <34b_gsm8k outputs.jsonl>
+Num samples: 1319
+Num scores: 1319
+Timeout samples: 0
+Empty samples: 0
+Mean score: [np.float64(80.7)]
+
+
+### 70b_gsm8k
+$ python -I scripts/run_tora_eval_seq.py tora_code/src --data_name gsm8k --prompt_type tora --file_path <70b_gsm8k outputs.jsonl>
+Num samples: 1319
+Num scores: 1319
+Timeout samples: 0
+Empty samples: 0
+Mean score: [np.float64(84.3)]
+

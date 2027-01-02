@@ -1,0 +1,131 @@
+{
+ "34b_math": {
+  "file": "tora-code-34b-v1.0 / MATH test (5000)",
+  "n": 5000,
+  "v0_correct": 2548,
+  "v0_percent": 51.0,
+  "false_positives": {
+   "numeric_x100_or_div100": 4,
+   "numeric_reltol_offbyone": 1,
+   "list_missing_or_extra": 15,
+   "interval_open_closed": 6
+  },
+  "false_positives_total": 26,
+  "corrected_correct": 2522,
+  "corrected_percent_exact": 50.44,
+  "corrected_percent_1dp": 50.4,
+  "duplicates_only_not_counted": [
+   2435,
+   2878
+  ],
+  "equivalent_forms_not_counted": [
+   67,
+   2283,
+   2428,
+   2850,
+   4835
+  ],
+  "legit_percent_not_counted": [],
+  "rule_counts_v0": {
+   "num_mismatch": 1295,
+   "num_ref_exact": 1756,
+   "incorrect": 1155,
+   "str_equal": 612,
+   "sym_simplify": 81,
+   "num_ref_div100_exact": 66,
+   "list_elementwise": 8,
+   "sym_close_1e-3": 21,
+   "empty_pred": 2,
+   "num_ref_mul100_exact": 3,
+   "num_ref_close": 1
+  }
+ },
+ "70b_math": {
+  "file": "tora-70b-v1.0 / MATH test (5000)",
+  "n": 5000,
+  "v0_correct": 2487,
+  "v0_percent": 49.7,
+  "false_positives": {
+   "numeric_x100_or_div100": 3,
+   "numeric_reltol_offbyone": 0,
+   "list_missing_or_extra": 13,
+   "interval_open_closed": 5
+  },
+  "false_positives_total": 21,
+  "corrected_correct": 2466,
+  "corrected_percent_exact": 49.32,
+  "corrected_percent_1dp": 49.3,
+  "duplicates_only_not_counted": [
+   2878
+  ],
+  "equivalent_forms_not_counted": [
+   67,
+   2363,
+   4835
+  ],
+  "legit_percent_not_counted": [],
+  "rule_counts_v0": {
+   "num_ref_exact": 1731,
+   "incorrect": 1134,
+   "str_equal": 587,
+   "num_mismatch": 1378,
+   "sym_simplify": 83,
+   "num_ref_div100_exact": 62,
+   "list_elementwise": 5,
+   "sym_close_1e-3": 17,
+   "empty_pred": 1,
+   "num_ref_mul100_exact": 2
+  }
+ },
+ "34b_gsm8k": {
+  "file": "tora-code-34b-v1.0 / GSM8K test (1319)",
+  "n": 1319,
+  "v0_correct": 1064,
+  "v0_percent": 80.7,
+  "false_positives": {
+   "numeric_x100_or_div100": 1,
+   "numeric_reltol_offbyone": 0,
+   "list_missing_or_extra": 0,
+   "interval_open_closed": 0
+  },
+  "false_positives_total": 1,
+  "corrected_correct": 1063,
+  "corrected_percent_exact": 80.5914,
+  "corrected_percent_1dp": 80.6,
+  "duplicates_only_not_counted": [],
+  "equivalent_forms_not_counted": [],
+  "legit_percent_not_counted": [
+   806
+  ],
+  "rule_counts_v0": {
+   "num_ref_exact": 1062,
+   "num_mismatch": 254,
+   "incorrect": 1,
+   "num_ref_div100_exact": 2
+  }
+ },
+ "70b_gsm8k": {
+  "file": "tora-70b-v1.0 / GSM8K test (1319)",
+  "n": 1319,
+  "v0_correct": 1112,
+  "v0_percent": 84.3,
+  "false_positives": {
+   "numeric_x100_or_div100": 0,
+   "numeric_reltol_offbyone": 0,
+   "list_missing_or_extra": 0,
+   "interval_open_closed": 0
+  },
+  "false_positives_total": 0,
+  "corrected_correct": 1112,
+  "corrected_percent_exact": 84.3063,
+  "corrected_percent_1dp": 84.3,
+  "duplicates_only_not_counted": [],
+  "equivalent_forms_not_counted": [],
+  "legit_percent_not_counted": [],
+  "rule_counts_v0": {
+   "num_ref_exact": 1112,
+   "num_mismatch": 205,
+   "incorrect": 2
+  }
+ }
+}
