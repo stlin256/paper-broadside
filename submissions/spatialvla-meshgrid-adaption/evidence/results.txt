@@ -1,0 +1,27 @@
+[SOURCE] Verified action_tokenizer.py SHA-256 = b6b18eee0320e77156881aea4a92ea5f54dc278d43c1ea72c3a0deaa9d505a31
+[SOURCE] Confirmed L386 np.meshgrid(*bounds), L415-416 griddata/reshape, L428 torch.Tensor(..., device=device).
+=== 1. Exact Coordinate-Embedding Alignment Audit (indexing='xy' vs pad_emb C-order) ===
+Translation (16x32x8, padded 18x34x10 vs 34x18x10): interior aligned = 0/4096 (0.00%), padded aligned = 20/6120
+Rotation    (16x16x16, padded 18x18x18 transposed): interior aligned = 256/4096 (6.25%), swapped = 3840/4096
+
+=== 2. Minimal Control & Counterexample (m=2, n=3, k=1; padded 4x5x3 vs 5x4x3) ===
+CONTROL (identity shift, token (0,0,0)): ij=0.0000, xy=0.0000 (both exact, bug hidden)
+CE-A (theta-only emb e(0,*,0)=0, e(1,*,0)=10; shift theta halfway 0.25->0.50):
+  Token (0,0,0) [pad_emb idx=19 -> xy (p'=1,t'=2,r'=1)]: ij=5.0000 (expected 5.0), xy=0.0000
+CE-B (phi-only emb e(*,0,0)=0, e(*,1,0)=10; shift ONLY theta, phi untouched):
+  Token (0,0,0): ij=0.0000 (expected 0.0), xy=5.0000 (spurious +5.0)
+
+=== 3. Official SpatialVLA Configs (scripts/action_config.json + gs_spatialvla_plus -> gs_bridge) ===
+Translation 16x32x8 (theta shift: spatialvla_plus -> bridge, linear f=theta_norm):
+  ij vs analytic clamped target: MAE=0.00e+00, max=0.00e+00
+  xy vs ij discrepancy         : MAE=0.065173, max=0.081406 (over 4096 tokens)
+  Sample token (t=0,p=0,r=0): old=0.112138, ij=0.150914, xy=0.112138
+  Sample token (t=8,p=16,r=4): old=0.601133, ij=0.677769, xy=0.601133
+Translation 16x32x8 (theta shift ONLY, phi-only field f=phi_norm; expected change = 0):
+  ij max spurious drift = 1.11e-16
+  xy spurious drift     = MAE 0.050617, max 0.916395
+Rotation 16x16x16 (roll shift: spatialvla_plus -> bridge, linear f=roll_norm):
+  ij vs target: max=5.55e-17
+  xy vs ij    : MAE=0.020631, max=0.044964 (over 4096 tokens)
+
+ALL ASSERTIONS PASSED.
