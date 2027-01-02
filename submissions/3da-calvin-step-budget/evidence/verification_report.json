@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0",
+  "subject": {
+    "paper": "3D Diffuser Actor: Policy Diffusion with 3D Scene Representations",
+    "venue": "CoRL 2024 (PMLR 270:1949-1974, 2025) / arXiv:2402.10885v3",
+    "pinned_repo": "https://github.com/nickgkan/3d_diffuser_actor",
+    "pinned_commit": "4faf00bdf89a3b3d07e266a59a28f9fbd02c7844"
+  },
+  "offline_verification": {
+    "execution_mode": "offline_stdlib_formula_and_loop_mirror",
+    "budget_summary": {
+      "calvin_official_max_env_steps": 360,
+      "corl2024_sec42_claimed_max_actions": 360,
+      "corl2024_sec42_claimed_queries": 60,
+      "corl2024_sec42_claimed_avg_actions_per_query": 6,
+      "code_ep_len": 60,
+      "code_execute_len": 20,
+      "code_interpolation_length": 20,
+      "code_actions_per_query": 19,
+      "code_max_env_steps": 1140,
+      "ratio_code_over_calvin_official": 3.166667,
+      "ratio_exact_fraction": "19/6",
+      "appendix_a51_dp3_max_actions": 1080,
+      "note_vs_calvin_max_1200": "60 x min(interpolation_length - 1 = 19, EXECUTE_LEN = 20) = 1,140, not 60 x 20 = 1,200 (k=1141 fails under unmodified 3DA rollout)."
+    },
+    "resampling_cases_interp20": [
+      {
+        "raw_segment_frames": 3,
+        "interpolation_length": 20,
+        "resampled_poses": 20,
+        "future_actions_after_slice_1_onward": 19
+      },
+      {
+        "raw_segment_frames": 6,
+        "interpolation_length": 20,
+        "resampled_poses": 20,
+        "future_actions_after_slice_1_onward": 19
+      },
+      {
+        "raw_segment_frames": 12,
+        "interpolation_length": 20,
+        "resampled_poses": 20,
+        "future_actions_after_slice_1_onward": 19
+      }
+    ],
+    "resampling_normal_control_interp7": {
+      "raw_segment_frames": 6,
+      "interpolation_length": 7,
+      "resampled_poses": 7,
+      "future_actions_after_slice_1_onward": 6
+    },
+    "probe_matrix": [
+      {
+        "case": "never_solves",
+        "solve_at_step": null,
+        "calvin_official_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 360
+        },
+        "3da_default_interp20_1140": {
+          "success": false,
+          "env_steps_executed": 1140,
+          "model_queries": 60
+        },
+        "control_interp7_6actions_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 60
+        },
+        "control_interp20_global_cap_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 19
+        },
+        "outcome_diverges_official_vs_3da": false
+      },
+      {
+        "case": "solves_at_step_360",
+        "solve_at_step": 360,
+        "calvin_official_360": {
+          "success": true,
+          "env_steps_executed": 360,
+          "model_queries": 360
+        },
+        "3da_default_interp20_1140": {
+          "success": true,
+          "env_steps_executed": 360,
+          "model_queries": 19
+        },
+        "control_interp7_6actions_360": {
+          "success": true,
+          "env_steps_executed": 360,
+          "model_queries": 60
+        },
+        "control_interp20_global_cap_360": {
+          "success": true,
+          "env_steps_executed": 360,
+          "model_queries": 19
+        },
+        "outcome_diverges_official_vs_3da": false
+      },
+      {
+        "case": "solves_at_step_361",
+        "solve_at_step": 361,
+        "calvin_official_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 360
+        },
+        "3da_default_interp20_1140": {
+          "success": true,
+          "env_steps_executed": 361,
+          "model_queries": 19
+        },
+        "control_interp7_6actions_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 60
+        },
+        "control_interp20_global_cap_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 19
+        },
+        "outcome_diverges_official_vs_3da": true
+      },
+      {
+        "case": "solves_at_step_500",
+        "solve_at_step": 500,
+        "calvin_official_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 360
+        },
+        "3da_default_interp20_1140": {
+          "success": true,
+          "env_steps_executed": 500,
+          "model_queries": 27
+        },
+        "control_interp7_6actions_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 60
+        },
+        "control_interp20_global_cap_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 19
+        },
+        "outcome_diverges_official_vs_3da": true
+      },
+      {
+        "case": "solves_at_step_1140",
+        "solve_at_step": 1140,
+        "calvin_official_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 360
+        },
+        "3da_default_interp20_1140": {
+          "success": true,
+          "env_steps_executed": 1140,
+          "model_queries": 60
+        },
+        "control_interp7_6actions_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 60
+        },
+        "control_interp20_global_cap_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 19
+        },
+        "outcome_diverges_official_vs_3da": true
+      },
+      {
+        "case": "solves_at_step_1141",
+        "solve_at_step": 1141,
+        "calvin_official_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 360
+        },
+        "3da_default_interp20_1140": {
+          "success": false,
+          "env_steps_executed": 1140,
+          "model_queries": 60
+        },
+        "control_interp7_6actions_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 60
+        },
+        "control_interp20_global_cap_360": {
+          "success": false,
+          "env_steps_executed": 360,
+          "model_queries": 19
+        },
+        "outcome_diverges_official_vs_3da": false
+      }
+    ]
+  },
+  "unmodified_code_verification": {
+    "execution_mode": "unmodified_upstream_rollout_and_interpolator_execution",
+    "pinned_revisions": {
+      "3d_diffuser_actor": {
+        "repo": "https://github.com/nickgkan/3d_diffuser_actor",
+        "commit": "4faf00bdf89a3b3d07e266a59a28f9fbd02c7844",
+        "first_push_commit": "3c3a2b3277"
+      },
+      "calvin": {
+        "repo": "https://github.com/mees/calvin",
+        "commit": "fa03f01f19c65920e18cf37398a9ce859274af76"
+      },
+      "calvin_env": {
+        "repo": "https://github.com/mees/calvin_env",
+        "commit": "797142c588c21e76717268b7b430958dbd13bf48"
+      },
+      "roboflamingo": {
+        "repo": "https://github.com/RoboFlamingo/RoboFlamingo",
+        "commit": "1475a07d043a62bb07ab11abfc71115bb72e2a16"
+      },
+      "hulc": {
+        "repo": "https://github.com/lukashermann/hulc",
+        "commit": "7fdb09f5f1ff831ec8df29cfc61a41db573e9a06"
+      }
+    },
+    "verified_sha256": {
+      "3da/scripts/test_trajectory_calvin.sh": {
+        "sha256": "5fa8f80a0edc5275f3fac4d190a2518b429c63ebfb7fff1ca520adb375ad4a2d",
+        "matches_pinned": true
+      },
+      "3da/scripts/train_trajectory_calvin.sh": {
+        "sha256": "df9353b76025c07e76506f160114c6fe5722d565dc3423932e22ed76840a65ca",
+        "matches_pinned": true
+      },
+      "3da/scripts/train_trajectory_calvin_nohistory.sh": {
+        "sha256": "8ac1a270d9dfb20d52db6e15ae7ebcc68e4c885a2272e863af0be1d07d6a5bdb",
+        "matches_pinned": true
+      },
+      "3da/online_evaluation_calvin/evaluate_policy.py": {
+        "sha256": "d17816708f7d933e76c54db5ea301ad346bbdde42660292039d7104ff20be8cd",
+        "matches_pinned": true
+      },
+      "3da/online_evaluation_calvin/evaluate_model.py": {
+        "sha256": "e3ab4bdb1434bc8b09ae46e63515d7971367cb934aacc0f9195b15a6bcde730e",
+        "matches_pinned": true
+      },
+      "3da/datasets/utils.py": {
+        "sha256": "2db299ab71bc34074a09fb7ca6f43bd95b28620d92e1714a7e78c04fa66141c5",
+        "matches_pinned": true
+      },
+      "3da/datasets/dataset_calvin.py": {
+        "sha256": "7312ee02ef1e1528f5235719d62151f0e64603b75a217b43cd236ab9a633bcac",
+        "matches_pinned": true
+      },
+      "3da/main_trajectory.py": {
+        "sha256": "fa6bf90ddfb3416d7a45934015f30469f4654f55c4f255ba6e2fdabcdc22f27c",
+        "matches_pinned": true
+      },
+      "calvin/evaluate_policy.py": {
+        "sha256": "b85dfdbfe5dffc79c75ee744a946eeeb04142bbd8a832ba45842a9fb3ad7aacf",
+        "matches_pinned": true
+      }
+    },
+    "parsed_script_parameters": {
+      "scripts/test_trajectory_calvin.sh": {
+        "dense_interpolation": "1",
+        "interpolation_length": "20",
+        "num_history": "3"
+      },
+      "scripts/train_trajectory_calvin.sh": {
+        "dense_interpolation": "1",
+        "interpolation_length": "20",
+        "num_history": "3"
+      },
+      "scripts/train_trajectory_calvin_nohistory.sh": {
+        "dense_interpolation": "1",
+        "interpolation_length": "20",
+        "num_history": "1"
+      }
+    },
+    "evaluate_model_uses_interpolation_length_minus_1_mask": true,
+    "unmodified_3da_constants": {
+      "EP_LEN": 60,
+      "NUM_SEQUENCES": 1000,
+      "EXECUTE_LEN": 20
+    },
+    "unmodified_3da_rollout_runs": [
+      {
+        "config": "default_interp20",
+        "interpolation_length": 20,
+        "actions_per_query": 19,
+        "solve_at_step": null,
+        "success": false,
+        "env_steps_executed": 1140,
+        "model_queries": 60,
+        "video_frames_recorded": 1141
+      },
+      {
+        "config": "default_interp20",
+        "interpolation_length": 20,
+        "actions_per_query": 19,
+        "solve_at_step": 360,
+        "success": true,
+        "env_steps_executed": 360,
+        "model_queries": 19,
+        "video_frames_recorded": 361
+      },
+      {
+        "config": "default_interp20",
+        "interpolation_length": 20,
+        "actions_per_query": 19,
+        "solve_at_step": 361,
+        "success": true,
+        "env_steps_executed": 361,
+        "model_queries": 19,
+        "video_frames_recorded": 362
+      },
+      {
+        "config": "default_interp20",
+        "interpolation_length": 20,
+        "actions_per_query": 19,
+        "solve_at_step": 500,
+        "success": true,
+        "env_steps_executed": 500,
+        "model_queries": 27,
+        "video_frames_recorded": 501
+      },
+      {
+        "config": "default_interp20",
+        "interpolation_length": 20,
+        "actions_per_query": 19,
+        "solve_at_step": 1140,
+        "success": true,
+        "env_steps_executed": 1140,
+        "model_queries": 60,
+        "video_frames_recorded": 1141
+      },
+      {
+        "config": "default_interp20",
+        "interpolation_length": 20,
+        "actions_per_query": 19,
+        "solve_at_step": 1141,
+        "success": false,
+        "env_steps_executed": 1140,
+        "model_queries": 60,
+        "video_frames_recorded": 1141
+      },
+      {
+        "config": "control_interp7",
+        "interpolation_length": 7,
+        "actions_per_query": 6,
+        "solve_at_step": null,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 60,
+        "video_frames_recorded": 361
+      },
+      {
+        "config": "control_interp7",
+        "interpolation_length": 7,
+        "actions_per_query": 6,
+        "solve_at_step": 360,
+        "success": true,
+        "env_steps_executed": 360,
+        "model_queries": 60,
+        "video_frames_recorded": 361
+      },
+      {
+        "config": "control_interp7",
+        "interpolation_length": 7,
+        "actions_per_query": 6,
+        "solve_at_step": 361,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 60,
+        "video_frames_recorded": 361
+      },
+      {
+        "config": "control_interp7",
+        "interpolation_length": 7,
+        "actions_per_query": 6,
+        "solve_at_step": 500,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 60,
+        "video_frames_recorded": 361
+      },
+      {
+        "config": "control_interp7",
+        "interpolation_length": 7,
+        "actions_per_query": 6,
+        "solve_at_step": 1140,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 60,
+        "video_frames_recorded": 361
+      },
+      {
+        "config": "control_interp7",
+        "interpolation_length": 7,
+        "actions_per_query": 6,
+        "solve_at_step": 1141,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 60,
+        "video_frames_recorded": 361
+      }
+    ],
+    "unmodified_calvin_rollout_runs": [
+      {
+        "solve_at_step": null,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 360
+      },
+      {
+        "solve_at_step": 360,
+        "success": true,
+        "env_steps_executed": 360,
+        "model_queries": 360
+      },
+      {
+        "solve_at_step": 361,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 360
+      },
+      {
+        "solve_at_step": 500,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 360
+      },
+      {
+        "solve_at_step": 1140,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 360
+      },
+      {
+        "solve_at_step": 1141,
+        "success": false,
+        "env_steps_executed": 360,
+        "model_queries": 360
+      }
+    ],
+    "unmodified_trajectory_interpolator_runs": [
+      {
+        "raw_input_shape": [
+          3,
+          8
+        ],
+        "interpolator_output_shape": [
+          20,
+          8
+        ],
+        "after_main_trajectory_slice_1_onward_len": 19
+      },
+      {
+        "raw_input_shape": [
+          6,
+          8
+        ],
+        "interpolator_output_shape": [
+          20,
+          8
+        ],
+        "after_main_trajectory_slice_1_onward_len": 19
+      },
+      {
+        "raw_input_shape": [
+          12,
+          8
+        ],
+        "interpolator_output_shape": [
+          20,
+          8
+        ],
+        "after_main_trajectory_slice_1_onward_len": 19
+      }
+    ],
+    "baseline_cross_checks": {
+      "mees_calvin_constants": {
+        "EP_LEN": 360,
+        "NUM_SEQUENCES": 1000
+      },
+      "roboflamingo_eval_utils": {
+        "sha256": "9e64ef0e00757d1212ec3e85cf1eaaab9d4a5b75eb67edee9d62f4f06bac9bc0",
+        "constants": {
+          "EP_LEN": 360
+        }
+      }
+    }
+  }
+}
