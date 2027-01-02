@@ -1,0 +1,4 @@
+Layered License Notice:
+- Original submission prose (README.md), witness script (evidence/witness.py), investigation logs (evidence/pdf-page-check.txt, evidence/dedup-proof.txt, evidence/share-card.txt, evidence/interactive-card-record.md): MITNC-1.0 (No Claude).
+- Original structured metadata and summaries (evidence/results.json, evidence/source-metadata.json, evidence/word-counts.json): CC BY 4.0.
+- Third-party material retains its original rights and context. The brief marked code excerpt in the submission and generated card is excluded from these grants. No complete upstream file or paper is included.

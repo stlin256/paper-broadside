@@ -1,0 +1,13 @@
+Paper: Self-Attentive Sequential Recommendation (Wang-Cheng Kang, Julian McAuley)
+Pinned PDF: https://arxiv.org/pdf/1808.09781v1
+PDF SHA-256: d58f18384a055a265f5ecf2776ed28e8a745c0d9a183db078449249599bf604a
+Total pages: 10 (verified with pdfinfo)
+
+Page-by-page verification (pdftotext -f P -l P):
+- Page 1: Title and author block ("Self-Attentive Sequential Recommendation", Wang-Cheng Kang, Julian McAuley).
+- Page 6 (Section IV-A Datasets & Table II):
+  - Splits each user's sequence into most recent action (testing), second most recent action (validation), and all remaining actions (training).
+  - Explicitly notes that during testing, the input sequences contain training actions and the validation action.
+  - Table II lists item counts after preprocessing: Amazon Beauty 57,289; Amazon Games 23,715; Steam 13,047; MovieLens-1M 3,416.
+- Page 7 (Section IV-D Evaluation Metrics & Table III):
+  - Defines Hit Rate@10 and NDCG@10; specifies sampling 100 negative items per user and ranking them with the ground-truth item (101 items total).

@@ -1,0 +1,7 @@
+Checked date: 2026-12-31
+Query terms: sasrec, 1808.09781, kang205
+
+1. Local paper-broadside/data/cases: 0 hits
+2. Local paper-broadside/submissions: 0 hits
+3. Live https://stlin256.github.io/paper-broadside/registry.json: 0 hits
+4. Live GitHub PRs (stlin256/paper-broadside, state=all, 389 PRs scanned): 0 hits

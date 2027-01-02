@@ -1,0 +1,43 @@
+{
+  "paper": {
+    "title": "Self-Attentive Sequential Recommendation",
+    "arxiv_id": "1808.09781v1",
+    "pdf_url": "https://arxiv.org/pdf/1808.09781v1",
+    "abs_url": "https://arxiv.org/abs/1808.09781v1",
+    "pdf_sha256": "d58f18384a055a265f5ecf2776ed28e8a745c0d9a183db078449249599bf604a",
+    "pages": 10,
+    "verified_locators": {
+      "split_and_test_seq": "PDF p. 6, Section IV-A (Datasets)",
+      "table_2_item_counts": "PDF p. 6, Table II",
+      "eval_100_negatives": "PDF p. 7, Section IV-D (Evaluation Metrics)"
+    }
+  },
+  "code": {
+    "repo": "https://github.com/kang205/SASRec",
+    "pinned_commit": "e3738967fddab206d6eeb4fda433e7a7034dd8b1",
+    "files": [
+      {
+        "path": "util.py",
+        "blob_url": "https://github.com/kang205/SASRec/blob/e3738967fddab206d6eeb4fda433e7a7034dd8b1/util.py",
+        "raw_url": "https://raw.githubusercontent.com/kang205/SASRec/e3738967fddab206d6eeb4fda433e7a7034dd8b1/util.py",
+        "sha256": "60d6ad4e4e15986539895b2c9f97b83d0e88afdfdcb20e2bf08302bf13c8be51",
+        "locators": {
+          "data_partition": "L8-L37",
+          "evaluate_seq_includes_valid": "L55-L62",
+          "evaluate_rated_omits_test_and_valid": "L63-L69",
+          "evaluate_valid_rated_omits_valid_and_test": "L108-L114"
+        }
+      },
+      {
+        "path": "main.py",
+        "blob_url": "https://github.com/kang205/SASRec/blob/e3738967fddab206d6eeb4fda433e7a7034dd8b1/main.py",
+        "raw_url": "https://raw.githubusercontent.com/kang205/SASRec/e3738967fddab206d6eeb4fda433e7a7034dd8b1/main.py",
+        "sha256": "94ad98b73a861fb8a3c1af49f6226c648a56d8aef0a570750efbc420cd7c4174",
+        "locators": {
+          "data_partition_call": "L37",
+          "evaluate_and_evaluate_valid_calls": "L71-L72"
+        }
+      }
+    ]
+  }
+}

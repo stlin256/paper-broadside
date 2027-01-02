@@ -1,0 +1,37 @@
+{
+  "一句话标题": {
+    "chars": 25,
+    "limit": 50,
+    "ok": true
+  },
+  "一分钟读懂": {
+    "chars": 124,
+    "limit": 240,
+    "ok": true
+  },
+  "原说法": {
+    "chars": 77,
+    "limit": 180,
+    "ok": true
+  },
+  "动手核对": {
+    "chars": 77,
+    "limit": 200,
+    "ok": true
+  },
+  "核对结果": {
+    "chars": 104,
+    "limit": 180,
+    "ok": true
+  },
+  "证据边界": {
+    "chars": 79,
+    "limit": 180,
+    "ok": true
+  },
+  "来源定位": {
+    "chars": 301,
+    "limit": 400,
+    "ok": true
+  }
+}
