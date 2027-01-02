@@ -1,0 +1,41 @@
+== 1. Attention support ==
+sync T=30: HF action->action pairs = 465, XR0(window=4) = 140, missing = 325
+sync T=30 row 10: HF sees action [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] | XR0 sees action [6, 7, 8, 9, 10]
+non-action blocks equal: True True
+T=6: differing action-action cells = [[5, 0]] (row,col)
+
+== 2. Paper Fig. 4 grid vs XR0 code (prefix=2, noisy=4) ==
+Fig4 action block:
+  row 0 -> [0]
+  row 1 -> [0, 1]
+  row 2 -> [0, 1, 2]
+  row 3 -> [0, 1, 2, 3]
+  row 4 -> [1, 2, 3, 4]
+  row 5 -> [2, 3, 4, 5]
+XR0(local_window=4) action block:
+  row 0 -> [0]
+  row 1 -> [0, 1]
+  row 2 -> [0, 1, 2]
+  row 3 -> [0, 1, 2, 3]
+  row 4 -> [0, 1, 2, 3, 4]
+  row 5 -> [1, 2, 3, 4, 5]
+row 4 differs: Fig4 = [1, 2, 3, 4] | XR0 = [0, 1, 2, 3, 4]
+
+== 3. Position ids (vlm max position = 101; state token at 102/103) ==
+HF inference (sync):      sink/state = [102, 103] action[0:3] = [104, 105, 106] action[29] = 133
+XR0 sync (prefix_len=0):  sink/state = [102, 103] action[0:3] = [114, 115, 116] action[29] = 143
+XR0 async (prefix_len=2): sink/state = [102, 103] prefix = [104, 105] noisy[0:3] = [116, 117, 118]
+sync position shift on action tokens: [10, 10, 10] ... all +10: True
+action0 - state distance (sync): HF = 1 | XR0 = 11
+async prefix=2: first noisy - last prefix position: Fig4 drawing = 115-105 = 10 | XR0 code = 11
+
+== 4. Toy attention: non-equivalence (seeded, independent of model weights) ==
+(a) mask only, T=6, max abs diff per token (sink,state,a0..a5): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.14589614]
+    rows a0-a4 identical: True | row a5 diff: 0.1458961397469855
+(b) positions only, T=3 (masks equal), max abs diff: 0.07543907163815405
+    control: uniform +10 on every token, max abs diff vs HF: 1.1102230246251565e-16
+
+== 5. Summary counts ==
+30-step sync chunk: 325 of 465 HF action->action attention pairs are removed by XR0 window.
+30 action tokens: all 30 action RoPE positions differ by +10 between HF inference and XR0 sync code.
+NOTE: static formula comparison + independent toy simulation only; no model weights were run.
