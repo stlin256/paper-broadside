@@ -1,0 +1,55 @@
+{
+  "license": "CC BY 4.0",
+  "purpose": "公开来源、固定版本、代码定位与查重入口的结构化元数据",
+  "sources": [
+    {
+      "kind": "paper_pdf",
+      "title": "MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers",
+      "url": "https://arxiv.org/pdf/2508.20453v1",
+      "version": "arXiv v1",
+      "pdf_sha256": "2ed52fd3c98ac51effe3d120beb7004bfd818a3b54436dfbf69f7d187a8c5a55",
+      "checked_pdf_pages": [8, 9, 10],
+      "use": "论文第 5.2 节的 1-10 分归一化口径与第 10 页表 3 的 0-1 展示"
+    },
+    {
+      "kind": "repository_commit",
+      "title": "Accenture/mcp-bench",
+      "url": "https://github.com/Accenture/mcp-bench/tree/124f2099ac29159b6000096676d7d4c8d8e4ef19",
+      "commit": "124f2099ac29159b6000096676d7d4c8d8e4ef19",
+      "use": "论文代码固定提交"
+    },
+    {
+      "kind": "source_file",
+      "url": "https://raw.githubusercontent.com/Accenture/mcp-bench/124f2099ac29159b6000096676d7d4c8d8e4ef19/benchmark/evaluator.py",
+      "sha256": "a0ab0a48af74209225845323937f20ac3a0ce29cb69d00ec3ef3b62ac0be8d2a",
+      "location": "LLMJudge._perform_evaluation lines 883-916 and TaskEvaluator.evaluate lines 1020-1028",
+      "use": "六项 1-10 评分与三项轴平均的真实实现"
+    },
+    {
+      "kind": "source_file",
+      "url": "https://raw.githubusercontent.com/Accenture/mcp-bench/124f2099ac29159b6000096676d7d4c8d8e4ef19/benchmark/results_aggregator.py",
+      "sha256": "faf1b37b86eefeac83a05a0f470b8ed7c7c19a44fbde43a3c4159c11f6dc77a9",
+      "location": "ResultsAggregator.aggregate_current_metrics lines 177-299",
+      "use": "下游汇总继续保留原始量纲的路径复核"
+    },
+    {
+      "kind": "source_file",
+      "url": "https://raw.githubusercontent.com/Accenture/mcp-bench/124f2099ac29159b6000096676d7d4c8d8e4ef19/benchmark/results_formatter.py",
+      "sha256": "9c0ee568023aba85fb2fd8a3d75397d60cd17a4324ebb7dfb27a57e29f284bef",
+      "location": "ResultsFormatter.format_current_metrics lines 127-134 and format_single_task_report lines 165-168",
+      "use": "展示层直接打印 judge 分数，没有除以 10"
+    },
+    {
+      "kind": "dedup_registry",
+      "url": "https://stlin256.github.io/paper-broadside/registry.json",
+      "checked": "2026-12-31 UTC",
+      "use": "线上案件查重"
+    },
+    {
+      "kind": "dedup_prs",
+      "url": "https://api.github.com/repos/stlin256/paper-broadside/pulls?state=all&per_page=100",
+      "checked": "2026-12-31 UTC",
+      "use": "全部历史 PR 标题查重"
+    }
+  ]
+}

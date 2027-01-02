@@ -1,0 +1,14 @@
+Pinned upstream source
+Repository: https://github.com/Accenture/mcp-bench
+Commit: 124f2099ac29159b6000096676d7d4c8d8e4ef19
+
+File SHA-256
+benchmark/evaluator.py a0ab0a48af74209225845323937f20ac3a0ce29cb69d00ec3ef3b62ac0be8d2a
+benchmark/results_aggregator.py faf1b37b86eefeac83a05a0f470b8ed7c7c19a44fbde43a3c4159c11f6dc77a9
+benchmark/results_formatter.py 9c0ee568023aba85fb2fd8a3d75397d60cd17a4324ebb7dfb27a57e29f284bef
+
+Relevant fixed locations
+benchmark/evaluator.py lines 202, 883-916, 1020-1028
+benchmark/results_aggregator.py lines 177-299
+benchmark/results_formatter.py lines 127-134, 165-168
+The witness hashes evaluator.py before AST parsing and executes the extracted LLMJudge._perform_evaluation arithmetic and LLMJudge._calculate_average_scores method.

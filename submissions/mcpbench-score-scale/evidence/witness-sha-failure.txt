@@ -1,0 +1,6 @@
+SHA-256 guard test
+Command used the pinned external evaluator.py with an intentionally wrong expected hash.
+Exit status: 1
+stderr:
+SHA-256 mismatch: expected 0000000000000000000000000000000000000000000000000000000000000000, observed a0ab0a48af74209225845323937f20ac3a0ce29cb69d00ec3ef3b62ac0be8d2a
+Expected behavior: the script exits before AST parsing or execution.

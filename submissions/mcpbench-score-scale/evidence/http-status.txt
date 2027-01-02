@@ -1,0 +1,9 @@
+HTTP status checks (2026-12-31 UTC)
+200 https://arxiv.org/pdf/2508.20453v1
+200 https://arxiv.org/abs/2508.20453v1
+200 https://github.com/Accenture/mcp-bench/commit/124f2099ac29159b6000096676d7d4c8d8e4ef19
+200 https://raw.githubusercontent.com/Accenture/mcp-bench/124f2099ac29159b6000096676d7d4c8d8e4ef19/benchmark/evaluator.py
+200 https://raw.githubusercontent.com/Accenture/mcp-bench/124f2099ac29159b6000096676d7d4c8d8e4ef19/benchmark/results_aggregator.py
+200 https://raw.githubusercontent.com/Accenture/mcp-bench/124f2099ac29159b6000096676d7d4c8d8e4ef19/benchmark/results_formatter.py
+200 https://stlin256.github.io/paper-broadside/registry.json
+200 https://api.github.com/repos/stlin256/paper-broadside/pulls?state=all&per_page=100

@@ -1,0 +1,370 @@
+{
+  "aggregation_order_scale_check": {
+    "aggregate_after_subitem_mean": [
+      3.0,
+      7.0,
+      6.0
+    ],
+    "aggregate_before_subitem_mean": [
+      3.0,
+      7.0,
+      6.0
+    ],
+    "each_record": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      2
+    ],
+    "equal": true,
+    "records": 5,
+    "scope": "scale check only; does not identify the real five-round evaluation aggregation order"
+  },
+  "ast_extraction": {
+    "list_variables": [
+      "task_completion_scores",
+      "tool_selection_scores",
+      "planning_scores"
+    ],
+    "normalization_divide_by_10_in_extracted_source": false,
+    "six_scores": [
+      "task_fulfillment",
+      "grounding",
+      "tool_appropriateness",
+      "parameter_accuracy",
+      "dependency_awareness",
+      "parallelism_and_efficiency"
+    ],
+    "standard_assignments_executed": [
+      "task_fulfillment",
+      "grounding",
+      "tool_appropriateness",
+      "parameter_accuracy",
+      "dependency_awareness",
+      "parallelism_and_efficiency",
+      "task_completion_scores",
+      "tool_selection_scores",
+      "planning_scores",
+      "task_completion_score",
+      "tool_selection_score",
+      "planning_effectiveness_and_efficiency_score"
+    ],
+    "three_aggregates": [
+      "task_completion_score",
+      "tool_selection_score",
+      "planning_effectiveness_and_efficiency_score"
+    ]
+  },
+  "boundary_and_exception_tests": [
+    {
+      "exception": "ValueError",
+      "label": "empty_all_scores",
+      "message": "No scores to average",
+      "outcome": "raised"
+    },
+    {
+      "exception": "TypeError",
+      "label": "none_record",
+      "message": "'NoneType' object is not iterable",
+      "outcome": "raised"
+    }
+  ],
+  "empty_list_else_branches": {
+    "planning_effectiveness_and_efficiency_score": {
+      "empty_list_value": 0,
+      "source_line": 900
+    },
+    "task_completion_score": {
+      "empty_list_value": 0,
+      "source_line": 898
+    },
+    "tool_selection_score": {
+      "empty_list_value": 0,
+      "source_line": 899
+    }
+  },
+  "interpretation": {
+    "code_rule": "The extracted source returns the 1-10 values and averages unchanged.",
+    "example_assumption": "For this scale check only, divide each axis mean by 10. This is an example assumption, not a proven unique conversion.",
+    "stable_counterexample": "A perfect 10 is returned as 10.0 while the example /10 scale check gives 1.0."
+  },
+  "source": {
+    "class": "LLMJudge",
+    "sha256": "a0ab0a48af74209225845323937f20ac3a0ce29cb69d00ec3ef3b62ac0be8d2a",
+    "stability_method": "_calculate_average_scores",
+    "standard_assignment_lines": [
+      884,
+      885,
+      887,
+      888,
+      890,
+      891,
+      894,
+      895,
+      896,
+      898,
+      899,
+      900
+    ],
+    "standard_method": "_perform_evaluation",
+    "url": "https://raw.githubusercontent.com/Accenture/mcp-bench/124f2099ac29159b6000096676d7d4c8d8e4ef19/benchmark/evaluator.py"
+  },
+  "stability_path_tests": [
+    {
+      "example_divide_by_10_expected": {
+        "dependency_awareness": 1.0,
+        "grounding": 1.0,
+        "label": "perfect",
+        "parallelism_and_efficiency": 1.0,
+        "parameter_accuracy": 1.0,
+        "planning_effectiveness_and_efficiency_analysis": "perfect",
+        "planning_effectiveness_and_efficiency_score": 1.0,
+        "task_completion_analysis": "perfect",
+        "task_completion_score": 1.0,
+        "task_fulfillment": 1.0,
+        "tool_appropriateness": 1.0,
+        "tool_selection_analysis": "perfect",
+        "tool_selection_score": 1.0
+      },
+      "label": "one_perfect_record",
+      "mismatch_fields": [
+        "task_fulfillment",
+        "grounding",
+        "tool_appropriateness",
+        "parameter_accuracy",
+        "dependency_awareness",
+        "parallelism_and_efficiency",
+        "task_completion_score",
+        "tool_selection_score",
+        "planning_effectiveness_and_efficiency_score"
+      ],
+      "raw_upstream_output": {
+        "dependency_awareness": 10.0,
+        "grounding": 10.0,
+        "label": "perfect",
+        "parallelism_and_efficiency": 10.0,
+        "parameter_accuracy": 10.0,
+        "planning_effectiveness_and_efficiency_analysis": "perfect",
+        "planning_effectiveness_and_efficiency_score": 10.0,
+        "task_completion_analysis": "perfect",
+        "task_completion_score": 10.0,
+        "task_fulfillment": 10.0,
+        "tool_appropriateness": 10.0,
+        "tool_selection_analysis": "perfect",
+        "tool_selection_score": 10.0
+      }
+    },
+    {
+      "example_divide_by_10_expected": {
+        "dependency_awareness": 0.6,
+        "grounding": 0.5,
+        "label": "a",
+        "parallelism_and_efficiency": 0.3,
+        "parameter_accuracy": 0.9,
+        "planning_effectiveness_and_efficiency_analysis": "a",
+        "planning_effectiveness_and_efficiency_score": 0.45,
+        "task_completion_analysis": "a",
+        "task_completion_score": 0.4,
+        "task_fulfillment": 0.3,
+        "tool_appropriateness": 0.7,
+        "tool_selection_analysis": "a",
+        "tool_selection_score": 0.8
+      },
+      "label": "two_record_average",
+      "mismatch_fields": [
+        "task_fulfillment",
+        "grounding",
+        "tool_appropriateness",
+        "parameter_accuracy",
+        "dependency_awareness",
+        "parallelism_and_efficiency",
+        "task_completion_score",
+        "tool_selection_score",
+        "planning_effectiveness_and_efficiency_score"
+      ],
+      "raw_upstream_output": {
+        "dependency_awareness": 6.0,
+        "grounding": 5.0,
+        "label": "a",
+        "parallelism_and_efficiency": 3.0,
+        "parameter_accuracy": 9.0,
+        "planning_effectiveness_and_efficiency_analysis": "a",
+        "planning_effectiveness_and_efficiency_score": 4.5,
+        "task_completion_analysis": "a",
+        "task_completion_score": 4.0,
+        "task_fulfillment": 3.0,
+        "tool_appropriateness": 7.0,
+        "tool_selection_analysis": "a",
+        "tool_selection_score": 8.0
+      }
+    },
+    {
+      "example_divide_by_10_expected": {
+        "dependency_awareness": 1.0,
+        "grounding": 0.4,
+        "label": "bad",
+        "parallelism_and_efficiency": 0.0,
+        "parameter_accuracy": 0.8,
+        "planning_effectiveness_and_efficiency_analysis": "bad",
+        "planning_effectiveness_and_efficiency_score": 0.5,
+        "task_completion_analysis": "bad",
+        "task_completion_score": 0.2,
+        "task_fulfillment": 0.0,
+        "tool_appropriateness": 0.6,
+        "tool_selection_analysis": "bad",
+        "tool_selection_score": 0.7
+      },
+      "label": "non_numeric_filtered",
+      "mismatch_fields": [
+        "grounding",
+        "tool_appropriateness",
+        "parameter_accuracy",
+        "dependency_awareness",
+        "task_completion_score",
+        "tool_selection_score",
+        "planning_effectiveness_and_efficiency_score"
+      ],
+      "raw_upstream_output": {
+        "dependency_awareness": 10.0,
+        "grounding": 4.0,
+        "label": "bad",
+        "parallelism_and_efficiency": 0.0,
+        "parameter_accuracy": 8.0,
+        "planning_effectiveness_and_efficiency_analysis": "bad",
+        "planning_effectiveness_and_efficiency_score": 5.0,
+        "task_completion_analysis": "bad",
+        "task_completion_score": 2.0,
+        "task_fulfillment": 0,
+        "tool_appropriateness": 6.0,
+        "tool_selection_analysis": "bad",
+        "tool_selection_score": 7.0
+      }
+    }
+  ],
+  "standard_path_tests": [
+    {
+      "example_divide_by_10_expected": {
+        "dependency_awareness": 1.0,
+        "grounding": 1.0,
+        "parallelism_and_efficiency": 1.0,
+        "parameter_accuracy": 1.0,
+        "planning_effectiveness_and_efficiency_score": 1.0,
+        "task_completion_score": 1.0,
+        "task_fulfillment": 1.0,
+        "tool_appropriateness": 1.0,
+        "tool_selection_score": 1.0
+      },
+      "input": {
+        "dependency_awareness": 10,
+        "grounding": 10,
+        "parallelism_and_efficiency": 10,
+        "parameter_accuracy": 10,
+        "task_fulfillment": 10,
+        "tool_appropriateness": 10
+      },
+      "label": "perfect_10_of_10",
+      "mismatch_fields": [
+        "task_fulfillment",
+        "grounding",
+        "tool_appropriateness",
+        "parameter_accuracy",
+        "dependency_awareness",
+        "parallelism_and_efficiency",
+        "task_completion_score",
+        "tool_selection_score",
+        "planning_effectiveness_and_efficiency_score"
+      ],
+      "raw_upstream_output": {
+        "dependency_awareness": 10,
+        "grounding": 10,
+        "parallelism_and_efficiency": 10,
+        "parameter_accuracy": 10,
+        "planning_effectiveness_and_efficiency_score": 10.0,
+        "task_completion_score": 10.0,
+        "task_fulfillment": 10,
+        "tool_appropriateness": 10,
+        "tool_selection_score": 10.0
+      }
+    },
+    {
+      "example_divide_by_10_expected": {
+        "dependency_awareness": 1.0,
+        "grounding": 0.4,
+        "parallelism_and_efficiency": 0.2,
+        "parameter_accuracy": 0.8,
+        "planning_effectiveness_and_efficiency_score": 0.6,
+        "task_completion_score": 0.3,
+        "task_fulfillment": 0.2,
+        "tool_appropriateness": 0.6,
+        "tool_selection_score": 0.7
+      },
+      "input": {
+        "dependency_awareness": 10,
+        "grounding": 4,
+        "parallelism_and_efficiency": 2,
+        "parameter_accuracy": 8,
+        "task_fulfillment": 2,
+        "tool_appropriateness": 6
+      },
+      "label": "mixed_scores",
+      "mismatch_fields": [
+        "task_fulfillment",
+        "grounding",
+        "tool_appropriateness",
+        "parameter_accuracy",
+        "dependency_awareness",
+        "parallelism_and_efficiency",
+        "task_completion_score",
+        "tool_selection_score",
+        "planning_effectiveness_and_efficiency_score"
+      ],
+      "raw_upstream_output": {
+        "dependency_awareness": 10,
+        "grounding": 4,
+        "parallelism_and_efficiency": 2,
+        "parameter_accuracy": 8,
+        "planning_effectiveness_and_efficiency_score": 6.0,
+        "task_completion_score": 3.0,
+        "task_fulfillment": 2,
+        "tool_appropriateness": 6,
+        "tool_selection_score": 7.0
+      }
+    },
+    {
+      "example_divide_by_10_expected": {
+        "dependency_awareness": 0.0,
+        "grounding": 0.0,
+        "parallelism_and_efficiency": 0.0,
+        "parameter_accuracy": 0.0,
+        "planning_effectiveness_and_efficiency_score": 0.0,
+        "task_completion_score": 0.0,
+        "task_fulfillment": 0.0,
+        "tool_appropriateness": 0.0,
+        "tool_selection_score": 0.0
+      },
+      "input": {
+        "dependency_awareness": 0,
+        "grounding": 0,
+        "parallelism_and_efficiency": 0,
+        "parameter_accuracy": 0,
+        "task_fulfillment": 0,
+        "tool_appropriateness": 0
+      },
+      "label": "zero_boundary",
+      "mismatch_fields": [],
+      "raw_upstream_output": {
+        "dependency_awareness": 0,
+        "grounding": 0,
+        "parallelism_and_efficiency": 0,
+        "parameter_accuracy": 0,
+        "planning_effectiveness_and_efficiency_score": 0.0,
+        "task_completion_score": 0.0,
+        "task_fulfillment": 0,
+        "tool_appropriateness": 0,
+        "tool_selection_score": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Reproduction command
+
+From an external checkout of Accenture/mcp-bench at commit 124f2099ac29159b6000096676d7d4c8d8e4ef19, run:
+
+PYTHONDONTWRITEBYTECODE=1 python3 /path/to/witness.py \
+  --upstream /path/to/mcp-bench/benchmark/evaluator.py \
+  --expected-sha256 a0ab0a48af74209225845323937f20ac3a0ce29cb69d00ec3ef3b62ac0be8d2a \
+  > witness-output.json
+
+The supplied upstream path is external to the submission. The witness does not import or copy upstream code, and it must be run with PYTHONDONTWRITEBYTECODE=1.

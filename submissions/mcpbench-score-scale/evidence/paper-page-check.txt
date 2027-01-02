@@ -1,0 +1,13 @@
+Fixed paper PDF
+URL: https://arxiv.org/pdf/2508.20453v1
+SHA-256: 2ed52fd3c98ac51effe3d120beb7004bfd818a3b54436dfbf69f7d187a8c5a55
+PDF pages: 52
+
+Page 8, Section 5.2, LLM-as-a-Judge Evaluation
+Verified with pdftotext -f 8 -l 8 -layout. The text says each sub-dimension is rated on a scale from 1 to 10, then the average across sub-dimensions is normalized to the [0, 1] range.
+
+Page 9, Section 5.2, Prompt Shuffling and Score Averaging
+Verified with pdftotext -f 9 -l 9 -layout. The text says each scoring run averages sub-dimensions within each axis and normalizes the result to [0, 1], then averages the five axis-level scores.
+
+Page 10, Table 3 and Section 6.1
+Verified with pdftotext -f 10 -l 10 -layout. The detailed judge columns and Overall Score are reported on a 0-to-1 scale, for example gpt-5 Overall Score 0.749.
