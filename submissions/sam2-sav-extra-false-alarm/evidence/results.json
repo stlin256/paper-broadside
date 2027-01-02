@@ -1,0 +1,89 @@
+{
+  "python": "3.12.12",
+  "packages": {
+    "numpy": "1.26.4",
+    "Pillow": "11.3.0",
+    "opencv-python-headless": "4.11.0.86",
+    "scikit-image": "0.25.2",
+    "tqdm": "4.67.1"
+  },
+  "commits": {
+    "main": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "first": "0c5f8c54321b08c451d7680e12892f8017f819ca",
+    "related_closed_pr_784": "19598a317bc452301c82eafc6be03d57d06cd39d"
+  },
+  "source_sha256": {
+    "sav_evaluator.py": "1b11190b7de3d141f4610005a1b18235fd9bc97350889a1107b5511fd73ac9c9",
+    "utils/sav_benchmark.py": "f63c444825ce5807d2736b2608bdcf2b9c92d2076f029219b087530e1c1bf768",
+    "initial.py": "3cfa5e4da22d7966936cd5ca9c04ed0441e839cdb8dd778cc1688a59bd8c27ed",
+    "pr784.py": "ea5ecfe6d93d3f3dc410d440ecdc0951d97c291ef99fdea9c46956f06826aada"
+  },
+  "scope": "Constructed binary masks; no model, published scores, or dataset frames.",
+  "sequence": {
+    "truth": "10011",
+    "fewer_errors": "10001",
+    "extra_false_alarm": "11001"
+  },
+  "readouts": {
+    "fewer_errors": {
+      "scored_frames": {
+        "count": 1,
+        "frame_scores": [
+          0
+        ],
+        "jf": 0.0
+      },
+      "official_cli_percent": {
+        "default": 0.0,
+        "strict": 0.0,
+        "include_ends": 80.0
+      },
+      "first_release_video_evaluator": 0.0,
+      "pr784_video_evaluator": 66.66666666666666,
+      "fixed_three_frames_reference": 66.66666666666667
+    },
+    "extra_false_alarm": {
+      "scored_frames": {
+        "count": 3,
+        "frame_scores": [
+          0,
+          1,
+          0
+        ],
+        "jf": 33.33333333333333
+      },
+      "official_cli_percent": {
+        "default": 33.3,
+        "strict": 33.3,
+        "include_ends": 60.0
+      },
+      "first_release_video_evaluator": 33.33333333333333,
+      "pr784_video_evaluator": 33.33333333333333,
+      "fixed_three_frames_reference": 33.333333333333336
+    }
+  },
+  "binary_five_scored_frames": {
+    "pairs_of_gt_and_prediction": 992,
+    "one_extra_false_positive": {
+      "all": {
+        "total": 1200,
+        "increased": 39,
+        "unchanged": 31,
+        "decreased": 1130
+      },
+      "first_scored_gt_present": {
+        "total": 512,
+        "increased": 0,
+        "unchanged": 0,
+        "decreased": 512
+      },
+      "first_scored_gt_absent": {
+        "total": 688,
+        "increased": 39,
+        "unchanged": 31,
+        "decreased": 618
+      }
+    },
+    "object_registered_in_advance": "all 1200 decrease by 20 points"
+  }
+}
