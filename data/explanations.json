@@ -1056,5 +1056,11 @@
     "headline": "裁判明明回了 NOT ATTEMPTED，SimpleQA 打分器怎么判成了正确？",
     "summary": "SimpleQA 用自动裁判给回答分三档：正确、错误、未作答。论文附录 A 和官方代码里的裁判提示词前面说可以回复 CORRECT、INCORRECT 或 NOT ATTEMPTED，末尾又要求只回单字母 A、B、C。但官方评分器只用正则抓取回复里的第一个大写 A、B 或 C：一旦裁判按英文判词作答，CORRECT 和 INCORRECT 都会因首字母 C 被算成未作答，NOT ATTEMPTED 反而会因 ATTEMPTED 里的 A 被算成正确。",
     "limit": "仅实测了固定提交的代码解析与计分映射，未调用真实裁判模型重跑 SimpleQA；官方未公开裁判原始输出分布，若裁判始终严格只输出单字母 A/B/C 则不会触发，对论文分数的实际影响未知。"
+  },
+  "PIR-2027-000041": {
+    "evidenceId": "EVID-000290",
+    "headline": "文档说跑完 eval.py 就能拿到 12 维度准确率，怎么写完预测就崩溃了？",
+    "summary": "SEED-Bench 官方文档指引运行 eval.py 获取各评估维度准确率与 results.json。但固定提交的 eval.py 在逐题推理时，往 answer_record 里只存了 question_id 和 prediction；紧接着汇总准确率的代码却直接去读记录里根本没写进去的 gt 和 q_type_id。用 4 道合成题实测，脚本写完预测打印「Calculating accuracy...」后立刻抛出 KeyError: 'gt'，补全这两个字段后才能正常算出 50.00% 的对照准确率。",
+    "limit": "仅用 4 道合成题和最小桩实测了 SEED-Bench-1 的 eval.py，未加载真实模型或完整题库；因 results.json 已写出，若作者或排行榜另用外部脚本汇总则不影响已发布分数，不能据此推断论文表 3 数字有误。"
   }
 }

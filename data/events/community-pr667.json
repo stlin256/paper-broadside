@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000287",
+    "caseId": "PIR-2027-000041",
+    "date": "2027-01-02",
+    "description": "登记 PR #667（f5077da3）的 EVID-000290。锁定 SEED-Bench 官方 eval.py 写入 answer_record 时缺少 gt 与 q_type_id，汇总准确率必抛 KeyError: 'gt'（补全两字段对照输出 50.00%）；预测文件已写出，未重算论文表 3。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/667"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000041",
+    "title": "SEED-Bench: Benchmarking Multimodal LLMs with Generative Comprehension",
+    "journal": "arXiv:2307.16125v2",
+    "published": "2023-08-02",
+    "paperUrl": "https://arxiv.org/abs/2307.16125v2",
+    "category": "评测实现",
+    "claim": "SEED-Bench 官方仓库固定提交 991e849b 的 eval.py 中，run_inference（L115-120）在构造 answer_record 时只写入 question_id 和 prediction，紧接着（L129-130）汇总各评估维度准确率却直接读取记录中不存在的 item['gt'] 与 item['q_type_id']，导致脚本写完 results.json 后必然抛出 KeyError: 'gt' 而无法算出分维度准确率。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "论文表 3 与排行榜的 12 维度分数是否由仓库外另行维护的汇总脚本基于 results.json 算得，以及官方仓库的 SEED-Bench-1 eval.py 何时修复缺字段崩溃问题？",
+        "resolved": false
+      }
+    ]
+  }
+]
