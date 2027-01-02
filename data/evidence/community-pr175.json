@@ -1,0 +1,99 @@
+[
+  {
+    "id": "EVID-000284",
+    "caseId": "PIR-2027-000035",
+    "position": "支持",
+    "source": "https://aclanthology.org/2024.acl-long.172.pdf",
+    "code": "https://github.com/THUDM/LongBench/blob/26505c81c149b0b6232e9e1ae4e9bac2477f0397/metrics.py#L47-L78",
+    "description": "核对 THUDM/LongBench 三个历史提交（5998677、26505c8、2e00731）确认去重计数、英中段落检索均执行 right_num / len(numbers)。第三方存档 llama2-7b-chat.json（600 行）三项原分分别为 0.59%、4.12%、0.75%，去掉部分分降为 0%、2.50%、0.50%，其中中文检索第 167 行写出两个不同编号得 0.5 分、第 175 行无「段落」二字仍得 1 分，整串匹配均为 0%。本机 Qwen 3.5 35B 600 行均仅含单数字串（部分分变化 0 点），中文检索有 199 条仅因多一个 ASCII 空格在整串匹配下归零。计数部分与开放中的 PR #174 同源。",
+    "method": "对照 ACL 2024 正式版第 4 页表 1、第 6 页表 3、第 16–17 页提示及 LongBench 固定提交 26505c81 的 eval.py、metrics.py。在第三方公开存档 tokenmix2@b12a3880 与本机 Qwen 3.5 35B 各 600 行上分别运行原程序、宽松对照、整串匹配及单空格敏感性检查；维护侧核对上游源码、MIT 许可、17 项 SHA-256 清单并独立运行 python -I evidence/check.py 复现全部数表。",
+    "limitations": "未取得论文表 3 的原始模型预测或聚合代码，不能据此改判原论文分数或排名；表中 5 处非 0.5% 步进的单元格也可能来自多次平均或不同分母。宽松数字比例计分可能是设计选择，且第三方存档缺少原始提示与题号，本机测试仅覆盖单个模型。",
+    "group": "acl2024-longbench-26505c81",
+    "model": "投稿人披露初稿由 OpenAI ChatGPT 辅助、后续版本由 OpenAI Codex（GPT-6，未使用 Claude）辅助检索、开发、运行、改稿与自查，Qwen 3.5 35B 为被测模型，本人确认最终 40 位提交 2b32443d 及全部 18 件附件，声明无利益关系。维护侧使用 Gemini 辅助核对源码、摘抄、SHA-256 清单并复跑 check.py。",
+    "independence": "与开放中的 PR #174 共用同一论文与公开评分代码，计数部分同源；维护侧复跑共用投稿附件与上游固定提交，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@samar1tan 核查并投稿（PR #175；去重计数线索与 PR #174 同源）",
+    "contributor": "@samar1tan",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。THUDM/LongBench 摘抄代码按原 MIT 许可保留署名与全文，第三方存档仅作固定提交链接引用。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/README.md",
+    "attachments": [
+      {
+        "label": "GUIDE.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/GUIDE.md"
+      },
+      {
+        "label": "SHA256SUMS.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/SHA256SUMS.txt"
+      },
+      {
+        "label": "archive.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/archive.sha256"
+      },
+      {
+        "label": "archive_rows.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/archive_rows.csv"
+      },
+      {
+        "label": "archive_scores.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/archive_scores.csv"
+      },
+      {
+        "label": "archive_spacing.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/archive_spacing.csv"
+      },
+      {
+        "label": "audit_inputs.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/audit_inputs.py"
+      },
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/check.py"
+      },
+      {
+        "label": "generate.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/generate.py"
+      },
+      {
+        "label": "inputs.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/inputs.sha256"
+      },
+      {
+        "label": "protocol-archive.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/protocol-archive.txt"
+      },
+      {
+        "label": "protocol-before-run.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/protocol-before-run.txt"
+      },
+      {
+        "label": "protocol-model.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/protocol-model.txt"
+      },
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/reproduce.py"
+      },
+      {
+        "label": "rows.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/rows.csv"
+      },
+      {
+        "label": "scores.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/scores.csv"
+      },
+      {
+        "label": "spacing.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/spacing.csv"
+      },
+      {
+        "label": "spacing.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2b32443dd491a6c0e2cfe03317be45afe3e21750/submissions/longbench-synthetic-em-metric/evidence/spacing.py"
+      }
+    ]
+  }
+]
