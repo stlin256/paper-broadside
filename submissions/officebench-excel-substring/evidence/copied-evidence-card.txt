@@ -1,0 +1,7 @@
+OfficeBench 精确评分用子串匹配，98 分写成 980 也算通过
+OfficeBench 用 300 个办公任务测智能体。论文把“Carol 的期中成绩改成 98 分”列为 Excel 单元格精确评分示例；官方评分把表格读成“(21, 2): 98”，用 pattern in content 做子串判断。实测：把该格改成 980 或 98.5，评分仍返回通过，改成 99 才失败；要求“Y”填“Yes”也通过。300 个任务配置中 31 个用该函数、21 个仅靠它评分；21 个能被前缀扩展错误值通过。未跑模型评测，不能重算论文的 47.0%。
+原说法 · 论文 §4.3 说采用精确匹配与模糊匹配，并称精确匹配会判断智能体最终输出是否与参考答案完全一致；表 6 把 `excel_cell_value(index=(21,2), content="98")` 列为精确匹配例子，对应任务要求把 Carol 的期中成绩改成 98（任务 1-5/subtasks/0.json）。
+动手核对 · 打开固定提交的 `utils/evaluate.py` 第 119–132 行，或运行附件 audit.py；在任务 1-5/subtasks/0.json 的 testbed 中把 `data/score.xlsx` 的 (21,2) 由 97 改成 980（或 98.5），再调用 evaluate_excel_cell_value。猜一猜：评分返回 True 还是 False？
+核对结果 · 实测返回 True：excel_read_file 输出“(21, 2): 980”，函数只检查“(21, 2): 98”是否为其子串；改成 99 才返回 False。1-6 题要求填“Y”，填“Yes”也通过。300 个任务配置中 31 个调用该函数，21 个只依赖它；把这 21 个任务的 53 个单元格改为前缀扩展的错误值后，21/21 全部通过。
+证据边界 · 未运行原始 Docker、完整评测或任何模型，也未拿到模型逐题输出，因此不能判断论文表 2 的 47.0% 等成绩是否包含这些误收。若作者本意是把 980、98.5 或 Yes 视作可接受的近似答案，则属于设计选择；但论文把该函数列为精确匹配，要求“完全一致”。独立复算仅覆盖单元格读取与评分函数，不含生成模型行为。
+来源定位 · https://arxiv.org/abs/2407.19056v1 论文 §4.3、表 6；代码 https://github.com/zlwang-cs/OfficeBench/tree/b978b808667c32b52ce19a67ce1def1de9ae02b7 的 utils/evaluate.py 第 119–132 行，evaluation.py 第 17–28 行，apps/excel_app/excel_read_file.py 第 27–46 行，tasks/1-5/subtasks/0.json、tasks/1-6/subtasks/1.json 及对应 testbed。

@@ -3,35 +3,62 @@ import { animateVisible, compact, reduced, seconds } from "./particle-motion";
 import { canvasRatio } from "./particle-budget";
 import { routes, type JourneyView } from "./swarm-location";
 import { filters, revealResults } from "./swarm-filters";
+import { createLibraryNavigator } from "./swarm-interaction.mjs";
 import { textIndex } from "./swarm-index";
 import { openAtlas } from "./swarm-intro";
 import { breakdown } from "./journey-layout";
 import { createJourney } from "./swarm-journey";
 import { enterZoom, fieldCamera, wheelZoom } from "./field-camera";
 import { fieldIcon, subjects } from "./field-shapes";
-import { layout, byIssue, issueStyle, type Group, type Item } from "./swarm-layout";
+import {
+  layout,
+  byIssue,
+  issueStyle,
+  type Group,
+  type Item,
+} from "./swarm-layout";
 
 type Point = { x: number; y: number };
-const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
+const clamp = (value: number, limit: number) =>
+  Math.max(-limit, Math.min(limit, value));
 
 export function swarm(container: HTMLElement) {
   const dialog = container instanceof HTMLDialogElement ? container : undefined;
   const isOpen = () => !dialog || dialog.open;
-  const { readRoute, pushView, visitStep, previousStep, replaceView, leaveView } = routes(!dialog);
+  const {
+    readRoute,
+    pushView,
+    visitStep,
+    previousStep,
+    replaceView,
+    leaveView,
+  } = routes(!dialog);
   const results = container.querySelector<HTMLElement>(".library-results");
-  const rows = [...container.querySelectorAll<HTMLElement>("[data-swarm-item]")];
-  let records: Item[] | undefined = results ? rows.map((row) => ({
-    ...JSON.parse(row.dataset.swarmItem!), text: "",
-  })) : undefined;
-  const loadText = records ? textIndex(container.dataset.url!, records) : () => undefined;
-  const find = (selector: string) => container.querySelector<HTMLElement>(selector)!;
+  const rows = [
+    ...container.querySelectorAll<HTMLElement>("[data-swarm-item]"),
+  ];
+  let records: Item[] | undefined = results
+    ? rows.map((row) => ({
+        ...JSON.parse(row.dataset.swarmItem!),
+        text: "",
+      }))
+    : undefined;
+  const loadText = records
+    ? textIndex(container.dataset.url!, records)
+    : () => undefined;
+  const find = (selector: string) =>
+    container.querySelector<HTMLElement>(selector)!;
   const canvas = container.querySelector<HTMLCanvasElement>(".viewport")!;
   const ctx = canvas.getContext("2d")!;
   // Leave the site's header live. Only the content covered by the explorer
   // is inert, so navigation, theme and the Star button remain interactive.
-  const page = [...document.querySelectorAll<HTMLElement>("body > main, body > footer")];
+  const page = [
+    ...document.querySelectorAll<HTMLElement>("body > main, body > footer"),
+  ];
   const trigger = document.querySelector<HTMLButtonElement>(".swarm-trigger");
-  const tabs = [...container.querySelectorAll<HTMLButtonElement>("[data-mode]")];
+  const tabs = [
+    ...container.querySelectorAll<HTMLButtonElement>("[data-mode]"),
+  ];
   const list = find(".groups");
   const unavailable = find(".unavailable");
   const reset = find(".reset");
@@ -55,14 +82,19 @@ export function swarm(container: HTMLElement) {
   const inFields = () => mode === "fields" || mode === "arxiv";
   let query = "";
   const search = container.querySelector<HTMLFormElement>(".case-search")!;
-  const filter = filters(search, loadText, (value, animate) => {
-    if (value === query) return;
-    replaceView(mode, "", 0, undefined, value);
-    switchMode(mode, animate);
-    if (animate && results) revealResults(results);
-  }, () => {
-    if (results) chooseMode("list");
-  });
+  const filter = filters(
+    search,
+    loadText,
+    (value, animate) => {
+      if (value === query) return;
+      replaceView(mode, "", 0, undefined, value);
+      switchMode(mode, animate);
+      if (animate && results) revealResults(results);
+    },
+    () => {
+      if (results) chooseMode("list");
+    },
+  );
   let diagram: ReturnType<typeof layout> | undefined;
   let hover = -1,
     loading = false;
@@ -135,7 +167,11 @@ export function swarm(container: HTMLElement) {
       startY = ty;
     function tick(now: number) {
       const t = 1 - Math.max(0, 1 - Math.max(0, now - start) / 390) ** 3;
-      position(startZ + (z - startZ) * t, startX + (x - startX) * t, startY + (y - startY) * t);
+      position(
+        startZ + (z - startZ) * t,
+        startX + (x - startX) * t,
+        startY + (y - startY) * t,
+      );
       if (t < 1) animation = requestAnimationFrame(tick);
     }
     animation = requestAnimationFrame(tick);
@@ -143,8 +179,14 @@ export function swarm(container: HTMLElement) {
 
   function resize() {
     if (!isOpen() || mode !== "cases" || !issues.length) return;
-    const width = canvas.clientWidth, height = canvas.clientHeight;
-    const nextRatio = canvasRatio(width, height, devicePixelRatio, compact.matches);
+    const width = canvas.clientWidth,
+      height = canvas.clientHeight;
+    const nextRatio = canvasRatio(
+      width,
+      height,
+      devicePixelRatio,
+      compact.matches,
+    );
     if (diagram && w === width && h === height && ratio === nextRatio) return;
     w = width;
     h = height;
@@ -161,7 +203,9 @@ export function swarm(container: HTMLElement) {
   function highlight(index: number) {
     if (hover === index) return;
     hover = index;
-    [...list.children].forEach((item, i) => item.classList.toggle("active", i === index));
+    [...list.children].forEach((item, i) =>
+      item.classList.toggle("active", i === index),
+    );
     draw();
   }
 
@@ -245,21 +289,44 @@ export function swarm(container: HTMLElement) {
       grouped.get(code)!.push(item);
     }
     fields = Array.from(grouped, ([code, items]) => ({
-      code, name: subjects[code]?.[0] ?? code, items,
-    })).sort((a, b) => Number(a.code === missing) - Number(b.code === missing)
-      || b.items.length - a.items.length || a.code.localeCompare(b.code));
+      code,
+      name: subjects[code]?.[0] ?? code,
+      items,
+    })).sort(
+      (a, b) =>
+        Number(a.code === missing) - Number(b.code === missing) ||
+        b.items.length - a.items.length ||
+        a.code.localeCompare(b.code),
+    );
     const template = container.querySelector("template")!;
     const n = fields.length;
-    const cols = n <= 3 || n === 6 || n === 9 ? 3 : n === 5 || n === 10 || n > 12 && n !== 16 ? 5 : 4;
+    const cols =
+      n <= 3 || n === 6 || n === 9
+        ? 3
+        : n === 5 || n === 10 || (n > 12 && n !== 16)
+          ? 5
+          : 4;
     atlas.style.setProperty("--cols", String(cols));
     atlas.style.setProperty("--n", String(fields.length));
     atlas.toggleAttribute("data-few", fields.length <= 2);
     atlas.replaceChildren(
       ...fields.map((field, i) => {
-        const button = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+        const button = template.content.firstElementChild!.cloneNode(
+          true,
+        ) as HTMLButtonElement;
         const parts = breakdown(field);
-        const prefix = field.code === missing ? "" : (arxiv ? field.code : parts.length + " 个子学科") + " · ";
-        icons.push(fieldIcon(button, field.code!, prefix + field.items.length + " 条", reduced));
+        const prefix =
+          field.code === missing
+            ? ""
+            : (arxiv ? field.code : parts.length + " 个子学科") + " · ";
+        icons.push(
+          fieldIcon(
+            button,
+            field.code!,
+            prefix + field.items.length + " 条",
+            reduced,
+          ),
+        );
         const detail = button.querySelector(".satellites")!;
         for (const part of parts.slice(0, 6)) {
           const label = document.createElement("span");
@@ -271,22 +338,35 @@ export function swarm(container: HTMLElement) {
       }),
     );
     const unknown = grouped.get(missing)?.length ?? 0;
-    gallery.setAttribute("aria-label", arxiv ? "按 arXiv 主分类浏览" : "按学科浏览");
-    find(".field-summary span").textContent = items.length + " 条案件 · "
-      + (fields.length - Number(unknown > 0)) + (arxiv ? " 个专题" : " 个学科");
-    find(".provenance").textContent = arxiv ? "arXiv 主分类" : "OpenAlex 自动分类";
+    gallery.setAttribute(
+      "aria-label",
+      arxiv ? "按 arXiv 主分类浏览" : "按学科浏览",
+    );
+    find(".field-summary span").textContent =
+      items.length +
+      " 条案件 · " +
+      (fields.length - Number(unknown > 0)) +
+      (arxiv ? " 个专题" : " 个学科");
+    find(".provenance").textContent = arxiv
+      ? "arXiv 主分类"
+      : "OpenAlex 自动分类";
     home();
   }
 
   function colorGroups() {
     issues.forEach(({ name }, i) => {
-      (list.children[i] as HTMLElement).style.setProperty("--tone", issueStyle(name).tone);
+      (list.children[i] as HTMLElement).style.setProperty(
+        "--tone",
+        issueStyle(name).tone,
+      );
     });
   }
 
-  function regroup() {
-    query = readRoute()?.query ?? "";
-    const items = filter(records!, query);
+  function regroup(preservePending = false) {
+    const nextQuery = readRoute()?.query ?? "";
+    const keepPending = preservePending && nextQuery === query;
+    query = nextQuery;
+    const items = filter(records!, query, false, keepPending);
     if (results) {
       const hasQuery = !!new URLSearchParams(query).get("q")?.trim();
       container.toggleAttribute("data-query", hasQuery);
@@ -372,7 +452,7 @@ export function swarm(container: HTMLElement) {
     );
   }
 
-  function switchMode(next: string, animate = true) {
+  function switchMode(next: string, animate = true, preservePending = false) {
     cancelAnimationFrame(animation);
     endIntro?.();
     endIntro = undefined;
@@ -382,9 +462,11 @@ export function swarm(container: HTMLElement) {
     }
     mode = next;
     canvas.style.cursor = "grab";
-    tabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.mode === mode)));
+    tabs.forEach((tab) =>
+      tab.setAttribute("aria-pressed", String(tab.dataset.mode === mode)),
+    );
     highlight(-1);
-    if (records) regroup();
+    if (records) regroup(preservePending);
     showGallery(inFields() && fields.length > 0);
     resize();
     if (!records) void loadGroups();
@@ -411,7 +493,13 @@ export function swarm(container: HTMLElement) {
     position(z, x + ((tx - x) * z) / zoom, y + ((ty - y) * z) / zoom);
   }
   function hit(point: Point) {
-    if (!diagram || inFields() || Math.abs(point.x) > w / 2 || Math.abs(point.y) > h / 2) return -1;
+    if (
+      !diagram ||
+      inFields() ||
+      Math.abs(point.x) > w / 2 ||
+      Math.abs(point.y) > h / 2
+    )
+      return -1;
     return diagram.hit(
       (point.x - tx) / (zoom * fit) + diagram.width / 2,
       (point.y - ty) / (zoom * fit) + diagram.height / 2,
@@ -427,7 +515,8 @@ export function swarm(container: HTMLElement) {
     };
   }
   canvas.onwheel = (event) => {
-    if (container.hasAttribute("data-query") && zoom === 1 && !event.ctrlKey) return;
+    if (container.hasAttribute("data-query") && zoom === 1 && !event.ctrlKey)
+      return;
     event.preventDefault();
     magnify(wheelZoom(event, h), local(event));
   };
@@ -460,7 +549,10 @@ export function swarm(container: HTMLElement) {
       if (old > 0) {
         tx += (p.x - prev.x) / 2;
         ty += (p.y - prev.y) / 2;
-        magnify(distance / old, { x: (p.x + other.x) / 2, y: (p.y + other.y) / 2 });
+        magnify(distance / old, {
+          x: (p.x + other.x) / 2,
+          y: (p.y + other.y) / 2,
+        });
       }
     } else position(zoom, tx + p.x - prev.x, ty + p.y - prev.y);
   };
@@ -494,7 +586,7 @@ export function swarm(container: HTMLElement) {
   function chooseMode(next: string) {
     if (next === mode) return;
     pushView(next);
-    switchMode(next);
+    switchMode(next, true, true);
   }
   tabs.forEach((tab) => (tab.onclick = () => chooseMode(tab.dataset.mode!)));
   if (dialog) find(".close-view").onclick = () => dialog.close();
@@ -507,36 +599,46 @@ export function swarm(container: HTMLElement) {
     if (!container.hasAttribute("data-covered")) draw();
   });
   document.addEventListener("keydown", (e) => {
-    if (!isOpen() || e.defaultPrevented || e.key !== "Escape" || e.isComposing) return;
+    if (!isOpen() || e.defaultPrevented || e.key !== "Escape" || e.isComposing)
+      return;
     if (!find(".journey").hidden) journey.back();
     else if (dialog) dialog.close();
     else return;
     e.preventDefault();
   });
-  document.querySelectorAll<HTMLAnchorElement>("header a.brand, header nav a[aria-current]").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      if (!dialog?.open || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      dialog.close();
+  document
+    .querySelectorAll<HTMLAnchorElement>(
+      "header a.brand, header nav a[aria-current]",
+    )
+    .forEach((a) => {
+      a.addEventListener("click", (e) => {
+        if (!dialog?.open || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+          return;
+        e.preventDefault();
+        dialog.close();
+      });
     });
-  });
   trigger?.addEventListener("pointerenter", loadGroups, { once: true });
   trigger?.addEventListener("focus", loadGroups, { once: true });
   new MutationObserver(() => {
     icons.forEach((render) => render());
     colorGroups();
     if (isOpen()) draw();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  if (dialog) dialog.onclose = () => {
-    leaveView(true);
-    endIntro?.();
-    endIntro = undefined;
-    for (const node of page) node.inert = false;
-    trigger?.focus({ preventScroll: true });
-    observer.disconnect();
-    cancelAnimationFrame(animation);
-    pointers.clear();
-  };
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  if (dialog)
+    dialog.onclose = () => {
+      leaveView(true);
+      endIntro?.();
+      endIntro = undefined;
+      for (const node of page) node.inert = false;
+      trigger?.focus({ preventScroll: true });
+      observer.disconnect();
+      cancelAnimationFrame(animation);
+      pointers.clear();
+    };
   function show(next: string, animate: boolean) {
     opening = animate && !reduced.matches;
     container.toggleAttribute("data-opening", opening);
@@ -550,10 +652,15 @@ export function swarm(container: HTMLElement) {
   function restoreDetail() {
     const route = readRoute();
     if (!route || !route.key || !(fields.length || issues.length)) return;
-    const index = (inFields() ? fields : issues).findIndex((g) => (g.code ?? g.name) === route.key);
+    const index = (inFields() ? fields : issues).findIndex(
+      (g) => (g.code ?? g.name) === route.key,
+    );
     if (index < 0) return replaceView(mode);
     if (inFields() && atlas.children[index])
-      atlas.children[index].scrollIntoView({ block: "nearest", behavior: "instant" });
+      atlas.children[index].scrollIntoView({
+        block: "nearest",
+        behavior: "instant",
+      });
     select(index, route);
   }
   function restore() {
@@ -564,7 +671,12 @@ export function swarm(container: HTMLElement) {
       return;
     }
     if (!isOpen()) show(route.mode, false);
-    else if (route.mode === mode && route.query === query && route.key && journey.restore(route.key, route))
+    else if (
+      route.mode === mode &&
+      route.query === query &&
+      route.key &&
+      journey.restore(route.key, route)
+    )
       return;
     else if (route.mode !== mode || route.query !== query || route.key) {
       journey.reset();
@@ -572,34 +684,50 @@ export function swarm(container: HTMLElement) {
     } else journey.leave();
     restoreDetail();
   }
+  function cancelPending() {
+    filter.cancel();
+    journey.cancelPending();
+  }
+  const loadingMessage = results ? find(".library-loading span") : undefined;
+  const retrySearch = results ? find(".retry-search") : undefined;
+  const libraryNav = results
+    ? createLibraryNavigator({
+        readRoute: () => readRoute()!,
+        getHref: () => location.href,
+        loadText,
+        isReady: () => container.hasAttribute("data-ready"),
+        setReady: (ready: boolean) =>
+          container.toggleAttribute("data-ready", ready),
+        setLoadingState: (message: string, showRetry: boolean) => {
+          loadingMessage!.textContent = message;
+          retrySearch!.hidden = !showRetry;
+        },
+        onCancelPending: cancelPending,
+        onFailureReset: () => {
+          journey.reset();
+          showGallery(false);
+          results.hidden = false;
+          rows.forEach((row) => (row.hidden = false));
+        },
+        onRestore: restore,
+        onReveal: (nextMode: string) => {
+          // Reveal the requested view and its first paint in the same task.
+          show(nextMode, false);
+          restoreDetail();
+        },
+      })
+    : undefined;
   function navigate() {
-    if (!results) return restore();
-    const route = readRoute()!;
-    const needsText = [route.query, route.within].some((q) => new URLSearchParams(q).get("q")?.trim());
-    const pending = needsText && loadText();
-    if (pending) {
-      const url = location.href;
-      pending.then(() => {
-        if (location.href === url) navigate();
-      }, () => {
-        if (location.href !== url) return;
-        find(".library-loading span").textContent = "全文索引加载失败。";
-        find(".retry-search").hidden = false;
-      });
-      return;
+    if (!libraryNav) {
+      cancelPending();
+      return restore();
     }
-    if (container.hasAttribute("data-ready")) return restore();
-    // Reveal the requested view and its first paint in the same task.
-    container.setAttribute("data-ready", "");
-    show(route.mode, false);
-    restoreDetail();
+    void libraryNav.navigate();
   }
   window.addEventListener("popstate", navigate);
-  if (results) {
-    find(".retry-search").onclick = () => {
-      find(".retry-search").hidden = true;
-      find(".library-loading span").textContent = "正在载入全文索引…";
-      navigate();
+  if (libraryNav) {
+    retrySearch!.onclick = () => {
+      void libraryNav.retry();
     };
     navigate();
   }

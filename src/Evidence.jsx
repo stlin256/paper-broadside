@@ -11,6 +11,7 @@ import { z } from "zod";
 import { fields, evidenceSpec } from "./submission.mjs";
 import "./evidence.css";
 import { stages } from "./figures.mjs";
+import Excerpt, { excerptSchema } from "./Excerpt.jsx";
 import { copyWithFallback, formatEvidenceCopy } from "./submit-helpers.mjs";
 const catalog = defineCatalog(schema, {
   components: {
@@ -27,6 +28,8 @@ const catalog = defineCatalog(schema, {
           }),
         ),
         attribution: z.string(),
+        record: z.string().optional(),
+        excerpts: z.array(excerptSchema).optional(),
         step: z.int().min(0).max(2),
       }),
       description: "先看原说法，动手核对，再揭晓结果。",
@@ -34,13 +37,17 @@ const catalog = defineCatalog(schema, {
   },
   actions: {},
 });
+const Locked = React.createContext(false);
 function Evidence({ props, bindings }) {
+  const locked = React.useContext(Locked);
   const [step, choose] = useBoundProp(props.step, bindings.step);
   const labels = stages.slice(1);
   const [copy, setCopy] = useState("");
   const [ok, setOk] = useState(false);
+  const excerpts = props.excerpts || [];
+  const visible = item => item.stage === stages[0] || item.stage === labels[step];
   return (
-    <section className="proofCard">
+    <section className="proofCard" data-locked={locked || undefined}>
       <small>{props.attribution || "可分享的证据"} · 自己核对一次</small>
       <h2>{props.一句话标题}</h2>
       <p>{props.一分钟读懂}</p>
@@ -59,10 +66,13 @@ function Evidence({ props, bindings }) {
       <div className="reading" aria-live="polite">
         <strong>{labels[step]}</strong> {props[labels[step]]}
       </div>
+      {excerpts.map((item, i) =>
+        <Excerpt item={item} index={i} key={i} card={props} locked={locked} />
+      )}
       <div className="proofPictures">
         {props.images
           .filter(
-            (img) => img.stage === stages[0] || img.stage === labels[step],
+            (img, i) => visible(img) && !excerpts.some(item => item.image === i),
           )
           .map((img) => (
             <figure key={img.src}>
@@ -83,12 +93,19 @@ function Evidence({ props, bindings }) {
             </figure>
           ))}
       </div>
+      {props.record && (
+        <details className="evidenceRecord">
+          <summary>展开调查记录 · 查看公式、代码和颜色标注</summary>
+          <div className="recordText" dangerouslySetInnerHTML={{ __html: props.record }} />
+        </details>
+      )}
       <p>
         <b>能说明什么？</b> {props.证据边界}
       </p>
       <small>{props.来源定位}</small>
       <button
         type="button"
+        disabled={locked}
         onClick={async (e) => {
           const anchor = e.currentTarget.closest("[data-evidence-card]")?.id;
           const text = formatEvidenceCopy(props, labels, anchor, location);
@@ -102,7 +119,7 @@ function Evidence({ props, bindings }) {
       >
         {ok ? "已复制完整证据" : "复制证据卡"}
       </button>
-      {copy && (
+      {copy && !locked && (
         <textarea
           readOnly
           aria-label="手动复制完整证据"
@@ -124,12 +141,18 @@ export default function EvidenceCard({ entry, attribution = "" }) {
 }
 export function DraftPreview() {
   const [draft, setDraft] = useState(null);
+  const [locked, setLocked] = useState(true);
   useEffect(() => {
     const show = (e) => setDraft(e.detail);
+    const gate = (e) => setLocked(e.detail);
+    document.addEventListener("reader-lock", gate);
     document.addEventListener("reader-preview", show);
-    return () => document.removeEventListener("reader-preview", show);
+    return () => {
+      document.removeEventListener("reader-preview", show);
+      document.removeEventListener("reader-lock", gate);
+    };
   }, []);
   return draft ? (
-    <EvidenceCard key={JSON.stringify(draft)} entry={draft} />
+    <Locked.Provider value={locked}><EvidenceCard key={JSON.stringify(draft)} entry={draft} /></Locked.Provider>
   ) : null;
 }

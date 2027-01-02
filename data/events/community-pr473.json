@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000271",
+    "caseId": "PIR-2027-000025",
+    "date": "2027-01-01",
+    "description": "登记 PR #473（93655f0d）的 EVID-000274。三份数据可复算目标频率差异，训练表现仍待对照。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/473"
+  }
+]

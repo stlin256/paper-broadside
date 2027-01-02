@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000278",
+    "caseId": "PIR-2027-000029",
+    "position": "支持",
+    "source": "https://aclanthology.org/2025.acl-long.1426.pdf#page=6",
+    "code": "https://github.com/luo-junyu/FinMME/blob/bc37fdf6c85f747bc999a46cc86d93b4b0e14352/eval.py#L52-L177",
+    "description": "正式版图 11 的标准答案为 BC、GPT-4o 选择 ABC，图 12 两者均为 ACD。按论文式 (1)–(4) 两题得 1/6 和 3/4，合计 55/144。固定答案回放 2025-06-19 公开程序，两题严格判定为假、真，汇总输出 0.25。",
+    "method": "逐段核对 ACL 正式版第 29470、29483–29484 页、两版固定 eval.py 和 2025-05-29 train 数据的题干、选项、答案。运行投稿回放脚本锁定上游文件 SHA，直接走 6 月版原判题、写表和 calculate_finscore，另以 Fraction 独立按公式计算。枚举两题各 15 种非空选择，检查两版代码的精确匹配规则，并用漏选和正常对照测试惩罚路径。",
+    "limitations": "两题是从论文图示抽出的合成小考卷，未重新调用 GPT-4o，也没有主表逐题回答或内部制表程序。公开代码可能是简化版，论文分母说明也可能有歧义。结果只能证明这两个固定输入的口径差异，不能修正表 3、外推全榜、判断排名或动机。",
+    "group": "finmme-two-answers",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）参与检索、复算、脚本、写作和自查。本人在 PR #579 评论 8278810542 确认当前正文、两个附件、互动、分享卡及许可，声明无相关利益冲突并解除保留 Draft 的要求。维护侧用 Codex 重跑固定版本、核对原件并自查互动与复制，未作独立人工科学复核。",
+    "independence": "论文、上游代码、数据和投稿附件共享公开来源。公式复算与上游函数回放使用同两道固定答案，枚举和对照是规则检查，未构成独立模型实验。",
+    "parents": [],
+    "credit": "@AIlIIl1024 核查并投稿（PR #579）",
+    "contributor": "@AIlIIl1024",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/b4d78b83b225c2109c6dd01148da51a40b1a156d/submissions/finmme-two-answers/README.md",
+    "attachments": [
+      {
+        "label": "replay.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b4d78b83b225c2109c6dd01148da51a40b1a156d/submissions/finmme-two-answers/evidence/replay.py"
+      },
+      {
+        "label": "replay.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b4d78b83b225c2109c6dd01148da51a40b1a156d/submissions/finmme-two-answers/evidence/replay.json"
+      }
+    ]
+  }
+]

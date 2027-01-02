@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000286",
+    "caseId": "PIR-2027-000037",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2307.16789v2",
+    "code": "https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/evaluators/registered_cls/base.py#L78-L95",
+    "description": "在显式传入 --use_pass_rate true（run_preference.sh 第 16 行用法）且双方 machine_label 为 passed、预设状态为 [Unsolved, Solved] 时，确定性双排列检验显示 [0,1] 返回 1（正确）而 [1,0] 返回 0（反转），seed=0 合成千次演示为 503/1000 反转；反向对照 --use_pass_rate false（默认，传 [None, None]）在 rtl.py 第 203–205 行对打乱后答案重算，[0,1]/[1,0] 均返回 1（0/1000 错）。另整理上游先期披露的死分支、平票口径及 KeyError(round_1) 作为背景，与已登记的 PIR-2026-000191（分母遗漏）边界区分。",
+    "method": "对照 OpenBMB/ToolBench 固定提交 d56fdd89 的 base.py、rtl.py、eval_preference.py、run_preference.sh 与 eval_pass_rate.py，核对上游 Issue #387 与 PR #178，并编写纯标准库脚本 repro_tooleval_bugs.py 做离线最小快照、17×7 pinned_artifacts.csv 校验及 --fetch 隔离 AST 复现。维护侧核对上游源码摘抄、17×7 CSV 并在常规及 -O 模式下复跑 repro_tooleval_bugs.py 全部通过。",
+    "limitations": "--use_pass_rate 默认值为 false，该错位仅在显式设为 true 且传入非 None 预设标签时触发；核验对象为 2025-05-21 代码快照，未调用 OpenAI API 或重评 2023 年论文表 4 原始日志，不能量化论文真实胜率偏差。核心缺陷已由上游 Issue #387 先期披露。",
+    "group": "iclr2024-toolbench-d56fdd89-status-shuffle",
+    "model": "投稿人披露使用 Multi-agent Gemini Helium XHigh workflow 检索核验与起草、GPT/Codex 两轮对抗性预审复核（未使用 Claude），本人确认最终 40 位提交 635207b6 及全部三件附件，声明无利益关系并授权维护者转 Ready 合入。维护侧使用 Gemini 辅助核对上游源码摘抄、CSV 及复跑离线脚本。",
+    "independence": "核心缺陷基于上游公开 Issue #387 整理复核，与既有同论文案件 PIR-2026-000191（分母遗漏）属不同缺陷；维护侧复跑复用投稿脚本与上游固定提交，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@vero-void 核查并投稿（PR #407；核心问题由上游 Issue #387 先期披露）",
+    "contributor": "@vero-void",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创 CSV 数据按 CC BY 4.0 授权。ToolBench 上游摘抄代码保留 Apache-2.0 许可，论文 arXiv:2307.16789v2 零原文摘录。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-02",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/635207b67bb6073a657c8f984eed3e3195f00d93/submissions/toolbench-tooleval-status-shuffle/README.md",
+    "attachments": [
+      {
+        "label": "repro_tooleval_bugs.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/635207b67bb6073a657c8f984eed3e3195f00d93/submissions/toolbench-tooleval-status-shuffle/evidence/repro_tooleval_bugs.py"
+      },
+      {
+        "label": "pinned_artifacts.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/635207b67bb6073a657c8f984eed3e3195f00d93/submissions/toolbench-tooleval-status-shuffle/evidence/pinned_artifacts.csv"
+      },
+      {
+        "label": "sources.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/635207b67bb6073a657c8f984eed3e3195f00d93/submissions/toolbench-tooleval-status-shuffle/evidence/sources.md"
+      }
+    ]
+  }
+]

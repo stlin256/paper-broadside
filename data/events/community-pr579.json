@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000275",
+    "caseId": "PIR-2027-000029",
+    "date": "2027-01-01",
+    "description": "登记 PR #579（b4d78b83）的 EVID-000278。两道固定多选题按论文公式和公开程序得分不同，完整评测的版本、分母与影响仍待逐题核对。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/579"
+  }
+]

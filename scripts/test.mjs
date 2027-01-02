@@ -2408,7 +2408,7 @@ test("作者检索解析 S2 主页链接、避免误判姓名、防 Crossref 游
     assert.equal(cr.error, "分页停滞");
     assert.equal(crossrefCalls, 2);
 
-    // 4) gather() normalizes lowercase x ORCID, matches S2 uppercase ORCID, and exits empty Europe PMC page cleanly.
+    // 4) gather() normalizes lowercase x ORCID, matches S2 uppercase ORCID, and flags empty Europe PMC page with hitCount > fetched.
     let epmcCalls = 0;
     globalThis.fetch = async (url) => {
       const u = String(url);
@@ -2487,7 +2487,7 @@ test("作者检索解析 S2 主页链接、避免误判姓名、防 Crossref 游
     });
     const bySource = Object.fromEntries(reports.map((r) => [r.source, r]));
     assert.equal(bySource.ORCID.id, "0000-0002-1825-009X");
-    assert.equal(bySource["Europe PMC"].error, "");
+    assert.equal(bySource["Europe PMC"].error, "分页提前结束，仅获取 1/5 条");
     assert.equal(bySource["Europe PMC"].papers.length, 1);
     assert.equal(bySource.OpenAlex.error, "");
     assert.equal(bySource["Semantic Scholar"].error, "");

@@ -1,0 +1,365 @@
+{
+  "formal_paper": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ecd92623ac899357312aaa8915853699-Paper-Conference.pdf#page=20",
+  "formal_pdf_sha256": "67fc1b22c36bc5b403a87c4caa4431be006289247d0f087f9fc702fdd7127e57",
+  "scope": "Appendix F pp.20-21, GCBC Eq. (1). Current data sampler with the published default state-based recipe, no hyperparameter overrides.",
+  "source_commit": "6eda27402c69681cfe584cc9f3a3fe2a24ec9163",
+  "historical_commit_for_static_comparison": "ba4e99bab3200a300974735272a07fc86d2959f0",
+  "round_subexpression_equal_in_initial_commit": true,
+  "sources": {
+    "datasets.py": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/impls/utils/datasets.py",
+      "sha256": "52c373922a87e1ba8ad8b3b96c3474d5e6385e2ea2c7206930f7a8a315816609",
+      "bytes": 16774
+    },
+    "utils.py": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/ogbench/utils.py",
+      "sha256": "f503a3a0497f91ce02958abae5770f3e08c9d6a3a740687c828c996fedb24e9b",
+      "bytes": 9921
+    },
+    "gcbc.py": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/impls/agents/gcbc.py",
+      "sha256": "a130452c9c76d5718a6c1307525e7d5603334b479683654f7decb6b1280ec15c",
+      "bytes": 6373
+    },
+    "main.py": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/impls/main.py",
+      "sha256": "375fad6375047ff59f3baea408ab7197784c1ec1457588a78a631025e434faee",
+      "bytes": 6742
+    },
+    "env_utils.py": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/impls/utils/env_utils.py",
+      "sha256": "a92d391a3d95e26717b80ea783f487f0639c956f23ef603bfa8b7bb098f763d7",
+      "bytes": 3113
+    },
+    "hyperparameters.sh": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/impls/hyperparameters.sh",
+      "sha256": "633f6e1f5311e42d0bfd6524cda7255120a0835678dcaa1227cfbf3f5cb1d9df",
+      "bytes": 112589
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/6eda27402c69681cfe584cc9f3a3fe2a24ec9163/README.md",
+      "sha256": "947a1feb671424cd406c6898c66fcb503f1d728f663f1c5359c6a87c19d4e566",
+      "bytes": 24082
+    },
+    "datasets-old.py": {
+      "url": "https://raw.githubusercontent.com/seohongpark/ogbench/ba4e99bab3200a300974735272a07fc86d2959f0/impls/utils/datasets.py",
+      "sha256": "5d18ab2b0ccedbc92d2dcaf3170d92b27d9a2da0bfcafa9a9dc0f1ef929f94cc",
+      "bytes": 16710
+    },
+    "pointmaze-medium-navigate-v0.npz": {
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-medium-navigate-v0.npz",
+      "sha256": "00bc93b9006b4a97cda425b112382960eea87f5f00166be4c485dc391356a443",
+      "bytes": 20235437
+    },
+    "pointmaze-medium-navigate-v0-val.npz": {
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-medium-navigate-v0-val.npz",
+      "sha256": "6bcfe4728293b3566ade704175bd144f6937ac8b54bfb6bd8038e3ead951a78e",
+      "bytes": 2028978
+    },
+    "cube-single-play-v0-val.npz": {
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/cube-single-play-v0-val.npz",
+      "sha256": "96d07401bdebdc3f0ea6d56ed1333863e0962f441483adc2c43b83105046eb00",
+      "bytes": 25687020
+    }
+  },
+  "seeds": {
+    "conditional_and_boundary": 20241231,
+    "one_per_valid": 20241232,
+    "ordinary_sampling": 20241233
+  },
+  "definitions": {
+    "candidate_indices": "min(t+1,999) through 999, inclusive. Indices in an episode start at 0.",
+    "paper": "Uniform probability over m integer indices.",
+    "rounded_continuous": "For m>1 the two endpoints get 1/(2*(m-1)) each and each interior index gets 1/(m-1), ignoring float ties. For m=1 the only index gets probability 1.",
+    "next_observation": "Exact componentwise equality of actor_goals with next_observations. Includes any equal vector in the candidate set.",
+    "units": "Fractions, not percent. Analytic probabilities average over all valid rows including the final self-only row."
+  },
+  "configured_actor_sampling": {
+    "current": 0.0,
+    "trajectory": 1.0,
+    "random": 0.0,
+    "geometric": false
+  },
+  "splits": {
+    "pointmaze-medium-navigate-v0": {
+      "valid_rows": 1000000,
+      "episodes": 1000,
+      "unique_source_control": {
+        "valid_sources_with_unique_observation": 999316,
+        "unique_sources_with_changed_probability": 996316,
+        "paper_probability_of_next_observation": 0.00748621814,
+        "rounded_probability_of_next_observation": 0.004744495209
+      },
+      "at_least_three_indices": 997000,
+      "two_indices": 1000,
+      "one_next_index": 1000,
+      "last_action_self_only": 1000,
+      "all_three_observations_distinct_at_t996": 1000,
+      "within_episode_repeated_rows_0_through_999": 342,
+      "sources_with_extra_equal_next_observation_in_candidates": 342,
+      "last_observation_equals_last_valid_observation": 0,
+      "sources_where_probability_of_matching_next_observation_changes": 997000,
+      "probability_picking_index_t_plus_1": {
+        "paper": 0.007484470861,
+        "rounded_continuous": 0.00474173493
+      },
+      "probability_goal_observation_equals_next_observation": {
+        "paper": 0.007487156334,
+        "rounded_continuous": 0.004744543297
+      },
+      "observation_components": 2,
+      "trial": {
+        "source_index": 996,
+        "candidate_indices": [
+          997,
+          998,
+          999
+        ],
+        "repetitions": 240000,
+        "original_actor_goal_counts": [
+          59959,
+          120126,
+          59915
+        ],
+        "integer_uniform_control_counts": [
+          80287,
+          79795,
+          79918
+        ],
+        "controls": {
+          "997": {
+            "expected_indices": [
+              998,
+              999
+            ],
+            "observed_counts": [
+              10019,
+              9981
+            ]
+          },
+          "998": {
+            "expected_indices": [
+              999
+            ],
+            "observed_counts": [
+              20000
+            ]
+          },
+          "999": {
+            "expected_indices": [
+              999
+            ],
+            "observed_counts": [
+              20000
+            ]
+          }
+        },
+        "full_file_multiplicities_at_t996_to_999": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "t996_to_999_first_two_components_rounded": [
+          [
+            11.673751,
+            10.04528
+          ],
+          [
+            11.733976,
+            9.912452
+          ],
+          [
+            11.664439,
+            9.753045
+          ],
+          [
+            11.69234,
+            9.553045
+          ]
+        ]
+      },
+      "one_draw_per_valid_row_observed_matches": 4733,
+      "ordinary_sampling": {
+        "batches": 1024,
+        "batch_size": 1024,
+        "draws": 1048576,
+        "next_observation_matches": 4926,
+        "observed_frequency": 0.004697799683
+      }
+    },
+    "pointmaze-medium-navigate-v0-val": {
+      "valid_rows": 100000,
+      "episodes": 100,
+      "unique_source_control": {
+        "valid_sources_with_unique_observation": 99940,
+        "unique_sources_with_changed_probability": 99640,
+        "paper_probability_of_next_observation": 0.007477231244,
+        "rounded_probability_of_next_observation": 0.004739212865
+      },
+      "at_least_three_indices": 99700,
+      "two_indices": 100,
+      "one_next_index": 100,
+      "last_action_self_only": 100,
+      "all_three_observations_distinct_at_t996": 100,
+      "within_episode_repeated_rows_0_through_999": 30,
+      "sources_with_extra_equal_next_observation_in_candidates": 30,
+      "last_observation_equals_last_valid_observation": 0,
+      "sources_where_probability_of_matching_next_observation_changes": 99700,
+      "probability_picking_index_t_plus_1": {
+        "paper": 0.007484470861,
+        "rounded_continuous": 0.00474173493
+      },
+      "probability_goal_observation_equals_next_observation": {
+        "paper": 0.007490328132,
+        "rounded_continuous": 0.00474832676
+      },
+      "observation_components": 2,
+      "trial": {
+        "source_index": 996,
+        "candidate_indices": [
+          997,
+          998,
+          999
+        ],
+        "repetitions": 240000,
+        "original_actor_goal_counts": [
+          59883,
+          120047,
+          60070
+        ],
+        "integer_uniform_control_counts": [
+          80287,
+          79795,
+          79918
+        ],
+        "controls": {
+          "997": {
+            "expected_indices": [
+              998,
+              999
+            ],
+            "observed_counts": [
+              10062,
+              9938
+            ]
+          },
+          "998": {
+            "expected_indices": [
+              999
+            ],
+            "observed_counts": [
+              20000
+            ]
+          },
+          "999": {
+            "expected_indices": [
+              999
+            ],
+            "observed_counts": [
+              20000
+            ]
+          }
+        }
+      },
+      "one_draw_per_valid_row_observed_matches": 460,
+      "ordinary_sampling": {
+        "batches": 1024,
+        "batch_size": 1024,
+        "draws": 1048576,
+        "next_observation_matches": 5032,
+        "observed_frequency": 0.00479888916
+      }
+    },
+    "cube-single-play-v0-val": {
+      "valid_rows": 100000,
+      "episodes": 100,
+      "unique_source_control": {
+        "valid_sources_with_unique_observation": 100000,
+        "unique_sources_with_changed_probability": 99700,
+        "paper_probability_of_next_observation": 0.007484470861,
+        "rounded_probability_of_next_observation": 0.00474173493
+      },
+      "at_least_three_indices": 99700,
+      "two_indices": 100,
+      "one_next_index": 100,
+      "last_action_self_only": 100,
+      "all_three_observations_distinct_at_t996": 100,
+      "within_episode_repeated_rows_0_through_999": 0,
+      "sources_with_extra_equal_next_observation_in_candidates": 0,
+      "last_observation_equals_last_valid_observation": 0,
+      "sources_where_probability_of_matching_next_observation_changes": 99700,
+      "probability_picking_index_t_plus_1": {
+        "paper": 0.007484470861,
+        "rounded_continuous": 0.00474173493
+      },
+      "probability_goal_observation_equals_next_observation": {
+        "paper": 0.007484470861,
+        "rounded_continuous": 0.00474173493
+      },
+      "observation_components": 28,
+      "trial": {
+        "source_index": 996,
+        "candidate_indices": [
+          997,
+          998,
+          999
+        ],
+        "repetitions": 240000,
+        "original_actor_goal_counts": [
+          59883,
+          120047,
+          60070
+        ],
+        "integer_uniform_control_counts": [
+          80287,
+          79795,
+          79918
+        ],
+        "controls": {
+          "997": {
+            "expected_indices": [
+              998,
+              999
+            ],
+            "observed_counts": [
+              10062,
+              9938
+            ]
+          },
+          "998": {
+            "expected_indices": [
+              999
+            ],
+            "observed_counts": [
+              20000
+            ]
+          },
+          "999": {
+            "expected_indices": [
+              999
+            ],
+            "observed_counts": [
+              20000
+            ]
+          }
+        }
+      },
+      "one_draw_per_valid_row_observed_matches": 460,
+      "ordinary_sampling": {
+        "batches": 1024,
+        "batch_size": 1024,
+        "draws": 1048576,
+        "next_observation_matches": 5018,
+        "observed_frequency": 0.00478553772
+      }
+    }
+  },
+  "all_assertions_passed": true,
+  "limits": [
+    "No environment rollout, model training, paper-score adjustment, or ranking claim.",
+    "Conditional probes and ordinary batches are audit draws, not logged training data.",
+    "The initial mixture probability used an epsilon. Only the rounding expression is compared across commits."
+  ],
+  "rights": "Original measurements CC BY 4.0. No upstream datasets or third-party code bundled."
+}

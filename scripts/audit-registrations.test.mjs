@@ -556,3 +556,277 @@ test("maintenance editing a registered manuscript is distinct from missing origi
     "maintenance-version-unconfirmed",
   ]);
 });
+
+test("CLI integration: requires commit OIDs, regular file blobs, and ignores git replace", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "registration-audit-oid-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const git = (args, opts = {}) =>
+    execFileSync(
+      "git",
+      [
+        "-C",
+        dir,
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "-c",
+        "commit.gpgSign=false",
+        ...args,
+      ],
+      { encoding: "utf8", stdio: ["pipe", "pipe", "pipe"], ...opts },
+    ).trim();
+  const put = (name, value) => {
+    const target = join(dir, name);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(
+      target,
+      typeof value === "string" ? value : JSON.stringify(value),
+    );
+  };
+  const commit = (msg) => {
+    git(["add", "."]);
+    git(["commit", "-qm", msg]);
+    return git(["rev-parse", "HEAD"]);
+  };
+
+  git(["init", "-q", "-b", "main"]);
+  put("README.md", wall());
+  put("data/cases/example.json", [{ id: "PIR-2026-000001" }]);
+  put("data/evidence/example.json", []);
+  put("data/events/example.json", []);
+  put("data/reader-sources.json", { "EVID-000001": path });
+  put("scripts/legacy-readers.json", { files: [], evidence: [] });
+  copyFileSync(
+    new URL("./audit-registrations.mjs", import.meta.url),
+    join(dir, "scripts/audit-registrations.mjs"),
+  );
+  copyFileSync(
+    new URL("./audit-pr-history.mjs", import.meta.url),
+    join(dir, "scripts/audit-pr-history.mjs"),
+  );
+  commit("empty registry");
+
+  put(path, "manuscript");
+  const merge = commit("merged contribution");
+  const input = join(dir, "prs.json");
+  const setRecord = (mergeOid = merge, files = [path]) => {
+    const record = {
+      ...pr(files),
+      headRefOid: mergeOid,
+      mergeCommit: { oid: mergeOid },
+    };
+    writeFileSync(input, JSON.stringify([record]));
+  };
+  const run = (ref = "HEAD") =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        [
+          join(dir, "scripts/audit-registrations.mjs"),
+          "--input",
+          input,
+          "--ref",
+          ref,
+          "--json",
+        ],
+        { encoding: "utf8" },
+      ),
+    ).rows[0];
+  const pin = (oid, msg, target = path) => {
+    put("data/evidence/example.json", [
+      {
+        ...ev("EVID-000001", target),
+        materials: `${repo}/blob/${oid}/${target}`,
+      },
+    ]);
+    put("data/events/example.json", [event()]);
+    return commit(msg);
+  };
+
+  setRecord(merge);
+  // Valid commit OID (both lowercase and uppercase hex) + regular 100644 file blob -> ok.
+  const validLower = pin(merge, "valid commit oid");
+  assert.equal(run(validLower).status, "ok");
+  assert.deepEqual(run(validLower).documents[0].evidence, ["EVID-000001"]);
+  const validUpper = pin(merge.toUpperCase(), "valid uppercase commit oid");
+  assert.equal(run(validUpper).status, "ok");
+
+  // Tree OID pinned in materials must be rejected (even though <tree>:<path> resolves to the same blob).
+  const treeOid = git(["rev-parse", merge + "^{tree}"]);
+  const withTree = pin(treeOid, "tree oid in materials");
+  assert.equal(run(withTree).status, "uncertain");
+  assert.deepEqual(codes(run(withTree)), ["material-version-unconfirmed"]);
+  assert.deepEqual(run(withTree).documents[0].evidence, []);
+
+  // Blob OID pinned in materials must be rejected.
+  const blobOid = git(["rev-parse", merge + ":" + path]);
+  const withBlob = pin(blobOid, "blob oid in materials");
+  assert.equal(run(withBlob).status, "uncertain");
+  assert.deepEqual(codes(run(withBlob)), ["material-version-unconfirmed"]);
+  assert.deepEqual(run(withBlob).documents[0].evidence, []);
+
+  // Annotated tag OID pointing to the merge commit must be rejected in both materials and mergeCommit.
+  git(["tag", "-a", "v-merge", "-m", "annotated tag", merge]);
+  const tagOid = git(["rev-parse", "v-merge"]);
+  const withTag = pin(tagOid, "annotated tag oid in materials");
+  assert.deepEqual(codes(run(withTag)), ["material-version-unconfirmed"]);
+  setRecord(tagOid);
+  assert.deepEqual(codes(run(validLower)), ["snapshot-mismatch"]);
+  setRecord(treeOid);
+  assert.deepEqual(codes(run(validLower)), ["snapshot-mismatch"]);
+  setRecord(merge);
+
+  // Missing 40-hex OID and a 40-hex ref name pointing to another commit must be rejected.
+  const fakeRefOid = "f".repeat(40);
+  git(["branch", fakeRefOid, merge]);
+  const withFakeRef = pin(fakeRefOid, "40-hex branch ref in materials");
+  assert.deepEqual(codes(run(withFakeRef)), ["material-version-unconfirmed"]);
+  const withMissing = pin("0".repeat(40), "missing oid in materials");
+  assert.deepEqual(codes(run(withMissing)), ["material-version-unconfirmed"]);
+
+  // Executable regular file (100755) at a valid commit OID is accepted.
+  const execBlob = git(["hash-object", "-w", "--stdin"], {
+    input: "executable manuscript",
+  });
+  git(["update-index", "--cacheinfo", `100755,${execBlob},${path}`]);
+  git(["commit", "-qm", "executable regular file"]);
+  const execMerge = git(["rev-parse", "HEAD"]);
+  setRecord(execMerge);
+  const withExec = pin(execMerge, "pin executable regular file");
+  assert.equal(run(withExec).status, "ok");
+
+  // Directory/tree at a valid commit OID (both when only pinned commit has a tree
+  // and when both mergeCommit and pinned commit share the same directory tree) must be rejected.
+  git(["rm", "-qf", path]);
+  put(path + "/nested.txt", "not a regular file");
+  const dirMerge = commit("directory at document path");
+  put("data/evidence/example.json", [
+    {
+      ...ev("EVID-000001", path),
+      materials: `${repo}/blob/${dirMerge}/${path}`,
+    },
+  ]);
+  put("data/events/example.json", [event()]);
+  const dirInHead = commit("pin directory while head still has directory");
+  setRecord(dirMerge);
+  assert.deepEqual(codes(run(dirInHead)), ["document-not-in-snapshot"]);
+  assert.deepEqual(run(dirInHead).documents[0].evidence, []);
+  // Replace directory back with a regular file in HEAD so currentFiles has `path`.
+  git(["rm", "-qrf", path]);
+  put(path, "manuscript");
+  const dirRestored = commit("restore regular file after directory merge");
+  assert.deepEqual(codes(run(dirRestored)), ["material-version-unconfirmed"]);
+  assert.deepEqual(run(dirRestored).documents[0].evidence, []);
+  // Valid merge with regular file, but pinned commit has a directory at `path`.
+  setRecord(merge);
+  assert.deepEqual(codes(run(dirRestored)), ["material-version-unconfirmed"]);
+
+  // Symlink (120000) at a valid commit OID must be rejected both in observe() and HEAD snapshot.
+  const linkBlob = git(["hash-object", "-w", "--stdin"], {
+    input: "../other.md",
+  });
+  git(["rm", "-qf", "--cached", path]);
+  rmSync(join(dir, path));
+  git(["update-index", "--add", "--cacheinfo", `120000,${linkBlob},${path}`]);
+  git(["commit", "-qm", "symlink at document path"]);
+  const linkMerge = git(["rev-parse", "HEAD"]);
+  put("data/evidence/example.json", [
+    {
+      ...ev("EVID-000001", path),
+      materials: `${repo}/blob/${linkMerge}/${path}`,
+    },
+  ]);
+  git(["add", "data/evidence/example.json"]);
+  git(["commit", "-qm", "pin symlink while head has symlink"]);
+  const linkInHead = git(["rev-parse", "HEAD"]);
+  setRecord(linkMerge);
+  assert.deepEqual(codes(run(linkInHead)), ["document-not-in-snapshot"]);
+  assert.deepEqual(run(linkInHead).documents[0].evidence, []);
+  // Even if HEAD previously had a regular file at merge/m.oid, replacing HEAD with a symlink fails.
+  setRecord(merge);
+  put("data/evidence/example.json", [
+    { ...ev("EVID-000001", path), materials: `${repo}/blob/${merge}/${path}` },
+  ]);
+  git(["add", "data/evidence/example.json"]);
+  git(["commit", "-qm", "valid pin but head is symlink"]);
+  const validPinLinkHead = git(["rev-parse", "HEAD"]);
+  assert.deepEqual(codes(run(validPinLinkHead)), ["document-not-in-snapshot"]);
+  // Restore regular file in HEAD while merge & pin point to the symlink commit.
+  git(["rm", "-qf", "--cached", path]);
+  put(path, "manuscript");
+  git(["add", path]);
+  put("data/evidence/example.json", [
+    {
+      ...ev("EVID-000001", path),
+      materials: `${repo}/blob/${linkMerge}/${path}`,
+    },
+  ]);
+  git(["add", "data/evidence/example.json"]);
+  git(["commit", "-qm", "regular file in head with symlink merge"]);
+  const linkRestored = git(["rev-parse", "HEAD"]);
+  setRecord(linkMerge);
+  assert.deepEqual(codes(run(linkRestored)), ["material-version-unconfirmed"]);
+  assert.deepEqual(run(linkRestored).documents[0].evidence, []);
+
+  // Submodule/gitlink (160000) at a valid commit OID must also be rejected.
+  git(["rm", "-qf", "--cached", path]);
+  rmSync(join(dir, path));
+  git(["update-index", "--add", "--cacheinfo", `160000,${merge},${path}`]);
+  git(["commit", "-qm", "gitlink at document path"]);
+  const subMerge = git(["rev-parse", "HEAD"]);
+  git(["rm", "-qf", "--cached", path]);
+  put(path, "manuscript");
+  git(["add", path]);
+  put("data/evidence/example.json", [
+    {
+      ...ev("EVID-000001", path),
+      materials: `${repo}/blob/${subMerge}/${path}`,
+    },
+  ]);
+  git(["add", "data/evidence/example.json"]);
+  git(["commit", "-qm", "regular file in head with gitlink merge"]);
+  const subRestored = git(["rev-parse", "HEAD"]);
+  setRecord(subMerge);
+  assert.deepEqual(codes(run(subRestored)), ["material-version-unconfirmed"]);
+  assert.deepEqual(run(subRestored).documents[0].evidence, []);
+
+  // Local git replace refs must be ignored (GIT_NO_REPLACE_OBJECTS=1).
+  put(path, "different manuscript");
+  const wrong = commit("different manuscript revision");
+  const pinnedWrong = pin(wrong, "pin wrong revision");
+  setRecord(merge);
+  assert.deepEqual(codes(run(pinnedWrong)), ["material-version-unconfirmed"]);
+  git(["replace", wrong, merge]);
+  const envWithReplace = { ...process.env };
+  delete envWithReplace.GIT_NO_REPLACE_OBJECTS;
+  // Without GIT_NO_REPLACE_OBJECTS=1, Git resolves wrong:path to merge's blob.
+  assert.equal(
+    git(["rev-parse", "--verify", wrong + ":" + path], { env: envWithReplace }),
+    blobOid,
+  );
+  assert.deepEqual(codes(run(pinnedWrong)), ["material-version-unconfirmed"]);
+  git(["replace", "-d", wrong]);
+
+  // Missing blob object in local ODB (ls-tree still lists it, but cat-file -t fails).
+  put(path, "unique missing-blob manuscript");
+  const missingBlobMerge = commit("commit with blob to be removed");
+  const missingBlobOid = git(["rev-parse", missingBlobMerge + ":" + path]);
+  const pinnedMissingBlob = pin(
+    missingBlobMerge,
+    "pin commit before blob loss",
+  );
+  setRecord(missingBlobMerge);
+  assert.equal(run(pinnedMissingBlob).status, "ok");
+  rmSync(
+    join(
+      dir,
+      ".git/objects",
+      missingBlobOid.slice(0, 2),
+      missingBlobOid.slice(2),
+    ),
+  );
+  assert.deepEqual(codes(run(pinnedMissingBlob)), [
+    "material-version-unconfirmed",
+  ]);
+});

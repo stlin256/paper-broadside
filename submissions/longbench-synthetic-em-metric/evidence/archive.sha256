@@ -1,0 +1,6 @@
+897d23862fe5dafd0ba31efdc751a88a7ca1d2c1164a0f9456892e61fb3ac8ab  README.md
+d5ba886da1ace0bd5b90b842dc98313396e0a1a2af5dc1dcef7e1b78f70046f5  llama2-7b-chat.json
+9dac157ce7b7c66b337ef79716b35bbb4eab9e3e25f3845ab9c602a82f41da44  pred/llama2-7b-chat.json/passage_count.jsonl
+9fb4096c37a096755152b9622ddf1651e92cffbae3ffe0a16a5df96db0661f32  pred/llama2-7b-chat.json/passage_retrieval_en.jsonl
+a261d282429c4a9bd092791ba8613d7b6acd1bfbc98e009688cb9026458a4090  pred/llama2-7b-chat.json/passage_retrieval_zh.jsonl
+5defd8a5bebae316fec5ba4efef3092ac33f1771897f68752f28be32fe661d39  pred/llama2-7b-chat.json/result.json

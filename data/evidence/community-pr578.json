@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000273",
+    "caseId": "PIR-2027-000024",
+    "position": "支持",
+    "source": "https://aclanthology.org/2025.acl-long.1426.pdf#page=7",
+    "code": "https://github.com/luo-junyu/FinMME/blob/bc37fdf6c85f747bc999a46cc86d93b4b0e14352/eval.py#L209-L230",
+    "description": "7B 减 72B，六项分差中最接近零的是第五项的 −1.74。放宽输入和输出的舍入误差后，共同加权至多得 −1.73，Avg. 却要求至少 +0.07。六项等权分别得 38.385 和约 41.7233。全表 17 行有 15 行与等权相容，例外是 7B 和 DeepSeekVL-2 Small。",
+    "method": "核对 ACL 正式版表 2 至表 4、图 7 和 §4.1，复跑附件并另从 PDF 提取数据验算。若表 4 各列使用同一批题且每题只记对错、分组互不重叠又覆盖全部题，16 列可行分母最小值之和为 11,208。按此推算两行分别得 4,685 和 5,035 题正确，约为 41.80% 和 44.92%。",
+    "limitations": "假设的题数能解释 7B 一格，仍对不上 72B。论文允许部分给分，表外数据、有效样本差异或填表错位也可能影响结果。公开程序输出整题正确率并另算 FinScore，未见六项汇成 Avg. 的路径。未运行模型，不能据此判定真实排名或 FinScore 有误。",
+    "group": "acl-2025-long-1426",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）辅助选题、查阅、推导、编程、实测、撰写、自查和声明起草。本人确认本版正文、两件附件、互动与分享卡，无已知相关利益关系。维护侧用 Codex 验算并自查导读和互动复制。",
+    "independence": "复算和条件计数共享论文表格，检验的是同一读表假设。与另稿的例题计分核查共用论文和代码，本案只登记表 3 的 Avg.，不计独立团队印证。",
+    "parents": [],
+    "credit": "@AIlIIl1024 核查并投稿（PR #578）",
+    "contributor": "@AIlIIl1024",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/05bc281a5cde66b307da1d8881ca5033f2ffd4b7/submissions/finmme-average/README.md",
+    "attachments": [
+      {
+        "label": "audit_avg.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/05bc281a5cde66b307da1d8881ca5033f2ffd4b7/submissions/finmme-average/evidence/audit_avg.py"
+      },
+      {
+        "label": "audit_avg.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/05bc281a5cde66b307da1d8881ca5033f2ffd4b7/submissions/finmme-average/evidence/audit_avg.txt"
+      }
+    ]
+  }
+]

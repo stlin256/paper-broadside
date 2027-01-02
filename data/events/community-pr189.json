@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000282",
+    "caseId": "PIR-2027-000036",
+    "date": "2027-01-02",
+    "description": "登记 PR #189（9ae2b164）的 EVID-000285。锁定 VLN-HAMT 固定代码对 RxR 以参考路长代替起终点最短路计 SPL，并在 22,465 条公开检查点复跑预测上给出降幅；未取得论文表 4 当年逐条预测。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/189"
+  }
+]

@@ -1,0 +1,14 @@
+URL https://arxiv.org/abs/1911.11763v2
+HTTP/2 200
+
+URL https://github.com/magicleap/SuperGluePretrainedNetwork/blob/ddcf11f42e7e0732a0c4607648f9448ea8d73590/models/utils.py#L288-L312
+HTTP/2 200
+
+URL https://github.com/magicleap/SuperGluePretrainedNetwork/issues/145
+HTTP/2 200
+
+URL https://github.com/nianticlabs/map-free-reloc/blob/8f93835bc6b74520918ae97ad1260bc2eef92918/lib/models/matching/pose_solver.py#L40-L45
+HTTP/2 200
+
+URL https://raw.githubusercontent.com/magicleap/SuperGluePretrainedNetwork/ddcf11f42e7e0732a0c4607648f9448ea8d73590/LICENSE
+HTTP/2 200, SHA-256 8780b2b1202d7011a5bd76046fb691d04725b08aaa83ec1887a4c3136c3fe898

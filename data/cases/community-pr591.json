@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000027",
+    "title": "AlignMMBench: Evaluating Chinese Multimodal Alignment in Large Vision-Language Models",
+    "journal": "ACL 2025（会议首日）",
+    "published": "2025-07-27",
+    "doi": "10.18653/v1/2025.acl-long.327",
+    "paperUrl": "https://aclanthology.org/2025.acl-long.327/",
+    "category": "图表复算",
+    "claim": "按模型标签匹配 AlignMMBench 正式版图 5 与表 3 共有的十个模型，13 项任务中，计数、识别图中文字、连贯对话和纠错四项的第一名不同。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "正式版图 5 和表 3 各自使用了哪一轮评测、模型版本与评分配置？逐题分数和原始绘图数据能否解释四项差异？",
+        "resolved": false
+      }
+    ]
+  }
+]

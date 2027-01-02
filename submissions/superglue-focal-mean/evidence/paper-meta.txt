@@ -1,0 +1,5 @@
+Paper: SuperGlue: Learning Feature Matching with Graph Neural Networks
+Fixed paper version: arXiv:1911.11763v2
+PDF URL: https://arxiv.org/pdf/1911.11763v2
+PDF SHA-256: ecda479b69be527724305cd748869f450fc635b9718d198e4e8c59a5ba8c5543
+Checked page 6. Section 5.2 says relative poses are obtained from essential-matrix estimation with RANSAC and reports pose-error AUC at 5, 10, and 20 degrees. The implementation threshold is passed from match_pairs.py line 321-322 as one pixel in the resized image and normalized in models/utils.py lines 292-300.

@@ -1,0 +1,25 @@
+:is(.file-markdown,.recordText,#recordTools) {
+  --blue-ink:#20599b; --green-ink:#28633f; --orange-ink:#984510; --purple-ink:#7442a0;
+}
+[data-theme=dark] :is(.file-markdown,.recordText,#recordTools) {
+  --blue-ink:#99c7ff; --green-ink:#93deaa; --orange-ink:#ffb675; --purple-ink:#d6afff;
+}
+:is(.file-markdown,.recordText,#recordTools) .ink-yellow {background:#ffdf80;color:#242420;border-radius:2px}
+:is(.file-markdown,.recordText,#recordTools) .ink-blue {color:var(--blue-ink)}
+:is(.file-markdown,.recordText,#recordTools) .ink-green {color:var(--green-ink)}
+:is(.file-markdown,.recordText,#recordTools) .ink-orange {color:var(--orange-ink)}
+:is(.file-markdown,.recordText,#recordTools) .ink-purple {color:var(--purple-ink)}
+:is(.file-markdown,.recordText) span[class^=ink-] {font-weight:650}
+.recordText {line-height:1.9;overflow-wrap:anywhere;font-size:16px}
+.recordText table {display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.recordText :is(th,td){border-bottom:1px solid var(--line);padding:6px 18px;text-align:left}
+.recordText th {background:var(--wash);font-size:14px}
+.recordText pre {max-width:100%;overflow:auto;background:var(--wash);padding:12px}
+.recordText blockquote {border-left:3px solid var(--accent);padding-left:12px}
+.recordText :is(ul,ol){list-style:revert;padding-left:1.4em}
+.recordText a {text-decoration:underline}
+.recordText h3 {margin-top:18px}
+#recordTools {display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#recordTools button {font-size:14px;border:1px solid var(--line);padding:4px 10px;background-color:var(--card);color:var(--ink)}
+#recordTools button:hover {border-color:var(--sea)}
+#recordLive {border-left:2px solid var(--accent);padding:2px 16px;margin:12px 0}

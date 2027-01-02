@@ -54,7 +54,7 @@ function fixture(t) {
           "\n\n" +
           (k === "来源定位" ? "https://example.org/ 表一" : k + "内容"),
       )
-      .join("\n\n") + "\n\n## 互动配图\n\n![原说法 · 图一](evidence/a.png)";
+      .join("\n\n") + "\n\n## 证据摘抄\n\n### 原文 · 文本\n来源 https://example.org/paper\n定位 v1 表 1\n批注 核对两轮的分母\n~~~\n两轮⟦平均⟧\n~~~\n\n" + "\n\n## 互动配图\n\n![原说法 · 图一](evidence/a.png)";
   write(doc, md);
   write(image, "one");
   const pinned = commit();
@@ -266,6 +266,8 @@ test("符号链接 CLI 与 JSON 使用同一快照，缺登记表、错误 ref �
     "scripts/audit-pr-history.mjs",
     "src/submission.mjs",
     "src/figures.mjs",
+    "src/excerpts.mjs",
+    "scripts/excerpt-policy.mjs",
   ])
     copyFileSync(join(import.meta.dirname, "..", file), join(dir, file));
   const link = join(dir, "..", "linked checkout");

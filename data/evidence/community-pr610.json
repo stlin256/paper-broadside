@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVID-000280",
+    "caseId": "PIR-2027-000031",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2407.19056v1",
+    "code": "https://github.com/zlwang-cs/OfficeBench/blob/b978b808667c32b52ce19a67ce1def1de9ae02b7/utils/evaluate.py#L119-L132",
+    "description": "任务 1-5/subtasks/0.json 要求将 score.xlsx 的 (21,2) 改为 98，实测写入 980 或 98.5 仍返回 True，改为 99 才返回 False；任务 1-6/subtasks/1.json 要求填入 Y，实测写入 Yes 也返回 True。全量 300 份配置中 31 份调用该函数、21 份仅依赖它评分，这 21 份涉及的 53 个单元格写入前缀扩展错误值后 21/21 全部判通过。",
+    "method": "对照论文 v1 §4.3 与表 6，核对固定提交 b978b808 的 utils/evaluate.py、evaluation.py、apps/excel_app/excel_read_file.py 与 300 份任务配置。运行投稿脚本 audit.py 下载并校验 57 份固定文件的 SHA-256，在干净 Python 环境下端到端重放 1-5/0、1-6/1 对照及全部 21 份仅依赖该函数的配置。",
+    "limitations": "未运行原始 Docker、完整评测流程或真实模型，也未取得论文表 2 的模型逐题输出，因此无法判断 47.0% 等总体成绩中有多少比例受此影响。若作者本意接受 980、98.5 或 Yes 这类前缀匹配结果则属设计选择，但与论文将此项列为精确匹配的描述存在出入。",
+    "group": "arxiv-2407-19056-officebench-b978b808",
+    "model": "投稿人披露豆包工作模式（底层版本未提供）辅助检索、构造对照、编写运行脚本与起草，本人确认修订版提交 947376c1 及全部三件附件，声明无利益关系。维护侧使用 Gemini 辅助独立核对源码、全量枚举 300 份配置并在干净环境复跑 audit.py。",
+    "independence": "原稿对照与维护侧复跑共用 OfficeBench 公开固定提交的源码、任务配置与 testbed 文件，不计为独立团队印证。",
+    "parents": [],
+    "credit": "@Canscx 核查并投稿（PR #610）",
+    "contributor": "@Canscx",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创代码与文档按 MITNC-1.0（No Claude）、原创数据按 CC BY 4.0 授权。第三方论文、代码与配置仅通过固定提交链接引用，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/947376c1fb995d1aceb1837dd38201e6838c2ae1/submissions/officebench-excel-substring/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/947376c1fb995d1aceb1837dd38201e6838c2ae1/submissions/officebench-excel-substring/evidence/audit.py"
+      },
+      {
+        "label": "interaction-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/947376c1fb995d1aceb1837dd38201e6838c2ae1/submissions/officebench-excel-substring/evidence/interaction-record.md"
+      },
+      {
+        "label": "copied-evidence-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/947376c1fb995d1aceb1837dd38201e6838c2ae1/submissions/officebench-excel-substring/evidence/copied-evidence-card.txt"
+      }
+    ]
+  }
+]

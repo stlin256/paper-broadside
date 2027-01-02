@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000031",
+    "title": "OfficeBench: Benchmarking Language Agents across Multiple Applications for Office Automation",
+    "journal": "arXiv:2407.19056v1",
+    "published": "2024-07-26",
+    "paperUrl": "https://arxiv.org/abs/2407.19056v1",
+    "category": "评分实现",
+    "claim": "OfficeBench 将 excel_cell_value 列为精确匹配示例，但固定版本代码采用无结束边界的子串判断 pattern in content；21 个仅依赖该函数的任务配置全部可被前缀扩展错误值判为通过。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "论文表 2 报告的模型逐题输出中，这 31 个调用 evaluate_excel_cell_value 的任务里实际有多少次出现了前缀扩展错误值被误判为通过？",
+        "resolved": false
+      }
+    ]
+  }
+]

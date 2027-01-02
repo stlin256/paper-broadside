@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000272",
+    "caseId": "PIR-2027-000023",
+    "position": "支持",
+    "source": "https://aclanthology.org/2025.acl-long.983.pdf#page=8",
+    "code": "https://github.com/We-Math/We-Math/blob/190acc44f843350d3b6508ae1ec40679a2da20fb/evaluation/four_dimensional_metrics.py#L31-L131",
+    "description": "末道小题与大题有 493/525 组正确字母相同。固定选 A 猜中大题的 153 组中，73 组在末道之前没猜中小题。靠末道猜中的组数从 70 减到 2，宽松 RM 从 1.96% 变为 46.41%。答对小题的总数仅从 432 变为 431。",
+    "method": "核对正式版图 3、表 3、§5.2、表 11 与附录 E.1，按 190acc44 的题表和评分代码，用合成输出跑原程序，再按 ID 归组验算。交换末道小题的两个选项并同步更换正确字母。固定选 B 时同一指标从 5/162 变为 98/162，按内容全答对时两种综合分均为 100。",
+    "limitations": "末道小题可在原问题上增加提示。表 11 的 Random 与固定字母策略不同。全选 A 原顺序的严格综合分仅 11.14，低于附录部分比较的门槛。未取得原模型逐题输出或重跑模型，无法推断实际位置依赖或排名变化。",
+    "group": "acl-2025-long-983-testmini",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）辅助选题、检索、推导、编程、运行、写作、卡片自查和声明起草。本人确认本版正文、两件附件、互动与分享卡，声明无已知相关利益关系。维护侧用 Codex 复算并自查导读和互动复制。",
+    "independence": "按定义计数和原程序输出共用 testmini、选项与评分定义。各对照来自同一次调查，维护侧复算不计为独立团队印证。",
+    "parents": [],
+    "credit": "@AIlIIl1024 核查并投稿（PR #586）",
+    "contributor": "@AIlIIl1024",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/1df0c40871a545181d2cbea6f579c7dca00005a6/submissions/we-math-loose-rm/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1df0c40871a545181d2cbea6f579c7dca00005a6/submissions/we-math-loose-rm/evidence/check.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1df0c40871a545181d2cbea6f579c7dca00005a6/submissions/we-math-loose-rm/evidence/results.json"
+      }
+    ]
+  }
+]

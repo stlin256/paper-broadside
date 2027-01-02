@@ -1,0 +1,272 @@
+{
+  "ReSTI_v5": {
+    "by_task": {
+      "3D Video Grounding": [
+        65,
+        314,
+        20.70064
+      ],
+      "Dimensional Measurement": [
+        36,
+        137,
+        26.27737
+      ],
+      "Displacement & Path Length": [
+        66,
+        312,
+        21.15385
+      ],
+      "Ego-Centric Orientation": [
+        37,
+        185,
+        20.0
+      ],
+      "Pose Estimation": [
+        136,
+        349,
+        38.96848
+      ],
+      "Spatial Relation": [
+        22,
+        125,
+        17.6
+      ],
+      "Speed & Acceleration": [
+        45,
+        282,
+        15.95745
+      ],
+      "Trajectory Description": [
+        15,
+        78,
+        19.23077
+      ]
+    },
+    "count_nonunique_as_wrong": [
+      383,
+      1782,
+      21.4927
+    ],
+    "decision": {
+      "fallback": [
+        36,
+        203,
+        17.73399
+      ],
+      "tie": [
+        3,
+        5,
+        60.0
+      ],
+      "unique": [
+        383,
+        1574,
+        24.33291
+      ]
+    },
+    "distinct_nonempty_choices": [
+      422,
+      1782,
+      23.68126
+    ],
+    "expected_pct_shuffle_keys_within_source_and_task": 19.60291,
+    "first_per_unordered_set": [
+      388,
+      1610,
+      24.09938
+    ],
+    "first_per_video_and_id": [
+      422,
+      1780,
+      23.70787
+    ],
+    "fixed_letters_correct": {
+      "A": 357,
+      "B": 357,
+      "C": 357,
+      "D": 357,
+      "E": 354
+    },
+    "order_120_correct_min_mean_max": [
+      421,
+      426.1,
+      436
+    ],
+    "order_120_pct_min_mean_max": [
+      23.62514,
+      23.91134,
+      24.46689
+    ],
+    "overall": [
+      422,
+      1782,
+      23.68126
+    ],
+    "task_macro_pct": 22.48607
+  },
+  "examples": [
+    {
+      "label": "C",
+      "prediction": "C",
+      "row_1based": 67
+    },
+    {
+      "label": "D",
+      "prediction": "E",
+      "row_1based": 1
+    }
+  ],
+  "hashes": {
+    "official": "382aec0750a5cd04a9ab056b93c8f69fdc6fc00724dad738167b315e0ea59a0e",
+    "qa": "bb2746998c2e49eddf9e7c4b2d8cc902333522f2e64606e2bb0b8b2aa7685382",
+    "resti": "2e31f88b67a9d08b03197f10caaf4b741e27661ec0dc721b8947c9b48b261887"
+  },
+  "matched_unique_keys_only": [
+    [
+      813,
+      1780,
+      45.67416
+    ],
+    [
+      422,
+      1780,
+      23.70787
+    ]
+  ],
+  "official_fragments": {
+    "all_rows": [
+      959,
+      2064,
+      46.46318
+    ],
+    "check_right_wrong": [
+      true,
+      false
+    ],
+    "disagreements": 0,
+    "first_10_only": [
+      4,
+      10,
+      40.0
+    ],
+    "first_per_video_and_id": [
+      958,
+      2062,
+      46.45975
+    ],
+    "pandas": "3.0.1"
+  },
+  "original": {
+    "by_task": {
+      "3D Video Grounding": [
+        128,
+        317,
+        40.37855
+      ],
+      "Dimensional Measurement": [
+        147,
+        289,
+        50.86505
+      ],
+      "Displacement & Path Length": [
+        208,
+        358,
+        58.10056
+      ],
+      "Ego-Centric Orientation": [
+        43,
+        185,
+        23.24324
+      ],
+      "Pose Estimation": [
+        189,
+        360,
+        52.5
+      ],
+      "Spatial Relation": [
+        59,
+        146,
+        40.41096
+      ],
+      "Speed & Acceleration": [
+        145,
+        331,
+        43.80665
+      ],
+      "Trajectory Description": [
+        40,
+        78,
+        51.28205
+      ]
+    },
+    "count_nonunique_as_wrong": [
+      871,
+      2064,
+      42.19961
+    ],
+    "decision": {
+      "fallback": [
+        77,
+        188,
+        40.95745
+      ],
+      "tie": [
+        11,
+        34,
+        32.35294
+      ],
+      "unique": [
+        871,
+        1842,
+        47.28556
+      ]
+    },
+    "distinct_nonempty_choices": [
+      950,
+      2032,
+      46.75197
+    ],
+    "expected_pct_shuffle_keys_within_source_and_task": 22.53291,
+    "first_per_unordered_set": [
+      897,
+      1827,
+      49.09688
+    ],
+    "first_per_video_and_id": [
+      958,
+      2062,
+      46.45975
+    ],
+    "fixed_letters_correct": {
+      "A": 491,
+      "B": 424,
+      "C": 442,
+      "D": 378,
+      "E": 329
+    },
+    "order_120_correct_min_mean_max": [
+      889,
+      920.9333333333333,
+      965
+    ],
+    "order_120_pct_min_mean_max": [
+      43.07171,
+      44.61886,
+      46.75388
+    ],
+    "overall": [
+      959,
+      2064,
+      46.46318
+    ],
+    "task_macro_pct": 45.07338
+  },
+  "original_retained_same_group_counts": [
+    814,
+    1782,
+    45.67901
+  ],
+  "pyarrow": "20.0.0",
+  "python": "3.12.14",
+  "unit": "correct, total, percent"
+}

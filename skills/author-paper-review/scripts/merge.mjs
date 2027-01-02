@@ -175,9 +175,10 @@ const first = (versions, pick) => {
 export function mergeReports(reports, { library = false } = {}) {
   const rows = new Map();
   for (const r of reports) {
-    const source = library
-      ? [r.source, r.id, r.query].filter(Boolean).join(" ")
-      : r.source;
+    const source =
+      library && r.source !== "Paper Broadside"
+        ? [r.source, r.id, r.query].filter(Boolean).join(" ")
+        : r.source;
     for (const p of r.papers) {
       if (!p || typeof p !== "object") continue;
       for (const leaf of unpack(p, source, p.selected !== false)) {

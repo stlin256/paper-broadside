@@ -1,0 +1,69 @@
+---
+import { kinds, roles } from "./excerpts.mjs";
+
+import { base } from "./lib";
+---
+<section id="excerptEditor" class="md:col-span-2">
+  <strong>证据摘抄</strong>　<small>必填，至少一条 · <a href={base+"cases/PIR-2026-000032/#reader-EVID-000036"} target="_blank" rel="noopener noreferrer">看原文、代码和图片示例 ↗</a></small>
+  <p>摘取能核对的一小段。保留条件和单位，批注单独写。需要标图时，在下方添加互动配图。</p>
+  <details id="excerptBuilder" open>
+    <summary>添加文字、代码、公式或数据</summary>
+      <label>材料类型<select data-kind>{kinds.filter(k=>k!=="图片").map(k => <option>{k}</option>)}</select></label>
+    <label>原文节选（最多 600 字）
+      <textarea data-quote rows="4" placeholder="粘贴原文，选中重点后点下方按钮。也可以手动添加 ⟦ ⟧。"></textarea>
+    </label>
+    <button type="button" id="highlight">高亮选中文字</button>
+    <div data-meta></div>
+    <button type="button" id="addExcerpt">加入摘抄</button>
+    <button type="button" id="clearExcerpt">清空编辑区</button>
+    <span role="status"></span>
+  </details>
+  <details id="excerptList">
+    <summary>已添加的摘抄 · 可编辑或粘贴 Markdown</summary>
+    <label>证据摘抄区块正文（从 ### 开始）
+      <textarea name="证据摘抄" rows="8" placeholder="图上框选会在生成草稿时自动加入。"></textarea>
+    </label>
+  </details>
+  <template id="clipMeta">
+    <div class="clipChoices">
+      <label>用途<select data-role>{roles.map(r=><option>{r}</option>)}</select></label>
+      <label>原始来源<input inputmode="url" data-source placeholder="https://…" maxlength="500" /></label>
+    </div>
+    <label>版本和位置<input data-location maxlength="140" placeholder="论文 v2 第 7 页表 3，第 2 行，准确率列" /></label>
+    <label>批注<input data-note maxlength="180" placeholder="看哪一处？为什么值得核对？" /></label>
+  </template>
+  <template id="regionEditor">
+    <div class="regionEditor">
+      <label><input type="checkbox" data-enable /> 框选图片重点，作为独立摘抄展示</label>
+      <fieldset disabled hidden>
+        <small>在原图上拖动，或填写占原图的百分比。框选不会裁掉或遮住原图的其他内容。</small>
+        <div class="regionPic"><img alt="拖动框选区域" draggable="false" /><span hidden></span></div>
+        <div class="clipCoords">
+          {["左","上","宽","高"].map(k=><label>{k} %<input type="number" data-coord required min="0" max="100" step="0.001" /></label>)}
+        </div>
+        <div data-meta></div>
+      </fieldset>
+    </div>
+  </template>
+</section>
+<style is:global>
+  #excerptEditor {border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+  #excerptEditor details {margin-top:12px}
+  #excerptEditor summary {cursor:pointer;color:var(--sea);font-weight:600}
+  #excerptBuilder button {font-size:14px;padding:7px 12px;margin-top:8px}
+  #excerptEditor [role=status] {display:block;margin:6px 0}
+  #entry :is(#excerptEditor,.regionEditor) label {display:block;min-width:0;margin-top:10px}
+  #entry :is(#excerptEditor,.regionEditor) :is(input:not([type=checkbox]),textarea,select) {display:block;width:100%;font-size:15px}
+  #entry .clipChoices,#entry .clipCoords {display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:8px}
+  #entry .clipCoords {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #entry .clipCoords input {padding:8px 5px}
+  #pasteArea .regionEditor {flex-basis:100%;min-width:0}
+  #pasteArea .regionEditor input[type=checkbox] {width:auto}
+  #pasteArea .regionPic {position:relative;width:100%;max-width:680px;touch-action:none;user-select:none;cursor:crosshair;margin-top:12px}
+  #pasteArea .regionPic img {display:block;width:100%;height:auto;pointer-events:none}
+  #pasteArea .regionPic span {position:absolute;pointer-events:none;outline:2px solid #28251c;box-shadow:0 0 0 5px #ffdf80}
+  @media(max-width:560px) {
+    #entry .clipChoices {grid-template-columns:1fr}
+    #entry .clipCoords {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>

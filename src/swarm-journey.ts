@@ -1,27 +1,50 @@
 import type { JourneyView } from "./swarm-location";
 import type { LoadText } from "./swarm-index";
 import { filters, revealResults } from "./swarm-filters";
+import { createStagePointers } from "./swarm-interaction.mjs";
 import { listResistance } from "./swarm-scroll.mjs";
 import { projectShape, subjects, subfields } from "./field-shapes";
 import { animateVisible, compact, reduced, seconds } from "./particle-motion";
 import { canvasRatio } from "./particle-budget";
-import { bound, breakdown, ease, isDiscipline, mix, positions, type Point } from "./journey-layout";
+import {
+  bound,
+  breakdown,
+  ease,
+  isDiscipline,
+  mix,
+  positions,
+  type Point,
+} from "./journey-layout";
 import { issueStyle, type Group, type Item } from "./swarm-layout";
 
 type Anchor = Point & { size: number };
-type Origin = Anchor & { yaw: number; pitch: number; source: HTMLElement; returnTarget?: () => Anchor };
+type Origin = Anchor & {
+  yaw: number;
+  pitch: number;
+  source: HTMLElement;
+  returnTarget?: () => Anchor;
+};
 const stops = [0, 0.38, 0.72, 1];
 const idleAdvanceDelay = 1500;
 const closest = (p: number) =>
-  stops.reduce((j, v, i) => (Math.abs(v - p) < Math.abs(stops[j] - p) ? i : j), 0);
+  stops.reduce(
+    (j, v, i) => (Math.abs(v - p) < Math.abs(stops[j] - p) ? i : j),
+    0,
+  );
 const touch = matchMedia("(pointer: coarse)");
 
-const plainClick = (e: MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+const plainClick = (e: MouseEvent) =>
+  e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
 export function createJourney(
   container: HTMLElement,
   loadText: LoadText,
-  onStep: (key: string, step: number, recordId?: string, within?: string) => boolean,
+  onStep: (
+    key: string,
+    step: number,
+    recordId?: string,
+    within?: string,
+  ) => boolean,
   previousStep: () => number,
   onLeave: () => void,
 ) {
@@ -82,7 +105,9 @@ export function createJourney(
   const back = get(".return"),
     cue = get(".cue"),
     rail = get(".rail");
-  const controls = [...root.querySelectorAll<HTMLButtonElement>(".stops button")];
+  const controls = [
+    ...root.querySelectorAll<HTMLButtonElement>(".stops button"),
+  ];
   const overview = [...container.children].filter(
     (e): e is HTMLElement => e instanceof HTMLElement && e !== root,
   );
@@ -134,10 +159,6 @@ export function createJourney(
     pitch = 0,
     aimYaw = 0,
     aimPitch = 0;
-  const fingers = new Map<number, Point>();
-  let down: Point | undefined,
-    dragged = false,
-    swipe = false;
 
   function cancelIdleAdvance() {
     if (!idleAdvance) return;
@@ -152,7 +173,8 @@ export function createJourney(
     if (view) return;
     idleAdvance = window.setTimeout(() => {
       idleAdvance = 0;
-      if (!root.hidden && !closing && target === stops[0] && progress < 0.03) go(1);
+      if (!root.hidden && !closing && target === stops[0] && progress < 0.03)
+        go(1);
     }, idleAdvanceDelay);
   }
 
@@ -180,7 +202,9 @@ export function createJourney(
     if (row) mountResults(rows.length);
     // Position the native list before it fades in. Its height includes the space
     // vacated by the controls, and the browser clamps the first and last rows.
-    records.scrollTop = row ? row.offsetTop + (row.offsetHeight - records.clientHeight) / 2 : 0;
+    records.scrollTop = row
+      ? row.offsetTop + (row.offsetHeight - records.clientHeight) / 2
+      : 0;
   }
 
   // Keep the way back independent of the list's scroll position and of the
@@ -220,13 +244,18 @@ export function createJourney(
     const nearby = slots
       .map(({ x, y }) => ({ x: x - center.x, y: y - center.y }))
       .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
-    let next = 0, rest = parts[focusedTopic].items.length;
-    wall = cardGroups.map((group) => nearby[group === focusedTopic ? next++ : rest++]);
+    let next = 0,
+      rest = parts[focusedTopic].items.length;
+    wall = cardGroups.map(
+      (group) => nearby[group === focusedTopic ? next++ : rest++],
+    );
   }
 
   function focusTopic(index: number) {
     focusedTopic = index;
-    cards.forEach((card, i) => card.toggleAttribute("data-topic", cardGroups[i] === index));
+    cards.forEach((card, i) =>
+      card.toggleAttribute("data-topic", cardGroups[i] === index),
+    );
     arrangeTitles();
   }
 
@@ -255,7 +284,8 @@ export function createJourney(
     ]
       .filter(Boolean)
       .join(" · ");
-    get(".index").textContent = parts.length + " 个" + label + "  /  " + group.items.length + " 条案件";
+    get(".index").textContent =
+      parts.length + " 个" + label + "  /  " + group.items.length + " 条案件";
     cards = [];
     rows = [];
     cardGroups = [];
@@ -278,9 +308,14 @@ export function createJourney(
         cardGroups.push(index);
         const row = a.cloneNode(true) as HTMLAnchorElement;
         row.querySelector("small")!.textContent = [
-          item.id, item.citation, item.subfield ? subfields[item.subfield] : "待分类",
-          item.category, item.subject,
-        ].filter(Boolean).join(" · ");
+          item.id,
+          item.citation,
+          item.subfield ? subfields[item.subfield] : "待分类",
+          item.category,
+          item.subject,
+        ]
+          .filter(Boolean)
+          .join(" · ");
         meta.textContent = name + "  ·  " + item.id.slice(-4);
         const paper = document.createElement("span");
         paper.className = "paper-name";
@@ -324,10 +359,23 @@ export function createJourney(
 
   function measure(force = false) {
     if (root.hidden) return;
-    const width = stage.clientWidth, nextHeight = root.clientHeight;
+    const width = stage.clientWidth,
+      nextHeight = root.clientHeight;
     const nextH = stage.clientHeight - foot.offsetHeight;
-    const nextRatio = canvasRatio(width, nextHeight, devicePixelRatio, compact.matches);
-    if (!force && w === width && height === nextHeight && h === nextH && ratio === nextRatio) return;
+    const nextRatio = canvasRatio(
+      width,
+      nextHeight,
+      devicePixelRatio,
+      compact.matches,
+    );
+    if (
+      !force &&
+      w === width &&
+      height === nextHeight &&
+      h === nextH &&
+      ratio === nextRatio
+    )
+      return;
     w = width;
     height = nextHeight;
     h = nextH;
@@ -377,17 +425,26 @@ export function createJourney(
       else b.removeAttribute("aria-current");
     });
     get(".cue span").textContent = [
-      touch.matches ? "上滑展开分类 · 双指收拢返回" : "向下滚动展开分类 · 向上滚动返回",
-      touch.matches ? "双指放大或点击分类 · 拖动平移" : "指向分类，向下滚动查看标题 · 拖动平移",
-      touch.matches ? "上滑查看列表 · 点击标题定位" : "向下滚动查看列表 · 指向标题滚动可定位",
-      touch.matches ? "返回" + get(".return span").textContent : "在列表顶部向上滚动返回",
+      touch.matches
+        ? "上滑展开分类 · 双指收拢返回"
+        : "向下滚动展开分类 · 向上滚动返回",
+      touch.matches
+        ? "双指放大或点击分类 · 拖动平移"
+        : "指向分类，向下滚动查看标题 · 拖动平移",
+      touch.matches
+        ? "上滑查看列表 · 点击标题定位"
+        : "向下滚动查看列表 · 指向标题滚动可定位",
+      touch.matches
+        ? "返回" + get(".return span").textContent
+        : "在列表顶部向上滚动返回",
     ][step];
   }
 
   function layer(el: HTMLElement, opacity: number, enabled: boolean) {
     el.style.opacity = String(opacity);
     el.style.pointerEvents = enabled ? "" : "none";
-    if (!enabled && el.contains(document.activeElement)) stage.focus({ preventScroll: true });
+    if (!enabled && el.contains(document.activeElement))
+      stage.focus({ preventScroll: true });
     if (el.inert === enabled) el.inert = !enabled;
   }
 
@@ -404,7 +461,8 @@ export function createJourney(
       searchList("", true);
       measureRows();
     }
-    if (focusedTopic >= 0 && p <= stops[1] && target <= stops[1]) focusTopic(-1);
+    if (focusedTopic >= 0 && p <= stops[1] && target <= stops[1])
+      focusTopic(-1);
     if (selectedRow && p <= stops[2] && target <= stops[2]) positionList();
     const flight = ease(0, 1, entrance);
     const reveal = ease(0.32, 0.97, entrance);
@@ -413,14 +471,19 @@ export function createJourney(
     top.style.opacity = String(reveal);
     foot.style.opacity = String(reveal * (1 - hideCue));
     foot.style.visibility = hideCue === 1 ? "hidden" : "";
-    if (hideCue === 1 && foot.contains(document.activeElement)) stage.focus({ preventScroll: true });
+    if (hideCue === 1 && foot.contains(document.activeElement))
+      stage.focus({ preventScroll: true });
     top.style.transform = `translateY(${(reveal - 1) * 12}px)`;
     foot.style.transform = `translateY(${(1 - reveal) * 14}px) translateY(${hideCue * 100}%)`;
     updateStep();
     const segment = p < stops[1] ? 0 : p < stops[2] ? 1 : 2;
     rail.style.setProperty(
       "--progress",
-      String((segment + (p - stops[segment]) / (stops[segment + 1] - stops[segment])) / 3),
+      String(
+        (segment +
+          (p - stops[segment]) / (stops[segment + 1] - stops[segment])) /
+          3,
+      ),
     );
 
     const spread = ease(0.09, 0.37, p),
@@ -429,7 +492,8 @@ export function createJourney(
     const topicOpacity = ease(0.24, 0.345, p) * (1 - ease(0.435, 0.545, p));
     const titleOpacity = ease(0.591, 0.693, p) * (1 - ease(0.815, 0.919, p));
     const listOpacity = ease(0.79, 0.94, p);
-    const zoom = (0.55 + spread * 0.45 + 0.65 * ease(0.38, 0.605, p)) * topicScale;
+    const zoom =
+      (0.55 + spread * 0.45 + 0.65 * ease(0.38, 0.605, p)) * topicScale;
     const wallZoom = (0.338 + 0.662 * ease(0.54, 0.72, p)) * titleScale;
     const active = atList();
     stage.toggleAttribute("data-list", active);
@@ -441,7 +505,8 @@ export function createJourney(
     listSearch.style.transform = `translateY(${(listOpacity - 1) * 16}px)`;
     records.style.opacity = String(ease(0.825, 0.95, p));
     layer(listView, listOpacity, active);
-    if (active && document.activeElement === stage) (selectedRow ?? records).focus({ preventScroll: true });
+    if (active && document.activeElement === stage)
+      (selectedRow ?? records).focus({ preventScroll: true });
     const drift = (axis: "x" | "y") =>
       mix(
         Math.max(...cluster.map((pt) => Math.abs(pt[axis]))) * zoom,
@@ -451,7 +516,8 @@ export function createJourney(
     limitX = drift("x");
     limitY = drift("y");
     const focus = cluster[focusedTopic];
-    const pull = target >= stops[2] ? ease(stops[1], 0.51, p) * (1 - dissolve) * zoom : 0;
+    const pull =
+      target >= stops[2] ? ease(stops[1], 0.51, p) * (1 - dissolve) * zoom : 0;
     const dx = bound(panX, limitX, -limitX) * spread - (focus?.x ?? 0) * pull;
     const dy = bound(panY, limitY, -limitY) * spread - (focus?.y ?? 0) * pull;
     if (topicOpacity)
@@ -475,7 +541,9 @@ export function createJourney(
         place(
           el,
           near ? mix(x, row.x, align) : (x - w / 2) * displacement + w / 2,
-          near ? mix(y, row.y - scrollY, align) : (y - h / 2) * displacement + h / 2,
+          near
+            ? mix(y, row.y - scrollY, align)
+            : (y - h / 2) * displacement + h / 2,
           mix(wallZoom, near ? 1.18 : 1.48, align),
         );
       });
@@ -483,7 +551,10 @@ export function createJourney(
     if (listOpacity)
       rows.forEach((row, i) => {
         const slide = 1 - ease(0.82 + Math.min(i, 8) * 0.005, 0.98, p);
-        row.style.transform = active || selectedRow ? "" : `translateY(${(32 + Math.min(i, 8) * 11) * slide}px)`;
+        row.style.transform =
+          active || selectedRow
+            ? ""
+            : `translateY(${(32 + Math.min(i, 8) * 11) * slide}px)`;
       });
 
     if (hasParticles) {
@@ -500,17 +571,22 @@ export function createJourney(
       ctx.clip();
     }
     ctx.translate(mix(origin.x, w / 2, flight), mix(origin.y, cy, flight));
-    const size = mix(origin.size, Math.min(w * 0.305, h * 0.375), flight) * (1 + 1.06 * ease(0, 0.245, p));
-    if (p < 0.635) paintParticles(size, flight, zoom, wallZoom, dissolve, dx, dy);
+    const size =
+      mix(origin.size, Math.min(w * 0.305, h * 0.375), flight) *
+      (1 + 1.06 * ease(0, 0.245, p));
+    if (p < 0.635)
+      paintParticles(size, flight, zoom, wallZoom, dissolve, dx, dy);
     if (p > 0.505) {
-      ctx.globalAlpha = ease(0.505, 0.56, p) * (1 - ease(0.594, 0.671, p)) * 0.85;
+      ctx.globalAlpha =
+        ease(0.505, 0.56, p) * (1 - ease(0.594, 0.671, p)) * 0.85;
       wall.forEach(({ x, y }, i) => {
         ctx.save();
         ctx.fillStyle = accents[cardGroups[i]];
         ctx.translate(x * wallZoom + dx, y * wallZoom + dy);
         ctx.scale(wallZoom, wallZoom);
         for (let line = 0; line < 4; line++) {
-          const width = line === 0 ? 80 : line === 3 ? 90 + ((i * 33) % 90) : 185;
+          const width =
+            line === 0 ? 80 : line === 3 ? 90 + ((i * 33) % 90) : 185;
           for (let u = 0; u < width; u += 56) {
             ctx.fillRect(u - 93, -37 + line * 23, Math.min(49, width - u), 3.1);
           }
@@ -521,11 +597,21 @@ export function createJourney(
     ctx.restore();
   }
 
-  function paintParticles(size: number, flight: number, zoom: number,
-    wallZoom: number, dissolve: number, dx: number, dy: number) {
+  function paintParticles(
+    size: number,
+    flight: number,
+    zoom: number,
+    wallZoom: number,
+    dissolve: number,
+    dx: number,
+    dy: number,
+  ) {
     const p = progress;
     const split = ease(0.14, 0.32, p);
-    const paths = Array.from({ length: split ? 8 * parts.length : 8 }, () => new Path2D());
+    const paths = Array.from(
+      { length: split ? 8 * parts.length : 8 },
+      () => new Path2D(),
+    );
     const time = seconds;
     const density = mix(0.42, 1, flight) * (1 - 0.55 * ease(0.1, 0.32, p));
     const radiusScale = mix(0.7, 1, flight);
@@ -551,15 +637,22 @@ export function createJourney(
           const ring = 0.76 + 0.4 * phase + 0.14 * seed ** 6 + 0.046 * wave;
           const weight = Math.min(1, Math.sqrt(parts[k].items.length / 12));
           const size = cluster.length < 4 && !mobile ? 1.32 : 1;
-          const rx = (77 + weight * 14 + Math.max(0, parts[k].name.length - 5) * 5) * size;
+          const rx =
+            (77 + weight * 14 + Math.max(0, parts[k].name.length - 5) * 5) *
+            size;
           const ry = (51 + weight * 7) * size;
           const tx = rx * ring * Math.cos(angle);
           const ty =
-            ry * ring * Math.sin(angle) + tx * (0.14 * Math.cos(k * 4.3 + time * 0.21) + 0.065 * wave);
+            ry * ring * Math.sin(angle) +
+            tx * (0.14 * Math.cos(k * 4.3 + time * 0.21) + 0.065 * wave);
           const swirl = release * (1 - release);
           x = mix(x, (point.x + tx) * zoom, release) - swirl * point.y * 0.72;
           y = mix(y, (point.y + ty) * zoom, release) + swirl * point.x * 0.72;
-          r = mix(r, (0.49 + 0.126 * l + 0.21 * weight) * Math.min(zoom, 1.3), release);
+          r = mix(
+            r,
+            (0.49 + 0.126 * l + 0.21 * weight) * Math.min(zoom, 1.3),
+            release,
+          );
           if (dissolve) {
             const j = i % wall.length;
             const line = Math.floor(i / wall.length) % 4;
@@ -567,7 +660,11 @@ export function createJourney(
             const width = line === 0 ? 82 : line === 3 ? 130 : 190;
             const travel = ease(0.415 + 0.052 * seed, 0.53 + 0.04 * seed, p);
             x = mix(x, (wall[j].x - 94 + u * width) * wallZoom, travel);
-            y = mix(y, (wall[j].y - 37 + line * 23 + wave * 2) * wallZoom, travel);
+            y = mix(
+              y,
+              (wall[j].y - 37 + line * 23 + wave * 2) * wallZoom,
+              travel,
+            );
             r = mix(r, 1.02, travel);
           }
           x += dx;
@@ -584,7 +681,10 @@ export function createJourney(
     paths.forEach((path, i) => {
       if (split && i % 8 === 0) {
         const accent = accents[i / 8];
-        ctx.fillStyle = split === 1 ? accent : `color-mix(in oklab, ${tone}, ${accent} ${split * 100}%)`;
+        ctx.fillStyle =
+          split === 1
+            ? accent
+            : `color-mix(in oklab, ${tone}, ${accent} ${split * 100}%)`;
       }
       ctx.globalAlpha = (0.2 + 0.11 * (i % 8)) * (1 - ease(0.535, 0.635, p));
       ctx.fill(path);
@@ -600,14 +700,25 @@ export function createJourney(
     const dt = bound(now - lastTime, 48, 1);
     lastTime = now;
     if (!closing || progress === 0) {
-      entrance = reduced.matches ? Number(!closing) : bound(entrance + dt / (closing ? -525 : 735));
+      entrance = reduced.matches
+        ? Number(!closing)
+        : bound(entrance + dt / (closing ? -525 : 735));
     }
-    const approach = (a: number, b: number, tolerance: number, speed: number) =>
-      reduced.matches || Math.abs(a - b) < tolerance ? b : mix(a, b, 1 - Math.exp(-dt / speed));
+    const approach = (
+      a: number,
+      b: number,
+      tolerance: number,
+      speed: number,
+    ) =>
+      reduced.matches || Math.abs(a - b) < tolerance
+        ? b
+        : mix(a, b, 1 - Math.exp(-dt / speed));
     if (entrance === 1 || closing) {
       const eased = approach(progress, target, 0.00075, closing ? 88 : 114);
       const delta = dt / (closing ? 520 : 1000);
-      progress = reduced.matches ? eased : bound(eased, progress + delta, progress - delta);
+      progress = reduced.matches
+        ? eased
+        : bound(eased, progress + delta, progress - delta);
     }
     yaw = approach(yaw, aimYaw, 0.001, 110);
     pitch = approach(pitch, aimPitch, 0.001, 110);
@@ -633,8 +744,13 @@ export function createJourney(
     if (closing) return;
     cancelIdleAdvance();
     clearTimeout(settle);
+    pointers.clear();
     index = bound(index, 3);
-    if (!restoring && !onStep(groupKey, index, row?.dataset.id, index === 3 ? within : "")) return;
+    if (
+      !restoring &&
+      !onStep(groupKey, index, row?.dataset.id, index === 3 ? within : "")
+    )
+      return;
     updateReturn();
     if (!restoring) zoomUntil = 0;
     retreat = 0;
@@ -646,7 +762,10 @@ export function createJourney(
     }
     if (index === 0) remember(-1);
     if (index === 3) resetList = false;
-    else if (from === 3) resetList = true;
+    else if (from === 3) {
+      filter.cancel();
+      resetList = true;
+    }
     if (row) positionList(row);
     if (index < 3 && !selectedRow) records.scrollTop = 0;
     target = stops[index];
@@ -673,7 +792,9 @@ export function createJourney(
       return;
     }
     if (!selectedRow) {
-      const link = document.elementFromPoint(x, y)?.closest<HTMLAnchorElement>(".records > a");
+      const link = document
+        .elementFromPoint(x, y)
+        ?.closest<HTMLAnchorElement>(".records > a");
       markRow(link ?? rows.find((row) => row === document.activeElement));
     }
     goBack();
@@ -705,15 +826,20 @@ export function createJourney(
       }
       if (from < 2 || target + amount > stops[from] - 0.025) return false;
       if (from === 2 && currentTopic < 0) {
-        const card = document.elementFromPoint(x, y)?.closest<HTMLElement>(".headlines a");
+        const card = document
+          .elementFromPoint(x, y)
+          ?.closest<HTMLElement>(".headlines a");
         if (card) remember(cards.indexOf(card));
       }
       goBack();
     } else {
       if (topics.inert && headlines.inert) return false;
       const toList = from === 2 && progress >= 0.67;
-      if (target + amount < stops[step] + (toList ? 0.003 : 0.025)) return false;
-      const node = document.elementFromPoint(x, y)?.closest<HTMLElement>(".topics button, .headlines a");
+      if (target + amount < stops[step] + (toList ? 0.003 : 0.025))
+        return false;
+      const node = document
+        .elementFromPoint(x, y)
+        ?.closest<HTMLElement>(".topics button, .headlines a");
       const topic = node ? labels.indexOf(node) : -1;
       const row = node ? rows[cards.indexOf(node)] : undefined;
       if (topic >= 0) openTopic(topic);
@@ -747,7 +873,8 @@ export function createJourney(
       const offset = target - stops[index];
       // A single wheel detent is enough to move forward or back, while
       // small trackpad tails near a stop stay anchored to that stop.
-      const adjust = Math.sign(offset) === Math.sign(amount) && Math.abs(offset) > 0.048;
+      const adjust =
+        Math.sign(offset) === Math.sign(amount) && Math.abs(offset) > 0.048;
       go(index + (adjust ? Math.sign(offset) : 0));
     }, 305);
     request();
@@ -765,12 +892,18 @@ export function createJourney(
       if (form.contains(e.target as Node)) return;
       cancelIdleAdvance();
       const inList = atList() && !e.ctrlKey;
-      const dy = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? h : 1);
+      const dy =
+        e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? h : 1);
       const amount = e.ctrlKey ? -dy / 360 : dy / 1880;
       const horizontal = Math.abs(e.deltaX) > Math.abs(dy);
       if (target === 1 && horizontal) return;
-      if (inList && (dy > 0 || records.scrollTop > 0)) cancelPull(performance.now());
-      if (!horizontal && !(inList && dy < 0 && records.scrollTop > 0) && zoomAt(amount, e.clientX, e.clientY)) {
+      if (inList && (dy > 0 || records.scrollTop > 0))
+        cancelPull(performance.now());
+      if (
+        !horizontal &&
+        !(inList && dy < 0 && records.scrollTop > 0) &&
+        zoomAt(amount, e.clientX, e.clientY)
+      ) {
         e.preventDefault();
         return;
       }
@@ -792,35 +925,55 @@ export function createJourney(
   // Only a fresh pull starting at the top can leave a touch scroller.
   // Swiping upward from the title wall opens the list in one gesture.
   let touchStart: (Point & { time: number; list: boolean }) | undefined;
-  stage.addEventListener("touchstart", (event) => {
-    touchStart = undefined;
-    if (event.touches.length !== 1 || form.contains(event.target as Node)) return;
-    cancelIdleAdvance();
-    if (atList() ? records.scrollTop > 0 : step !== 2 || progress < 0.67 || target !== stops[2]) return;
-    const { clientX: x, clientY: y } = event.touches[0];
-    touchStart = { x, y, time: performance.now(), list: atList() };
-  }, { passive: true });
-  stage.addEventListener("touchmove", (event) => {
-    if (!touchStart || event.touches.length !== 1) return;
-    const { x, y, time, list } = touchStart;
-    const dx = event.touches[0].clientX - x, dy = event.touches[0].clientY - y;
-    if (list) {
-      if (records.scrollTop > 0 || dy < 0) {
-        touchStart = undefined;
-        cancelPull();
-        return;
-      }
-      if (event.cancelable) event.preventDefault();
-      pullList(dy / 112, x, y);
-      if (!atList()) touchStart = undefined;
-    } else if (dy < -56 && -dy > Math.abs(dx) * 1.8 && performance.now() - time < 340) {
-      const card = document.elementFromPoint(x, y)?.closest<HTMLElement>(".headlines a");
-      go(3, card ? rows[cards.indexOf(card)] : undefined);
+  stage.addEventListener(
+    "touchstart",
+    (event) => {
       touchStart = undefined;
-      fingers.clear();
-      stage.removeAttribute("data-drag");
-    }
-  }, { passive: false });
+      if (event.touches.length !== 1 || form.contains(event.target as Node))
+        return;
+      cancelIdleAdvance();
+      if (
+        atList()
+          ? records.scrollTop > 0
+          : step !== 2 || progress < 0.67 || target !== stops[2]
+      )
+        return;
+      const { clientX: x, clientY: y } = event.touches[0];
+      touchStart = { x, y, time: performance.now(), list: atList() };
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    "touchmove",
+    (event) => {
+      if (!touchStart || event.touches.length !== 1) return;
+      const { x, y, time, list } = touchStart;
+      const dx = event.touches[0].clientX - x,
+        dy = event.touches[0].clientY - y;
+      if (list) {
+        if (records.scrollTop > 0 || dy < 0) {
+          touchStart = undefined;
+          cancelPull();
+          return;
+        }
+        if (event.cancelable) event.preventDefault();
+        pullList(dy / 112, x, y);
+        if (!atList()) touchStart = undefined;
+      } else if (
+        dy < -56 &&
+        -dy > Math.abs(dx) * 1.8 &&
+        performance.now() - time < 340
+      ) {
+        const card = document
+          .elementFromPoint(x, y)
+          ?.closest<HTMLElement>(".headlines a");
+        go(3, card ? rows[cards.indexOf(card)] : undefined);
+        touchStart = undefined;
+        pointers.clear();
+      }
+    },
+    { passive: false },
+  );
   function endTouch() {
     if (touchStart?.list) cancelPull();
     touchStart = undefined;
@@ -828,50 +981,54 @@ export function createJourney(
   stage.addEventListener("touchend", endTouch);
   stage.addEventListener("touchcancel", endTouch);
 
-  stage.onpointerdown = (e) => {
-    if (e.button !== 0 || closing || form.contains(e.target as Node) || (atList() && e.pointerType !== "touch")) return;
-    cancelIdleAdvance();
-    dragged = false;
-    swipe = e.pointerType === "touch" && progress < 0.23;
-    down = { x: e.clientX, y: e.clientY };
-    fingers.set(e.pointerId, down);
-    if (atList()) return;
-    const node = (e.target as HTMLElement).closest("a,button") ?? stage;
-    node.setPointerCapture(e.pointerId);
-  };
-  stage.onpointermove = (e) => {
-    const prev = fingers.get(e.pointerId);
-    if (!prev) {
+  const pointers = createStagePointers({
+    isClosing: () => closing,
+    atList,
+    getProgress: () => progress,
+    inForm: (target: EventTarget | null) => form.contains(target as Node),
+    isListTouchPull: () => !!touchStart?.list,
+    onStart: cancelIdleAdvance,
+    onCapture: (e: PointerEvent) => {
+      const node = (e.target as HTMLElement).closest("a,button") ?? stage;
+      node.setPointerCapture(e.pointerId);
+    },
+    onHover: (e: PointerEvent) => {
       if (progress < 0.22 && e.pointerType !== "touch" && !reduced.matches) {
         aimYaw = (e.clientX / w - 0.5) * 0.76;
-        aimPitch = ((cy + root.getBoundingClientRect().top - e.clientY) / h) * 0.64;
+        aimPitch =
+          ((cy + root.getBoundingClientRect().top - e.clientY) / h) * 0.64;
         request();
       }
-      return;
-    }
-    if (atList() && fingers.size === 1) return;
-    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5 && fingers.size === 1) return;
-    dragged = true;
-    stage.toggleAttribute("data-drag", true);
-    fingers.delete(e.pointerId);
-    const other = fingers.values().next().value;
-    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (other) {
-      const distance = (x: number, y: number) => Math.hypot(x - other.x, y - other.y);
-      const amount = (distance(e.clientX, e.clientY) - distance(prev.x, prev.y)) / 540;
-      if (!zoomAt(amount, (e.clientX + other.x) / 2, (e.clientY + other.y) / 2)) advance(amount);
-    } else if (swipe) {
-      advance((prev.y - e.clientY) / 570);
-    } else pan(e.clientX - prev.x, e.clientY - prev.y);
-  };
-  stage.onlostpointercapture = (e: PointerEvent) => {
-    fingers.delete(e.pointerId);
-    if (!fingers.size) stage.removeAttribute("data-drag");
-  };
+    },
+    onDragChange: (active: boolean) =>
+      stage.toggleAttribute("data-drag", active),
+    onPinch: (amount: number, x: number, y: number) => {
+      if (!zoomAt(amount, x, y)) advance(amount);
+    },
+    onSwipe: advance,
+    onPan: pan,
+    onCancelPull: () => cancelPull(),
+  });
+  stage.onpointerdown = pointers.onPointerDown;
+  stage.onpointermove = pointers.onPointerMove;
+  stage.onlostpointercapture = (e: PointerEvent) =>
+    pointers.onPointerRelease(e.pointerId);
+  window.addEventListener(
+    "pointerup",
+    (e) => pointers.onPointerRelease(e.pointerId),
+    true,
+  );
+  window.addEventListener(
+    "pointercancel",
+    (e) => pointers.onPointerRelease(e.pointerId),
+    true,
+  );
+  window.addEventListener("blur", pointers.clear);
   stage.addEventListener(
     "click",
     (e) => {
-      if (!dragged || !e.detail || progress === 1) return;
+      if (!pointers.shouldSuppressClick() || !e.detail || progress === 1)
+        return;
       e.preventDefault();
       e.stopPropagation();
     },
@@ -882,7 +1039,14 @@ export function createJourney(
     if (node.matches(":focus-visible")) center(node);
   });
   root.onkeydown = (e) => {
-    if (form.contains(e.target as Node) || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (
+      form.contains(e.target as Node) ||
+      e.isComposing ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey
+    )
+      return;
     if (atList() && !["ArrowLeft", "Home"].includes(e.key)) {
       if (
         !records.contains(e.target as Node) &&
@@ -891,8 +1055,13 @@ export function createJourney(
         records.focus({ preventScroll: true });
       return;
     }
-    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === "ArrowDown") go(closest(target) + 1);
-    else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "ArrowUp") {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === "ArrowDown")
+      go(closest(target) + 1);
+    else if (
+      e.key === "ArrowLeft" ||
+      e.key === "PageUp" ||
+      e.key === "ArrowUp"
+    ) {
       goBack();
     } else if (e.key === "Home") go(0);
     else if (e.key === "End") go(3);
@@ -900,12 +1069,13 @@ export function createJourney(
     e.preventDefault();
   };
   controls.forEach((b, i) => (b.onclick = () => go(i)));
-  cue.onclick = () => step === 3 ? goBack() : go(step + 1);
+  cue.onclick = () => (step === 3 ? goBack() : go(step + 1));
 
   function finish() {
     if (root.hidden) return;
     cancelIdleAdvance();
     cancelPull();
+    filter.cancel();
     document.body.insertBefore(footer, afterFooter);
     footer.inert = !!dialog?.open;
     cancelAnimationFrame(raf);
@@ -914,10 +1084,14 @@ export function createJourney(
     root.hidden = true;
     container.removeAttribute("data-covered");
     for (const node of overview) node.inert = false;
-    if (origin.source instanceof HTMLCanvasElement) origin.source.style.visibility = "";
-    fingers.clear();
-    stage.removeAttribute("data-drag");
-    if (isOpen()) (origin.source.closest("button") ?? origin.source).focus({ preventScroll: true });
+    if (origin.source instanceof HTMLCanvasElement)
+      origin.source.style.visibility = "";
+    touchStart = undefined;
+    pointers.reset();
+    if (isOpen())
+      (origin.source.closest("button") ?? origin.source).focus({
+        preventScroll: true,
+      });
   }
 
   function leave(navigate = true) {
@@ -941,13 +1115,16 @@ export function createJourney(
   }
 
   back.onclick = goBack;
-  get(".exit").onclick = () => dialog ? dialog.close() : leave();
+  get(".exit").onclick = () => (dialog ? dialog.close() : leave());
   dialog?.addEventListener("close", finish);
   new MutationObserver(() => {
     if (root.hidden) return;
     colorize();
     request();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
   new ResizeObserver(() => measure()).observe(stage);
   animateVisible(canvas, () => {
     if (!root.hidden && !raf && progress < 0.671) paint();
@@ -956,6 +1133,8 @@ export function createJourney(
   function enter(group: Group, from: Origin, view?: JourneyView) {
     if (!root.hidden) return;
     closing = false;
+    touchStart = undefined;
+    pointers.reset();
     currentCard = currentTopic = -1;
     focusedTopic = -1;
     zoomUntil = 0;
@@ -966,16 +1145,29 @@ export function createJourney(
     entrance = reduced.matches || view ? 1 : 0;
     step = -1;
     resetList = false;
-    aimYaw = aimPitch = yaw = pitch = progress = target = panX = panY = goalX = goalY = 0;
+    aimYaw =
+      aimPitch =
+      yaw =
+      pitch =
+      progress =
+      target =
+      panX =
+      panY =
+      goalX =
+      goalY =
+        0;
     if (view) progress = target = stops[view.step];
     build(group);
-    searchList(view?.step === 3 ? view.within ?? "" : "", true);
+    searchList(view?.step === 3 ? (view.within ?? "") : "", true);
     for (const node of overview) node.inert = true;
-    if (from.source instanceof HTMLCanvasElement) from.source.style.visibility = "hidden";
+    if (from.source instanceof HTMLCanvasElement)
+      from.source.style.visibility = "hidden";
     // Discard the previous group's DOM while hidden, before measuring the new one.
     root.hidden = false;
     origin = { ...from, y: from.y - root.getBoundingClientRect().top };
-    positionList(rows.find((row) => !row.hidden && row.dataset.id === view?.recordId));
+    positionList(
+      rows.find((row) => !row.hidden && row.dataset.id === view?.recordId),
+    );
     stage.focus({ preventScroll: true });
     lastTime = performance.now();
     measure(true);
@@ -986,11 +1178,20 @@ export function createJourney(
     if (root.hidden || closing || key !== groupKey) return false;
     if (view.step === 3) {
       searchList(view.within ?? "", true);
-      positionList(rows.find((row) => !row.hidden && row.dataset.id === view.recordId));
+      positionList(
+        rows.find((row) => !row.hidden && row.dataset.id === view.recordId),
+      );
     }
     go(view.step, undefined, true);
     return true;
   }
 
-  return { enter, restore, reset: finish, leave: () => leave(false), back: goBack };
+  return {
+    enter,
+    restore,
+    reset: finish,
+    leave: () => leave(false),
+    back: goBack,
+    cancelPending: () => filter.cancel(),
+  };
 }

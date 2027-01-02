@@ -1,3 +1,4 @@
+import "./record.css";
 import {
   describe,
   fileType,
@@ -167,7 +168,7 @@ export function initReader(root: HTMLElement) {
   function show(node: HTMLElement) {
     body.replaceChildren(node);
     body.scrollTo(0, 0);
-    const mark = node.querySelector("mark");
+    const mark = node.querySelector("pre > mark");
     if (mark)
       body.scrollTop =
         mark.getBoundingClientRect().top -
@@ -414,6 +415,21 @@ export function initReader(root: HTMLElement) {
         ...describe(file.url!),
       })),
     );
+    // Cards hydrate independently of the reader, so delegate clicks.
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>(
+        ".evidenceRecord a[data-record-file]",
+      );
+      if (!link) return;
+      const index = files.findIndex(
+        (file) =>
+          file.evidence === link.dataset.evidence &&
+          file.url === link.dataset.recordFile,
+      );
+      if (index >= 0) select(index);
+    });
     for (const link of document.querySelectorAll<HTMLAnchorElement>(
       ".openFiles",
     )) {

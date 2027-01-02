@@ -406,29 +406,87 @@ export function reconcile(prs, snapshot, observations) {
 }
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const gitEnv = {
+  ...process.env,
+  GIT_NO_LAZY_FETCH: "1",
+  GIT_NO_REPLACE_OBJECTS: "1",
+};
 const git = (...args) =>
-  execFileSync("git", ["-C", root, ...args], { encoding: "utf8", maxBuffer });
-const readAt = (head, path) => JSON.parse(git("show", head + ":" + path));
-function loadRecords(head, paths, dir) {
-  return registryPaths(paths, dir).flatMap((f) => readAt(head, f));
-}
+  execFileSync("git", ["-C", root, ...args], {
+    encoding: "utf8",
+    maxBuffer,
+    env: gitEnv,
+  });
 
 function quietGit(...args) {
   const r = spawnSync("git", ["-C", root, ...args], {
     encoding: "utf8",
     maxBuffer,
+    env: gitEnv,
   });
   if (r.error) throw r.error;
   return r.status === 0 ? r.stdout : null;
 }
 
-function observe(pr, head, byPath) {
+function createInspector() {
+  const commits = new Map();
+  const blobs = new Map();
+  const verifiedBlobs = new Set();
+
+  const isCommit = (oid) => {
+    if (!oidPattern.test(oid ?? "")) return false;
+    const key = oid.toLowerCase();
+    if (commits.has(key)) return commits.get(key);
+    // Reject trees, blobs, annotated tags, missing objects, and 40-hex ref names
+    // pointing to a different commit.
+    const ok =
+      quietGit("cat-file", "-t", oid)?.trim() === "commit" &&
+      quietGit(
+        "rev-parse",
+        "--verify",
+        "--end-of-options",
+        oid + "^{commit}",
+      )?.trim() === key;
+    commits.set(key, ok);
+    return ok;
+  };
+
+  const regularBlob = (commit, path) => {
+    if (!isCommit(commit)) return null;
+    const key = commit.toLowerCase();
+    const cacheKey = key + "\0" + path;
+    if (blobs.has(cacheKey)) return blobs.get(cacheKey);
+    const out = quietGit(
+      "--literal-pathspecs",
+      "ls-tree",
+      "-z",
+      key,
+      "--",
+      path,
+    );
+    const match = out
+      ? /^100(?:644|755) blob ([a-f0-9]{40})\t([^\0]+)\0$/.exec(out)
+      : null;
+    let blob = match && match[2] === path ? match[1] : null;
+    if (blob && !verifiedBlobs.has(blob)) {
+      // ls-tree can report a blob OID even when the blob object itself is absent.
+      if (quietGit("cat-file", "-t", blob)?.trim() === "blob")
+        verifiedBlobs.add(blob);
+      else blob = null;
+    }
+    blobs.set(cacheKey, blob);
+    return blob;
+  };
+
+  return { isCommit, regularBlob };
+}
+
+function observe(pr, head, byPath, inspector = createInspector()) {
   const oid = pr.mergeCommit?.oid;
-  if (!oidPattern.test(oid ?? "")) return { included: false };
+  if (!inspector.isCommit(oid)) return { included: false };
+  const commit = oid.toLowerCase();
   const included =
-    spawnSync("git", ["-C", root, "merge-base", "--is-ancestor", oid, head], {
-      stdio: "ignore",
-    }).status === 0;
+    quietGit("merge-base", "--is-ancestor", commit, head) !== null;
   if (!included) return { included };
   const diff = quietGit(
     "diff",
@@ -438,8 +496,8 @@ function observe(pr, head, byPath) {
     "--diff-filter=A",
     "--find-renames",
     "-z",
-    oid + "^",
-    oid,
+    commit + "^",
+    commit,
     "--",
     "submissions/",
   );
@@ -453,19 +511,12 @@ function observe(pr, head, byPath) {
   for (const path of docs) {
     const candidates = byPath.get(path);
     if (!candidates?.length) continue;
-    const mergedBlob = quietGit(
-      "rev-parse",
-      "--verify",
-      oid + ":" + path,
-    )?.trim();
+    const mergedBlob = inspector.regularBlob(commit, path);
     if (!mergedBlob) continue;
     for (const e of candidates) {
       const m = material(e.materials);
-      const sourceBlob = quietGit(
-        "rev-parse",
-        "--verify",
-        m.oid + ":" + path,
-      )?.trim();
+      if (!m) continue;
+      const sourceBlob = inspector.regularBlob(m.oid, path);
       if (sourceBlob && sourceBlob === mergedBlob) matches.add(e.id);
     }
   }
@@ -503,9 +554,16 @@ function main() {
     "--end-of-options",
     args.ref + "^{commit}",
   ).trim();
-  const paths = git("ls-tree", "-r", "--name-only", "-z", head)
-    .split("\0")
-    .filter(Boolean);
+  const headFiles = new Map();
+  for (const entry of git("ls-tree", "-r", "-z", head).split("\0")) {
+    const match = /^100(?:644|755) blob ([a-f0-9]{40})\t([^\0]+)$/.exec(entry);
+    if (match) headFiles.set(match[2], match[1]);
+  }
+  const paths = [...headFiles.keys()];
+  const readBlob = (path) => git("cat-file", "blob", headFiles.get(path));
+  const readAt = (path) => JSON.parse(readBlob(path));
+  const loadRecords = (dir) => registryPaths(paths, dir).flatMap(readAt);
+  if (!headFiles.has("README.md")) throw Error("当前快照缺少 README.md");
   const { prs, scope } =
     args.input !== undefined
       ? {
@@ -515,22 +573,23 @@ function main() {
       : readMergedHistory(repo, limit);
   if (!Array.isArray(prs)) throw Error("PR 输入须为 JSON 数组");
   const snapshot = {
-    readme: git("show", head + ":README.md"),
-    cases: loadRecords(head, paths, "cases"),
-    evidence: loadRecords(head, paths, "evidence"),
-    events: loadRecords(head, paths, "events"),
+    readme: readBlob("README.md"),
+    cases: loadRecords("cases"),
+    evidence: loadRecords("evidence"),
+    events: loadRecords("events"),
     readerMappingRequired: readerPolicy(paths),
-    readers: paths.includes("data/reader-sources.json")
-      ? readAt(head, "data/reader-sources.json")
+    readers: headFiles.has("data/reader-sources.json")
+      ? readAt("data/reader-sources.json")
       : {},
-    legacy: paths.includes("scripts/legacy-readers.json")
-      ? readAt(head, "scripts/legacy-readers.json")
+    legacy: headFiles.has("scripts/legacy-readers.json")
+      ? readAt("scripts/legacy-readers.json")
       : { files: [], evidence: [] },
     files: paths,
   };
   const byPath = indexMaterials(snapshot.evidence);
+  const inspector = createInspector();
   const observations = new Map(
-    prs.map((p) => [p.number, observe(p, head, byPath)]),
+    prs.map((p) => [p.number, observe(p, head, byPath, inspector)]),
   );
   const rows = reconcile(prs, snapshot, observations);
   const counts = { ok: 0, attention: 0, uncertain: 0 };

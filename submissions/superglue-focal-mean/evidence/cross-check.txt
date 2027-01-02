@@ -1,0 +1,4 @@
+Independent implementation cross-check, not selected as the target repository.
+Niantic Labs map-free-reloc fixed commit 8f93835bc6b74520918ae97ad1260bc2eef92918, lib/models/matching/pose_solver.py line 43, uses the four diagonal entries K0.fx, K1.fy, K0.fy, K1.fx in its RANSAC threshold mean.
+URL https://github.com/nianticlabs/map-free-reloc/blob/8f93835bc6b74520918ae97ad1260bc2eef92918/lib/models/matching/pose_solver.py#L40-L45
+This supports the set-of-four correction but is not used as the selected paper's authority. Its source SHA-256 is 24ad39bb77561a8f162a0f9543df02464723926b3a2e0a6f9798d75cd867f0d2.

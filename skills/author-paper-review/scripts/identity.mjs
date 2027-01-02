@@ -46,10 +46,17 @@ export function arxivVersion(value) {
   if (
     url &&
     ["arxiv.org", "www.arxiv.org", "export.arxiv.org"].includes(url.hostname)
-  )
-    id = url.pathname
-      .replace(/^\/(?:abs|pdf|html)\//i, "")
-      .replace(/(?:\.pdf|\/)$/i, "");
+  ) {
+    try {
+      id = decodeURIComponent(
+        url.pathname
+          .replace(/^\/(?:abs|pdf|html)\//i, "")
+          .replace(/(?:\.pdf|\/)$/i, ""),
+      );
+    } catch {
+      return;
+    }
+  }
   if (/^(?:\d{4}\.\d{4,5}|[a-z][\w.-]*\/\d{7})(?:v\d+)?$/i.test(id))
     return id.toLowerCase();
 }

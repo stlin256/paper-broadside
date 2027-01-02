@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000025",
+    "title": "OGBench: Benchmarking Offline Goal-Conditioned RL",
+    "journal": "ICLR 2025",
+    "published": "2025-05-01",
+    "paperUrl": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/ecd92623ac899357312aaa8915853699-Abstract-Conference.html",
+    "category": "具身与机器人",
+    "claim": "附录 F 的目标条件行为克隆（GCBC）从同一轨迹的候选时刻中等概率抽取目标。公开复现配置先在连续区间取点，再取最近整数。有三个候选时，中间时刻的概率约为 50%，两端各约 25%。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "原实验使用了哪一版抽样器？固定其他训练条件，改成等概率抽取整数后，任务成功率和不同随机种子间的波动会怎样变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

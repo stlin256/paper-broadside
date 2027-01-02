@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2027-000033",
+    "title": "RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+    "journal": "NeurIPS 2024 Datasets and Benchmarks",
+    "published": "2024-12-10",
+    "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2024/file/27245589131d17368cccdfa990cbf16e-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "category": "公式与实现",
+    "claim": "RAGChecker 论文附录 B.3 将相关与无关噪声敏感度写成独立集合占比，但官方固定提交代码 computation.py 第 115 行执行 irrelevant_faithful &= ~relevant_faithful 强制互斥，导致同时被两类检索块支持的错误声明只计入相关类。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-02",
+    "updated": "2027-01-02",
+    "questions": [
+      {
+        "text": "在 RAGChecker 原始 4,162 条基准及论文主表对应的检查器输出中，有多少比例的错误声明同时被相关块与无关块蕴含，修正互斥规则后主表数值与排名变化多少？",
+        "resolved": false
+      }
+    ]
+  }
+]

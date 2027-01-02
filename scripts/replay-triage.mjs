@@ -11,6 +11,8 @@ import { tmpdir } from "node:os";
 import { posix, join } from "node:path";
 import { parseSections, parseSubmission } from "../src/submission.mjs";
 import { parseFigures } from "../src/figures.mjs";
+import { parseExcerpts } from "../src/excerpts.mjs";
+import inFlight from "./in-flight-submissions.json" with { type: "json" };
 import {
   arxivFromDoi,
   arxivVersion,
@@ -52,7 +54,11 @@ function openFence(line) {
   const match = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
   if (!match) return null;
   if (match[1][0] === "`" && match[2].includes("`")) return null;
-  return { char: match[1][0], len: match[1].length };
+  return {
+    char: match[1][0],
+    len: match[1].length,
+    hasInfo: match[2].trim().length > 0,
+  };
 }
 function isClosingFence(line, fence) {
   const match = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
@@ -74,27 +80,92 @@ function stripFences(text) {
   }
   return out.join("\n");
 }
+function fenceDefects(lines, fromLine) {
+  let fence = null;
+  let swallowed = 0;
+  for (let i = fromLine; i < lines.length; i++) {
+    const line = lines[i];
+    if (!fence) {
+      fence = openFence(line);
+    } else if (isClosingFence(line, fence)) {
+      fence = null;
+    } else {
+      const inner = openFence(line);
+      if (
+        inner &&
+        inner.hasInfo &&
+        inner.char === fence.char &&
+        inner.len >= fence.len
+      )
+        swallowed++;
+    }
+  }
+  return [fence ? 1 : 0, swallowed];
+}
+function isBetterFenceParse(a, b) {
+  return a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+}
+function commentCloses(lines, lineIdx, afterOpenCol) {
+  if (lines[lineIdx].indexOf("-->", afterOpenCol) >= 0) return true;
+  let endLine = -1;
+  let endCol = -1;
+  for (let i = lineIdx + 1; i < lines.length; i++) {
+    const col = lines[i].indexOf("-->");
+    if (col >= 0) {
+      endLine = i;
+      endCol = col;
+      break;
+    }
+  }
+  if (endLine < 0) return false;
+  let fence = null;
+  let fenceStart = -1;
+  let sawClosedFence = false;
+  let openerAfterClosedFence = false;
+  for (let i = lineIdx + 1; i <= endLine; i++) {
+    const line = lines[i];
+    if (!fence) {
+      const opened = openFence(line);
+      if (opened) {
+        fence = opened;
+        fenceStart = i;
+        continue;
+      }
+      if (sawClosedFence) {
+        const prefix = i === endLine ? line.slice(0, endCol) : line;
+        if (prefix.includes("<!--")) openerAfterClosedFence = true;
+      }
+    } else if (i < endLine && isClosingFence(line, fence)) {
+      fence = null;
+      fenceStart = -1;
+      sawClosedFence = true;
+      openerAfterClosedFence = false;
+    }
+  }
+  if (!fence) return !(sawClosedFence && openerAfterClosedFence);
+  const keepFence = fenceDefects(lines, fenceStart);
+  const closeComment = fenceDefects(lines, endLine + 1);
+  return isBetterFenceParse(closeComment, keepFence);
+}
 function stripCommentsAndFences(md) {
-  const text = md.replace(/\r/g, "");
-  const lines = text.split("\n");
+  const lines = md.replace(/\r/g, "").split("\n");
   const parts = [];
   let fence = null;
   let inComment = false;
   let plain = [];
-  let offset = 0;
   const flushPlain = () => {
     if (!plain.length) return;
     parts.push(plain.join("\n").replace(/<!--[\s\S]*?-->/g, ""));
     plain = [];
   };
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (!fence) {
       if (!inComment) {
         const opened = openFence(line);
         if (opened) {
           flushPlain();
           fence = opened;
-          offset += line.length + 1;
           continue;
         }
       }
@@ -104,7 +175,7 @@ function stripCommentsAndFences(md) {
         if (!inComment) {
           const start = line.indexOf("<!--", cursor);
           if (start < 0) break;
-          if (text.indexOf("-->", offset + start + 4) < 0) break;
+          if (!commentCloses(lines, i, start + 4)) break;
           inComment = true;
           cursor = start + 4;
         } else {
@@ -117,7 +188,6 @@ function stripCommentsAndFences(md) {
     } else if (isClosingFence(line, fence)) {
       fence = null;
     }
-    offset += line.length + 1;
   }
   flushPlain();
   return parts.join("\n");
@@ -164,13 +234,26 @@ export function batches(prs) {
     }
   return out;
 }
-export function inspect(md, path, tree, legacy) {
+// Only replay uses the in-flight snapshot. It never exempts a new file from
+// build checks. An old PR missing from the snapshot may have been reopened.
+function predatesExcerpts(pr, path) {
+  const paths = inFlight.paths[pr.number];
+  if (paths) return paths.includes(path);
+  const opened = checkTimestamp(pr.createdAt);
+  return opened === null || opened < Date.parse(inFlight.capturedAt);
+}
+
+export function inspect(md, path, tree, legacy, inTransit = false) {
   const errors = [],
     notes = [];
   if (!md.trim()) return { errors: ["正文为空"], notes };
   try {
     parseSubmission(md);
-    parseFigures(md);
+    const excerpts = parseExcerpts(md, parseFigures(md), {
+      historical: inTransit,
+    });
+    if (!excerpts.length)
+      notes.push("旧稿待适配 · 在途稿件缺少摘抄，需维护者核对原始范围");
   } catch (e) {
     (legacy ? notes : errors).push((legacy ? "旧稿待适配 · " : "") + e.message);
   }
@@ -192,23 +275,29 @@ export function inspect(md, path, tree, legacy) {
   return { errors, notes };
 }
 function cleanToken(raw) {
-  const opens = [];
-  let end = raw.length;
-  for (let i = 0; i < raw.length; i++) {
-    const ch = raw[i];
-    if (ch === "(" || ch === "[" || ch === "{") {
-      opens.push({ ch, i });
-    } else if (ch === ")" || ch === "]" || ch === "}") {
-      const want = ch === ")" ? "(" : ch === "]" ? "[" : "{";
-      if (!opens.length || opens.at(-1).ch !== want) {
-        end = i;
-        break;
+  let token = raw.replace(/^[*~]+/, "");
+  while (token) {
+    const opens = [];
+    let end = token.length;
+    for (let i = 0; i < token.length; i++) {
+      const ch = token[i];
+      if (ch === "(" || ch === "[" || ch === "{") {
+        opens.push({ ch, i });
+      } else if (ch === ")" || ch === "]" || ch === "}") {
+        const want = ch === ")" ? "(" : ch === "]" ? "[" : "{";
+        if (!opens.length || opens.at(-1).ch !== want) {
+          end = i;
+          break;
+        }
+        opens.pop();
       }
-      opens.pop();
     }
+    if (opens.length) end = Math.min(end, opens[0].i);
+    const next = token.slice(0, end).replace(/[.,;:!?'"`>*~]+$/, "");
+    if (next === token) break;
+    token = next;
   }
-  if (opens.length) end = Math.min(end, opens[0].i);
-  return raw.slice(0, end).replace(/[.,;:!?'"`>]+$/, "");
+  return token;
 }
 function addKeyFromArxiv(keys, raw) {
   const id = arxivVersion(raw);
@@ -273,7 +362,8 @@ function consumeMatches(text, re, onToken) {
     if (!token) continue;
     onToken(token);
     out += text.slice(prev, m.index) + " ";
-    prev = m.index + token.length;
+    const offset = m[0].indexOf(token);
+    prev = m.index + (offset >= 0 ? offset : 0) + token.length;
     re.lastIndex = prev;
   }
   return out + text.slice(prev);
@@ -317,27 +407,84 @@ export function paperKeys(s) {
   );
   return [...keys];
 }
+function checkTimestamp(value) {
+  if (typeof value !== "string" || !value) return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) && ms > 0 ? ms : null;
+}
+function isActiveCheck(c) {
+  return (
+    !c.conclusion &&
+    /^(?:IN_PROGRESS|QUEUED|PENDING|WAITING|REQUESTED)$/i.test(c.status || "")
+  );
+}
+function latestCheck(checks, predicate) {
+  const matched = checks.filter(predicate);
+  if (!matched.length) return undefined;
+  const meta = matched.map((c, index) => ({
+    c,
+    index,
+    started: checkTimestamp(c.startedAt),
+    completed: checkTimestamp(c.completedAt),
+    active: isActiveCheck(c),
+  }));
+  const allHaveStartOrActive = meta.every(
+    (m) => m.started !== null || m.active,
+  );
+  const rank = (m) =>
+    allHaveStartOrActive
+      ? [
+          m.started ?? Infinity,
+          m.completed ?? (m.active ? Infinity : -Infinity),
+          m.index,
+        ]
+      : [
+          m.completed ?? m.started ?? (m.active ? Infinity : -Infinity),
+          m.started ?? (m.active ? Infinity : -Infinity),
+          m.index,
+        ];
+  let best = meta[0];
+  let bestRank = rank(best);
+  for (let i = 1; i < meta.length; i++) {
+    const curRank = rank(meta[i]);
+    if (
+      curRank[0] > bestRank[0] ||
+      (curRank[0] === bestRank[0] &&
+        (curRank[1] > bestRank[1] ||
+          (curRank[1] === bestRank[1] && curRank[2] > bestRank[2])))
+    ) {
+      best = meta[i];
+      bestRank = curRank;
+    }
+  }
+  return best.c;
+}
 export function assess(p, tree, read, batch) {
   const sha = p.headRefOid,
     legacy = p.createdAt < "2026-12-30T06:53:48Z";
   const files = p.files.filter(isPaper),
     mains = files.filter((f) => mainPath.test(f.path));
+  const checks = Array.isArray(p.statusCheckRollup)
+    ? p.statusCheckRollup.filter((c) => c && typeof c === "object")
+    : [];
   // Registry ran pull_request builds before the workflow split in e94dfa8.
+  const hasLegacyRegistryDeploySkip = checks.some(
+    (d) =>
+      d.name === "deploy" &&
+      d.workflowName === "Registry" &&
+      d.conclusion === "SKIPPED",
+  );
   const check =
-    p.statusCheckRollup.find(
+    latestCheck(
+      checks,
       (c) => c.name === "build" && c.workflowName === "PR Check",
     ) ??
-    p.statusCheckRollup.find(
-      (c) =>
-        c.name === "build" &&
-        c.workflowName === "Registry" &&
-        p.statusCheckRollup.some(
-          (d) =>
-            d.name === "deploy" &&
-            d.workflowName === "Registry" &&
-            d.conclusion === "SKIPPED",
-        ),
-    );
+    (hasLegacyRegistryDeploySkip
+      ? latestCheck(
+          checks,
+          (c) => c.name === "build" && c.workflowName === "Registry",
+        )
+      : undefined);
   const r = {
     number: p.number,
     sha,
@@ -382,7 +529,14 @@ export function assess(p, tree, read, batch) {
     }
     if (obj.size > 2 ** 20) return done("人工分流");
     const md = read(obj.oid);
-    const { errors, notes } = inspect(md, f.path, tree, legacy);
+    const inTransit = predatesExcerpts(p, f.path);
+    const { errors, notes } = inspect(
+      md,
+      f.path,
+      tree,
+      legacy && inTransit,
+      inTransit,
+    );
     r.errors.push(...errors);
     r.notes.push(...notes);
     text += md + "\n";
@@ -399,7 +553,7 @@ export function assess(p, tree, read, batch) {
     body: (c.body || "")
       .replace(/<!--[\s\S]*?-->/g, "")
       .replace(/^\s*- \[ \].*$/gm, "")
-      .replace(/^>.*$/gm, ""),
+      .replace(/^ {0,3}>.*$/gm, ""),
   }));
   const declaration = cleaned.map((c) => c.body).join("\n");
   r.binding =
@@ -423,30 +577,39 @@ export function assess(p, tree, read, batch) {
       /(本人|操作者|投稿人).{0,50}核对/.test(c.body) &&
       /同意公开|同意上述授权/.test(c.body),
   )?.url;
+  const isExplicit = (body) =>
+    shaIn(body, sha) &&
+    [
+      "正文",
+      "附件",
+      "摘抄",
+      "互动",
+      "分享",
+      "利益",
+      "MITNC",
+      "CC BY",
+      "脱敏",
+    ].every((k) => body.includes(k)) &&
+    /(?:本人|投稿人|操作者).{0,35}已(?:亲自)?核对/.test(body) &&
+    /同意.{0,30}授权/.test(body) &&
+    /公开/.test(body);
   const last = p.comments.at(-1);
+  const lastCleaned =
+    last && last.author?.login === p.author.login ? cleaned.at(-1) : undefined;
   if (
-    last &&
-    last.author?.login === p.author.login &&
-    shaIn(last.body, sha) &&
-    /核对范围|核对稿一致|已核对/.test(last.body || "")
+    lastCleaned &&
+    shaIn(lastCleaned.body, sha) &&
+    /核对范围|核对稿一致|已核对/.test(lastCleaned.body) &&
+    !isExplicit(lastCleaned.body)
   )
     r.followup = last.url;
-  const explicit = cleaned.some(
-    (c) =>
-      shaIn(c.body, sha) &&
-      ["正文", "附件", "互动", "分享", "利益", "MITNC", "CC BY", "脱敏"].every(
-        (k) => c.body.includes(k),
-      ) &&
-      /(?:本人|投稿人|操作者).{0,35}已(?:亲自)?核对/.test(c.body) &&
-      /同意.{0,30}授权/.test(c.body) &&
-      /公开/.test(c.body),
-  );
+  const explicit = cleaned.some((c) => isExplicit(c.body));
   const pending =
     /尚未提供|待.{0,14}(本人|操作者)确认|待本人核对|未完成.{0,10}确认|保持 Draft|保留 Draft|撤回授权/.test(
       declaration,
     );
   if (r.errors.length) return done("待修复");
-  if (legacy && r.notes.some((n) => n.includes("旧稿")))
+  if (r.notes.some((n) => n.startsWith("旧稿待适配")))
     return done("旧稿待适配");
   if (r.build !== "SUCCESS") return done("等待系统");
   if (
@@ -479,19 +642,34 @@ export function assess(p, tree, read, batch) {
 }
 function replay(prs, dir) {
   const git = (...args) => run("git", ["-C", dir, ...args]);
+  const resolveRef = (ref) => {
+    try {
+      return execFileSync(
+        "git",
+        ["-C", dir, "rev-parse", "--verify", "--quiet", ref],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+      ).trim();
+    } catch {
+      return null;
+    }
+  };
   const groups = batches(prs);
   const rows = prs.map((p) => {
     let tree;
+    const refOid = p.files.some(isPaper)
+      ? resolveRef("refs/replay/" + p.number)
+      : null;
     if (
-      p.files.some(isPaper) &&
-      git("rev-parse", "refs/replay/" + p.number).trim() === p.headRefOid
+      refOid &&
+      typeof p.headRefOid === "string" &&
+      refOid.toLowerCase() === p.headRefOid.toLowerCase()
     ) {
       tree = new Map(
         git(
           "--literal-pathspecs",
           "ls-tree",
           "-rlz",
-          p.headRefOid,
+          refOid,
           "--",
           ...p.files.filter(isPaper).map((f) => f.path),
         )
@@ -594,15 +772,47 @@ export function markdown(rows) {
     }
   }
 }
+function printInFlight(prs, capturedAt) {
+  const heads = new Map(
+    list("number,headRefOid").map((p) => [p.number, p.headRefOid]),
+  );
+  if (
+    heads.size !== prs.length ||
+    prs.some(
+      (p) =>
+        !p.headRefOid ||
+        heads.get(p.number) !== p.headRefOid ||
+        p.files.length !== p.changedFiles,
+    )
+  )
+    throw Error("冻结期间 PR 或文件清单变化，请重试");
+  const paths = Object.fromEntries(
+    prs.map((p) => [
+      p.number,
+      p.files
+        .filter(
+          (f) =>
+            isPaper(f) && mainPath.test(f.path) && f.changeType === "ADDED",
+        )
+        .map((f) => f.path)
+        .sort(),
+    ]),
+  );
+  console.log(JSON.stringify({ capturedAt, paths }, null, 2));
+}
+
 function main() {
   const offline = process.argv.includes("--offline");
+  const freeze = process.argv.includes("--snapshot-paths");
+  if (freeze && offline) throw Error("冻结在途稿件需要读取当前开放列表");
+  const capturedAt = new Date().toISOString();
   const dir = offline
     ? "outputs/triage/objects.git"
     : mkdtempSync(join(tmpdir(), "pb-replay-"));
   try {
     const prs = offline
       ? JSON.parse(readFileSync("outputs/triage/open.json"))
-      : list(fields);
+      : list(freeze ? "number,headRefOid,files,changedFiles" : fields);
     if (
       prs.length >= 1000 ||
       new Set(prs.map((p) => p.number)).size !== prs.length
@@ -622,6 +832,7 @@ function main() {
               path: f.filename,
               changeType: f.status.toUpperCase(),
             }));
+      if (freeze) return printInFlight(prs, capturedAt);
       run("git", ["init", "--bare", "-q", dir]);
       const papers = prs.filter((p) => p.files.some(isPaper));
       if (papers.length)

@@ -154,5 +154,20 @@
   "EVID-000268": "submissions/pusht-data-split/README.md",
   "EVID-000269": "submissions/anomaly-transformer-threshold-weight/README.md",
   "EVID-000270": "submissions/decision-transformer-atari-timestep/README.md",
-  "EVID-000271": "submissions/bert4rec-discarded-history/README.md"
+  "EVID-000271": "submissions/bert4rec-discarded-history/README.md",
+  "EVID-000272": "submissions/we-math-loose-rm/README.md",
+  "EVID-000273": "submissions/finmme-average/README.md",
+  "EVID-000274": "submissions/ogbench-uniform-future/README.md",
+  "EVID-000275": "submissions/diffusion-forcing-fused-snr/README.md",
+  "EVID-000276": "submissions/alignmmbench-figure5/README.md",
+  "EVID-000277": "submissions/sti-bench-options/README.md",
+  "EVID-000278": "submissions/finmme-two-answers/README.md",
+  "EVID-000279": "submissions/windowsagentarena-format-checks/README.md",
+  "EVID-000280": "submissions/officebench-excel-substring/README.md",
+  "EVID-000281": "submissions/drqv2-random-shifts-bilinear/README.md",
+  "EVID-000282": "submissions/ragchecker-noise-overlap/README.md",
+  "EVID-000283": "submissions/superglue-focal-mean/README.md",
+  "EVID-000284": "submissions/longbench-synthetic-em-metric/README.md",
+  "EVID-000285": "submissions/hamt-rxr-spl/README.md",
+  "EVID-000286": "submissions/toolbench-tooleval-status-shuffle/README.md"
 }

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EVID-000277",
+    "caseId": "PIR-2027-000028",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2503.23765v6#page=6",
+    "code": "https://github.com/MINT-SJTU/STI-Bench/blob/43ddebea5e386072cc9f95f4b3cdbe81fbc390a3/opensource_test.py#L240-L243",
+    "description": "原题表第 67 行按中位数选 C（0.46 米），与答案相同。第 1 行选 E（2.36 米），答案却是 D。按原顺序全表答对 959 行。即使把 34 行并列和 188 行无法比较的都计错，仍答对 871/2064（42.20%）。",
+    "method": "核对预印本 v6 第 3.2、4.1 节、表 2 与 ReSTI 第 4 节。对会前题表 c7bcd5cb 的五项分别提取数字，按对应位置算欧氏距离，选到其他选项距离总和最小者。并列取靠前者，无法比较选 A。复核字母判分与 120 种统一换序。按来源、任务、视频和题内编号匹配 ReSTI 修订表，保留重复键的组内数量，原版答对 814/1782，修订版为 422/1782。",
+    "limitations": "错误选项可能自然围绕答案。修订版同时改变多处，无法单独归因。历史题表、过滤及计分分母未完全核实，未取得逐题模型输出或重跑模型，不能推断模型采用同一规则或据此调整排名。会议 PDF 访问受限，维护侧核读预印本 v6。",
+    "group": "sti-bench-options-c7bcd5cb",
+    "model": "投稿人披露 OpenAI Codex（GPT-6）辅助检索、推导、编程、实测、撰稿与自查。本人在 PR #587 评论 8278912718 确认当前正文、两件附件、互动、分享卡和许可，声明无已知相关利益关系并撤回保留草稿的要求。维护侧用 Codex 另算选项距离、核对评分路径并自查互动及复制，未作独立人工科学复核。",
+    "independence": "ReSTI 已报告原表 1,129 道单数值题的中位数对照。本次全表复算、重排及修订表对照共用题库，未用独立新题验证。",
+    "parents": [],
+    "credit": "@AIlIIl1024 核查并投稿（PR #587）",
+    "contributor": "@AIlIIl1024",
+    "review": "来源已核对",
+    "rights": "投稿人确认原创程序和文档按 MITNC-1.0、原创数据按 CC BY 4.0 授权。第三方材料仅链接，保留原许可。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2027-01-01",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/dfa50bee18adec7fb81e5b8e0e6be5553f1ac6d5/submissions/sti-bench-options/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dfa50bee18adec7fb81e5b8e0e6be5553f1ac6d5/submissions/sti-bench-options/evidence/check.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/dfa50bee18adec7fb81e5b8e0e6be5553f1ac6d5/submissions/sti-bench-options/evidence/results.json"
+      }
+    ]
+  }
+]

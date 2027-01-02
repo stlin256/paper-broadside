@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { assertUniqueClaims } from "./case-duplicates.mjs";
 import { data, validate } from "./check.mjs";
 
 // Only the identifiers and claims vary. Supply valid evidence for every PIR so
@@ -127,4 +128,31 @@ test("登记查重：冲突候选不能遮住后续匹配，也不能放行完�
   assert.throws(() => validate(registry(a, b, b)), /重复案件.*900001.*900002/);
   const inconsistent = { doi: alias + "v2", paperUrl: v1 };
   duplicate(inconsistent, inconsistent, /标识/);
+});
+
+test("登记查重：百分号编码的旧版 arXiv 链接与未编码链接同版本判重、异版本放行且畸形编码不崩溃", () => {
+  const decodedV1 = "https://arxiv.org/abs/hep-th/9901001v1";
+  const encodedV1 = "https://arxiv.org/abs/hep-th%2F9901001v1";
+  const encodedPdfV1 = "https://arxiv.org/pdf/hep-th%2F9901001v1.pdf";
+  const encodedV2 = "https://arxiv.org/abs/hep-th%2F9901001v2";
+  const legacyAlias = "10.48550/arXiv.hep-th/9901001";
+
+  duplicate({ paperUrl: decodedV1 }, { paperUrl: encodedV1 }, /arXiv/);
+  duplicate({ paperUrl: decodedV1 }, { paperUrl: encodedPdfV1 }, /arXiv/);
+  duplicate({ doi: legacyAlias + "v1" }, { paperUrl: encodedV1 }, /arXiv/);
+  duplicate(
+    { doi: legacyAlias },
+    { paperUrl: "https://arxiv.org/abs/hep-th%2F9901001" },
+    /arXiv/,
+  );
+
+  // Different versions and malformed percent-encoding do not falsely collide or throw URIError.
+  validate(registry({ paperUrl: decodedV1 }, { paperUrl: encodedV2 }));
+  validate(registry({ paperUrl: encodedV2 }, { paperUrl: decodedV1 }));
+  assertUniqueClaims(
+    registry(
+      { paperUrl: decodedV1 },
+      { paperUrl: "https://arxiv.org/abs/hep-th%ZZ9901001v1" },
+    ).cases,
+  );
 });

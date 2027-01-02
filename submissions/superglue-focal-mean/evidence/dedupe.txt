@@ -1,0 +1,5 @@
+Four-way duplicate check completed before drafting.
+Local cases and submissions: no match for SuperGlue, arXiv:1911.11763, magicleap/SuperGluePretrainedNetwork, estimate_pose, or f_mean.
+Online registry JSON: parsed as JSON, no matching paper, arXiv ID, repository, target function, or f_mean entry.
+GitHub PR corpus: gh api --paginate --slurp over all 482 pull requests, no title/body match for SuperGlue, arXiv:1911.11763, magicleap/SuperGluePretrainedNetwork, estimate_pose, or f_mean.
+The supplied exclusion list was also checked and does not contain SuperGlue.

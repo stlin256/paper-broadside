@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000024",
+    "title": "FinMME: Benchmark Dataset for Financial Multi-Modal Reasoning Evaluation",
+    "journal": "ACL 2025（会议首日）",
+    "published": "2025-07-27",
+    "doi": "10.18653/v1/2025.acl-long.1426",
+    "paperUrl": "https://aclanthology.org/2025.acl-long.1426/",
+    "category": "统计方法",
+    "claim": "FinMME 表 3 中，Qwen2-VL 7B 六个分项均低于同系列 72B，Avg. 却是 41.80 对 41.72。即使容许四舍五入，也不能用同一组非负权重对六项求平均得到这两行。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "表 3 的 Avg. 实际用了哪些题目和汇总规则？能否提供这两行的有效样本、缺答处理、未舍入分数与制表脚本，核对 41.80 和 41.72？",
+        "resolved": false
+      }
+    ]
+  }
+]

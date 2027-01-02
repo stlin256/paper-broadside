@@ -1,6 +1,7 @@
 ---
 import { evidenceLabel } from "../../explain.mjs";
 import EvidenceCard from "../../Evidence.jsx";
+import { renderRecord } from "../../preview.mjs";
 import { readers } from "../../../scripts/readers.mjs";
 import Story from "../../Story.astro";
 import Star from "../../Star.astro";
@@ -20,6 +21,9 @@ export function getStaticPaths() {
   }));
 }
 const { c, related, candidates } = Astro.props;
+const records = new Map(await Promise.all(c.evidence
+  .filter(e => readers[e.id]?.调查记录)
+  .map(async e => [e.id, await renderRecord(readers[e.id].调查记录, e)] as const)));
 const files = c.evidence.flatMap(filesFor).map((file) => {
   const snapshot = snapshots.get(file.url);
   return {
@@ -42,9 +46,10 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     .map((e) => (
       <div data-evidence-card id={"reader-" + e.id}>
         <EvidenceCard
-          attribution={evidenceLabel(e) + " · " + e.id}
+          attribution={(readers[e.id].editorial ? "本站摘抄示例 · " : "") + evidenceLabel(e) + " · " + e.id}
           entry={{
             ...readers[e.id],
+            record:records.get(e.id),
             images: readers[e.id].images.map(({ stage, caption, name }) => ({
               stage,
               caption,

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000273",
+    "caseId": "PIR-2027-000027",
+    "date": "2027-01-01",
+    "description": "登记 PR #591（91dbd578）的 EVID-000276。共同的十个模型中，四项第一名差异可复算，评测轮次与成因待核。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/591"
+  }
+]

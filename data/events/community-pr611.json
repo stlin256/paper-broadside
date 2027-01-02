@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000278",
+    "caseId": "PIR-2027-000032",
+    "date": "2027-01-02",
+    "description": "登记 PR #611（e707b41f）的 EVID-000281。锁定官方 RandomShiftsAug 在 84×84 填 4 像素全部 81 种整数偏移下退化为整数裁剪而非四像素均值；未重训 DMC 且未直验 OpenReview 终版。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/611"
+  }
+]

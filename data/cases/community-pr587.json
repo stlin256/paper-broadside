@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000028",
+    "title": "STI-Bench: Are MLLMs Ready for Precise Spatial-Temporal World Understanding?",
+    "journal": "ICCV 2025",
+    "published": "2025-10-19",
+    "doi": "10.1109/ICCV51701.2025.00533",
+    "paperUrl": "https://arxiv.org/abs/2503.23765v6",
+    "category": "基准与数据质量",
+    "claim": "STI-Bench 公开会前题表共 2,064 行。仅凭五个选项里的数字，按总距离最小规则答对 959 行（46.46%），数值高于论文表 2 当时最高的 41.4%。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "固定题目、模型、推理和计分设置，分别提供完整视频、遮蔽视频和仅有的选项，逐题得分与漏答率如何变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

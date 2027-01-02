@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000029",
+    "title": "FinMME: Benchmark Dataset for Financial Multi-Modal Reasoning Evaluation",
+    "journal": "ACL 2025 长文",
+    "published": "2025-07-27",
+    "doi": "10.18653/v1/2025.acl-long.1426",
+    "paperUrl": "https://aclanthology.org/2025.acl-long.1426/",
+    "category": "评测口径",
+    "claim": "论文 FinScore 公式与发表前公开评测程序对同两道多选题给出不同总分：按公式为 55/144（约 0.382），程序输出 0.25。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "固定图 11、12 的答案、题库版本和公开程序，选项总数分母及多选题惩罚的实现为何不同？逐题差异会不会影响表 3 的完整评测？",
+        "resolved": false
+      }
+    ]
+  }
+]

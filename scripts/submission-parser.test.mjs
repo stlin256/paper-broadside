@@ -10,8 +10,9 @@ test("投稿与配图解析跳过围栏代码块、拦截波浪线围栏与超�
   const baseEntry = parseSubmission(example);
 
   // Code blocks inside 调查记录 containing ## headings, comments or ## 互动配图 must not break or truncate parsing.
+  // Insert the fixture inside the record, before the separate excerpt section.
   const withCode =
-    example +
+    example.split("## 证据摘抄")[0] +
     "\n<!--\n示例注释内含围栏：\n```md\n## 原说法\n```\n-->\n```python\n## 原说法\n## step 1\n## 互动配图\n<!-- keep html comment -->\nprint('ok')\n```\n\n~~~bash\n## 核对结果\necho done\n~~~\n";
   const parsed = parseSubmission(withCode);
   assert.equal(parsed.原说法, baseEntry.原说法);

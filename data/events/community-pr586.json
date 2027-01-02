@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000269",
+    "caseId": "PIR-2027-000023",
+    "date": "2027-01-01",
+    "description": "登记 PR #586（1df0c408）的 EVID-000272。仅登记公开顺序下合成答法对单项指标的影响。真实模型换序后的表现仍待核查。记为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/586"
+  }
+]

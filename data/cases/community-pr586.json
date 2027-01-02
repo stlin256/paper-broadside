@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2027-000023",
+    "title": "We-Math: Does Your Large Multimodal Model Achieve Human-like Mathematical Reasoning?",
+    "journal": "ACL 2025（会议首日）",
+    "published": "2025-07-27",
+    "doi": "10.18653/v1/2025.acl-long.983",
+    "paperUrl": "https://aclanthology.org/2025.acl-long.983/",
+    "category": "评测口径",
+    "claim": "We-Math 用宽松的“死记硬背”率描述答对大题却答错全部小题的比例。在公开 testmini 的 525 组题里，固定选 A 猜中 153 道大题。只交换每组末道小题的 A、B 选项，该比例就从 3/153 变为 71/153。",
+    "scope": "泛 AI",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2027-01-01",
+    "updated": "2027-01-01",
+    "questions": [
+      {
+        "text": "表 3 各模型实际收到的选项顺序是什么？固定模型、图片和提示，分别随机重排小题选项并按答案内容还原，严格和宽松两种口径的逐组结果会怎样变化？",
+        "resolved": false
+      }
+    ]
+  }
+]

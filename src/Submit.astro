@@ -3,6 +3,8 @@ import { base, repo } from "./lib";
 import { fields } from "./submission.mjs";
 import { DraftPreview } from "./Evidence.jsx";
 import AttachmentReader from "./AttachmentReader.astro";
+import ExcerptInput from "./ExcerptInput.astro";
+import RecordTools from "./RecordTools.astro";
 ---
 
 <section class="panel doc submit">
@@ -49,17 +51,16 @@ import AttachmentReader from "./AttachmentReader.astro";
       <input required name="ref" placeholder="PIR、DOI、arXiv 或公开链接" />
     </label>
     <p class="md:col-span-2">
-      每篇新稿都要让读者能亲手核对。填写以下必填项后，页面会生成可切换的 GenUI
-      互动证据卡。先试着核对，再检查分享文案是否保留了局限和来源。
+      写好导读和调查记录，至少摘录一处能核对的原文或图片。生成草稿后，请核对摘抄、分享图和复算步骤。
     </p>
     <div hidden id="draft-option" class="md:col-span-2">
       <label>
         <input type="checkbox" style="width:auto" /> 在此标签页暂存正文
       </label>
-      <small role="status">仅保存文字，配图和附件需重新添加。</small>
+      <small role="status">仅暂存正文和已加入的文字摘抄。刷新后请重新添加附件、图片并框选。</small>
     </div>
     {fields.map(([key, max, hint]) => (
-      <label class="md:col-span-2">
+      <div class="md:col-span-2 min-w-0"><label>
         {key} {max ? "（最多 " + max + " 字）" : ""}
         <textarea
           required
@@ -69,14 +70,16 @@ import AttachmentReader from "./AttachmentReader.astro";
           placeholder={hint}
         ></textarea>
       </label>
+      {key==="调查记录" && <RecordTools />}</div>
     ))}
+    <ExcerptInput />
     <section
       id="pasteArea"
       tabindex="0"
       class="md:col-span-2"
       aria-label="粘贴互动配图"
     >
-      <strong>GenUI 互动配图</strong>
+      <strong>图片摘抄与复算配图</strong>
       <p>
         点击此处粘贴截图（⌘V /
         Ctrl+V），也可拖入或选择多张图片。在步骤文本框中粘贴会自动关联该步。
@@ -111,7 +114,7 @@ import AttachmentReader from "./AttachmentReader.astro";
   <div id="preview" hidden>
     <h2>确认公开内容</h2>
     <DraftPreview client:load />
-    <pre class="whitespace-pre-wrap"></pre>
+    <pre id="draftMarkdown" class="whitespace-pre-wrap"></pre>
     <section id="privacy" hidden role="status">
       <h3>公开前检查</h3>
       <p id="privacySummary"></p>
@@ -154,7 +157,8 @@ import AttachmentReader from "./AttachmentReader.astro";
 <script>
   import { bindDraft } from "./draft";
   import { figureInput } from "./figure-input";
-  import { figureSection } from "./figures.mjs";
+  import { excerptInput } from "./excerpt-input";
+  import { appendEvidence, parseExcerpts } from "./excerpts.mjs";
   import { parseSubmission } from "./submission.mjs";
   import { manifest, markdown, pack } from "./bundle.mjs";
   import { gateState, levels, scanSubmission } from "./sensitive.mjs";
@@ -169,9 +173,9 @@ import AttachmentReader from "./AttachmentReader.astro";
   const status = document.querySelector<HTMLElement>("#zipStatus")!;
   const f = document.querySelector<HTMLFormElement>("#entry")!;
   const sel = f.querySelector<HTMLSelectElement>('select[name="kind"]')!;
-  applySubmitPresets(f, location.search);
+  const draftDefaults = applySubmitPresets(f, location.search);
   const view = document.querySelector<HTMLElement>("#preview")!,
-    pre = view.querySelector("pre")!,
+    pre = view.querySelector("#draftMarkdown")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
     a = view.querySelector<HTMLAnchorElement>("#create")!;
   const privacy = view.querySelector<HTMLElement>("#privacy")!,
@@ -212,23 +216,32 @@ import AttachmentReader from "./AttachmentReader.astro";
       privacyList.append(item);
     }
     gate.applyGate(state, nextDraftUrl);
+    syncPreview();
   }
-  privacyOk.onchange = () => gate.sync();
+  function syncPreview() {
+    document.dispatchEvent(new CustomEvent("reader-lock", { detail: gate.sync() }));
+  }
+  privacyOk.onchange = syncPreview;
   function invalidatePreview() {
     gate.invalidate();
     view.hidden = true;
   }
   const figures = figureInput(f, invalidatePreview);
+  const readExcerpts = excerptInput(f);
+  import { renderRecord } from "./preview.mjs";
   const onFormEdit = (event: Event) => {
     if (shouldInvalidatePreview(event.target)) invalidatePreview();
   };
   f.addEventListener("input", onFormEdit);
   f.addEventListener("change", onFormEdit);
-  bindDraft(f, invalidatePreview);
+  bindDraft(f, invalidatePreview, draftDefaults);
   f.onsubmit = async (e) => {
     e.preventDefault();
     const token = gate.invalidate();
+    view.hidden = true;
+    document.dispatchEvent(new CustomEvent("reader-lock", { detail: true }));
     const values = new FormData(f);
+    values.delete("证据摘抄");
     const body = [
       "# " + sel.value + " · " + values.get("ref"),
       ...[...values]
@@ -243,14 +256,19 @@ import AttachmentReader from "./AttachmentReader.astro";
     try {
       items = manifest([...proof.files!]);
       const photos = figures();
-      const entry = parseSubmission(body);
-      text = body + figureSection(photos);
+      text = appendEvidence(body, readExcerpts(), photos);
+      const entry = parseSubmission(text);
+      const excerpts = parseExcerpts(text);
+      const record = await renderRecord(entry.调查记录);
+      if (token !== gate.currentVersion()) return;
       md = markdown(text, items);
       items.push(...photos);
       document.dispatchEvent(
         new CustomEvent("reader-preview", {
           detail: {
             ...entry,
+            record,
+            excerpts,
             images: photos.map(({ stage, caption, src }) => ({
               stage,
               caption,
@@ -261,6 +279,7 @@ import AttachmentReader from "./AttachmentReader.astro";
       );
       error.textContent = "";
     } catch (e) {
+      if (token !== gate.currentVersion()) return;
       error.textContent = (e as Error).message;
       invalidatePreview();
       error.scrollIntoView({ block: "center" });
@@ -342,7 +361,7 @@ import AttachmentReader from "./AttachmentReader.astro";
     flex-wrap: wrap;
     margin-top: 12px;
   }
-  #pasteArea :global(img) {
+  #pasteArea :global(li > img) {
     width: 92px;
     height: 76px;
     object-fit: contain;
