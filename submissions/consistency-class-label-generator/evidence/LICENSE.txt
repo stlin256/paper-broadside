@@ -1,0 +1,4 @@
+Original Markdown, witness code, metadata and logs in this directory are contributed under MITNC-1.0 (No Claude).
+Original structured records are offered under CC BY 4.0.
+The fetched Diffusers source remains under its upstream Apache-2.0 license and is not copied into this directory. The paper PDF is cited by URL and is not redistributed here.
+OpenAI Codex (GPT-6.3 Astra) participated in research, verification and drafting. Claude was not used.

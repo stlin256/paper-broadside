@@ -1,0 +1,31 @@
+{
+  "repository": "huggingface/diffusers",
+  "repository_url": "https://github.com/huggingface/diffusers",
+  "stargazer_count_checked_with_gh_repo_view": 35212,
+  "default_branch": "main",
+  "issue": {
+    "number": 13643,
+    "title": "consistency_models model/pipeline review",
+    "state": "open",
+    "merged": false,
+    "author_association": "CONTRIBUTOR",
+    "comments": 0
+  },
+  "pull_request": {
+    "number": 13679,
+    "title": "Fix consistency_models class-label sampling and latent shapes",
+    "state": "open",
+    "merged": false,
+    "author_association": "CONTRIBUTOR",
+    "comments": 0,
+    "head_sha": "40ce4fd2e77af6d2d1a41f30453824202d5469cb"
+  },
+  "note": "The issue and PR are upstream review material. Neither is described as maintainer confirmation or a merged fix.",
+  "verified_with": [
+    "gh api repos/huggingface/diffusers/issues/13643",
+    "gh api repos/huggingface/diffusers/issues/13643/comments --paginate",
+    "gh api repos/huggingface/diffusers/pulls/13679",
+    "gh api repos/huggingface/diffusers/pulls/13679/reviews --paginate",
+    "gh api repos/huggingface/diffusers/pulls/13679/comments --paginate"
+  ]
+}

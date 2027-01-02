@@ -1,0 +1,53 @@
+{
+  "paper": {
+    "title": "Consistency Models",
+    "url": "https://arxiv.org/abs/2303.01469v1",
+    "pdf_url": "https://arxiv.org/pdf/2303.01469v1",
+    "version": "arXiv v1",
+    "pdf_sha256": "f2f4dbed7f73d182c0b2dad0747d3df8e2c27a7df05d4b2aa5dee00b6ca94d64",
+    "checked_location": "PDF page 4, Algorithm 1"
+  },
+  "buggy_source": {
+    "repository": "huggingface/diffusers",
+    "commit": "a3159a156ea2e7de15ec981de18517ead8ba8a36",
+    "url": "https://github.com/huggingface/diffusers/blob/a3159a156ea2e7de15ec981de18517ead8ba8a36/src/diffusers/pipelines/consistency_models/pipeline_consistency_models.py#L132-L146",
+    "sha256": "b7ac057c402faf5734485b7c6a529c67a6109ebb870c13648e68d9b826e544ba",
+    "locations": [
+      "prepare_class_labels lines 132-146",
+      "__call__ line 245"
+    ],
+    "witness_binding": "__call__ actual prepare_class_labels call expression at line 245"
+  },
+  "fixed_source": {
+    "repository": "huggingface/diffusers",
+    "commit": "40ce4fd2e77af6d2d1a41f30453824202d5469cb",
+    "url": "https://github.com/huggingface/diffusers/blob/40ce4fd2e77af6d2d1a41f30453824202d5469cb/src/diffusers/pipelines/consistency_models/pipeline_consistency_models.py#L123-L162",
+    "sha256": "0125feb92124a69624c53cf403eb8dc59b99b9745b828941517fbaad9131c34c",
+    "locations": [
+      "prepare_class_labels lines 123-162",
+      "__call__ line 275"
+    ],
+    "witness_binding": "__call__ actual prepare_class_labels call expression at line 275"
+  },
+  "upstream_review": {
+    "issue_number": 13643,
+    "issue_title": "consistency_models model/pipeline review",
+    "issue_state": "open",
+    "issue_url": "https://github.com/huggingface/diffusers/issues/13643",
+    "issue_author_association": "CONTRIBUTOR",
+    "pr_number": 13679,
+    "pr_title": "Fix consistency_models class-label sampling and latent shapes",
+    "pr_state": "open",
+    "pr_merged": false,
+    "pr_url": "https://github.com/huggingface/diffusers/pull/13679",
+    "pr_author_association": "CONTRIBUTOR",
+    "comments_checked": 0
+  },
+  "official_reference_code": {
+    "repository": "openai/consistency_models",
+    "commit": "e32b69ee436d518377db86fb2127a3972d0d8716",
+    "url": "https://github.com/openai/consistency_models/blob/e32b69ee436d518377db86fb2127a3972d0d8716/scripts/launch.sh#L70-L80",
+    "sha256": "740edc540c5fa212b5c8c87f5a1e0851b2b2b0a5824997d8e8a9eab75a11117d",
+    "location": "class-conditional ImageNet-64 multistep commands"
+  }
+}

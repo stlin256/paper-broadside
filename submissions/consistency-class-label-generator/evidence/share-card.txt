@@ -1,0 +1,12 @@
+类标签采样忽略 generator，重复生成不稳定
+Diffusers 的类条件管线省略 `class_labels` 时会随机采样标签。旧版 `__call__` 虽接受 `generator`，实际调用 `prepare_class_labels` 时没传它；修复版透传。见证从两版源码提取并执行这条真实调用表达式，给两次调用各传新建的同种子 generator，旧版标签不同，修复版均为 `[0,4,1,6]`。显式 `[3]` 两版不变，未重跑完整 UNet。
+原说法 · 论文 v1 第 4 页 Algorithm 1 规定采样随机噪声。Diffusers 管线的 `generator` 应控制随机性，因此省略 `class_labels` 时的随机类标签也应使用它。
+动手核对 · 运行 `evidence/witness.py`。脚本校验两版完整 SHA-256，AST 提取 `prepare_class_labels` 和 `__call__` 中真实调用表达式。对两版各传两个独立新建、同种子 `Generator(123)`，再传显式 `[3]`。
+核对结果 · 旧版两次为 `[0,1,1,6]`、`[6,7,7,4]`；修复版两次均为 `[0,4,1,6]`。AST 还显示旧调用在 L245 未传 `generator`，修复调用在 L275 透传。两版显式 `[3]` 均为 `[3]`。
+证据边界 · 结论只覆盖固定提交的类标签采样路径。见证执行真实 `prepare_class_labels` 与 `__call__` 调用表达式，但用标准库假 torch 代替框架边界，没有完整 UNet、图像或论文分数重跑，不能外推整条管线。
+来源定位 · 论文 https://arxiv.org/pdf/2303.01469v1 第 4 页 Algorithm 1。旧代码 https://github.com/huggingface/diffusers/blob/a3159a1/src/diffusers/pipelines/consistency_models/pipeline_consistency_models.py#L132-L146（`__call__` L245）。修复代码 https://github.com/huggingface/diffusers/blob/40ce4fd2/src/diffusers/pipelines/consistency_models/pipeline_consistency_models.py#L123-L162（`__call__` L275）。SHA、Issue/PR 状态见附件。
+原文 · 代码
+# TODO: should use generator here? int analogue of randn_tensor is not exposed in ...utils
+class_labels = ⟦torch.randint(0, self.unet.config.num_class_embeds, size=(batch_size,))⟧
+批注　旧版 prepare_class_labels 未接收 generator，调用 torch.randint 时直接使用全局 RNG，忽略外部传入的随机种子。
+a3159a15，pipeline_consistency_models.py 第 141–142 行　https://github.com/huggingface/diffusers/blob/a3159a156ea2e7de15ec981de18517ead8ba8a36/src/diffusers/pipelines/consistency_models/pipeline_consistency_models.py#L141-L142

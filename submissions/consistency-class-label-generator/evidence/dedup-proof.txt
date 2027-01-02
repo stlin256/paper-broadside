@@ -1,0 +1,14 @@
+UTC: 2026-12-31
+Terms: consistency models, consistency model, 2303.01469, openai/consistency_models, CMStochasticIterativeScheduler, prepare_class_labels, ConsistencyModelPipeline
+LOCAL data/cases:
+  files scanned: 45 hits: []
+LOCAL submissions:
+  files scanned: 735 hits: []
+ONLINE registry JSON:
+  parsed cases: 208 hits: []
+GITHUB PR JSON:
+  command: gh api --paginate --slurp "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"
+  parsed PRs: 481 hits: []
+EXCLUDED 90+ list:
+  candidate paper, arXiv id, repository and target function are absent from the supplied exclusion list.
+Conclusion: four routes have zero matches for this candidate.

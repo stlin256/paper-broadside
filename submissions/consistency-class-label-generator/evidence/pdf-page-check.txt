@@ -1,0 +1,7 @@
+Paper: Consistency Models
+Fixed PDF: https://arxiv.org/pdf/2303.01469v1
+PDF SHA-256: f2f4dbed7f73d182c0b2dad0747d3df8e2c27a7df05d4b2aa5dee00b6ca94d64
+Downloaded with curl, checked with pdfinfo and pdftotext -layout. The PDF has 41 pages.
+Page 4, Algorithm 1: input is a time-point sequence and initial noise, then each loop samples z ~ N(0,I), injects noise, and evaluates the consistency model again. The same page states that multistep sampling trades compute for sample quality.
+Page 3, Section 3: consistency models support single-step generation and iterative generation. The page-4 algorithm is the paper-side sampling protocol used by the Diffusers pipeline.
+No PDF is included in the delivery directory.
