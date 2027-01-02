@@ -1,0 +1,21 @@
+{
+  "source": "Insights Imaging 2024;15:225, DOI 10.1186/s13244-024-01809-2",
+  "model": "N-DLs",
+  "point_estimate": 0.81,
+  "results_text_ci": [
+    0.67,
+    0.69
+  ],
+  "table2_ci": [
+    0.67,
+    0.96
+  ],
+  "point_in_text_ci": false,
+  "point_in_table_ci": true,
+  "same_point_and_accuracy": {
+    "accuracy": 0.77,
+    "point": 0.81
+  },
+  "verdict": "text CI excludes point estimate; table CI includes it"
+}
+OK submissions\insightsimaging-ndl-ci\README.md | 一句话标题=40 一分钟读懂=178 原说法=178 动手核对=116 核对结果=119 证据边界=109 来源定位=155
