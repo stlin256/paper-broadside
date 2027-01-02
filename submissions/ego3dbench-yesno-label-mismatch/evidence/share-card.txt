@@ -1,0 +1,11 @@
+Ego3D-Bench 的 Qwen 运动题提示答 yes，评分却要 A
+这套测试让模型根据多张图片判断运动情况。固定版 Qwen 脚本按类别要求回答 yes 或 no。选项是 A. yes 和 B. no 时，答案键却是字母。合成一条正确选项为 A 的运动题记录，按提示答 yes 得零分，答 A 反而得分。
+原说法 · 论文第 4 页把运动推理列为 yes/no 题，第 5 页介绍准确率，第 7 页表 1 报告运动题成绩。Qwen 脚本把这类题交给多选评分器。
+动手核对 · 合成一条记录，category 为 Ego_Centric_Motion_Reasoning，options 为 [A. yes, B. no]，GT 为 A。让 Processed_Pred 先取 yes，再取 A。两边转成小写后，哪次和答案键相同？
+核对结果 · 非空选项写出 multi_choice 标签，该类别也确实进入多选评分。yes 与 a 不同，得 0。A 与答案键转小写后都是 a，得 1。单独清空选项会改变日志标签，该类别仍走多选评分。
+证据边界 · 只核对固定 Qwen 路径中这类带 A/B 答案键的记录。空选项是假设对照。未运行模型，也未核实论文各模型的评分日志。若另有 yes/no 到 A/B 的转换，历史结果可能不同。
+来源定位 · https://arxiv.org/pdf/2509.06266v1 第 4、5、7 页。https://github.com/vbdi/Ego3D-Bench/tree/1c6342d91feda6f734f393d88dd9291acf4be632 的 models/qwen2.5_vl.py 第 70–79、119–129、136–140 行和 utils/eval.py 第 38–48、65–69 行。https://huggingface.co/datasets/vbdai/Ego3D-Bench/tree/60b13042271d14c223a980a773dadc58543a2d03/test 固定测试集。
+原文 · 代码
+        if extract_number_from_answer_tag_mult_choice(data["Processed_Pred"])==⟦data["GT"].lower()⟧:
+批注　多选评分直接比较提取后的预测与小写答案键。
+1c6342d9，eval.py 第 45 行　https://github.com/vbdi/Ego3D-Bench/blob/1c6342d91feda6f734f393d88dd9291acf4be632/utils/eval.py#L45

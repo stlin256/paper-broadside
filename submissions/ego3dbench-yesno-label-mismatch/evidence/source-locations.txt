@@ -1,0 +1,24 @@
+Official repository commit
+https://github.com/vbdi/Ego3D-Bench/tree/1c6342d91feda6f734f393d88dd9291acf4be632
+
+Prompt path
+https://github.com/vbdi/Ego3D-Bench/blob/1c6342d91feda6f734f393d88dd9291acf4be632/models/qwen2.5_vl.py#L70-L79
+models/qwen2.5_vl.py lines 70-79
+SHA-256 7b7ebcfae7c3445ed10e2b86e32e4151714fe59d7bb9d9f43e9c99932b2f36bf
+Short summary The three categories with A. yes and B. no options are instructed to emit yes or no.
+
+Scoring path
+https://github.com/vbdi/Ego3D-Bench/blob/1c6342d91feda6f734f393d88dd9291acf4be632/utils/eval.py#L38-L48
+utils/eval.py lines 38-48
+SHA-256 d83db4c26bf42ff91183f4fc2a648e8d92747d3744e3582f9060ba9fef7e33d4
+Short summary The extracted answer is lowercased and compared directly with the lowercased GT label.
+
+Dataset aggregate
+https://huggingface.co/datasets/vbdai/Ego3D-Bench/resolve/60b13042271d14c223a980a773dadc58543a2d03/test/data-00000-of-00001.arrow
+SHA-256 a6afdea4a5e429146b098542d184fddf0ca2a2e6ca25ede61adc2dc6f7e785b9
+Short summary The three affected categories have 3,485 rows. Every checked option pair is A. yes and B. no, while every checked GT label is A or B.
+
+Routing at the same commit
+models/qwen2.5_vl.py lines 119-129 clean the reply and label Question_Type using options.
+Lines 136-140 dispatch by category. utils/eval.py lines 65-69 route multi_choice to eval_multi_choice.
+The empty-options control is synthetic and is not one of the counted records.

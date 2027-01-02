@@ -1,0 +1,45 @@
+{
+  "method": "Unicode code points in parseSubmission fields, excluding the separate excerpt block",
+  "sections": {
+    "一句话标题": {
+      "length": 36,
+      "limit": 50,
+      "pass": true
+    },
+    "一分钟读懂": {
+      "length": 118,
+      "limit": 240,
+      "pass": true
+    },
+    "原说法": {
+      "length": 71,
+      "limit": 180,
+      "pass": true
+    },
+    "动手核对": {
+      "length": 126,
+      "limit": 200,
+      "pass": true
+    },
+    "核对结果": {
+      "length": 94,
+      "limit": 180,
+      "pass": true
+    },
+    "证据边界": {
+      "length": 89,
+      "limit": 180,
+      "pass": true
+    },
+    "来源定位": {
+      "length": 314,
+      "limit": 400,
+      "pass": true
+    },
+    "调查记录": {
+      "length": 2365,
+      "limit": null,
+      "pass": true
+    }
+  }
+}

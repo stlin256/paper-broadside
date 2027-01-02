@@ -1,0 +1,45 @@
+{
+  "paper": {
+    "url": "https://arxiv.org/pdf/2509.06266v1",
+    "version": "2509.06266v1",
+    "sha256": "cb5c01d8770994c9fcef28ac3afc25f40672b7b411056d2db005f89543770462",
+    "verified_pdf_pages": [
+      4,
+      5,
+      7
+    ],
+    "page_notes": {
+      "4": "Motion Reasoning is defined as a yes/no question.",
+      "5": "The benchmark states that most questions use accuracy.",
+      "7": "Table 1 reports nonzero Ego Mot. and Obj. Mot. accuracy columns."
+    }
+  },
+  "upstream_code": {
+    "repository": "https://github.com/vbdi/Ego3D-Bench",
+    "commit": "1c6342d91feda6f734f393d88dd9291acf4be632",
+    "files": [
+      {
+        "url": "https://github.com/vbdi/Ego3D-Bench/blob/1c6342d91feda6f734f393d88dd9291acf4be632/models/qwen2.5_vl.py#L70-L79",
+        "path": "models/qwen2.5_vl.py",
+        "lines": "70-79, 119-129, 136-140",
+        "sha256": "7b7ebcfae7c3445ed10e2b86e32e4151714fe59d7bb9d9f43e9c99932b2f36bf",
+        "finding": "The three yes/no categories are prompted for yes or no even though the fixed dataset stores A/B answer keys."
+      },
+      {
+        "url": "https://github.com/vbdi/Ego3D-Bench/blob/1c6342d91feda6f734f393d88dd9291acf4be632/utils/eval.py#L38-L48",
+        "path": "utils/eval.py",
+        "lines": "38-48, 65-69",
+        "sha256": "d83db4c26bf42ff91183f4fc2a648e8d92747d3744e3582f9060ba9fef7e33d4",
+        "finding": "The evaluator lowercases the extracted response and compares it directly with GT.lower()."
+      }
+    ]
+  },
+  "dataset": {
+    "url": "https://huggingface.co/datasets/vbdai/Ego3D-Bench/resolve/60b13042271d14c223a980a773dadc58543a2d03/test/data-00000-of-00001.arrow",
+    "revision": "60b13042271d14c223a980a773dadc58543a2d03",
+    "sha256": "a6afdea4a5e429146b098542d184fddf0ca2a2e6ca25ede61adc2dc6f7e785b9",
+    "metadata_license": "CC BY 4.0",
+    "redistribution": "Only aggregate labels and counts are included here."
+  },
+  "checked_at": "2026-12-31"
+}

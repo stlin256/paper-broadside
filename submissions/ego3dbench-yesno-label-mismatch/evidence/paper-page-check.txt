@@ -1,0 +1,10 @@
+Fixed paper PDF
+URL https://arxiv.org/pdf/2509.06266v1
+Version arXiv:2509.06266v1, dated 8 Sep 2025 in the PDF
+SHA-256 cb5c01d8770994c9fcef28ac3afc25f40672b7b411056d2db005f89543770462
+
+Page checks performed with pdftotext -f P -l P on the downloaded PDF
+Page 4 contains the Motion Reasoning definition and says the answer is yes/no.
+Page 5 contains the Evaluation Metrics paragraph and says accuracy is used for most questions.
+Page 7 contains Table 1 with nonzero Ego Mot. and Obj. Mot. accuracy columns.
+No PDF page image or long quotation is redistributed.

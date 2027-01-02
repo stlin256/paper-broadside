@@ -1,0 +1,18 @@
+{
+  "source_url": "https://huggingface.co/datasets/vbdai/Ego3D-Bench/resolve/60b13042271d14c223a980a773dadc58543a2d03/test/data-00000-of-00001.arrow",
+  "source_revision": "60b13042271d14c223a980a773dadc58543a2d03",
+  "source_sha256": "a6afdea4a5e429146b098542d184fddf0ca2a2e6ca25ede61adc2dc6f7e785b9",
+  "rows": 8675,
+  "checked_categories": {
+    "Ego_Centric_Relative_Distance": 937,
+    "Ego_Centric_Motion_Reasoning": 757,
+    "Object_Centric_Motion_Reasoning": 1791
+  },
+  "checked_total": 3485,
+  "checked_options": ["A. yes", "B. no"],
+  "checked_ground_truth_labels": ["A", "B"],
+  "checked_option_pattern_is_constant": true,
+  "checked_ground_truth_labels_are_only_A_or_B": true,
+  "method_summary": "Aggregate facts were read from the fixed Arrow table. No question text, image, or raw row is redistributed.",
+  "metadata_license": "CC BY 4.0"
+}

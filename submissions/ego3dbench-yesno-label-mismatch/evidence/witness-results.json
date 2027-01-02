@@ -1,0 +1,78 @@
+{
+  "prompt_sha256": "7b7ebcfae7c3445ed10e2b86e32e4151714fe59d7bb9d9f43e9c99932b2f36bf",
+  "synthetic_records": [
+    {
+      "category": "Ego_Centric_Motion_Reasoning",
+      "options": [
+        "A. yes",
+        "B. no"
+      ],
+      "options_nonempty": true,
+      "prompt_format": "yes or no",
+      "Question_Type": "multi_choice",
+      "GT": "A",
+      "GT_lower": "a",
+      "Processed_Pred": "yes",
+      "multi_choice": true,
+      "eval_logs_stdout": "Accuracy of synthetic is:0.0"
+    },
+    {
+      "category": "Ego_Centric_Motion_Reasoning",
+      "options": [
+        "A. yes",
+        "B. no"
+      ],
+      "options_nonempty": true,
+      "prompt_format": "yes or no",
+      "Question_Type": "multi_choice",
+      "GT": "A",
+      "GT_lower": "a",
+      "Processed_Pred": "A",
+      "multi_choice": true,
+      "eval_logs_stdout": "Accuracy of synthetic is:1.0"
+    },
+    {
+      "category": "Ego_Centric_Motion_Reasoning",
+      "options": [],
+      "options_nonempty": false,
+      "prompt_format": "yes or no",
+      "Question_Type": "exact_number",
+      "GT": "A",
+      "GT_lower": "a",
+      "Processed_Pred": "yes",
+      "multi_choice": true,
+      "eval_logs_stdout": "Accuracy of synthetic is:0.0"
+    }
+  ],
+  "upstream_file": "utils/eval.py",
+  "upstream_sha256": "d83db4c26bf42ff91183f4fc2a648e8d92747d3744e3582f9060ba9fef7e33d4",
+  "ast_nodes_executed": [
+    "extract_number_from_answer_tag_mult_choice",
+    "eval_multi_choice",
+    "eval_multi_choice line 45 comparison expression",
+    "eval_logs",
+    "Qwen lines 68, 70-79, 119-120, 123-129, 136-139"
+  ],
+  "boundary_extractions": {
+    "tagged_A": "a",
+    "tagged_yes": "yes",
+    "plain_B": "b",
+    "missing_closing_tag": "",
+    "missing_opening_tag": "a</answer>",
+    "empty": ""
+  },
+  "comparison_results": {
+    "normal_tagged_A_against_A": true,
+    "compliant_yes_no_against_A": false,
+    "plain_B_against_b": true
+  },
+  "eval_multi_choice_four_rows_stdout": "Accuracy of synthetic is:0.5",
+  "empty_file_exception": "ZeroDivisionError",
+  "assertions": {
+    "normal_tagged_A_is_correct": true,
+    "yes_no_is_rejected_against_A": true,
+    "plain_B_is_correct_against_lowercase_b": true,
+    "four_row_accuracy_is_two_of_four": true,
+    "empty_file_hits_zero_division": true
+  }
+}
