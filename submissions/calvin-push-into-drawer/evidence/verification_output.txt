@@ -1,0 +1,45 @@
+=== Synthetic PyBullet-schema check ===
+A. Clean release inside drawer
+  start_contacts={(1, -1)} | end_contacts={(1, 3)}
+  buggy expr (robot_uid not in sc|ec) = True
+  official=True | fixed=True
+B. Robot still touching/grasping block in drawer
+  start_contacts={(1, -1)} | end_contacts={(0, 12), (1, 3), (0, 10)}
+  buggy expr (robot_uid not in sc|ec) = True
+  official=True | fixed=False
+C. Robot touching block on table at start
+  start_contacts={(0, 10), (0, 12), (1, -1)} | end_contacts={(1, 3)}
+  buggy expr (robot_uid not in sc|ec) = True
+  official=False | fixed=False
+=== Real PyBullet CALVIN Scene D check ===
+robot_uid=0 (type=int), table_uid=1, block_uid=2
+drawer_link id=3, AABB=[-0.0449 -0.4852  0.2951] -> [ 0.4049 -0.1551  0.4052]
+START: block_pos=[ 0.1829 -0.1028  0.46  ], contacts={(1, -1)}
+
+[A. Clean release inside drawer]
+  start_contacts={(1, -1)} | end_contacts={(1, 3)}
+  robot_in_start=False, robot_in_end=False, buggy(robot_uid not in sc|ec)=True
+  official Tasks.push_object_into = True | fixed = True
+
+[B. Robot grasping block on drawer floor]
+  block_pos=[ 0.18   -0.3203  0.3623]
+  start_contacts={(1, -1)} | end_contacts={(0, 12), (1, 3), (0, 10)}
+  robot_in_start=False, robot_in_end=True, buggy(robot_uid not in sc|ec)=True
+  official Tasks.push_object_into = True | fixed = False
+
+[C. Robot holding block against exterior front of drawer]
+  block_pos=[ 0.1798 -0.5016  0.3558]
+  start_contacts={(1, -1)} | end_contacts={(1, 3), (0, 10)}
+  robot_in_start=False, robot_in_end=True, buggy(robot_uid not in sc|ec)=True
+  official Tasks.push_object_into = True | fixed = False
+
+[D. Start-frame control (robot touching block at start)]
+  start_contacts={(0, 12), (1, -1), (0, 10)} | end_contacts={(1, 3)}
+  robot_in_start=True, robot_in_end=False, buggy(robot_uid not in sc|ec)=True
+  official Tasks.push_object_into = False | fixed = False
+numpy=2.6.0, total_chains=1000
+chains_with_push_into_drawer=138/1000
+by_1indexed_position=[(1, 15), (2, 26), (3, 34), (4, 38), (5, 25)]
+chains_with_followup_subtask=113/138
+chains_with_later_lift_from_drawer=37
+immediate_next_top10=[('lift_red_block_slider', 15), ('lift_pink_block_slider', 15), ('move_slider_right', 13), ('close_drawer', 12), ('lift_blue_block_drawer', 10), ('move_slider_left', 9), ('turn_off_led', 7), ('turn_on_led', 7), ('turn_off_lightbulb', 7), ('lift_red_block_drawer', 6)]
