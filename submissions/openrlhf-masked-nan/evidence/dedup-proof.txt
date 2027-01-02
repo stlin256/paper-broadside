@@ -1,0 +1,9 @@
+查重时间：2026-12-31 UTC
+查重词组（逐字匹配，不把通用词 mask 或 action_mask 单独判重）：OpenRLHF；PolicyLoss；old_log_probs；masked invalid values in policy loss reductions；action_mask=0；PPO-KL NaN；OpenRLHF PPO；ignore masked non-finite values
+
+1. 本地 data/cases：递归全文查重，以上八组词均 0 命中。
+2. 本地 submissions：递归全文查重，以上八组词均 0 命中。
+3. 在线 registry：GET https://stlin256.github.io/paper-broadside/registry.json 返回 HTTP 200。对 registry.json 全文查重，以上八组词均 0 命中。
+4. GitHub PR 全量：执行 gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100"，逐条收集全部 435 个 PR 的 title 与 body。对完整文本查重，以上八组词均 0 命中。
+
+结论：本题名、仓库、函数、触发形状和修复描述在四个来源均未命中。通用词 action_mask 在本地另有无关项目用法，已按预先声明排除，避免把无关掩码讨论误报为重复。

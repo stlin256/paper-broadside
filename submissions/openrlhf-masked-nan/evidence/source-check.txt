@@ -1,0 +1,21 @@
+上游项目：OpenRLHF/OpenRLHF
+论文代码基线提交：c3188af37cec984614aaa38906e71fa2fc57b079
+开放修复 PR：#1240（标题：fix: ignore masked invalid values in policy loss reductions，状态：open），修复提交 483f582c9baffe35986b6f3c55ff91030e2a71ce
+
+文件 SHA-256（仅记录哈希，不随包复制上游源码）
+- 基线 openrlhf/models/loss.py
+  URL：https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/c3188af37cec984614aaa38906e71fa2fc57b079/openrlhf/models/loss.py
+  SHA-256：9fb33b3112233908bb66b89e8f8800ca97e80efdeeb86c3887f5ccfb22eddbe0
+- 基线 openrlhf/models/utils.py
+  URL：https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/c3188af37cec984614aaa38906e71fa2fc57b079/openrlhf/models/utils.py
+  SHA-256：adb6d37458d7aeb6df0645acb632c175d47f2da6040136a597f52687f083be0b
+- 修复版（PR #1240）openrlhf/models/loss.py
+  URL：https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/483f582c9baffe35986b6f3c55ff91030e2a71ce/openrlhf/models/loss.py
+  SHA-256：1df94322283284273545fd083b0244fa771179cac6e459c6e7364b29e62536b3
+
+基线调用链定位：
+- PolicyLoss.forward（loss.py 第 146–222 行）在第 157 行先计算 raw_policy_log_ratio = log_probs - old_log_probs，随后经第 159–178 行形成逐 token 损失，第 212–219 行交给 aggregate_loss（loss.py 第 11–30 行）。
+- aggregate_loss 在默认路径（batch_num_tokens=None，第 22 行）调用 openrlhf/models/utils.py 第 150–153 行的 masked_mean（第 153 行执行 (tensor * mask).sum(dim=dim) / mask.sum(dim=dim)）；传入 batch_num_tokens 时（第 23 行）执行 (loss * loss_mask).sum() / batch_num_tokens * dp_size。
+- 指标 ppo_kl 在 loss.py 第 221 行直接对 -raw_policy_log_ratio.detach() 调用 masked_mean。
+
+关键差异：基线在掩码之前做减法和逐元素运算，使 action_mask=0 处的 NaN 经 NaN * 0 = NaN 穿透到总损失和 ppo_kl。PR #1240 在 PolicyLoss.forward 入口先以 _zero_masked_values（masked_fill）将 log_probs、old_log_probs、advantages、rollout_log_probs 的掩码位清零，并在 aggregate_loss 入口先清零 loss 的掩码位。

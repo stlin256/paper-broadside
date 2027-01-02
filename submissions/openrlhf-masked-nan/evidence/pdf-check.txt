@@ -1,0 +1,6 @@
+原件：OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework
+公开版本：https://aclanthology.org/2025.emnlp-demos.48.pdf
+SHA-256：00465adf848c787e9a99609ddd46fd982b36eee4090c99971557c9cebdbba584
+核对命令：pdftotext -f 9 -l 9 -layout openrlhf.pdf -；pdftotext -f 10 -l 10 -layout openrlhf.pdf -
+核对位置：PDF 第 10 页，印刷页 665，附录 B “PPO Workflow Design”。该页给出 PPO 的 clipped surrogate objective、概率比率、优势与损失的期望写法。第 9 页（印刷页 664）说明 rollout 同时记录 action log-probabilities 与 attention masks。
+核对结论：论文口径把 action mask 作为 rollout 元数据并按 PPO 目标聚合。它没有声明掩码位可以参与先行的 NaN 算术，因此代码应先隔离被忽略位置。这里仅主张掩码位污染损失与指标，不外推论文实验结果。

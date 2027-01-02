@@ -1,0 +1,130 @@
+{
+  "sources": {
+    "baseline_loss_url": "https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/c3188af37cec984614aaa38906e71fa2fc57b079/openrlhf/models/loss.py",
+    "baseline_loss_sha256": "9fb33b3112233908bb66b89e8f8800ca97e80efdeeb86c3887f5ccfb22eddbe0",
+    "baseline_utils_url": "https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/c3188af37cec984614aaa38906e71fa2fc57b079/openrlhf/models/utils.py",
+    "baseline_utils_sha256": "adb6d37458d7aeb6df0645acb632c175d47f2da6040136a597f52687f083be0b",
+    "pr1240_loss_url": "https://raw.githubusercontent.com/OpenRLHF/OpenRLHF/483f582c9baffe35986b6f3c55ff91030e2a71ce/openrlhf/models/loss.py",
+    "pr1240_loss_sha256": "1df94322283284273545fd083b0244fa771179cac6e459c6e7364b29e62536b3"
+  },
+  "ast_locators": {
+    "baseline": {
+      "masked_mean_lines": [
+        150,
+        153
+      ],
+      "aggregate_loss_lines": [
+        11,
+        30
+      ],
+      "PolicyLoss_lines": [
+        107,
+        222
+      ],
+      "PolicyLoss.forward_lines": [
+        146,
+        222
+      ],
+      "raw_policy_log_ratio_line": 157
+    },
+    "pr1240_fix": {
+      "masked_mean_lines": [
+        150,
+        153
+      ],
+      "_zero_masked_values_lines": [
+        11,
+        14
+      ],
+      "aggregate_loss_lines": [
+        17,
+        38
+      ],
+      "PolicyLoss_lines": [
+        115,
+        238
+      ],
+      "PolicyLoss.forward_lines": [
+        154,
+        238
+      ],
+      "raw_policy_log_ratio_line": 173
+    }
+  },
+  "input": {
+    "log_probs": [
+      0.0,
+      0.0
+    ],
+    "old_log_probs_control": [
+      0.0,
+      0.0
+    ],
+    "old_log_probs_counterexample": [
+      0.0,
+      "nan"
+    ],
+    "advantages": [
+      1.0,
+      1.0
+    ],
+    "action_mask": [
+      1.0,
+      0.0
+    ]
+  },
+  "baseline_finite_control": {
+    "loss": -1.0,
+    "loss_isfinite": true,
+    "clip_ratio": 0.0,
+    "ppo_kl": 0.0,
+    "ppo_kl_isfinite": true,
+    "vllm_kl": null
+  },
+  "baseline_masked_nan_default": {
+    "loss": "nan",
+    "loss_isfinite": false,
+    "clip_ratio": 0.0,
+    "ppo_kl": "nan",
+    "ppo_kl_isfinite": false,
+    "vllm_kl": null
+  },
+  "baseline_masked_nan_batch_num_tokens": {
+    "loss": "nan",
+    "loss_isfinite": false,
+    "clip_ratio": 0.0,
+    "ppo_kl": "nan",
+    "ppo_kl_isfinite": false,
+    "vllm_kl": null
+  },
+  "pr1240_masked_nan_default": {
+    "loss": -1.0,
+    "loss_isfinite": true,
+    "clip_ratio": 0.0,
+    "ppo_kl": 0.0,
+    "ppo_kl_isfinite": true,
+    "vllm_kl": null
+  },
+  "pr1240_masked_nan_batch_num_tokens": {
+    "loss": -1.0,
+    "loss_isfinite": true,
+    "clip_ratio": 0.0,
+    "ppo_kl": 0.0,
+    "ppo_kl_isfinite": true,
+    "vllm_kl": null
+  },
+  "baseline_repeat_runs": [
+    {
+      "loss_isfinite": false,
+      "ppo_kl_isfinite": false
+    },
+    {
+      "loss_isfinite": false,
+      "ppo_kl_isfinite": false
+    },
+    {
+      "loss_isfinite": false,
+      "ppo_kl_isfinite": false
+    }
+  ]
+}
