@@ -1,0 +1,72 @@
+{
+  "upstream_sha256": "5065901e3efd735ffc2fcbd7c3d275c7347639cc1d2155061d9a769ebef12154",
+  "source_function": "print_results",
+  "control_one_candidate": {
+    "rows": [
+      [
+        true,
+        true
+      ]
+    ],
+    "official_output": "Test Case Average (average accuracy over problems) = 1.0\nStrict Accuracy (all test cases passed / total problems) = 1.0\n",
+    "debug_output": "number of compile errors = 0 avg = 0.0\nnumber of runtime errors = 0 avg = 0.0\nnumber of test cases run = 1\nTest Case Average (average accuracy over problems) = 1.0\nStrict Accuracy (all test cases passed / total problems) = 1.0\n",
+    "no_args_output": "Test Case Average (average accuracy over problems) = 1.0\nStrict Accuracy (all test cases passed / total problems) = 1.0\n",
+    "expected_best_of_one": {
+      "test_case_average": 1.0,
+      "strict_accuracy": 1.0
+    }
+  },
+  "counterexample_two_candidates": {
+    "rows": [
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "official_output": "Test Case Average (average accuracy over problems) = 0.5\nStrict Accuracy (all test cases passed / total problems) = 0.0\n",
+    "expected_best_of_two": {
+      "test_case_average": 1.0,
+      "strict_accuracy": 1.0
+    },
+    "expected_reason": "the first candidate passes every test, so best-of-two remains 100% test-case average and 100% strict accuracy"
+  },
+  "complementary": {
+    "rows": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    "official_output": "Test Case Average (average accuracy over problems) = 0.5\nStrict Accuracy (all test cases passed / total problems) = 0.0\n",
+    "best_program": {
+      "test_case_average": 0.5,
+      "strict_accuracy": 0.0
+    },
+    "per_test_or": [
+      true,
+      true
+    ],
+    "per_test_strict": 1.0
+  },
+  "assertions": {
+    "sha256_checked": true,
+    "one_candidate_control_is_100_percent": true,
+    "debug_branch_runs": true,
+    "no_args_skip_branch_runs": true,
+    "two_candidate_official_average_is_50_percent": true,
+    "two_candidate_official_strict_is_zero": true,
+    "best_program_full": true,
+    "split_official": true,
+    "split_best": true,
+    "split_per_test": true
+  },
+  "all_assertions_pass": true
+}

@@ -1,0 +1,27 @@
+四重查重记录（2026-12-31，关键词为论文全名、arXiv 编号和官方仓库标识）。每段的空白标准输出均为原样保留；rg status=1 表示没有命中。
+
+[1] 本地 data/cases
+$ rg -ni -e 'Measuring Coding Challenge Competence With APPS' -e '2105\.09938' -e 'hendrycks/apps' <REFERENCE_ROOT>/data/cases
+
+status=1
+
+[2] 本地 submissions
+$ rg -ni -e 'Measuring Coding Challenge Competence With APPS' -e '2105\.09938' -e 'hendrycks/apps' <REFERENCE_ROOT>/submissions
+
+status=1
+
+[3] 在线登记库（根路径）
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | rg -ni -e 'Measuring Coding Challenge Competence With APPS' -e '2105\.09938' -e 'hendrycks/apps'
+
+status=1
+
+[4] 全部 GitHub PR
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | rg -ni -e 'Measuring Coding Challenge Competence With APPS' -e '2105\.09938' -e 'hendrycks/apps'
+
+status=1
+
+原始完整命令的输出未筛选保存于临时核查文件，SHA-256 为：
+- registry.json：ba0e7e5b05feff999fcba524d545d5238470a57ef8465ca74f8d3afe41ee51ac
+- gh pr list JSON：7ad4e11d6b44aebc91f24cf05caa72e536354d7bd5bd5a8bad57bbb3737c5804
+
+四项均无命中。查重只判断标题、编号和仓库标识，不能排除尚未公开的同一问题。

@@ -1,0 +1,6 @@
+原创代码与文档（README.md、*.py、*.txt、*.md）采用 MITNC-1.0 (No Claude)。
+原创数据与结构化元数据 JSON（results.json、sources.json、word-counts.json）采用 CC BY 4.0，依据项目 DATA-LICENSE.md。
+第三方论文、代码与数据不随本目录重新授权，附固定提交短摘抄及固定 HTTPS 链接与 SHA-256 哈希。
+调查由 Codex GPT-6.3 Astra 完成，未使用 Claude。
+
+正文与分享卡中的上游短摘抄保留原许可与语境，不重新授权。

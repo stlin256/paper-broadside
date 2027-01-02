@@ -1,0 +1,40 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0 (DATA-LICENSE.md)",
+    "third_party": "Fixed links, hashes and brief attributed code excerpt under original terms. No relicensing.",
+    "ai_disclosure": "Codex GPT-6.3 Astra; Claude not used"
+  },
+  "paper": {
+    "title": "Measuring Coding Challenge Competence With APPS",
+    "url": "https://arxiv.org/pdf/2105.09938v3",
+    "version": "arXiv v3, 2021-11-08",
+    "http_status": 200,
+    "pdf_sha256": "7380150a88d34b75cd795b6bbe8d018f287b2082ddfc76f5f78e2dabe556e6ab",
+    "locations": [
+      "PDF p.8, Section 4.3 and Table 3: five candidate programs and Top-5 results",
+      "PDF p.13, Table 5: Top-5 Test Case Average and Top-5 Strict Accuracy"
+    ]
+  },
+  "upstream": {
+    "repository": "https://github.com/hendrycks/apps",
+    "commit": "362aedc3c71cd7d9bd2fc96a6c80e11dbc38c7a5",
+    "tree_url": "https://github.com/hendrycks/apps/tree/362aedc3c71cd7d9bd2fc96a6c80e11dbc38c7a5",
+    "tree_http_status": 200,
+    "files": [
+      {
+        "path": "eval/test_one_solution.py",
+        "url": "https://raw.githubusercontent.com/hendrycks/apps/362aedc3c71cd7d9bd2fc96a6c80e11dbc38c7a5/eval/test_one_solution.py",
+        "http_status": 200,
+        "sha256": "5065901e3efd735ffc2fcbd7c3d275c7347639cc1d2155061d9a769ebef12154",
+        "locations": "lines 39-56 and 156-180"
+      }
+    ]
+  },
+  "verification": {
+    "script": "evidence/verify_apps_topk.py",
+    "runtime": "Python standard library with a minimal numpy behavior stub",
+    "command": "python3 -S evidence/verify_apps_topk.py --upstream <UPSTREAM_ROOT>/eval/test_one_solution.py --results evidence/results.json",
+    "scope": "AST extraction and direct execution of upstream print_results; no full upstream source file included"
+  }
+}
