@@ -1,0 +1,4 @@
+one each [[4]] A 4 B 4 words 8 eq8 1 eq9 1 swapped_eq9 1
+split second [[2, 2]] A 2 B 4 words 8 eq8 3/4 eq9 1/2 swapped_eq9 1
+two each [[1, 0], [1, 0]] A 2 B 1 words 8 eq8 3/8 eq9 1/2 swapped_eq9 1/4
+same partition [[2, 0], [0, 2]] A 4 B 4 words 8 eq8 1 eq9 1 swapped_eq9 1
