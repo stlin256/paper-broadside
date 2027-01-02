@@ -1,0 +1,18 @@
+论文固定版本核对
+
+PDF: https://arxiv.org/pdf/2209.14916v2
+版本: arXiv:2209.14916v2
+SHA-256: cfe20558dfb4670e9a23e52cff289bb305ebace9b079333e9541e3dfa2b2669c
+页数: 12
+
+实际核对命令
+pdftotext -f 5 -l 5 -layout <downloaded-v2.pdf> -
+pdftotext -f 6 -l 6 -layout <downloaded-v2.pdf> -
+pdftotext -f 7 -l 7 -layout <downloaded-v2.pdf> -
+
+页码结果
+- PDF 第 5 页，Section 4.1，列出 HumanML3D 的 R-precision 与 Multimodal-Dist，并说明指标实现沿用既有评测。
+- PDF 第 7 页，Table 1 及表注，表头含 R Precision 与 Multimodal Dist，表注明确是 HumanML3D test set 的 quantitative results。
+- PDF 第 6 页，Section 4.1 的 Quantitative evaluation 段落说明模型用这些指标与现有方法比较。
+
+本记录只保留页码、章节、表号和摘要，没有复制 PDF 正文。

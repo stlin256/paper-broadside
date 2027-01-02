@@ -1,0 +1,64 @@
+{
+  "paper": {
+    "title": "Human Motion Diffusion Model",
+    "arxiv_version": "2209.14916v2",
+    "pdf_url": "https://arxiv.org/pdf/2209.14916v2",
+    "abs_url": "https://arxiv.org/abs/2209.14916v2",
+    "pdf_sha256": "cfe20558dfb4670e9a23e52cff289bb305ebace9b079333e9541e3dfa2b2669c",
+    "pdf_pages": 12,
+    "page_checks": [
+      {
+        "pdf_page": 5,
+        "location": "Section 4.1",
+        "check": "The paper names R-precision and Multimodal-Dist as the HumanML3D metrics and points to the metric implementation."
+      },
+      {
+        "pdf_page": 7,
+        "location": "Table 1 and its caption",
+        "check": "The HumanML3D test-set table reports R Precision and Multimodal Dist, and the caption says the table is quantitative test-set evaluation."
+      }
+    ]
+  },
+  "upstream": {
+    "repository": "https://github.com/GuyTevet/motion-diffusion-model",
+    "buggy_commit": "af061ca7c7077fb144c0094a5a72932b967647b6",
+    "buggy_file": "data_loaders/humanml/motion_loaders/comp_v6_model_dataset.py",
+    "buggy_file_url": "https://github.com/GuyTevet/motion-diffusion-model/blob/af061ca7c7077fb144c0094a5a72932b967647b6/data_loaders/humanml/motion_loaders/comp_v6_model_dataset.py#L209-L215",
+    "buggy_blob_sha1": "c64c261f577026afce98e0b5cd47764ddf265c18",
+    "buggy_file_sha256": "12c9de86948c0325da34a565d1482b1c8639eba670f1e603bb20bfcb2061b1d5",
+    "buggy_cap_len_line": 214,
+    "fixed_commit": "63edacf84e0fe2961ce8def9019d870f558a4df3",
+    "fixed_file": "data_loaders/humanml/motion_loaders/comp_v6_model_dataset.py",
+    "fixed_file_url": "https://github.com/GuyTevet/motion-diffusion-model/blob/63edacf84e0fe2961ce8def9019d870f558a4df3/data_loaders/humanml/motion_loaders/comp_v6_model_dataset.py#L209-L266",
+    "fixed_blob_sha1": "4341b10596ddfa43dfc11e4ddf42903666ff8555",
+    "fixed_file_sha256": "86e0eb1ad9db0fc6b428aface8562adf8291aeb360ab7c408b91037e29cc21df",
+    "fixed_cap_len_line": 218,
+    "issue_url": "https://github.com/GuyTevet/motion-diffusion-model/issues/182",
+    "fix_commit_url": "https://github.com/GuyTevet/motion-diffusion-model/commit/63edacf84e0fe2961ce8def9019d870f558a4df3",
+    "fixed_mm_cap_len_line": 231
+  },
+  "causal_path": [
+    {
+      "file": "data_loaders/humanml/data/dataset.py",
+      "commit": "af061ca7c7077fb144c0094a5a72932b967647b6",
+      "lines": "446-455",
+      "sha256": "eeb6a5ed0ee6658aada42b52e476d102fddedad6514b434866819235f7e29356",
+      "url": "https://github.com/GuyTevet/motion-diffusion-model/blob/af061ca7c7077fb144c0094a5a72932b967647b6/data_loaders/humanml/data/dataset.py#L446-L455",
+      "check": "Short captions receive sos/eos and then unk padding to max_text_len+2, while sent_len is saved before padding."
+    },
+    {
+      "file": "eval/eval_humanml.py",
+      "commit": "af061ca7c7077fb144c0094a5a72932b967647b6",
+      "lines": "31-57",
+      "sha256": "b0f7548dbedec8552cd658e5c796b9a68ec9ab6b265b4460a9063069588b96fc",
+      "url": "https://github.com/GuyTevet/motion-diffusion-model/blob/af061ca7c7077fb144c0094a5a72932b967647b6/eval/eval_humanml.py#L31-L57",
+      "check": "The generated motion loader passes sent_lens to the text encoder and aggregates Matching Score and R-precision."
+    }
+  ],
+  "verification": {
+    "verified_at_utc": "2026-12-31T06:47:00Z",
+    "paper_page_method": "pdftotext -f P -l P -layout on the downloaded v2 PDF",
+    "witness": "evidence/witness.py",
+    "witness_mode": "stdlib AST extraction and execution of buggy and fixed cap_len expressions"
+  }
+}
