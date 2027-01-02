@@ -1,0 +1,7 @@
+Dataset source: https://github.com/princeton-nlp/LLMBar/tree/900616bff90b6c6c8e1681f7d079250637c55992/Dataset/LLMBar
+The five fixed dataset files contain 419 records in total. Python standard-library JSON inspection found integer labels only, with the value set {1, 2} in every file.
+Dataset/LLMBar/Natural/dataset.json 100 records SHA-256 f7127b7aa78104cb8e03a2b1b3ac0077e95b125714dd441a8ee63666145a3375
+Dataset/LLMBar/Adversarial/Neighbor/dataset.json 134 records SHA-256 6712c7eda6342602e0bc7c06c282fa95e2110d4e741a284026a62d937f9780a0
+Dataset/LLMBar/Adversarial/GPTInst/dataset.json 92 records SHA-256 1002425f73c2cf54b6e6de99bce3f6c60fa2a17d13194772e37d7481c1351d42
+Dataset/LLMBar/Adversarial/GPTOut/dataset.json 47 records SHA-256 1ff56e520d7607750a9866a3be0f5b850392ca4477a1f69d80f32bd3e310f561
+Dataset/LLMBar/Adversarial/Manual/dataset.json 46 records SHA-256 0d9598769a39cdbbd265778c37e49939d41d5f76dcfb17bd75dcfa07516d3837

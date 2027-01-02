@@ -1,0 +1,49 @@
+{
+  "assertions": [
+    "option 0 enters the true conversion branch",
+    "option 1 enters the true conversion branch",
+    "option 2 enters the false branch and becomes 0",
+    "unexpected and None enter the false branch and become 0",
+    "both swap lists execute the same conversion"
+  ],
+  "ast_statement_lines": [
+    535,
+    536,
+    537,
+    538,
+    539,
+    540
+  ],
+  "boundary_code_mapping_false": [
+    0,
+    1,
+    0,
+    0
+  ],
+  "boundary_gold": [
+    1,
+    2,
+    1,
+    2
+  ],
+  "chance_agreement": 0.25,
+  "observed_agreement": 0.5,
+  "perfect_cases": 2,
+  "perfect_code_kappa": 0.3333333333333333,
+  "perfect_code_mapping_false": [
+    1,
+    0
+  ],
+  "perfect_correct_kappa": 1.0,
+  "perfect_correct_mapping": [
+    1,
+    2
+  ],
+  "perfect_gold": [
+    1,
+    2
+  ],
+  "perfect_raw_accuracy": 1.0,
+  "upstream_commit": "900616bff90b6c6c8e1681f7d079250637c55992",
+  "upstream_sha256": "8f9a645239d91d5ad0ffcf977425714e285663a853eefcd21b11bf43a525229a"
+}

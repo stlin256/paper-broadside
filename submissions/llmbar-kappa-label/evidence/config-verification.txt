@@ -1,0 +1,5 @@
+Config source: https://github.com/princeton-nlp/LLMBar/tree/900616bff90b6c6c8e1681f7d079250637c55992/LLMEvaluator/evaluators/config
+The fixed GPT-4 Vanilla parser config maps the two visible choices to return keys "1" and "2" at lines 12-15.
+LLMEvaluator/evaluators/config/GPT-4/Vanilla.json SHA-256 2f03c7d7f06b9901b48f77b39ed338e057bea30ea2605b7d41a588cf767e8087
+The fixed GPT-4 Swap parser config likewise uses return keys "1" and "2" at lines 11-13.
+LLMEvaluator/evaluators/config/GPT-4/Swap.json SHA-256 a4c614ee3d20864e423318cfac28083de1b8e5d2cd3ba0cb27e5214255c02a14

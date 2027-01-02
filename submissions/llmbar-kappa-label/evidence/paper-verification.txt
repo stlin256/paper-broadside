@@ -1,0 +1,7 @@
+Paper: https://arxiv.org/abs/2310.07641v2
+PDF: https://arxiv.org/pdf/2310.07641v2
+Version checked: arXiv v2, 2024-04-16 update, 27 pages
+PDF SHA-256: 55310f81451c5fd28fe8eca6d00b781935b519443edcbd05818223661821b7e9
+Page 6: Table 2 caption identifies Acc. and Agr. as the reported accuracy and positional-agreement metrics.
+Page 7, section 4.3: the text defines average accuracy and positional agreement after evaluating each pair in both orders.
+Page check method: pdftotext -f 6 -l 6 and pdftotext -f 7 -l 7 were run on this exact v2 PDF. No PDF pages or source text are redistributed here.

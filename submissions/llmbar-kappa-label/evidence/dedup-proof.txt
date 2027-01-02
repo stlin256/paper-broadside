@@ -1,0 +1,23 @@
+四重实时查重（动手写稿前完成，关键词为 LLMBar、instruction following evaluator、kappa_False、princeton-nlp/LLMBar）
+
+1) 本地 cases
+命令：rg -i -l 'LLMBar|instruction following evaluator|kappa_False|princeton-nlp/LLMBar' paper-broadside/data/cases
+结果：0 files / NO_MATCH
+
+2) 本地 submissions
+命令：rg -i -l 'LLMBar|instruction following evaluator|kappa_False|princeton-nlp/LLMBar' paper-broadside/submissions
+结果：0 files / NO_MATCH
+
+3) 线上 registry
+地址：https://stlin256.github.io/paper-broadside/registry.json
+命令：curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | rg -i 'LLMBar|instruction following evaluator|kappa_False|princeton-nlp/LLMBar'
+结果：NO_MATCH
+快照 SHA-256：70b2f7e1f35bbe76762fda241500fa72d35c719542ec50612647e1e6059a8a9c
+
+4) 上游全部 PR 标题
+命令：gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title' | rg -i 'LLMBar|instruction following evaluator|kappa_False|princeton-nlp/LLMBar'
+结果：0 matches / NO_MATCH；扫描标题总数 384
+
+隐私路径扫描
+命令：扫描交付目录中的本机绝对路径标记和本机账户名
+结果：NO_MATCH（交付文件使用相对路径）

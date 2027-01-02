@@ -1,0 +1,7 @@
+Upstream: https://github.com/princeton-nlp/LLMBar
+Fixed commit: 900616bff90b6c6c8e1681f7d079250637c55992
+This is the current main HEAD checked during the investigation.
+File: LLMEvaluator/evaluate.py
+SHA-256: 8f9a645239d91d5ad0ffcf977425714e285663a853eefcd21b11bf43a525229a
+Relevant lines: 535-552
+Verification: the file was obtained from the fixed commit, hashed byte-for-byte, and the witness refuses any other hash.
