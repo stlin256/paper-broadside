@@ -1,0 +1,171 @@
+{
+  "antipodal_counterexample": {
+    "buggy_main": {
+      "ast_lines": {
+        "forward": 38,
+        "pairwise_NNs_inner": 25
+      },
+      "euclidean_distances": [
+        0.0,
+        2.0
+      ],
+      "indices": [
+        0,
+        0
+      ],
+      "koleo_forward_loss": 8.423079988186439,
+      "sha256": "ddccd75b7985d5e584f0fe6f3fb1ac474b9cbd9a6fd6fb6c6ae471ca479085d1",
+      "url": "https://raw.githubusercontent.com/facebookresearch/dinov2/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/loss/koleo_loss.py"
+    },
+    "open_pr603": {
+      "ast_lines": {
+        "forward": 38,
+        "pairwise_NNs_inner": 25
+      },
+      "euclidean_distances": [
+        2.0,
+        2.0
+      ],
+      "indices": [
+        1,
+        0
+      ],
+      "koleo_forward_loss": -0.6931471855599453,
+      "sha256": "1c69332550b1a35905481f299a9655784d4847d8206cd78c683b227b4f992b31",
+      "url": "https://raw.githubusercontent.com/facebookresearch/dinov2/a21eb6e76c1962a6419da0777db57b145bd8340b/dinov2/loss/koleo_loss.py"
+    },
+    "oracle_indices": [
+      1,
+      0
+    ],
+    "points": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0
+      ]
+    ]
+  },
+  "assertions": {
+    "buggy_main_selects_self_on_antipodal": true,
+    "control_matches_oracle": true,
+    "open_pr603_matches_oracle_on_antipodal": true
+  },
+  "orthogonal_control": {
+    "buggy_main": {
+      "ast_lines": {
+        "forward": 38,
+        "pairwise_NNs_inner": 25
+      },
+      "euclidean_distances": [
+        1.4142135623730951,
+        1.4142135623730951
+      ],
+      "indices": [
+        1,
+        0
+      ],
+      "koleo_forward_loss": -0.3465735973510405,
+      "sha256": "ddccd75b7985d5e584f0fe6f3fb1ac474b9cbd9a6fd6fb6c6ae471ca479085d1",
+      "url": "https://raw.githubusercontent.com/facebookresearch/dinov2/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/loss/koleo_loss.py"
+    },
+    "open_pr603": {
+      "ast_lines": {
+        "forward": 38,
+        "pairwise_NNs_inner": 25
+      },
+      "euclidean_distances": [
+        1.4142135623730951,
+        1.4142135623730951
+      ],
+      "indices": [
+        1,
+        0
+      ],
+      "koleo_forward_loss": -0.3465735973510405,
+      "sha256": "1c69332550b1a35905481f299a9655784d4847d8206cd78c683b227b4f992b31",
+      "url": "https://raw.githubusercontent.com/facebookresearch/dinov2/a21eb6e76c1962a6419da0777db57b145bd8340b/dinov2/loss/koleo_loss.py"
+    },
+    "oracle_indices": [
+      1,
+      0
+    ],
+    "points": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "three_point_control": {
+    "buggy_main": {
+      "ast_lines": {
+        "forward": 38,
+        "pairwise_NNs_inner": 25
+      },
+      "euclidean_distances": [
+        1.4142135623730951,
+        1.4142135623730951,
+        1.4142135623730951
+      ],
+      "indices": [
+        2,
+        2,
+        0
+      ],
+      "koleo_forward_loss": -0.3465735940177071,
+      "sha256": "ddccd75b7985d5e584f0fe6f3fb1ac474b9cbd9a6fd6fb6c6ae471ca479085d1",
+      "url": "https://raw.githubusercontent.com/facebookresearch/dinov2/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/loss/koleo_loss.py"
+    },
+    "max_other_dot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "open_pr603": {
+      "ast_lines": {
+        "forward": 38,
+        "pairwise_NNs_inner": 25
+      },
+      "euclidean_distances": [
+        1.4142135623730951,
+        1.4142135623730951,
+        1.4142135623730951
+      ],
+      "indices": [
+        2,
+        2,
+        0
+      ],
+      "koleo_forward_loss": -0.3465735940177071,
+      "sha256": "1c69332550b1a35905481f299a9655784d4847d8206cd78c683b227b4f992b31",
+      "url": "https://raw.githubusercontent.com/facebookresearch/dinov2/a21eb6e76c1962a6419da0777db57b145bd8340b/dinov2/loss/koleo_loss.py"
+    },
+    "oracle_indices": [
+      2,
+      2,
+      0
+    ],
+    "points": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ]
+  }
+}

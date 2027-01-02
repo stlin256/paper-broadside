@@ -1,0 +1,13 @@
+DINOv2 的 KoLeo 在点积并列时可能把自己选作最近邻
+DINOv2 用 KoLeo 鼓励同批图像的特征彼此分开，找最近邻时要排除自己。代码把自己的分数改为 −1。若只有两个方向完全相反的单位向量，对方也得 −1。并列时取第一个位置，第一个点就选回了自己。加一个与两者都垂直的点，得分 0 胜出，两者都选新点。
+原说法 · 论文 arXiv:2304.07193v2 正文第 6 页定义 d_(n,i)=min_(j≠i)||x_i−x_j||，明确最近邻来自同批次的另一个点，并说明先做 L2 归一化。附录 B.1 第 29 页记载该正则权重为 0.1。
+动手核对 · 先取 (1,0)、(0,1)，再把第二点换成 (−1,0)，最后给反向对补上第三点 (0,1)。逐行算点积，把对角线改成 −1，并列取首列。用从 0 开始的索引与对角线改为负无穷的方案比较。
+核对结果 · 张量替身执行两版代码，正交对都选 [1,0]。反向对在基线选 [0,0]，对照选 [1,0]，对应损失约 8.4231 和 −0.6931。加第三点后前两行最高点积均为 0，两版都选 [2,2,0]。
+证据边界 · 对至少两个精确单位向量，只有该行其余点积都不高于 −1、且自身排在并列首位时才会选回自己。批里存在反向点并不足以触发。未测真实训练中该情况的频率或分数影响。
+来源定位 · 论文 https://arxiv.org/abs/2304.07193v2，PDF 第 6 页 KoLeo 定义、第 29 页附录 B.1。固定基线代码 https://github.com/facebookresearch/dinov2/tree/7764ea0f912e53c92e82eb78a2a1631e92725fc8，`dinov2/loss/koleo_loss.py` 第 25–48 行（第 33 行 `fill_(-1)`）。原核查时开放的 PR #603（未合并）https://github.com/facebookresearch/dinov2/pull/603，提交 `a21eb6e76c1962a6419da0777db57b145bd8340b`。
+原文 · 代码
+        dots.view(-1)[:: (n + 1)].⟦fill_(-1)⟧  # Trick to fill diagonal with -1
+        # max inner prod -> min distance
+        _, I = torch.max(dots, dim=1)  # noqa: E741
+批注　填入 −1 后仍对整行求最大值，包含被填过的对角线。
+7764ea0f，koleo_loss.py 第 33–35 行　https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/dinov2/loss/koleo_loss.py#L33-L35

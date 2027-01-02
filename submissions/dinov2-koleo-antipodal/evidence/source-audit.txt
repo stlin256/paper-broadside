@@ -1,0 +1,21 @@
+固定材料核对（2026-12-31 UTC）
+
+论文
+- https://arxiv.org/abs/2304.07193v2（PDF：https://arxiv.org/pdf/2304.07193v2）
+- PDF SHA-256：3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91（共 32 页）
+- pdftotext -f 6 -l 6 -layout：第 6 页给出 KoLeo 正则定义 L_koleo = -(1/n) sum log(d_{n,i})，其中 d_{n,i} = min_{j!=i} ||x_i - x_j||，并说明先做 L2 归一化。
+- pdftotext -f 29 -l 29 -layout：第 29 页附录 B.1 写明 KoLeo 正则权重 0.1，用于第一张全局裁剪，同一 GPU 内计算不跨卡通信。
+
+官方代码与开放 PR
+- 当前 main 基线提交：https://github.com/facebookresearch/dinov2/tree/7764ea0f912e53c92e82eb78a2a1631e92725fc8
+- 缺陷文件：dinov2/loss/koleo_loss.py（pairwise_NNs_inner 第 25–36 行，第 33 行 fill_(-1)；forward 第 38–48 行）
+- 基线文件 SHA-256：ddccd75b7985d5e584f0fe6f3fb1ac474b9cbd9a6fd6fb6c6ae471ca479085d1
+- 上游开放修复 PR（state: open, merged: false）：https://github.com/facebookresearch/dinov2/pull/603，逐字标题为 “Fix KoLeo self-neighbor selection for antipodal features”
+- PR #603 head 提交：https://github.com/facebookresearch/dinov2/commit/a21eb6e76c1962a6419da0777db57b145bd8340b
+- PR #603 文件 SHA-256：1c69332550b1a35905481f299a9655784d4847d8206cd78c683b227b4f992b31
+
+见证范围
+- evidence/witness.py 只用 Python 标准库，在线下载并校验两版文件的 SHA-256，以 ast 提取并直接执行真实 KoLeoLoss 类的 pairwise_NNs_inner 与 forward（PairwiseDistance 按 PyTorch 公式 norm(x1-x2+eps, p=2) 建模）。
+- 正交对照 [[1,0],[0,1]] 下两版均返回 [1,0]；反向反例 [[1,0],[-1,0]] 下当前 main 返回 [0,0]（首点选回自身、损失显著放大），开放 PR #603 返回 [1,0]。
+- 增加 (0,1) 后两版均选 [2,2,0]，前两行的最大候选点积为 0。
+- 未运行 GPU 预训练或下游任务，不外推论文主表分数或排名变化。
